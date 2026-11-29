@@ -1,5 +1,5 @@
 name: AIL
-description: 'Run `ail build` on an AIL project (with nothing to compile it only checks that the spec is sound, the code is built from it, and every check passes), and review the spec changes in the job summary and, on pull requests, in a comment with screenshots, with every check (test by test, with its screens) in the description.'
+description: 'Run `ail build` on an AIL project (with nothing to compile it only checks that the spec is sound and the code is built from it, and runs the checks of the nodes that changed since their checks last passed, as the committed lock records), and review the spec changes in the job summary and, on pull requests, in a comment with screenshots, with every check (test by test, with its screens) in the description.'
 inputs:
   project:
     description: 'Directory containing ail.config.json'
@@ -14,7 +14,7 @@ inputs:
     description: 'On pull requests, keep one comment per project up to date with the spec review and its screenshots. Needs `pull-requests: write`, and `contents: write` for screenshots (they are pushed to the `ail-shots` branch).'
     default: "true"
   affected:
-    description: 'On pull requests, run and show only the checks of the nodes the change affects (changed since `base`, and every node that uses them). The spec and whether the code is built from it are still checked in full; pushes check everything.'
+    description: 'On pull requests, show only the checks of the nodes the change affects (changed since `base`, and every node that uses them). Whether pushed or proposed, a check runs only when what it tests changed since it last passed; the others show their last passing results. The spec and whether the code is built from it are still checked in full.'
     default: "true"
   description:
     description: 'On pull requests, keep one section per project in the description with every check of the build: each test with a check mark or a cross, and under it the screen it ended on. Needs `pull-requests: write`, and `contents: write` for screenshots.'
@@ -54,7 +54,7 @@ runs:
       run: |
         # Every check's results, for the review step (scripts/review.sh names the file the same way).
         slug=$(echo "$AIL_PROJECT" | tr -c 'A-Za-z0-9_-' '-' | sed 's/^-*//; s/-*$//')
-        # On pull requests, only the checks of what the change affects; on pushes, every check.
+        # On pull requests, the checks of what the change affects; any check runs only if what it tests changed since it last passed.
         since=()
         if [ "$AIL_PR_RUN" = "true" ] && git rev-parse --verify --quiet "$AIL_BASE" >/dev/null; then since=(--since "$AIL_BASE"); fi
         bun "${{ github.action_path }}/src/cli.ts" build --report "$RUNNER_TEMP/ail-report-${slug:-root}.json" "${since[@]}"

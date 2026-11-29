@@ -8,6 +8,7 @@ import { dirname, join, relative } from "node:path";
 import type { AdoptReport } from "./adopt.ts";
 import type { Affected } from "./affected.ts";
 import type { CheckReport } from "./check.ts";
+import type { CheckedEntry } from "./checked.ts";
 import type { Project } from "./project.ts";
 import { lockPath } from "./lock.ts";
 import { isShotFile, legacyShotsDir, nodeShotsDir, readShotsIndex, type Shot } from "./shots.ts";
@@ -15,8 +16,10 @@ import type { TestResult } from "./verify.ts";
 
 export interface BuildReport {
   ok: boolean; check: CheckReport | null; e2e: AdoptReport | null; text: string;
-  /** When the build ran only what a change affects (`--since`): what that was. */
+  /** When the build reported only what a change affects (`--since`): what that was. */
   affected?: Affected;
+  /** Affected nodes whose checks were not run again, since nothing they test changed since they last passed. */
+  carried?: ({ node: string } & CheckedEntry)[];
   /** The commit the build ran on, and whether files were changed on top of it. */
   head?: string; dirty?: boolean;
 }
@@ -85,6 +88,15 @@ export function renderChecks(p: Project, r: BuildReport, opts: { shots?: Shot[];
     const shots = [...now, ...committed(res.node).filter((c) => !now.some((x) => x.test === c.test))];
     sections.push({ title: res.node, ok: res.ok, tests: tests?.tests ?? [], problems, shots });
   }
+  // Checked before, for what they are now: their last passing results, with their committed screens.
+  const before = "passed when last run; nothing it tests changed since, so it did not run again";
+  for (const c of r.carried ?? []) {
+    // Only a block with screens says so; one without stays on the line of checks that passed with no screens.
+    const shots = committed(c.node);
+    if (c.tests?.length || shots.length)
+      sections.push({ title: c.node, ok: true, tests: (c.tests ?? []).map((name) => ({ name, ok: true })), problems: [], shots, note: shots.length ? before : undefined });
+    if (c.e2e?.length) sections.push({ title: `${c.node} · end to end`, ok: true, tests: c.e2e.map((name) => ({ name, ok: true })), problems: [], shots: [] });
+  }
   for (const e of r.e2e?.results ?? []) {
     if (e.status === "missing") continue;
     const failed = e.status !== "pass";
@@ -102,9 +114,10 @@ export function renderChecks(p: Project, r: BuildReport, opts: { shots?: Shot[];
   out.push(`${r.ok ? OK : FAIL} **${head}**`, "");
   const a = r.affected;
   if (a) out.push(a.everything
-    ? `<sub>Every check ran: since \`${esc(a.since)}\`, files no one node owns changed (${a.everything.slice(0, 3).map((f) => `\`${esc(f)}\``).join(", ")}${a.everything.length > 3 ? ", …" : ""}).</sub>`
-    : a.nodes.length ? `<sub>Only the checks of what changed since \`${esc(a.since)}\` and what uses it: ${a.nodes.length} node(s).</sub>`
+    ? `<sub>Every node is affected: since \`${esc(a.since)}\`, files no one node owns changed (${a.everything.slice(0, 3).map((f) => `\`${esc(f)}\``).join(", ")}${a.everything.length > 3 ? ", …" : ""}).</sub>`
+    : a.nodes.length ? `<sub>Only what changed since \`${esc(a.since)}\` and what uses it: ${a.nodes.length} node(s).</sub>`
     : `<sub>Nothing changed since \`${esc(a.since)}\` reaches a node, so no tests ran; the spec and the build were still checked.</sub>`, "");
+  if (r.carried?.length) out.push(`<sub>${r.carried.length} of them did not run again: nothing they test changed since their checks last passed, so those results stand.</sub>`, "");
   if (!r.check) out.push("```", r.text.trim(), "```", "");
   // A check that passed with nothing to look at needs no block of its own: those are named on one line, so the
   // section stays short enough to paste whole, screens included.

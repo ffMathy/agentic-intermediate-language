@@ -10,7 +10,7 @@ to children. People review the spec; generated code (the target's `generated`
 paths) is never edited by hand, and hooks block attempts to.
 
 Tools: `ail_show` looks at the spec (the tree, a node, or what changed) and
-at the last build's checks (`checks`, for a pull request's description); `ail_build` builds it, then checks everything (the `build`
+at the last build's checks (`checks`, for a pull request's description); `ail_build` builds it, then checks what changed (the `build`
 command calls it: `/ail:build` in Claude Code); `ail_adopt` checks a running app against the spec.
 
 ## Node shape
@@ -109,14 +109,21 @@ change affects and refine downwards. A spec file holds one node, and a folder
 one spec file: a new node gets a folder of its own inside its parent's,
 named after it (`new-game-button/new-game-button.ail.md` for
 `NewGameButton`). Its screenshots go in that folder's `shots/`. The post-edit hook lints the spec. Then
-run `/ail:build`, which ends by checking everything.
+run `/ail:build`, which ends by checking what changed.
 
-**A build verifies every check.** `ail build` passes only when the spec is
-sound, the code is built from it, and every check it found ran and passed, the
-end-to-end checks included. A check that could not run (no `run.app`, a
-missing tool, a model or a display it needs) fails the build: install what it
-needs or say exactly what is missing. Never call a build passing while a check
-was skipped, and never offer to skip checks because they are slow or need setup.
+**A build checks what changed.** `ail build` always checks the spec and that
+the code is built from it, in full. A node's own checks (its tests, its screens,
+its end-to-end check) run only when something they test changed since they last
+passed: its spec, its code, its checks, a node it uses, or a file no one node
+owns (the app's own code, the config). Each pass is recorded in `ail.lock.json`,
+so commit the lock: then a teammate and CI run nothing that was already checked.
+`--force` runs every check. A build passes only when every check that had to run
+ran and passed, the end-to-end checks included. One that could not run (no
+`run.app`, a missing tool, a model or a display it needs) fails the build:
+install what it needs or say exactly what is missing. Never call such a build
+passing, and never offer to skip checks because they are slow or need setup.
+Never run checks that nothing changed for, in CI or anywhere: a CI job of its
+own that runs every check, or a test task that runs them all, is wrong.
 
 **A STOP question.** The compiler refused to guess. Answer the question in the
 spec (an example, a tie-break, or a `free` entry), then rebuild. Never answer

@@ -1,5 +1,5 @@
 ---
-description: Build the AIL spec, then check everything (no API key needed)
+description: Build the AIL spec, then check what changed (no API key needed)
 argument-hint: "[Node ...]"
 ---
 Call `ail_build` with `nodes` set to the node names in "$ARGUMENTS" (none
@@ -11,8 +11,9 @@ means every node that changed). It can take minutes. Then report, briefly:
 
 If this work is for a pull request, or will be (one is open for the branch,
 or you are about to open one), follow "Open or update a pull request" in the
-`ail` skill: build with `since` set to the branch it merges into, so only the
-checks of what the change affects run, then commit, push, and put
+`ail` skill: build with `since` set to the branch it merges into, so the
+checks of what the change affects are reported (those already passed for what
+they are now are not run again), then commit, push, and put
 `ail_show checks` in the description, exactly as it returns it, its screenshot
 images included.
 
@@ -21,11 +22,12 @@ build), ask the user whether to add them. They keep the generated code out of
 pull request diffs while it stays committed, so reviewers read the spec. If the
 user agrees, add the lines to the `.gitattributes` at the repository's root.
 
-A build passes only when every check it found ran and passed. Checks that
-could not run are a failed build, never a warning to weigh against how long the
-checks take or what they need (a model, a display, a device): the point of
-`ail build` is to verify them. Never report a build as passing while any check
-was skipped, and never propose skipping them.
+A node's checks run only when something they test changed since they last
+passed; the lock records each pass, so commit it. A build passes only when
+every check that had to run ran and passed. Checks that could not run are a
+failed build, never a warning to weigh against how long the checks take or what
+they need (a model, a display, a device). Never report such a build as passing,
+and never propose skipping them; never run checks nothing changed for either.
 
 If the result says the end-to-end checks could not run because there is no
 `run.app`, find out how the app this project builds is started, along with what it

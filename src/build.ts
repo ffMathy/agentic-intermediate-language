@@ -1,6 +1,9 @@
 // `ail build`, shared by the CLI and the plugin's MCP server: compile what
-// changed (when a model is available), then check everything. With nothing to
-// compile it only checks, without a model.
+// changed (when a model is available), then check it. The spec and whether the
+// code is built from it are checked in full; a node's checks (its tests, its
+// screens, its end-to-end check) run only when something they test changed
+// since they last passed (checked.ts). With nothing to compile it only checks,
+// without a model.
 import { formatCheck, runCheck, type CheckReport } from "./check.ts";
 import { checkBuildErrors, checksToDerive, compile, derive, mapLimit, writeGlue, type CompileOutcome } from "./compile.ts";
 import { diverge, formatDiverge } from "./diverge.ts";
@@ -14,10 +17,11 @@ import type { Provider } from "./providers/index.ts";
 import type { AilNode } from "./parse.ts";
 import { join } from "node:path";
 import { adopt, e2eCheckPath, formatAdopt, formatReview, reviewAttributes, type AdoptReport } from "./adopt.ts";
-import { readLock } from "./lock.ts";
+import { readLock, writeLock } from "./lock.ts";
+import { changedSinceChecked, checkKeys, type CheckedEntry } from "./checked.ts";
 import { checksDir, checkPath, derivedCheckFile, foreignChecks, needsHandCheck, verifyNode } from "./verify.ts";
 import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { buildHead, lastReportPath, writeReport } from "./report.ts";
+import { buildHead, lastReportPath, writeReport, type BuildReport } from "./report.ts";
 import { affectedNodes, formatAffected } from "./affected.ts";
 
 export interface BuildOptions {
@@ -25,6 +29,7 @@ export interface BuildOptions {
   names?: string[];
   /** Model specs; the first compiles (default: the config's, then the environment's). */
   models?: string[];
+  /** Rebuild even if nothing changed, and run every check, changed or not. */
   force?: boolean;
   jobs?: number;
   /** Have a model compare screens with their look (default true). */
@@ -32,14 +37,21 @@ export interface BuildOptions {
   temperature?: number;
   /** Also compile N times per model and compare behaviour. */
   samples?: number;
-  /** Run only the checks of nodes that what changed since this git ref affects (the spec is still checked in full). */
+  /**
+   * Report the checks of the nodes that what changed since this git ref affects, say for a pull request. Those whose
+   * checks already passed for what they are now are not run again: their last passing results are reported.
+   */
   since?: string;
   /** Also write screenshots of the proofs here. */
   shots?: string;
   log?: (msg: string) => void;
 }
 
-export interface BuildResult { ok: boolean; text: string; outcomes: CompileOutcome[]; check: CheckReport | null; stopped: boolean; e2e?: AdoptReport }
+export interface BuildResult {
+  ok: boolean; text: string; outcomes: CompileOutcome[]; check: CheckReport | null; stopped: boolean; e2e?: AdoptReport;
+  /** Everything `ail show checks` renders, as saved for it: what --report writes too. */
+  report?: BuildReport;
+}
 
 export async function build(p: Project, o: BuildOptions = {}): Promise<BuildResult> {
   const log = o.log ?? (() => {});
@@ -99,21 +111,27 @@ export async function build(p: Project, o: BuildOptions = {}): Promise<BuildResu
     for (const [node, why] of failed) out.push({ node, status: "failed", attempts: 0, detail: why });
     // The proof screenshots of every node built since they were last taken, then the glue that shows them
     // (always: compiling a node with a look retakes its screenshots too, and the spec module imports them).
-    await refreshShots(p, log);
+    await refreshShots(p, log, toCheck(p, o));
     for (const g of writeGlue(p)) log(`glue: wrote ${g}`);
     // A node built by hand can't be rebuilt when its screens don't match its look: that is a failure to report.
     if (o.look !== false) for (const r of await judgeHandLooks(p, hand.filter((n) => !failed.has(n.name) && !stopped.has(n.name)), provider, log)) out.push(r);
   }
 
-  // Then the check: spec, build, behaviour, and anything asked for on top.
+  // Then the check: spec and build in full; the checks of what changed since they last passed; anything asked for on top.
   const affected = o.since ? affectedNodes(p, o.since) : undefined;
-  const scope = affected && (names.length ? affected.nodes.filter((n) => names.includes(n)) : affected.nodes);
+  const keys = checkKeys(p);
+  const lockNow = readLock(p);
+  const changed = new Set(o.force || !keys ? p.ordered.map((n) => n.name) : changedSinceChecked(keys, lockNow));
+  const shown = (affected ? affected.nodes : p.ordered.map((n) => n.name)).filter((n) => !names.length || names.includes(n));
+  const scope = shown.filter((n) => changed.has(n));
+  // Affected, but checked already for what it is now: its last passing results stand, and are reported.
+  const carried = affected ? shown.filter((n) => !changed.has(n) && lockNow.checked?.[n]).map((n) => ({ node: n, ...lockNow.checked![n]! })) : [];
   const report = runCheck(p, names, { scope });
   let ok = report.ok && out.every((x) => x.status === "fresh" || x.status === "compiled");
   const icon = { fresh: "✓", compiled: "✓", stopped: "?", failed: "✗", skipped: "…" };
   const sections = [
     out.filter((x) => x.status !== "fresh").map((x) => `${icon[x.status]} ${x.node.padEnd(18)} ${x.status}${x.status === "stopped" || x.status === "skipped" || x.status === "failed" ? `: ${x.detail}` : ""}`).join("\n"),
-    [affected && formatAffected(affected), formatCheck(report)].filter(Boolean).join("\n"),
+    [affected && formatAffected(affected), formatChanged(scope.length, shown.length, !!o.force || !keys), formatCheck(report)].filter(Boolean).join("\n"),
   ];
   if (o.samples && o.samples > 0) {
     const reports = [];
@@ -123,9 +141,9 @@ export async function build(p: Project, o: BuildOptions = {}): Promise<BuildResu
   }
   // The end-to-end checks, against the app this build made, started as run.app says.
   let e2e: AdoptReport | undefined;
-  if (p.ordered.some((n) => existsSync(e2eCheckPath(p, n))) && (!scope || scope.length)) {
+  if (scope.some((n) => existsSync(e2eCheckPath(p, p.nodes.get(n)!)))) {
     if (p.config.run?.app) {
-      const r = e2e = await adopt(p, { app: "app", names: scope ?? names, log });
+      const r = e2e = await adopt(p, { app: "app", names: scope, log });
       ok &&= r.ok;
       sections.push(formatAdopt(r));
     } else {
@@ -139,9 +157,12 @@ export async function build(p: Project, o: BuildOptions = {}): Promise<BuildResu
   const stopped = out.some((x) => x.status === "stopped");
   if (stopped) sections.push("The spec doesn't decide the questions above. Answer them in the .ail.md files, then build again.");
   const text = sections.filter(Boolean).join("\n\n");
+  // What passed is recorded, so its checks run again only once something they test changes.
+  if (keys) recordChecked(p, keys, scope, report, e2e, out);
   // Saved for `ail show checks`, which puts them in a pull request's description.
-  writeReport(lastReportPath(p), { ok, check: report, e2e: e2e ?? null, text, affected, ...head });
-  return { ok, text, outcomes: out, check: report, stopped, e2e };
+  const saved: BuildReport = { ok, check: report, e2e: e2e ?? null, text, affected, carried, ...head };
+  writeReport(lastReportPath(p), saved);
+  return { ok, text, outcomes: out, check: report, stopped, e2e, report: saved };
 }
 
 /**
@@ -194,13 +215,17 @@ async function judgeHandLooks(p: Project, nodes: AilNode[], provider: Provider, 
   return out;
 }
 
-/** Retake the committed screenshots that are out of date and remove orphaned ones. True when anything changed. */
-async function refreshShots(p: Project, log: (s: string) => void): Promise<boolean> {
+/**
+ * Retake the committed screenshots that are out of date and remove orphaned ones; of the nodes built by hand, retake
+ * those in `check` (whose checks run this build). True when anything changed.
+ */
+async function refreshShots(p: Project, log: (s: string) => void, check: Set<string>): Promise<boolean> {
   let changed = relocateShots(p);
   for (const dir of orphanShots(p)) { clearShots(dir); changed = true; }
-  // Screens of nodes built by hand are retaken every build: the app's own code can change them without changing the
-  // spec or the check. Their look is compared again only when they did change (look.ts, lookKey).
-  const retake = [...staleShots(p), ...visualNodes(p).filter((n) => handBuilt(p, n))];
+  // Screens of nodes built by hand are retaken whenever their checks run: the app's own code can change them without
+  // changing the spec or the check, and that is a change their key sees (checked.ts). Their look is compared again
+  // only when the screens did change (look.ts, lookKey).
+  const retake = [...staleShots(p), ...visualNodes(p).filter((n) => handBuilt(p, n) && check.has(n.name))];
   for (const n of [...new Set(retake)]) {
     try {
       await refreshNodeShots(p, n);
@@ -214,4 +239,45 @@ async function refreshShots(p: Project, log: (s: string) => void): Promise<boole
     }
   }
   return changed;
+}
+
+/** The nodes whose checks run this build: what changed since their checks last passed (all of them with --force). */
+function toCheck(p: Project, o: BuildOptions): Set<string> {
+  const keys = o.force ? null : checkKeys(p);
+  return new Set(keys ? changedSinceChecked(keys, readLock(p)) : p.ordered.map((n) => n.name));
+}
+
+/** One line on how many nodes' checks ran, and how many were unchanged since they last passed. */
+function formatChanged(ran: number, of: number, everything: boolean): string {
+  if (everything) return `· checks  all ${ran} node(s)${of > ran ? ` of ${of}` : ""}`;
+  if (!ran) return `· checks  none ran: nothing changed since they last passed (${of} node(s) checked before)`;
+  return `· checks  ${ran} node(s) changed since their checks last passed${of > ran ? `; ${of - ran} unchanged, not run again` : ""}`;
+}
+
+/**
+ * Record, for each node whose checks ran and passed, the key they passed at and the tests that passed. A node whose
+ * checks failed, or were not compared with its look, keeps its old entry, so they run again next build.
+ */
+function recordChecked(p: Project, keys: Map<string, string>, ran: string[], report: CheckReport, e2e: AdoptReport | undefined, out: CompileOutcome[]) {
+  if (report.verify.typecheck && !report.verify.typecheck.ok) return;
+  const failed = new Set(out.filter((x) => x.status === "failed" || x.status === "stopped" || x.status === "skipped").map((x) => x.node));
+  const unjudged = new Set(report.unjudged);
+  const lock = readLock(p);
+  const checked = lock.checked ??= {};
+  let wrote = false;
+  for (const node of ran) {
+    const v = report.verify.results.find((r) => r.node === node);
+    const flow = e2e?.results.find((r) => r.node === node);
+    if (failed.has(node) || unjudged.has(node) || (v && !v.ok) || (flow && flow.status !== "pass" && flow.status !== "missing")) continue;
+    if (e2e?.error && flow) continue;
+    const entry: CheckedEntry = { key: keys.get(node)! };
+    const tests = v?.checks.find((c) => c.kind === "tests")?.tests?.map((t) => t.name);
+    if (tests?.length) entry.tests = tests;
+    if (flow?.tests?.length) entry.e2e = flow.tests.map((t) => t.name);
+    checked[node] = entry;
+    wrote = true;
+  }
+  // Nodes no longer in the spec are forgotten.
+  for (const node of Object.keys(checked)) if (!p.nodes.has(node)) { delete checked[node]; wrote = true; }
+  if (wrote) writeLock(p, lock);
 }

@@ -18,7 +18,8 @@ test("ail build only checks when nothing changed, and passes on the kata", async
   try { expect(await main(["build", "--root", KATA, "--no-look"])).toBe(0); } finally { console.log = log; }
   expect(out).toContain("✓ spec");
   expect(out).toContain("✓ build    16 node(s) up to date");
-  expect(out).toMatch(/✓ behavior \d+ test\(s\) passed, typecheck ok/);
+  // Its checks run when something they test changed since they last passed (as the kata's lock records), else none.
+  expect(out).toMatch(/✓ behavior (\d+ test\(s\) passed, typecheck ok|no checks to run)/);
 }, 60_000);
 
 test("ail show covers the tree, a node and changes, and nothing else", () => {

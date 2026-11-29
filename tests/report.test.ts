@@ -136,9 +136,20 @@ test("for an agent, the last build's checks come between the markers the GitHub 
 
 test("a build that ran only what a change affects says so", () => {
   const p = loadProject(KATA);
-  expect(renderChecks(p, report({ affected: { since: "origin/main", nodes: ["BoardView", "Rules"] } }))).toContain("Only the checks of what changed since `origin/main` and what uses it: 2 node(s).");
+  expect(renderChecks(p, report({ affected: { since: "origin/main", nodes: ["BoardView", "Rules"] } }))).toContain("Only what changed since `origin/main` and what uses it: 2 node(s).");
   expect(renderChecks(p, report({ affected: { since: "origin/main", nodes: [] } }))).toContain("so no tests ran");
-  expect(renderChecks(p, report({ affected: { since: "origin/main", nodes: ["Rules"], everything: ["package.json"] } }))).toContain("Every check ran");
+  expect(renderChecks(p, report({ affected: { since: "origin/main", nodes: ["Rules"], everything: ["package.json"] } }))).toContain("Every node is affected");
+});
+
+test("an affected node whose checks did not run again shows its last passing results, with its committed screens", () => {
+  const p = loadProject(KATA);
+  const out = renderChecks(p, report({
+    affected: { since: "origin/main", nodes: ["BoardView", "Rules"] },
+    carried: [{ node: "BoardView", key: "k", tests: ["a full board"] }, { node: "PlayAGame", key: "k", e2e: ["X wins"] }],
+  }), { link: (f) => `https://x/${f.split("/").pop()}` });
+  expect(out).toContain("2 of them did not run again: nothing they test changed since their checks last passed");
+  expect(out).toContain("✅ a full board");
+  expect(out).toContain("PlayAGame · end to end 1/1");
 });
 
 test("screens link to the commit that holds the build's own screenshots, and only that one", async () => {

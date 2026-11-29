@@ -108,7 +108,8 @@ async function main(argv: string[]): Promise<number> {
         samples: Number(flag(a, "samples") ?? 0), shots: flag(a, "shots"), since: flag(a, "since"), log,
       });
       const report = flag(a, "report");
-      if (report) writeReport(report, { ok: r.ok, check: r.check, e2e: r.e2e ?? null, text: r.text });
+      // The same report `ail show checks` reads: with what the change affects, and the results of unchanged nodes.
+      if (report) writeReport(report, r.report ?? { ok: r.ok, check: r.check, e2e: r.e2e ?? null, text: r.text });
       print(r.text, { outcomes: r.outcomes, check: r.check });
       return r.ok ? 0 : 1;
     }

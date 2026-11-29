@@ -21,7 +21,7 @@ import { readLock, writeLock } from "./lock.ts";
 import { changedSinceChecked, checkKeys, type CheckedEntry } from "./checked.ts";
 import { checksDir, checkPath, derivedCheckFile, foreignChecks, needsHandCheck, verifyNode } from "./verify.ts";
 import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { buildHead, lastReportPath, writeReport } from "./report.ts";
+import { buildHead, lastReportPath, writeReport, type BuildReport } from "./report.ts";
 import { affectedNodes, formatAffected } from "./affected.ts";
 
 export interface BuildOptions {
@@ -47,7 +47,11 @@ export interface BuildOptions {
   log?: (msg: string) => void;
 }
 
-export interface BuildResult { ok: boolean; text: string; outcomes: CompileOutcome[]; check: CheckReport | null; stopped: boolean; e2e?: AdoptReport }
+export interface BuildResult {
+  ok: boolean; text: string; outcomes: CompileOutcome[]; check: CheckReport | null; stopped: boolean; e2e?: AdoptReport;
+  /** Everything `ail show checks` renders, as saved for it: what --report writes too. */
+  report?: BuildReport;
+}
 
 export async function build(p: Project, o: BuildOptions = {}): Promise<BuildResult> {
   const log = o.log ?? (() => {});
@@ -156,8 +160,9 @@ export async function build(p: Project, o: BuildOptions = {}): Promise<BuildResu
   // What passed is recorded, so its checks run again only once something they test changes.
   if (keys) recordChecked(p, keys, scope, report, e2e, out);
   // Saved for `ail show checks`, which puts them in a pull request's description.
-  writeReport(lastReportPath(p), { ok, check: report, e2e: e2e ?? null, text, affected, carried, ...head });
-  return { ok, text, outcomes: out, check: report, stopped, e2e };
+  const saved: BuildReport = { ok, check: report, e2e: e2e ?? null, text, affected, carried, ...head };
+  writeReport(lastReportPath(p), saved);
+  return { ok, text, outcomes: out, check: report, stopped, e2e, report: saved };
 }
 
 /**

@@ -113,3 +113,28 @@ test("a build records what passed, and the next build runs nothing until somethi
   expect(ran).not.toContain("Button");
   expect(third.text).toContain("unchanged, not run again");
 }, 300_000);
+
+test("--report, as the Action reads it, carries what a change affects and the last passing results of unchanged nodes", async () => {
+  const dir = repo();
+  // A change that reaches everything, committed: the next build checks it all, and records it.
+  appendFileSync(join(dir, "index.html"), "\n<!-- x -->\n");
+  const git = (...a: string[]) => Bun.spawnSync(["git", ...a], { cwd: dir, stdout: "pipe", stderr: "pipe" });
+  git("add", "-A");
+  git("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "change");
+  expect((await build(loadProject(dir), { look: false, models: ["command:false"] })).ok).toBe(true);
+
+  // The pull request's run: everything is affected since the base, and nothing changed since it passed.
+  const { main } = await import("../src/cli.ts");
+  const { readReport, renderChecks } = await import("../src/report.ts");
+  const file = join(dir, ".ail", "pr-report.json");
+  const log = console.log;
+  console.log = () => {};
+  try { expect(await main(["build", "--root", dir, "--no-look", "--since", "HEAD~1", "--report", file])).toBe(0); } finally { console.log = log; }
+  const r = readReport(file);
+  expect(r.affected?.everything).toEqual(["index.html"]);
+  expect(r.check?.verify.results).toEqual([]);
+  expect(r.carried?.map((c) => c.node)).toContain("ComputerPlayer");
+  const out = renderChecks(loadProject(dir), r);
+  expect(out).toContain("did not run again");
+  expect(out).not.toContain("0 of 0 test(s)");
+}, 300_000);

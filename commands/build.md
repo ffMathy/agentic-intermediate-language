@@ -14,8 +14,9 @@ or you are about to open one), follow "Open or update a pull request" in the
 `ail` skill: build with `since` set to the branch it merges into, so the
 checks of what the change affects are reported (those already passed for what
 they are now are not run again), then commit, push, and put
-`ail_show checks` in the description, exactly as it returns it, its screenshot
-images included.
+`ail_show map` (with the same `since`) and `ail_show checks` in the
+description, exactly as they return them, the map's graph and links and the
+screenshot images included.
 
 If the result suggests `.gitattributes` lines (it does on a project's first
 build), ask the user whether to add them. They keep the generated code out of

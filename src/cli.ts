@@ -39,7 +39,11 @@ const HELP = `ail — write the spec, let agents build the code.
                         run says (run.legacy while you write the spec of an existing app,
                         else run.app), runs each flow's end-to-end check, and stops it.
                         --app NAME    another entry of run
-  ail show [what]       The tree (default), a <Node>, changes [--since <ref>], or checks:
+  ail show [what]       The tree (default), a <Node>, changes [--since <ref>], map, or checks.
+                        map [--since <ref>] [--at <sha>]: the nodes that changed, where each
+                        sits in the tree, what it uses and who uses it, as a graph and a
+                        table linked to each node's file at the pushed commit, for a pull
+                        request's description. checks:
                         the last build's checks as a section for a pull request's
                         description, each test with ✅ or ❌ and its screen
                         --shots DIR   add screenshots of the node shown, or for changes,
@@ -123,7 +127,7 @@ async function main(argv: string[]): Promise<number> {
     case "show": {
       const target = rest[0] ?? "";
       const since = flag(a, "since") ?? defaultBase(p);
-      let text = show(p, target, { since });
+      let text = show(p, target, { since, at: flag(a, "at") });
       const dir = flag(a, "shots");
       let shots: Shot[] = [];
       if (dir) {

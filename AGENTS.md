@@ -18,12 +18,15 @@
   to run didn't has failed: install what it needs, or say what is missing.
   Never present skipping checks as an option, and never run checks that
   nothing changed for: no CI job or test task runs them all.
-- A pull request for a change to an AIL project carries the build's checks in
-  its description, for what the change affects only: build with
-  `--since <base branch>` (`ail_build` with `since`), push, and put
-  `ail show checks` (`ail_show` with `checks`) between its `<!-- ail-checks:<project> -->` markers, or add it at
-  the end, and leave the rest of the description alone. Paste it exactly as
-  it comes, its screenshot images included: never shorten or summarize it.
+- A pull request for a change to an AIL project carries the map of the nodes
+  it changes and the build's checks in its description, for what the change
+  affects only: build with `--since <base branch>` (`ail_build` with `since`),
+  push, then put `ail show map --since <base branch>` (`ail_show` with `map`)
+  between its `<!-- ail-map:<project> -->` markers and `ail show checks`
+  (`ail_show` with `checks`) between its `<!-- ail-checks:<project> -->`
+  markers, or add them at the end, map first, and leave the rest of the
+  description alone. Paste each exactly as it comes, the map's graph and links
+  and the checks' screenshot images included: never shorten or summarize them.
 
 ## In this repository (the toolchain)
 

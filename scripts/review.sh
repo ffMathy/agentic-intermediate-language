@@ -2,8 +2,9 @@
 # Used by action.yml, from inside the project. Writes the spec review (with
 # screenshots on pull requests) and every check of the build to the job
 # summary, pushes the screenshots to the `ail-shots` branch, keeps one PR
-# comment per project up to date with the review, and one section per project
-# in the PR description with every check, test by test, and its screens.
+# comment per project up to date with the review, and two sections per project
+# in the PR description: the map of the nodes the change touches, and every
+# check, test by test, with its screens.
 # Pushing and commenting are best effort: a fork's read-only token only warns.
 set -uo pipefail
 cli="$1"
@@ -68,6 +69,10 @@ if [ "$AIL_COMMENT" = "true" ]; then
   fi
 fi
 
+if [ "$AIL_DESCRIPTION" = "true" ]; then
+  bun "$(dirname "$cli")/../scripts/pr-body.ts" "$AIL_REPO" "$AIL_PR" "$AIL_PROJECT" --map \
+    || echo "::warning::could not update the node map in the pull request description (does the job have pull-requests: write?)"
+fi
 if [ "$AIL_DESCRIPTION" = "true" ] && [ -f "$checks" ]; then
   bun "$(dirname "$cli")/../scripts/pr-body.ts" "$AIL_REPO" "$AIL_PR" "$AIL_PROJECT" "$checks" \
     || echo "::warning::could not update the pull request description (does the job have pull-requests: write?)"

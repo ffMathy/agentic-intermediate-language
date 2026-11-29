@@ -114,8 +114,8 @@ export function renderChecks(p: Project, r: BuildReport, opts: { shots?: Shot[];
   out.push(`${r.ok ? OK : FAIL} **${head}**`, "");
   const a = r.affected;
   if (a) out.push(a.everything
-    ? `<sub>Every check ran: since \`${esc(a.since)}\`, files no one node owns changed (${a.everything.slice(0, 3).map((f) => `\`${esc(f)}\``).join(", ")}${a.everything.length > 3 ? ", …" : ""}).</sub>`
-    : a.nodes.length ? `<sub>Only the checks of what changed since \`${esc(a.since)}\` and what uses it: ${a.nodes.length} node(s).</sub>`
+    ? `<sub>Every node is affected: since \`${esc(a.since)}\`, files no one node owns changed (${a.everything.slice(0, 3).map((f) => `\`${esc(f)}\``).join(", ")}${a.everything.length > 3 ? ", …" : ""}).</sub>`
+    : a.nodes.length ? `<sub>Only what changed since \`${esc(a.since)}\` and what uses it: ${a.nodes.length} node(s).</sub>`
     : `<sub>Nothing changed since \`${esc(a.since)}\` reaches a node, so no tests ran; the spec and the build were still checked.</sub>`, "");
   if (r.carried?.length) out.push(`<sub>${r.carried.length} of them did not run again: nothing they test changed since their checks last passed, so those results stand.</sub>`, "");
   if (!r.check) out.push("```", r.text.trim(), "```", "");

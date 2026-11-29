@@ -136,9 +136,9 @@ test("for an agent, the last build's checks come between the markers the GitHub 
 
 test("a build that ran only what a change affects says so", () => {
   const p = loadProject(KATA);
-  expect(renderChecks(p, report({ affected: { since: "origin/main", nodes: ["BoardView", "Rules"] } }))).toContain("Only the checks of what changed since `origin/main` and what uses it: 2 node(s).");
+  expect(renderChecks(p, report({ affected: { since: "origin/main", nodes: ["BoardView", "Rules"] } }))).toContain("Only what changed since `origin/main` and what uses it: 2 node(s).");
   expect(renderChecks(p, report({ affected: { since: "origin/main", nodes: [] } }))).toContain("so no tests ran");
-  expect(renderChecks(p, report({ affected: { since: "origin/main", nodes: ["Rules"], everything: ["package.json"] } }))).toContain("Every check ran");
+  expect(renderChecks(p, report({ affected: { since: "origin/main", nodes: ["Rules"], everything: ["package.json"] } }))).toContain("Every node is affected");
 });
 
 test("an affected node whose checks did not run again shows its last passing results, with its committed screens", () => {

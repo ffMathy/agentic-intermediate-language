@@ -64,7 +64,7 @@ in CI. To choose a model, set `models` in `ail.config.json`, for example
 
 | | Name | What it's for |
 |---|---|---|
-| Command | `build [Node…]` | Compile everything that changed, then check everything |
+| Command | `build [Node…]` | Compile everything that changed, then check what changed |
 | Command | `adopt` | Bring an existing app under AIL: its spec from its tickets, its people, the running app and its code, then proof that the spec describes it |
 | Skill | `ail` | How to write, split, share and review nodes. Copilot loads it when you work on `*.ail.md` files |
 | MCP tools | `ail_show`, `ail_build`, `ail_adopt` | Look at the spec (the tree, a node, or what changed), build it, and check a running app against it |

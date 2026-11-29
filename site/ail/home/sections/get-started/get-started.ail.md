@@ -57,7 +57,7 @@ node GetStarted : view   level: experience
     start.cli.col.command  "Command"
     start.cli.col.does     "What it does"
     start.cli.build        "ail build"
-    start.cli.build.does   "Compile whatever changed, then check everything: the spec, the code, every test, and each screen against its look."
+    start.cli.build.does   "Compile whatever changed, then check what changed: the spec and the code in full, and the tests and screens of every node that changed since they last passed."
     start.cli.show         "ail show [what]"
     start.cli.show.does    "The tree, one node, or what changed since a git ref."
     start.cli.adopt        "ail adopt"

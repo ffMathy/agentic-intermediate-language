@@ -4,6 +4,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { sha256 } from "./hash.ts";
 import type { Project } from "./project.ts";
+import type { CheckedEntry } from "./checked.ts";
 
 export interface LockEntry {
   hash: string;
@@ -28,7 +29,11 @@ export interface HandEntry {
   /** The pin of the derived check whose screens a model found to match the node's look. */
   look?: string;
 }
-export interface Lock { version: 1; nodes: Record<string, LockEntry>; glue: Record<string, string>; hand?: Record<string, HandEntry> }
+export interface Lock {
+  version: 1; nodes: Record<string, LockEntry>; glue: Record<string, string>; hand?: Record<string, HandEntry>;
+  /** Each node's last passing checks (checked.ts): its checks run again only once what they test changed. */
+  checked?: Record<string, CheckedEntry>;
+}
 
 export const lockPath = (p: Project) => join(p.root, p.config.lockFile ?? "ail.lock.json");
 
@@ -44,6 +49,7 @@ export function writeLock(p: Project, lock: Lock) {
     nodes: Object.fromEntries(Object.entries(lock.nodes).sort(([a], [b]) => a.localeCompare(b))),
     glue: Object.fromEntries(Object.entries(lock.glue).sort(([a], [b]) => a.localeCompare(b))),
     ...(lock.hand && Object.keys(lock.hand).length ? { hand: Object.fromEntries(Object.entries(lock.hand).sort(([a], [b]) => a.localeCompare(b))) } : {}),
+    ...(lock.checked && Object.keys(lock.checked).length ? { checked: Object.fromEntries(Object.entries(lock.checked).sort(([a], [b]) => a.localeCompare(b))) } : {}),
   };
   writeFileSync(lockPath(p), JSON.stringify(sorted, null, 2) + "\n");
 }

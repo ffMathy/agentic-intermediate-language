@@ -1,3 +1,4 @@
+import { useId } from "react";
 import type { CSSProperties, ReactNode } from "react";
 import { Section } from "../../../parts/section/section";
 import { SectionHeading } from "../../../parts/section-heading/section-heading";
@@ -5,6 +6,13 @@ import { Stack } from "../../../parts/stack/stack";
 import { CopyCommand } from "../../../parts/copy-command/copy-command";
 import { AgentCards } from "./agent-cards/agent-cards";
 import { ReviewNote } from "./review-note/review-note";
+
+const cardsStyle: CSSProperties = {
+  display: "grid",
+  gridTemplateColumns: "repeat(auto-fit, minmax(min(320px, 100%), 1fr))",
+  gap: "var(--space-6)",
+  alignItems: "start",
+};
 
 const cardStyle: CSSProperties = {
   background: "var(--color-surface)",
@@ -92,13 +100,6 @@ const closingStyle: CSSProperties = {
   margin: 0,
 };
 
-const cardsStyle: CSSProperties = {
-  display: "grid",
-  gridTemplateColumns: "repeat(auto-fit, minmax(min(320px, 100%), 1fr))",
-  gap: "var(--space-6)",
-  alignItems: "start",
-};
-
 const linkBaseStyle: CSSProperties = {
   border: "2px solid var(--color-accent)",
   borderRadius: "var(--radius-md)",
@@ -123,10 +124,10 @@ const repoStyle: CSSProperties = {
   color: "var(--color-accent)",
 };
 
-const cliRows: { command: string; does: string }[] = [
+const rows: { command: string; does: string }[] = [
   {
     command: "ail build",
-    does: "Compile whatever changed, then check everything: the spec, the code, every test, and each screen against its look.",
+    does: "Compile whatever changed, then check what changed: the spec and the code in full, and the tests and screens of every node that changed since they last passed.",
   },
   {
     command: "ail show [what]",
@@ -139,17 +140,20 @@ const cliRows: { command: string; does: string }[] = [
 ];
 
 function Card({ title, children }: { title: string; children: ReactNode }) {
+  const titleId = useId();
   return (
-    <section aria-label={title} style={cardStyle}>
+    <section aria-labelledby={titleId} style={cardStyle}>
       <Stack dir="v" gap="space.3" align="stretch">
-        <h3 style={titleStyle}>{title}</h3>
+        <h3 id={titleId} style={titleStyle}>
+          {title}
+        </h3>
         {children}
       </Stack>
     </section>
   );
 }
 
-/** "four cards, "In Claude Code", then the two AgentCards ("In Cursor" and "In GitHub Copilot"), then "In a terminal", in that order, side by side when there is room" */
+/** Turn interest into a first try, from wherever the visitor already works: Claude Code, Cursor, GitHub Copilot or a terminal. */
 export function GetStarted() {
   return (
     <Section id="start" tone="plain">
@@ -179,7 +183,7 @@ export function GetStarted() {
                 </tr>
               </thead>
               <tbody>
-                {cliRows.map((row) => (
+                {rows.map((row) => (
                   <tr key={row.command} style={rowStyle}>
                     <td style={commandCellStyle}>{row.command}</td>
                     <td style={cellStyle}>{row.does}</td>
@@ -188,7 +192,7 @@ export function GetStarted() {
               </tbody>
             </table>
             <ul className="ail-narrow" style={listStyle}>
-              {cliRows.map((row) => (
+              {rows.map((row) => (
                 <li key={row.command} style={listItemStyle}>
                   <p style={listCommandStyle}>{row.command}</p>
                   <p style={listDoesStyle}>{row.does}</p>

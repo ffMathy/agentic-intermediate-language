@@ -138,5 +138,153 @@
   },
   "glue": {
     "src/gen/tokens.css": "ca57985cd6d059bd8ab5d6267ce75a7e34ed9a7154668400ed8e5ef7d26e3196"
+  },
+  "checked": {
+    "App": {
+      "key": "dfee0b21bf1ab82f599e016bc6b1b371dbfd22187a40465e6463d90ac6c64061",
+      "tests": [
+        "switching to the demo",
+        "switching back starts a new game"
+      ]
+    },
+    "BoardKit": {
+      "key": "8e9dbe435324896a9c6c105d9d77826038f3b2a86907ba53f8ab69abf0d920e7"
+    },
+    "BoardView": {
+      "key": "0072c0666a0a077eda6763ffa4f9e90489bb0178bd96124ae93a6771bfab4b34",
+      "tests": [
+        "picking an empty square",
+        "a taken square does nothing",
+        "the winning line stands out"
+      ]
+    },
+    "Button": {
+      "key": "bcd0d86c12f689922c4976882aa5d98829dbb2d94307c6aae357e497985572da",
+      "tests": [
+        "pressing"
+      ]
+    },
+    "ChooseOpponent": {
+      "key": "7b786a0278eade094bb540cbda84756705031f1b94e81ab30e9c741bfd378888",
+      "tests": [
+        "switching to the computer"
+      ]
+    },
+    "ComputerPlayer": {
+      "key": "009e78849e22a6de89ecb73c48eb8c36c6f165c557f24254f5c908e1dc5c7890",
+      "tests": [
+        "ComputerPlayer example 1: choose(boardFrom(\"XX_/O__/___\")) => 2",
+        "ComputerPlayer example 2: choose(boardFrom(\"OO_/XX_/X__\")) => 2",
+        "ComputerPlayer example 3: choose(boardFrom(\"X__/___/___\")) => 4",
+        "ComputerPlayer example 4: choose(boardFrom(\"___/___/___\"), \"X\") => 0",
+        "never loses"
+      ]
+    },
+    "Engine": {
+      "key": "15f49bad3346903e481c639400ceef416d73d5297900892a7d3ede1fbfd74945"
+    },
+    "GameReducer": {
+      "key": "cd2ad13cb59350df34e0287c4a9c5fe5434d1f00e41e44b8c47ab20ede716a9e",
+      "tests": [
+        "GameReducer example 1: play([4]).board[4] => \"X\"",
+        "GameReducer example 2: play([4]).next => \"O\"",
+        "GameReducer example 3: play([0, 3, 1, 4, 2]).status => ({ kind: \"won\", mark: \"X\", line: [0, 1, 2] })",
+        "GameReducer example 4: play([0, 3, 1, 4, 2]).next => \"X\"",
+        "GameReducer example 5: reduce(g, { type: \"place\", index: 4 }) is g => true   where g = play([4])",
+        "GameReducer example 6: reduce(g, { type: \"place\", index: 8 }) is g => true   where g = play([0, 3, 1, 4, 2])",
+        "GameReducer example 7: play([0, 1, 2, 4, 3, 5, 7, 6, 8]).status => ({ kind: \"draw\" })",
+        "GameReducer example 8: reduce(play([4], \"computer\"), { type: \"newGame\" }) => initial(\"computer\")",
+        "GameReducer example 9: reduce(play([4]), { type: \"setOpponent\", opponent: \"computer\" }) => initial(\"computer\")"
+      ]
+    },
+    "GameState": {
+      "key": "1bed92d6f0efb2783f5ab7bc7f9e1d8db0577e0f063ca3b493eea39032ee7e1e",
+      "tests": [
+        "GameState example 1: initial() => { board: [nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing], next: \"X\", status: { kind: \"playing\" }, opponent: \"friend\" }",
+        "GameState example 2: initial(\"computer\").opponent => \"computer\"",
+        "GameState example 3: other(\"X\") => \"O\"",
+        "GameState example 4: other(\"O\") => \"X\"",
+        "GameState example 5: boardFrom(\"X_O/___/__X\") => [\"X\", nothing, \"O\", nothing, nothing, nothing, nothing, nothing, \"X\"]"
+      ]
+    },
+    "NewGameButton": {
+      "key": "c4888710a1a578b86ebcde431fee04d1cdc71d9a553fdfd10a7d3777e8995b8d",
+      "tests": [
+        "pressing it"
+      ]
+    },
+    "PlayAGame": {
+      "key": "da291bf5bae83818996d1a4c68760c3edbe09c4811ab4081d5209496afd15d7a",
+      "tests": [
+        "X always starts",
+        "taking turns",
+        "a taken square can't be picked",
+        "winning",
+        "draw",
+        "new game",
+        "the computer answers"
+      ],
+      "e2e": [
+        "X always starts",
+        "taking turns",
+        "a taken square can't be picked",
+        "winning",
+        "draw",
+        "new game",
+        "the computer answers"
+      ]
+    },
+    "Rules": {
+      "key": "7b76a3e12c2aef67f3670cf63aa90f4ea1acab9c7f287f7584519995bdb1f3d8",
+      "tests": [
+        "Rules example 1: evaluate(boardFrom(\"XXX/OO_/___\")) => ({ kind: \"won\", mark: \"X\", line: [0, 1, 2] })",
+        "Rules example 2: evaluate(boardFrom(\"O__/_O_/__O\")) => ({ kind: \"won\", mark: \"O\", line: [0, 4, 8] })",
+        "Rules example 3: evaluate(boardFrom(\"XOX/XOO/OXX\")) => ({ kind: \"draw\" })",
+        "Rules example 4: evaluate(boardFrom(\"X__/_O_/___\")) => ({ kind: \"playing\" })",
+        "Rules example 5: evaluate(boardFrom(\"XXX/XOO/XOO\")) => ({ kind: \"won\", mark: \"X\", line: [0, 1, 2] })",
+        "Rules example 6: LINES.length => 8"
+      ]
+    },
+    "Segmented": {
+      "key": "3c1c5d33b8f442e7f1e488d4e1c75ea190df1002288b1678daccfcbf34ed19ed",
+      "tests": [
+        "picking another option"
+      ]
+    },
+    "Stack": {
+      "key": "a59b90a721b93353f5c1ef511719d2a334887dbc4361809adefd6ddb20a91039",
+      "tests": [
+        "children keep their order"
+      ]
+    },
+    "StatusLine": {
+      "key": "fa22dc6372fdfecf50d3d3736b3b104f80b477d9c6ceac6d09bc5bd869acbf1e",
+      "tests": [
+        "whose turn",
+        "a win",
+        "a draw"
+      ]
+    },
+    "Text": {
+      "key": "12d5fb970281740df73a363f39d3305dfbfaaf446ebc2d438a24d727df0d949c",
+      "tests": [
+        "content is shown"
+      ]
+    },
+    "TicTacToe": {
+      "key": "8f3f7c968eddc86b336b011c186424a694b725b8a8a3115f88082dcf1a34947d"
+    },
+    "UiKit": {
+      "key": "d1123c646e2817d4b4487ded10079b9fd2a0b2782224462a384b0bd7127a02a8"
+    },
+    "WatchADemo": {
+      "key": "e8678b408c4c02f7dc9dd9b0705a44335d9e4e0fc2bdaa7686e83f0ff43bd4f5",
+      "tests": [
+        "the demo starts on its own",
+        "the computer plays both sides",
+        "perfect play ends in a draw",
+        "watch again"
+      ]
+    }
   }
 }

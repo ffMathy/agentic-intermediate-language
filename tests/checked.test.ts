@@ -1,0 +1,115 @@
+// A node's checks run only when something they test changed since they last passed.
+import { expect, test } from "bun:test";
+import { appendFileSync, cpSync, mkdtempSync, readFileSync, symlinkSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { build } from "../src/build.ts";
+import { changedSinceChecked, checkKeys } from "../src/checked.ts";
+import { readLock, writeLock } from "../src/lock.ts";
+import { loadProject, type Project } from "../src/project.ts";
+import { KATA } from "./helpers.ts";
+
+/** The kata in a fresh git repository, at one commit, with its dependencies linked. */
+function repo(): string {
+  const dir = mkdtempSync(join(tmpdir(), "ail-checked-"));
+  cpSync(KATA, dir, { recursive: true, filter: (f) => !f.includes("node_modules") && !f.includes("/.ail") });
+  symlinkSync(join(KATA, "node_modules"), join(dir, "node_modules"));
+  const git = (...a: string[]) => Bun.spawnSync(["git", ...a], { cwd: dir, stdout: "pipe", stderr: "pipe" });
+  git("init", "-q");
+  Bun.write(join(dir, ".gitignore"), "node_modules\n.ail/\n");
+  git("add", "-A");
+  git("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "base");
+  return dir;
+}
+
+/** The lock with every node recorded as checked at its current key. */
+function allChecked(p: Project) {
+  const keys = checkKeys(p)!;
+  const lock = readLock(p);
+  lock.checked = Object.fromEntries([...keys].map(([node, key]) => [node, { key }]));
+  writeLock(p, lock);
+  return keys;
+}
+
+test("every node needs its checks run until they have passed once", () => {
+  const p = loadProject(repo());
+  const keys = checkKeys(p)!;
+  expect(changedSinceChecked(keys, readLock(p)).length).toBe(p.ordered.length);
+});
+
+test("nothing changed since the checks passed: nothing runs, the lock and the screenshots a build writes included", () => {
+  const dir = repo();
+  const p = loadProject(dir);
+  allChecked(p);
+  // Writing the lock (as recording does) and the screenshots is not a change to anything checked.
+  appendFileSync(join(dir, "ail.lock.json"), "\n");
+  expect(changedSinceChecked(checkKeys(loadProject(dir))!, readLock(p))).toEqual([]);
+});
+
+test("a node's check changed: that node and every node that uses it, directly or not, run again", () => {
+  const dir = repo();
+  allChecked(loadProject(dir));
+  appendFileSync(join(dir, "checks/ui/text/text.test.tsx"), "\n// a new case\n");
+  const p = loadProject(dir);
+  const run = changedSinceChecked(checkKeys(p)!, readLock(p));
+  expect(run).toEqual(expect.arrayContaining(["Text", "StatusLine", "PlayAGame", "TicTacToe"]));
+  expect(run).not.toContain("Rules");
+  expect(run).not.toContain("Button");
+});
+
+test("a blank line in a spec is no change: only a change of meaning runs a node's checks again", () => {
+  const dir = repo();
+  allChecked(loadProject(dir));
+  appendFileSync(join(dir, "ail/engine/rules/rules.ail.md"), "\n");
+  const p = loadProject(dir);
+  expect(changedSinceChecked(checkKeys(p)!, readLock(p))).toEqual([]);
+});
+
+test("a node's spec changed: it and what uses it run again, not the nodes beside it", () => {
+  const dir = repo();
+  allChecked(loadProject(dir));
+  const spec = join(dir, "ail/engine/rules/rules.ail.md");
+  Bun.write(spec, readFileSync(spec, "utf8").replace("The one definition of a win and a draw.", "The one definition of a win, and of a draw."));
+  const p = loadProject(dir);
+  const run = changedSinceChecked(checkKeys(p)!, readLock(p));
+  expect(run).toContain("Rules");
+  expect(run).not.toContain("Button");
+});
+
+test("a file no one node owns changed (the app's own code, the config): everything runs again", () => {
+  const dir = repo();
+  allChecked(loadProject(dir));
+  appendFileSync(join(dir, "index.html"), "\n<!-- x -->\n");
+  const p = loadProject(dir);
+  expect(changedSinceChecked(checkKeys(p)!, readLock(p)).length).toBe(p.ordered.length);
+});
+
+test("outside a git repository there is no telling what changed: every check runs, and none is recorded", () => {
+  const dir = mkdtempSync(join(tmpdir(), "ail-checked-nogit-"));
+  cpSync(KATA, dir, { recursive: true, filter: (f) => !f.includes("node_modules") && !f.includes("/.ail") });
+  expect(checkKeys(loadProject(dir))).toBeNull();
+});
+
+test("a build records what passed, and the next build runs nothing until something changes", async () => {
+  const dir = repo();
+  const first = await build(loadProject(dir), { look: false, models: ["command:false"] });
+  expect(first.ok).toBe(true);
+  const p = loadProject(dir);
+  expect(Object.keys(readLock(p).checked ?? {}).length).toBe(p.ordered.length);
+  expect(readLock(p).checked?.Rules?.tests?.length).toBeGreaterThan(0);
+
+  const second = await build(loadProject(dir), { look: false, models: ["command:false"] });
+  expect(second.ok).toBe(true);
+  expect(second.text).toContain("none ran: nothing changed since they last passed");
+  expect(second.check?.verify.results).toEqual([]);
+  expect(second.e2e).toBeUndefined();
+
+  appendFileSync(join(dir, "checks/engine/computer-player/computer-player.test.ts"), "\n// a new case\n");
+  const third = await build(loadProject(dir), { look: false, models: ["command:false"] });
+  expect(third.ok).toBe(true);
+  const ran = third.check?.verify.results.map((r) => r.node);
+  expect(ran).toContain("ComputerPlayer");
+  expect(ran).not.toContain("Rules");
+  expect(ran).not.toContain("Button");
+  expect(third.text).toContain("unchanged, not run again");
+}, 300_000);

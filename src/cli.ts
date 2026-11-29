@@ -12,25 +12,28 @@ import { defaultBase, show } from "./show.ts";
 
 const HELP = `ail — write the spec, let agents build the code.
 
-  ail build [Node…]     Compile whatever changed, then check everything: the spec is
-                        sound, the code is built from it, every check passes, a model
-                        has compared each screen with its look, and the app, started
-                        as run.app says, behaves as the spec says end to end. A check
-                        that can't run fails the build. With nothing to compile it
-                        only checks, so CI runs it too. Without ANTHROPIC_API_KEY it uses the
+  ail build [Node…]     Compile whatever changed, then check: the spec is sound and the
+                        code is built from it (always, in full), and for every node
+                        whose spec, code or checks changed since its checks last passed
+                        (or a node it uses, or a file no one node owns), its tests pass,
+                        a model has compared its screens with its look, and the app,
+                        started as run.app says, behaves as its spec says end to end.
+                        Each pass is recorded in the lock: nothing unchanged runs again.
+                        A check that can't run fails the build. Without ANTHROPIC_API_KEY it uses the
                         login of Claude Code, the Cursor CLI or the Copilot CLI, whichever is
                         installed (a Claude, Cursor or Copilot subscription works).
                         --model M     claude-code[:model], cursor[:model], copilot[:model],
                                       anthropic:<id>, openai:<id>, command:<cli>
-                        --force       rebuild even if nothing changed
+                        --force       rebuild even if nothing changed, and run every check
                         --jobs N      nodes compiled at once (default 4)
                         --no-look     don't have a model compare screens with their look
                         --shots DIR   also screenshot the final screen of every scenario of
                                       nodes with a look (needs Playwright)
                         --samples N   also compile N times per model and compare behaviour
-                        --since REF   run only the checks of nodes that what changed since
-                                      REF affects (and what uses them); the spec and
-                                      the build are still checked in full
+                        --since REF   report the checks of the nodes that what changed
+                                      since REF affects (and what uses them), say for a
+                                      pull request; those that passed before for what
+                                      they are now are not run again, but shown
                         --report FILE write every check's results, test by test, as JSON
   ail adopt [Node…]     Does the app behave as the spec says? Starts it as ail.config.json's
                         run says (run.legacy while you write the spec of an existing app,

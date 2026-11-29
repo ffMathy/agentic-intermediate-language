@@ -30,10 +30,9 @@ export function changedFiles(p: Project, ref: string): string[] {
   return [...new Set([...run("diff", "--name-only", "--relative", ref, "--", "."), ...run("ls-files", "--others", "--exclude-standard", "--", ".")])];
 }
 
-export function affectedNodes(p: Project, since: string): Affected {
-  const { changed, added } = changedNodes(p, since);
-  const direct = new Set([...changed, ...added]);
-  // A node's own files, so a change to its code or its checks reaches it.
+/** A node's own files (its generated code, its derived check, its end-to-end check), relative to the project's root,
+ * each with the node that owns it: a change to one reaches that node only. */
+export function nodeFiles(p: Project): Map<string, string> {
   const owner = new Map<string, string>();
   const own = (file: string | null | undefined, node: string) => { if (file) owner.set(relative(p.root, file.startsWith("/") ? file : `${p.root}/${file}`).split("\\").join("/"), node); };
   for (const n of p.ordered) {
@@ -41,10 +40,22 @@ export function affectedNodes(p: Project, since: string): Affected {
     own(derivedCheckFile(p, n).file, n.name);
     own(e2eCheckPath(p, n), n.name);
   }
-  // Written by a build from what's already covered: the spec, the lock, the screenshots, ail's own scratch space.
+  return owner;
+}
+
+/** Files a build writes from what is already covered (the spec, the lock, the screenshots, ail's own scratch space):
+ * a change to one reaches no node of its own. */
+export function buildOutput(p: Project): (file: string) => boolean {
   const lock = relative(p.root, lockPath(p)).split("\\").join("/");
   const legacy = relative(p.root, legacyShotsDir(p)).split("\\").join("/") + "/";
-  const derived = (f: string) => f.endsWith(".ail.md") || f === lock || isShotFile(p, f) || f.startsWith(legacy) || f.startsWith(".ail/") || f.includes("node_modules/");
+  return (f) => f.endsWith(".ail.md") || f === lock || isShotFile(p, f) || f.startsWith(legacy) || f.startsWith(".ail/") || f.includes("node_modules/");
+}
+
+export function affectedNodes(p: Project, since: string): Affected {
+  const { changed, added } = changedNodes(p, since);
+  const direct = new Set([...changed, ...added]);
+  const derived = buildOutput(p);
+  const owner = nodeFiles(p);
   const everything: string[] = [];
   for (const f of changedFiles(p, since)) {
     if (derived(f)) continue;

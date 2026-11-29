@@ -93,7 +93,7 @@ Then ask for features in plain words. The agent changes the spec, never the code
 
 | In an agent | In a terminal | |
 |---|---|---|
-| `/ail:build` | `ail build` | compile what changed, then check everything |
+| `/ail:build` | `ail build` | compile what changed, then check what changed |
 | `/ail:adopt` | `ail adopt` | bring an existing app under AIL |
 | "show me the tree" | `ail show` | the tree, a node, or what changed (`ail show changes`) |
 

@@ -42,7 +42,7 @@ The same plugin also runs in [Cursor](cursor.md) and in
 
 | | Name | What it's for |
 |---|---|---|
-| Command | `/ail:build [Node…]` | Compile everything that changed, then check everything |
+| Command | `/ail:build [Node…]` | Compile everything that changed, then check what changed |
 | Command | `/ail:adopt` | Bring an existing app under AIL: its spec from its tickets, its people, the running app and its code, then proof that the spec describes it |
 | Skill | `ail` | Loaded automatically when you work on `*.ail.md` files: how to write, split, share and review nodes |
 | MCP tools | `ail_show`, `ail_build`, `ail_adopt` | Look at the spec (the tree, a node, or what changed), build it, and check a running app against it |

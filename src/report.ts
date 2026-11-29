@@ -27,7 +27,7 @@ export interface BuildReport {
 /** Every build saves its results here, for `ail show checks`. */
 export const lastReportPath = (p: Project) => join(p.root, ".ail", "last-build.json");
 
-const git = (cwd: string, ...args: string[]) => {
+export const git = (cwd: string, ...args: string[]) => {
   const r = Bun.spawnSync(["git", ...args], { cwd, stdout: "pipe", stderr: "pipe" });
   return r.exitCode === 0 ? r.stdout.toString().trim() : null;
 };
@@ -154,20 +154,25 @@ export function renderChecks(p: Project, r: BuildReport, opts: { shots?: Shot[];
 
 // --- one section per project in a pull request's description -------------------
 
-const start = (project: string) => `<!-- ail-checks:${project} -->`;
-const end = (project: string) => `<!-- /ail-checks:${project} -->`;
+/** Which section of a description: the build's checks, or the map of the nodes a change touches. */
+export type SectionKind = "checks" | "map";
+const start = (project: string, kind: SectionKind = "checks") => `<!-- ail-${kind}:${project} -->`;
+const end = (project: string, kind: SectionKind = "checks") => `<!-- /ail-${kind}:${project} -->`;
 
-/** The description with this project's section replaced, or added at the end. */
-export function upsertSection(body: string, project: string, section: string): string {
-  const s = start(project), e = end(project);
+/** The description with this project's section replaced, or added: a map just before the project's checks, else at the end. */
+export function upsertSection(body: string, project: string, section: string, kind: SectionKind = "checks"): string {
+  const s = start(project, kind), e = end(project, kind);
   const block = `${s}\n${section.trim()}\n${e}`;
   const i = body.indexOf(s), j = body.indexOf(e, i);
   if (i >= 0 && j >= 0) return body.slice(0, i) + block + body.slice(j + e.length);
+  const checks = kind === "map" ? body.indexOf(start(project, "checks")) : -1;
+  if (checks >= 0) return body.slice(0, checks) + block + "\n\n" + body.slice(checks);
   return `${body.trimEnd()}${body.trim() ? "\n\n" : ""}${block}\n`;
 }
 
 /** Whether the description holds exactly this section for the project. */
-export const hasSection = (body: string, project: string, section: string) => body.includes(`${start(project)}\n${section.trim()}\n${end(project)}`);
+export const hasSection = (body: string, project: string, section: string, kind: SectionKind = "checks") =>
+  body.includes(`${start(project, kind)}\n${section.trim()}\n${end(project, kind)}`);
 
 /** A section for a description, cut short to fit GitHub's limit alongside the rest. */
 export function sectionFor(project: string, checks: string, max = 30000): string {
@@ -178,13 +183,13 @@ export function sectionFor(project: string, checks: string, max = 30000): string
 
 // --- for agents: the section, from the last build, linked to the pushed commit ---
 
-/** Where a committed file can be seen on GitHub, at a commit; null when origin isn't on GitHub. */
-export function githubLink(p: Project, sha: string): ((file: string) => string) | null {
+/** Where a committed file can be seen on GitHub, at a commit; null when origin isn't on GitHub. `raw` links the file itself (for images). */
+export function githubLink(p: Project, sha: string, raw = true): ((file: string) => string) | null {
   const origin = git(p.root, "remote", "get-url", "origin") ?? "";
   const m = /github\.com[:/]([^/]+)\/(.+?)(?:\.git)?\/?$/.exec(origin.replace(/^https?:\/\/[^@/]*@/, "https://"));
   const top = git(p.root, "rev-parse", "--show-toplevel");
   if (!m || !top) return null;
-  return (file) => `https://github.com/${m[1]}/${m[2]}/blob/${sha}/${relative(top, file).split("\\").join("/")}?raw=true`;
+  return (file) => `https://github.com/${m[1]}/${m[2]}/blob/${sha}/${relative(top, file).split("\\").join("/")}${raw ? "?raw=true" : ""}`;
 }
 
 /** The project's name in a description's markers: its folder in the repository, as the GitHub Action names it. */

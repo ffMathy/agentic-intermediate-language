@@ -17,7 +17,7 @@ inputs:
     description: 'On pull requests, show only the checks of the nodes the change affects (changed since `base`, and every node that uses them). Whether pushed or proposed, a check runs only when what it tests changed since it last passed; the others show their last passing results. The spec and whether the code is built from it are still checked in full.'
     default: "true"
   description:
-    description: 'On pull requests, keep one section per project in the description with every check of the build: each test with a check mark or a cross, and under it the screen it ended on. Needs `pull-requests: write`, and `contents: write` for screenshots.'
+    description: 'On pull requests, keep two sections per project in the description: a map of the nodes the change touches (where each sits in the tree, what it uses, who uses it and how far a contract change reaches, each linked to its file), and every check of the build: each test with a check mark or a cross, and under it the screen it ended on. Needs `pull-requests: write`, and `contents: write` for screenshots.'
     default: "true"
   token:
     description: 'Token used to push screenshots and comment'

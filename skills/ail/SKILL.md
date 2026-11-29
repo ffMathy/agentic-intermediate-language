@@ -146,8 +146,8 @@ posts the review with screenshots as a comment.
 
 **Open or update a pull request.** Whenever you open a pull request for a
 change to an AIL project, or push more commits to one, its description gets
-every check of the build, whether or not the repository runs the GitHub
-Action:
+a map of the nodes it changes and every check of the build, whether or not the
+repository runs the GitHub Action:
 1. Run `ail_build` with `since` set to the branch the pull request merges
    into (e.g. `origin/main`), and make sure it passes. It runs only the checks
    of the nodes the change affects (changed in the spec, in their code or
@@ -155,20 +155,30 @@ Action:
    those. A change no one node owns (the config, the root's target) runs
    everything. Commit what it wrote, the screenshots in each spec folder's
    `shots/` included, and push.
-2. Call `ail_show` with `checks`. It returns the section: one collapsible
+2. Call `ail_show` with `map` and the same `since`. It returns the map: a
+   callout for each contract change and every node it reaches, a Mermaid graph
+   of the changed nodes with their ancestors, what they use and what uses
+   them, and a table with one row per changed node (its level, its path in the
+   tree, what it uses, who uses it, and where it moved from), each node linked
+   to its file at the pushed commit. Lines starting with `!` work as in step 3.
+   In the description, replace the block between `<!-- ail-map:<project> -->`
+   and `<!-- /ail-map:<project> -->` with it exactly as returned, or add it
+   just before the project's checks section (else at the end). Never shorten,
+   redraw or summarize it.
+3. Call `ail_show` with `checks`. It returns the section: one collapsible
    block per check with screens or a failure, each test with ✅ or ❌ and,
    under it, the screen it ended on (an `<img>` linked at the pushed commit),
    and one line for the checks that passed without screens. Lines starting
    with `!` come first when something is off (say, the commit isn't pushed).
    Fix that and run it again. Never put those lines in the description.
-3. In the description, replace the block between
+4. In the description, replace the block between
    `<!-- ail-checks:<project> -->` and `<!-- /ail-checks:<project> -->` with
    the section exactly as `ail_show` returned it, or add it at the end if it
    isn't there. Copy it whole: every line and every `<img>` tag. Never
    shorten, summarize or rewrite it, and never drop the images: the screens
    are the proof a reviewer looks at, and a count of screens proves nothing. Leave the rest of the
    description as it is, the other projects' sections included. The GitHub
-   Action writes the same block, so whichever runs last wins.
+   Action writes the same blocks, so whichever runs last wins.
 
 Do this for every AIL project the pull request changes.
 

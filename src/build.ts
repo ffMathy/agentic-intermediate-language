@@ -80,6 +80,8 @@ export async function build(p: Project, o: BuildOptions = {}): Promise<BuildResu
   const hand = p.ordered.filter((n) => needsHandCheck(p, n) && (!names.length || names.includes(n.name)));
   const handToDerive = checksToDerive(p, hand);
   let out: CompileOutcome[] = [];
+  // Nodes whose screenshots should have been retaken this build and were not: their checks are not recorded as passed.
+  let shotsFailed = new Set<string>();
   if (noModel && (stale.length || toDerive.length || pendingChecks.length || handToDerive.length)) {
     // e.g. in CI: report what is out of date instead of failing on every model call
     log(`${new Set([...stale.map((e) => e.node), ...toDerive.map((n) => n.name), ...pendingChecks.map((n) => n.name), ...handToDerive.map((n) => n.name)]).size} node(s) need building, but there is no model here: ${noModel}. Build where there is one and commit the result.`);
@@ -111,7 +113,7 @@ export async function build(p: Project, o: BuildOptions = {}): Promise<BuildResu
     for (const [node, why] of failed) out.push({ node, status: "failed", attempts: 0, detail: why });
     // The proof screenshots of every node built since they were last taken, then the glue that shows them
     // (always: compiling a node with a look retakes its screenshots too, and the spec module imports them).
-    await refreshShots(p, log, toCheck(p, o));
+    shotsFailed = (await refreshShots(p, log, toCheck(p, o))).failed;
     for (const g of writeGlue(p)) log(`glue: wrote ${g}`);
     // A node built by hand can't be rebuilt when its screens don't match its look: that is a failure to report.
     if (o.look !== false) for (const r of await judgeHandLooks(p, hand.filter((n) => !failed.has(n.name) && !stopped.has(n.name)), provider, log)) out.push(r);
@@ -158,7 +160,7 @@ export async function build(p: Project, o: BuildOptions = {}): Promise<BuildResu
   if (stopped) sections.push("The spec doesn't decide the questions above. Answer them in the .ail.md files, then build again.");
   const text = sections.filter(Boolean).join("\n\n");
   // What passed is recorded, so its checks run again only once something they test changes.
-  if (keys) recordChecked(p, keys, scope, report, e2e, out);
+  if (keys) recordChecked(p, keys, scope, report, e2e, out, shotsFailed);
   // Saved for `ail show checks`, which puts them in a pull request's description.
   const saved: BuildReport = { ok, check: report, e2e: e2e ?? null, text, affected, carried, ...head };
   writeReport(lastReportPath(p), saved);
@@ -217,16 +219,19 @@ async function judgeHandLooks(p: Project, nodes: AilNode[], provider: Provider, 
 
 /**
  * Retake the committed screenshots that are out of date and remove orphaned ones; of the nodes built by hand, retake
- * those in `check` (whose checks run this build). True when anything changed.
+ * those in `check` (whose checks run this build). Says whether anything changed, and which nodes' screens could not be
+ * taken.
  */
-async function refreshShots(p: Project, log: (s: string) => void, check: Set<string>): Promise<boolean> {
+async function refreshShots(p: Project, log: (s: string) => void, check: Set<string>): Promise<{ changed: boolean; failed: Set<string> }> {
+  const failed = new Set<string>();
   let changed = relocateShots(p);
   for (const dir of orphanShots(p)) { clearShots(dir); changed = true; }
   // Screens of nodes built by hand are retaken whenever their checks run: the app's own code can change them without
   // changing the spec or the check, and that is a change their key sees (checked.ts). Their look is compared again
   // only when the screens did change (look.ts, lookKey).
   const retake = [...staleShots(p), ...visualNodes(p).filter((n) => handBuilt(p, n) && check.has(n.name))];
-  for (const n of [...new Set(retake)]) {
+  const todo = [...new Set(retake)];
+  for (const [i, n] of todo.entries()) {
     try {
       await refreshNodeShots(p, n);
       log(`${n.name}: proof screenshots taken`);
@@ -234,11 +239,15 @@ async function refreshShots(p: Project, log: (s: string) => void, check: Set<str
     } catch (e) {
       const why = (e as Error).message;
       log(`${n.name}: proof screenshots not taken: ${why}`);
+      failed.add(n.name);
       // Without a browser, none can be taken; a check that failed only keeps its own node's from being taken.
-      if (why.startsWith("screenshots need Playwright")) break;
+      if (why.startsWith("screenshots need Playwright")) {
+        for (const rest of todo.slice(i + 1)) failed.add(rest.name);
+        break;
+      }
     }
   }
-  return changed;
+  return { changed, failed };
 }
 
 /** The nodes whose checks run this build: what changed since their checks last passed (all of them with --force). */
@@ -256,9 +265,10 @@ function formatChanged(ran: number, of: number, everything: boolean): string {
 
 /**
  * Record, for each node whose checks ran and passed, the key they passed at and the tests that passed. A node whose
- * checks failed, or were not compared with its look, keeps its old entry, so they run again next build.
+ * checks failed, whose screens could not be taken, or were not compared with its look, keeps its old entry, so they
+ * run again next build.
  */
-function recordChecked(p: Project, keys: Map<string, string>, ran: string[], report: CheckReport, e2e: AdoptReport | undefined, out: CompileOutcome[]) {
+export function recordChecked(p: Project, keys: Map<string, string>, ran: string[], report: CheckReport, e2e: AdoptReport | undefined, out: CompileOutcome[], shotsFailed: Set<string>) {
   if (report.verify.typecheck && !report.verify.typecheck.ok) return;
   const failed = new Set(out.filter((x) => x.status === "failed" || x.status === "stopped" || x.status === "skipped").map((x) => x.node));
   const unjudged = new Set(report.unjudged);
@@ -268,7 +278,7 @@ function recordChecked(p: Project, keys: Map<string, string>, ran: string[], rep
   for (const node of ran) {
     const v = report.verify.results.find((r) => r.node === node);
     const flow = e2e?.results.find((r) => r.node === node);
-    if (failed.has(node) || unjudged.has(node) || (v && !v.ok) || (flow && flow.status !== "pass" && flow.status !== "missing")) continue;
+    if (failed.has(node) || shotsFailed.has(node) || unjudged.has(node) || (v && !v.ok) || (flow && flow.status !== "pass" && flow.status !== "missing")) continue;
     if (e2e?.error && flow) continue;
     const entry: CheckedEntry = { key: keys.get(node)! };
     const tests = v?.checks.find((c) => c.kind === "tests")?.tests?.map((t) => t.name);

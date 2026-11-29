@@ -138,3 +138,20 @@ test("--report, as the Action reads it, carries what a change affects and the la
   expect(out).toContain("did not run again");
   expect(out).not.toContain("0 of 0 test(s)");
 }, 300_000);
+
+test("a node whose screenshots could not be taken is not recorded as checked, though its tests passed", async () => {
+  const { recordChecked } = await import("../src/build.ts");
+  const dir = repo();
+  const p = loadProject(dir);
+  // The kata's own lock records its checks: start from none.
+  const lock = readLock(p);
+  delete lock.checked;
+  writeLock(p, lock);
+  const keys = checkKeys(p)!;
+  const passed = (node: string) => ({ node, ok: true, checks: [{ kind: "tests", ok: true, severity: "error" as const, detail: "", tests: [{ name: "a case", ok: true }] }] });
+  const report = { ok: true, glue: [], unjudged: [], lint: [], plan: [], verify: { results: [passed("Rules"), passed("Button")], typecheck: null, ok: true } };
+  recordChecked(p, keys, ["Rules", "Button"], report, undefined, [], new Set(["Button"]));
+  const checked = readLock(loadProject(dir)).checked ?? {};
+  expect(checked.Rules?.key).toBe(keys.get("Rules")!);
+  expect(checked.Button).toBeUndefined();
+});

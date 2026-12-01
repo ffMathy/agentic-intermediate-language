@@ -152,8 +152,10 @@ repository runs the GitHub Action:
    into (e.g. `origin/main`), and make sure it passes. It runs only the checks
    of the nodes the change affects (changed in the spec, in their code or
    checks, and every node that uses them), so the description lists only
-   those. A change no one node owns (the config, the root's target) runs
-   everything. Commit what it wrote, the screenshots in each spec folder's
+   those. Code written by hand belongs to the nodes whose `sources` name it
+   by path. A change no one node owns (the config, the root's target, code no
+   node's `sources` names) runs everything; the project's documentation
+   (README, licence, changelog) runs nothing. Commit what it wrote, the screenshots in each spec folder's
    `shots/` included, and push.
 2. Call `ail_show` with `map` and the same `since`. It returns the map: a
    callout for each contract change and every node it reaches, a Mermaid graph

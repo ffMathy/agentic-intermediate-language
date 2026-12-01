@@ -45,3 +45,12 @@ export function freePort(): number {
   server.stop(true);
   return port;
 }
+
+/** Rules says its claims came from code written by hand, in legacy/: an adopted app's own code. */
+export function withLegacyRules(dir: string) {
+  mkdirSync(join(dir, "legacy/engine"), { recursive: true });
+  writeFileSync(join(dir, "legacy/engine/rules.js"), "export const LINES = [];\n");
+  writeFileSync(join(dir, "legacy/engine/lines.js"), "export const N = 8;\n");
+  const spec = join(dir, "ail/engine/rules/rules.ail.md");
+  writeFileSync(spec, readFileSync(spec, "utf8").replace(/(node Rules[^\n]*\n)/, "$1  sources   legacy/engine/rules.js (LINES), lines.js; interview with the owner\n"));
+}

@@ -7,12 +7,13 @@ import { build } from "../src/build.ts";
 import { changedSinceChecked, checkKeys } from "../src/checked.ts";
 import { readLock, writeLock } from "../src/lock.ts";
 import { loadProject, type Project } from "../src/project.ts";
-import { KATA } from "./helpers.ts";
+import { KATA, withLegacyRules } from "./helpers.ts";
 
 /** The kata in a fresh git repository, at one commit, with its dependencies linked. */
-function repo(): string {
+function repo(setup?: (dir: string) => void): string {
   const dir = mkdtempSync(join(tmpdir(), "ail-checked-"));
   cpSync(KATA, dir, { recursive: true, filter: (f) => !f.includes("node_modules") && !f.includes("/.ail") });
+  setup?.(dir);
   symlinkSync(join(KATA, "node_modules"), join(dir, "node_modules"));
   const git = (...a: string[]) => Bun.spawnSync(["git", ...a], { cwd: dir, stdout: "pipe", stderr: "pipe" });
   git("init", "-q");
@@ -82,6 +83,25 @@ test("a file no one node owns changed (the app's own code, the config): everythi
   appendFileSync(join(dir, "index.html"), "\n<!-- x -->\n");
   const p = loadProject(dir);
   expect(changedSinceChecked(checkKeys(p)!, readLock(p)).length).toBe(p.ordered.length);
+});
+
+test("code a node's sources names changed: it and what uses it run again, not everything", () => {
+  const dir = repo(withLegacyRules);
+  allChecked(loadProject(dir));
+  appendFileSync(join(dir, "legacy/engine/rules.js"), "export const MORE = 1;\n");
+  const p = loadProject(dir);
+  const run = changedSinceChecked(checkKeys(p)!, readLock(p));
+  expect(run).toContain("Rules");
+  expect(run).not.toContain("Button");
+  expect(run.length).toBeLessThan(p.ordered.length);
+});
+
+test("the project's documentation changed: nothing runs again", () => {
+  const dir = repo();
+  allChecked(loadProject(dir));
+  appendFileSync(join(dir, "README.md"), "\nMore words.\n");
+  const p = loadProject(dir);
+  expect(changedSinceChecked(checkKeys(p)!, readLock(p))).toEqual([]);
 });
 
 test("outside a git repository there is no telling what changed: every check runs, and none is recorded", () => {

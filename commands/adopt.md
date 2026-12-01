@@ -79,7 +79,11 @@ Follow the `ail` skill for how nodes are written. On top of it:
    of a migration.
 4. **Sources.** Give each node a `sources` section listing where its claims
    came from: ticket links, interview answers (who, and when), screens, and
-   code paths. It is kept for review and never compiled.
+   code paths. It is kept for review and never compiled. Name each code file
+   by its path from the project's root (`src/Core/Mail.cs, Store.cs` names
+   both files in `src/Core/`): a change to a file a node names runs only that
+   node's checks again, and those of the nodes that use it, while a change to
+   code no node names runs every check again.
 5. **Prove it on the old app.** For each flow, write an end-to-end check in
    the target's language, with the test framework its `tests` setting names
    (xUnit for C#, pytest for Python, `bun:test` for TypeScript):

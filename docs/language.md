@@ -122,7 +122,7 @@ A node has these sections and no others `[unknown-section]`.
 | `children` | nodes that refine this one | review tree |
 | `verify` | properties that need a derived check | yes |
 | `entry` | the node a `system` starts with | |
-| `sources` | where the claims came from: tickets, interviews, screens, code | provenance: never compiled, hashed or judged |
+| `sources` | where the claims came from: tickets, interviews, screens, code | provenance: never compiled or judged; the code files it names by path are the node's own, so a change to one runs only its checks again (and those of the nodes that use it) |
 
 A node sees only the `what` of the nodes it `uses`, never their `how`.
 

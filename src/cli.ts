@@ -15,8 +15,9 @@ const HELP = `ail — write the spec, let agents build the code.
   ail build [Node…]     Compile whatever changed, then check: the spec is sound and the
                         code is built from it (always, in full), and for every node
                         whose spec, code or checks changed since its checks last passed
-                        (or a node it uses, or a file no one node owns), its tests pass,
-                        a model has compared its screens with its look, and the app,
+                        (or a node it uses, the code its sources names, or a file no
+                        one node owns), its tests pass, a model has compared its
+                        screens with its look, and the app,
                         started as run.app says, behaves as its spec says end to end.
                         Each pass is recorded in the lock: nothing unchanged runs again.
                         A check that can't run fails the build. Without ANTHROPIC_API_KEY it uses the

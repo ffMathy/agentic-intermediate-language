@@ -1,15 +1,16 @@
 // Checks run only when something they test changed. Each node has a key: a hash
 // of its spec (with the contracts of what it uses), of its own files (its code,
-// its derived check, its end-to-end check), of the keys of the nodes it uses,
-// and of every file of the project that no one node owns (the app's own code,
-// the config, the manifests): those can reach anything. When a node's checks
+// its derived check, its end-to-end check, the hand-written code its `sources`
+// names), of the keys of the nodes it uses, and of every file of the project
+// that no node owns (the config, the manifests, app code no node names): those
+// can reach anything. The project's documentation reaches nothing. When a node's checks
 // pass, the build records its key in the lock, with the names of the tests that
 // passed; a later build runs that node's checks again only once its key differs.
 // The lock is committed, so a clone, a teammate and CI agree on what is checked.
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { buildOutput, nodeFiles } from "./affected.ts";
+import { nodeFiles, reachesNoNode } from "./affected.ts";
 import { specHash } from "./hash.ts";
 import type { Lock } from "./lock.ts";
 import type { Project } from "./project.ts";
@@ -50,12 +51,12 @@ export function checkKeys(p: Project): Map<string, string> | null {
   const files = projectFiles(p);
   if (!files) return null;
   const owned = nodeFiles(p);
-  const output = buildOutput(p);
+  const ignored = reachesNoNode(p);
   const shared: (string | Buffer)[] = ["ail-checked-v1"];
-  for (const f of files) if (!owned.has(f) && !output(f)) shared.push(f, contents(p, f));
+  for (const f of files) if (!owned.has(f) && !ignored(f)) shared.push(f, contents(p, f));
   const everything = hashOf(shared);
   const own = new Map<string, string[]>();
-  for (const [f, node] of owned) (own.get(node) ?? own.set(node, []).get(node)!).push(f);
+  for (const [f, nodes] of owned) if (!ignored(f)) for (const node of nodes) (own.get(node) ?? own.set(node, []).get(node)!).push(f);
 
   const keys = new Map<string, string>();
   const visiting = new Set<string>();

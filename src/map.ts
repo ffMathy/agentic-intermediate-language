@@ -10,9 +10,6 @@ import type { AilNode } from "./parse.ts";
 import { ancestors, dependants, type Project } from "./project.ts";
 import { git, githubLink, projectKey, upsertSection } from "./report.ts";
 
-/** Past this many nodes the graph stops being readable, so only the table is shown. */
-const MAX_GRAPH = 40;
-
 /** A Mermaid id that can never be one of its keywords (end, graph, class, …). */
 const id = (name: string) => `n_${name}`;
 
@@ -57,31 +54,27 @@ export function renderMap(p: Project, ref: string, opts: MapOptions = {}): strin
     for (const u of n.uses) if (p.nodes.has(u)) shown.add(u);
     for (const u of users(n.name)) shown.add(u.name);
   }
-  if (shown.size <= MAX_GRAPH) {
-    const ordered = p.ordered.filter((n) => shown.has(n.name));
-    const lines = ["```mermaid", "flowchart TD"];
-    for (const n of ordered) lines.push(`  ${id(n.name)}["${[mark(n.name), n.name].filter(Boolean).join(" ")}<br/>${n.kind} · ${n.level ?? "system"}"]`);
-    for (const n of ordered) {
-      const parent = p.parent.get(n.name);
-      if (parent && shown.has(parent)) lines.push(`  ${id(parent)} --> ${id(n.name)}`);
-    }
-    const uses = new Set<string>();
-    for (const n of nodes) {
-      for (const u of n.uses) if (shown.has(u)) uses.add(`  ${id(n.name)} -.-> ${id(u)}`);
-      for (const u of users(n.name)) uses.add(`  ${id(u.name)} -.-> ${id(n.name)}`);
-    }
-    lines.push(...uses);
-    lines.push(
-      "  classDef added fill:#dcfce7,stroke:#15803d,color:#14532d,stroke-width:2px",
-      "  classDef changed fill:#fef3c7,stroke:#b45309,color:#78350f,stroke-width:2px",
-    );
-    if (added.length) lines.push(`  class ${added.map(id).join(",")} added`);
-    if (changed.length) lines.push(`  class ${changed.map(id).join(",")} changed`);
-    lines.push("```");
-    out.push(...lines, "", `${MARK.added} added · ${MARK.changed} changed · solid line: part of · dotted line: uses`, "");
-  } else {
-    out.push(`_The change touches ${shown.size} nodes, too many to draw: the table lists them._`, "");
+  const ordered = p.ordered.filter((n) => shown.has(n.name));
+  const lines = ["```mermaid", "flowchart TD"];
+  for (const n of ordered) lines.push(`  ${id(n.name)}["${[mark(n.name), n.name].filter(Boolean).join(" ")}<br/>${n.kind} · ${n.level ?? "system"}"]`);
+  for (const n of ordered) {
+    const parent = p.parent.get(n.name);
+    if (parent && shown.has(parent)) lines.push(`  ${id(parent)} --> ${id(n.name)}`);
   }
+  const uses = new Set<string>();
+  for (const n of nodes) {
+    for (const u of n.uses) if (shown.has(u)) uses.add(`  ${id(n.name)} -.-> ${id(u)}`);
+    for (const u of users(n.name)) uses.add(`  ${id(u.name)} -.-> ${id(n.name)}`);
+  }
+  lines.push(...uses);
+  lines.push(
+    "  classDef added fill:#dcfce7,stroke:#15803d,color:#14532d,stroke-width:2px",
+    "  classDef changed fill:#fef3c7,stroke:#b45309,color:#78350f,stroke-width:2px",
+  );
+  if (added.length) lines.push(`  class ${added.map(id).join(",")} added`);
+  if (changed.length) lines.push(`  class ${changed.map(id).join(",")} changed`);
+  lines.push("```");
+  out.push(...lines, "", `${MARK.added} added · ${MARK.changed} changed · solid line: part of · dotted line: uses`, "");
 
   // The table: where each node is, and what it connects to, every name a link.
   out.push("| | Node | Level | Part of | Uses | Used by |", "|---|---|---|---|---|---|");
@@ -101,10 +94,19 @@ export function renderMap(p: Project, ref: string, opts: MapOptions = {}): strin
   return out.join("\n").trimEnd() + "\n";
 }
 
-/** A section for a description, cut short to fit GitHub's limit alongside the rest. */
+/**
+ * A section for a description, cut short to fit GitHub's limit alongside the rest. The graph is always drawn in
+ * full, every node in it: only what follows it (the table) is cut.
+ */
 export function mapSectionFor(project: string, map: string, max = 20000): string {
   let text = `### AIL node map · \`${project}\`\n\n${map.trim()}`;
-  if (text.length > max) text = text.slice(0, max).replace(/\n[^\n]*$/, "") + "\n\n_Cut short; `ail show map` has all of it._";
+  if (text.length > max) {
+    const start = text.indexOf("```mermaid");
+    const graphEnd = start < 0 ? 0 : text.indexOf("\n```", start + 3) + 4;
+    // Cut at the end of the last whole line that fits, but never inside the graph.
+    const kept = max > graphEnd ? text.slice(0, max).replace(/\n[^\n]*$/, "") : text.slice(0, graphEnd);
+    text = (kept.length > graphEnd ? kept : text.slice(0, graphEnd)) + "\n\n_Cut short; `ail show map` has all of it._";
+  }
   return text;
 }
 

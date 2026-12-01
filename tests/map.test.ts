@@ -66,6 +66,29 @@ test("added, moved and removed nodes are told apart", () => {
   expect(renderMap(load(removed.dir), "HEAD", { link: null })).toContain("**Removed:** `AreaA` (was `a/a.ail.md`)");
 });
 
+test("the graph draws every node, however many the change touches", () => {
+  const { dir } = committed();
+  const names = Array.from({ length: 90 }, (_, i) => `Part${i}`);
+  for (const n of names) {
+    mkdirSync(join(dir, `lib/${n.toLowerCase()}`), { recursive: true });
+    writeFileSync(join(dir, `lib/${n.toLowerCase()}/${n.toLowerCase()}.ail.md`), `\`\`\`ail\nnode ${n} : fn   level: system\n  why   One part.   <- Lib\n  what\n    part(x: number) -> number   — the same number\n    examples\n      part(1) => 1\n\`\`\`\n`);
+  }
+  edit(dir, "lib/lib.ail.md", "children  Price", `children  Price, ${names.join(", ")}`);
+  const m = renderMap(load(dir), "HEAD", { link: null });
+  const graph = m.slice(m.indexOf("```mermaid"), m.indexOf("```", m.indexOf("```mermaid") + 3));
+  for (const n of names) expect(graph).toContain(`n_${n}["＋ ${n}`);
+  expect(m).not.toContain("too many to draw");
+});
+
+test("cutting a long map short keeps the whole graph and cuts only the table", () => {
+  const graph = ["```mermaid", "flowchart TD", ...Array.from({ length: 400 }, (_, i) => `  n_Node${i}["Node${i}"]`), "```"].join("\n");
+  const table = Array.from({ length: 2000 }, (_, i) => `| ✎ | Node${i} | system | – | – | – |`).join("\n");
+  const s = mapSectionFor("site", `${graph}\n\n${table}`, 5000);
+  expect(s).toContain(graph);
+  expect(s).toEndWith("_Cut short; `ail show map` has all of it._");
+  expect(s).not.toContain("Node1999 |");
+});
+
 test("nothing changed says so", () => {
   const { dir } = committed();
   expect(renderMap(load(dir), "HEAD", { link: null })).toBe("No node's meaning changed since `HEAD`.\n");

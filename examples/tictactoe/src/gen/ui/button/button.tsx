@@ -10,7 +10,7 @@ const shape: CSSProperties = {
   borderRadius: "var(--radius-md)",
   padding: "var(--space-2) var(--space-4)",
   fontSize: "var(--font-body)",
-  fontWeight: 600,
+  fontWeight: 700,
   fontFamily: "inherit",
   cursor: "pointer",
 };

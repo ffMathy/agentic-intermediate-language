@@ -7,6 +7,6 @@ More nodes, each in a folder of its own: [`GameState`](game-state/game-state.ail
 
 ```ail
 node Engine : library   level: system
-  why   One set of rules for every part of the game, so playing and watching can never disagree.   <- TicTacToe
+  why   One rulebook for the whole game, so playing and watching always agree.   <- TicTacToe
   children  GameState, Rules, GameReducer, ComputerPlayer
 ```

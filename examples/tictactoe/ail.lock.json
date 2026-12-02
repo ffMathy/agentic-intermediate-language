@@ -18,21 +18,21 @@
         "src/gen/board/board-view/board-view.tsx": "5782dd9990c99ebd0c80ebe425e654162dbd14a7840f8430169fbeb2e50ad1af"
       },
       "by": "claude-code",
-      "shots": "6197c6f10f4d2953c43ceeb8acf790c3ff44d4af5c13924cce485be17ff13173",
-      "look": "6197c6f10f4d2953c43ceeb8acf790c3ff44d4af5c13924cce485be17ff13173",
+      "shots": "cc13f77457528ca06c5a3a11af2a893c7fc5ca5f98d9187dbff51f727431f1b4",
+      "look": "cc13f77457528ca06c5a3a11af2a893c7fc5ca5f98d9187dbff51f727431f1b4",
       "intent": "f39d1abee7338012f6bc6d35d686e27cbe368c521a5769e34226a7e9e60325d2",
       "conventions": "73bcc02ee1c54ffa90b7dbf902ad38250cf55692e06c22a9206edf503bbbd3b7"
     },
     "Button": {
-      "hash": "b667dea39bed674b8cbe8dc147d7f8770c62905f8ea83621b14a4655d549a2c1",
+      "hash": "cb8f2de2cee5929e01b7ceccfbf71df1dc23c4fdcd2108c9a1d19e79ca4f6184",
       "files": {
-        "src/gen/ui/button/button.tsx": "5a50f9b0513ecbf956d424837f6bd3c1e2fe48197f5c0912891c16526cc5ca96"
+        "src/gen/ui/button/button.tsx": "481cf7c2979efe103fb54302b2372f4ca8587d08f3a8d2efc4896a2f6c169091"
       },
       "by": "claude-code",
-      "shots": "1e5940a60fd7a00e79606edd0a218429557b20825e524058b47d3e44a7f76d63",
-      "look": "1e5940a60fd7a00e79606edd0a218429557b20825e524058b47d3e44a7f76d63",
       "intent": "2cb090350bc85f646bd0dddac4d3cbb27006404e652fafb26c9f75c63aad3b87",
-      "conventions": "9a4e8e8394d9ae8a0543dc4eebd02092cd2829d1fe7b80aabc62a045079117d0"
+      "conventions": "9a4e8e8394d9ae8a0543dc4eebd02092cd2829d1fe7b80aabc62a045079117d0",
+      "shots": "ea1e76e9074f8a174ebf1c2f44a589121c2ad8ed6226931941a2de40c9825cb0",
+      "look": "ea1e76e9074f8a174ebf1c2f44a589121c2ad8ed6226931941a2de40c9825cb0"
     },
     "ChooseOpponent": {
       "hash": "a78ee3a7fc2160dfd28a3a47e5a6b3e78de535b07ad08e4d7869d0d6d5bc8892",
@@ -51,7 +51,7 @@
         "src/gen/engine/computer-player/computer-player.ts": "910fbd907a02d7a44f4f7777b2cc78fe2cf6554456d819b6617faf89d7d51d2a"
       },
       "by": "claude-code",
-      "intent": "b10ed3b71ec0f7e29d420aea309e3d8dd7ab203148c707da57528f92ad1fb302",
+      "intent": "08690d4bad86a320b951481ee86f3654558cc2015b9b975906179c1323ddab00",
       "conventions": "9d2a123133e53d6550d14c6bd59eb52e98ad669c323babdccf577fda6f42dae0"
     },
     "GameReducer": {
@@ -60,7 +60,7 @@
         "src/gen/engine/game-reducer/game-reducer.ts": "c7abd18a819db32f56a62db7bfad14ce8403adb5ce33a82ec10133dcd070dcd6"
       },
       "by": "claude-code",
-      "intent": "a847eacc38d1a96d46e2d27086b452f075943390d69a171c0673528a5a666865",
+      "intent": "17c53c98c3ae1aa1dd40a1e1307ec1a8168cf2f4146198e7b31d3e7b5495ea1d",
       "conventions": "9d2a123133e53d6550d14c6bd59eb52e98ad669c323babdccf577fda6f42dae0"
     },
     "GameState": {
@@ -69,7 +69,7 @@
         "src/gen/engine/game-state/game-state.ts": "7628ce14add11a26216b64092077394e7f603514a799193a2349f9cac4166ec0"
       },
       "by": "claude-code",
-      "intent": "46ca9a44f9bd688404b6ac43afb176dc6931e45e67ad372b12aa48b5d8ca937b",
+      "intent": "ec68d48aa878a6756c712db66c70dc93fd693063fcd8fffb2865a046c11c43a1",
       "conventions": "9d2a123133e53d6550d14c6bd59eb52e98ad669c323babdccf577fda6f42dae0"
     },
     "NewGameButton": {
@@ -100,7 +100,7 @@
         "src/gen/engine/rules/rules.ts": "f0d1fbc5392e047d471a017261f36e755c42d40bcf88cb64bc6d071e9fe1f3a2"
       },
       "by": "claude-code",
-      "intent": "1f83c85c70d21a81aaa59091436b8e0b938b6681c51374c486657473d7949025",
+      "intent": "08745c95fa75d67d11568a761f763d7f1ef4ec3e3bbcc4f93cabae46c161d89d",
       "conventions": "9d2a123133e53d6550d14c6bd59eb52e98ad669c323babdccf577fda6f42dae0"
     },
     "Segmented": {
@@ -131,8 +131,8 @@
         "src/gen/board/status-line/status-line.tsx": "00df6191664e36452dcdf5abc870374e47b4a1c2a1bb8c8568824b3eb5bc499c"
       },
       "by": "claude-code",
-      "shots": "d529aa2c2f2a17a671a12040a43c8b0d80102a0e7ce7168aec46fb5c18e48040",
-      "look": "d529aa2c2f2a17a671a12040a43c8b0d80102a0e7ce7168aec46fb5c18e48040",
+      "shots": "89e02ede282bfa478323df4016e3ee095596a02f5c35b9be49e3c958969dec6b",
+      "look": "89e02ede282bfa478323df4016e3ee095596a02f5c35b9be49e3c958969dec6b",
       "intent": "13a6ea5c014f892b55873aefdd8aca1655650bc43dda90af34efaf94fd00feef",
       "conventions": "ef1cf0061c9cc5224122dd50ed87afa445c7114a83f1e2261ac91bf8c2850209"
     },
@@ -169,7 +169,7 @@
     }
   },
   "glue": {
-    "src/gen/tokens.css": "ca57985cd6d059bd8ab5d6267ce75a7e34ed9a7154668400ed8e5ef7d26e3196"
+    "src/gen/tokens.css": "2c9a36dba8a718f56450fd8f65df0bf58705485dd54400ca6244e66681f55b47"
   },
   "checked": {
     "App": {
@@ -183,7 +183,7 @@
       "key": "6bec9841f04445824245f768208377c6bd24c0bf519db4d43be586eafe5b5c2b"
     },
     "BoardView": {
-      "key": "aae856fc5dbb8ec4dd9a01b520b12603ee6961250078ae67e485803867564e2e",
+      "key": "ca32db57f354cd6ee703fb6848127bc19bcc5ece4586d2747fd939dc3a70971f",
       "tests": [
         "picking an empty square",
         "a taken square does nothing",
@@ -191,7 +191,7 @@
       ]
     },
     "Button": {
-      "key": "cdb74c99b5da95611f6583a9c261b69e7efb10f9ae1b0c0b60bb5a6e726da21b",
+      "key": "6caf138cc72ffe53702c7374e8607e0acf5e6921253597bc8debd9ba79b72208",
       "tests": [
         "pressing"
       ]
@@ -246,7 +246,7 @@
       ]
     },
     "PlayAGame": {
-      "key": "5597f04cc21173187797fcc5f6d3c966bc4b4e3989da0e9a0b2f59b5e42ce58f",
+      "key": "3f6b373968d6d6fc5422dfb57462466cd787a3faac7d52f5c9c9ae1efaf63ecb",
       "tests": [
         "X always starts",
         "taking turns",
@@ -290,7 +290,7 @@
       ]
     },
     "StatusLine": {
-      "key": "bee4b245fbc1efd6e48d260d05e7a51812e8129641d244fdb716f0a765e69381",
+      "key": "31a5f2878cf0ab6e1af7dfb2dcc719e45e51d544f3210234ee7e75c494c5fc06",
       "tests": [
         "whose turn",
         "a win",

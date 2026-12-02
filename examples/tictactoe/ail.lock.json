@@ -18,8 +18,8 @@
         "src/gen/board/board-view/board-view.tsx": "5782dd9990c99ebd0c80ebe425e654162dbd14a7840f8430169fbeb2e50ad1af"
       },
       "by": "claude-code",
-      "shots": "6197c6f10f4d2953c43ceeb8acf790c3ff44d4af5c13924cce485be17ff13173",
-      "look": "6197c6f10f4d2953c43ceeb8acf790c3ff44d4af5c13924cce485be17ff13173",
+      "shots": "cc13f77457528ca06c5a3a11af2a893c7fc5ca5f98d9187dbff51f727431f1b4",
+      "look": "cc13f77457528ca06c5a3a11af2a893c7fc5ca5f98d9187dbff51f727431f1b4",
       "intent": "f39d1abee7338012f6bc6d35d686e27cbe368c521a5769e34226a7e9e60325d2",
       "conventions": "73bcc02ee1c54ffa90b7dbf902ad38250cf55692e06c22a9206edf503bbbd3b7"
     },
@@ -131,8 +131,8 @@
         "src/gen/board/status-line/status-line.tsx": "00df6191664e36452dcdf5abc870374e47b4a1c2a1bb8c8568824b3eb5bc499c"
       },
       "by": "claude-code",
-      "shots": "d529aa2c2f2a17a671a12040a43c8b0d80102a0e7ce7168aec46fb5c18e48040",
-      "look": "d529aa2c2f2a17a671a12040a43c8b0d80102a0e7ce7168aec46fb5c18e48040",
+      "shots": "89e02ede282bfa478323df4016e3ee095596a02f5c35b9be49e3c958969dec6b",
+      "look": "89e02ede282bfa478323df4016e3ee095596a02f5c35b9be49e3c958969dec6b",
       "intent": "13a6ea5c014f892b55873aefdd8aca1655650bc43dda90af34efaf94fd00feef",
       "conventions": "ef1cf0061c9cc5224122dd50ed87afa445c7114a83f1e2261ac91bf8c2850209"
     },
@@ -169,7 +169,7 @@
     }
   },
   "glue": {
-    "src/gen/tokens.css": "ca57985cd6d059bd8ab5d6267ce75a7e34ed9a7154668400ed8e5ef7d26e3196"
+    "src/gen/tokens.css": "2c9a36dba8a718f56450fd8f65df0bf58705485dd54400ca6244e66681f55b47"
   },
   "checked": {
     "App": {
@@ -183,7 +183,7 @@
       "key": "6bec9841f04445824245f768208377c6bd24c0bf519db4d43be586eafe5b5c2b"
     },
     "BoardView": {
-      "key": "aae856fc5dbb8ec4dd9a01b520b12603ee6961250078ae67e485803867564e2e",
+      "key": "ca32db57f354cd6ee703fb6848127bc19bcc5ece4586d2747fd939dc3a70971f",
       "tests": [
         "picking an empty square",
         "a taken square does nothing",
@@ -246,7 +246,7 @@
       ]
     },
     "PlayAGame": {
-      "key": "5597f04cc21173187797fcc5f6d3c966bc4b4e3989da0e9a0b2f59b5e42ce58f",
+      "key": "846a8ab56d7ddbb5b689b1ad16291ee374b702802f899e938984f10b8900d947",
       "tests": [
         "X always starts",
         "taking turns",
@@ -290,7 +290,7 @@
       ]
     },
     "StatusLine": {
-      "key": "bee4b245fbc1efd6e48d260d05e7a51812e8129641d244fdb716f0a765e69381",
+      "key": "31a5f2878cf0ab6e1af7dfb2dcc719e45e51d544f3210234ee7e75c494c5fc06",
       "tests": [
         "whose turn",
         "a win",

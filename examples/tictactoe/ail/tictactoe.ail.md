@@ -75,7 +75,7 @@ catalog
     font.body=16px  font.status=18px  font.mark=40px
     color.surface=#ffffff  color.surface.raised=#f3f4f6  color.border=#d1d5db
     color.text=#111827  color.text.muted=#6b7280  color.action=#111827  color.action.text=#ffffff
-    color.player.x=#2563eb  color.player.o=#dc2626  color.highlight=#fde68a  color.focus=#2563eb
+    color.player.x=#7c3aed  color.player.o=#dc2626  color.highlight=#fde68a  color.focus=#2563eb
 ```
 
 ---

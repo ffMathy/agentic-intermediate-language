@@ -138,9 +138,8 @@ test("a lock from an earlier ail stands: its builds stay fresh, and their entrie
   expect(upgradeLock(q)).toEqual([]);
 });
 
-test("with recompile: edit, a node rebuilt for a change of its spec is given its current code to change", async () => {
+test("a node rebuilt for a change of its spec is given its current code to change", async () => {
   const dir = tempProject();
-  writeFileSync(join(dir, "ail.config.json"), JSON.stringify({ recompile: "edit" }));
   await compile(load(dir), [], { provider: recording({ Add: [reply(ADD, goodAdd)], Pick: [reply(PICK, goodPick)] }) });
   edit(join(dir, "pick/pick.ail.md"), "pick([1, 5, 2]) => 1", "pick([1, 5, 2]) => 1\n      pick([7]) => 0");
   const again = recording({ Pick: [reply(PICK, goodPick)] });
@@ -161,9 +160,10 @@ test("with recompile: edit, a node rebuilt for a change of its spec is given its
   expect(anew.prompts.Pick![0]).not.toContain("## The current code");
 });
 
-test("without recompile: edit, a rebuild writes the code anew", async () => {
+test("hand edits to its code: a rebuild writes it anew", async () => {
   const dir = tempProject();
   await compile(load(dir), [], { provider: recording({ Add: [reply(ADD, goodAdd)], Pick: [reply(PICK, goodPick)] }) });
+  writeFileSync(join(dir, PICK), readFileSync(join(dir, PICK), "utf8") + "// edited by hand\n");
   edit(join(dir, "pick/pick.ail.md"), "pick([1, 5, 2]) => 1", "pick([1, 5, 2]) => 1\n      pick([7]) => 0");
   const again = recording({ Pick: [reply(PICK, goodPick)] });
   await compile(load(dir), [], { provider: again });

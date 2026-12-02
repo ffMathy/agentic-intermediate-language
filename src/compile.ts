@@ -307,12 +307,13 @@ export async function compileNode(p: Project, n: AilNode, opts: CompileOptions, 
 }
 
 /**
- * The code a rebuild edits instead of rewriting, or null to write it anew. Only with `"recompile": "edit"` in the
- * config, and only for a node built before by ail whose code is untouched and whose conventions (the target settings
- * and tokens it uses) are those it was built with: a new convention, or `--force`, writes the code anew.
+ * The code a rebuild edits instead of rewriting, or null to write it anew. A node built before by ail is rebuilt by
+ * changing its current code only as far as its spec's change needs, for small diffs: when that code is untouched and
+ * its conventions (the target settings and tokens it uses) are those it was built with. A new convention, hand edits
+ * to its code, or `--force` write it anew.
  */
 export function editable(p: Project, n: AilNode, opts: { force?: boolean }, status?: string): string | null {
-  if (p.config.recompile !== "edit" || opts.force || (status !== "stale" && status !== "fresh")) return null;
+  if (opts.force || (status !== "stale" && status !== "fresh")) return null;
   const e = readLock(p).nodes[n.name], path = modulePath(p, n);
   if (!e || e.adopted || !path || !e.files[path] || e.conventions !== conventionsHash(p, n)) return null;
   return fileHash(p, path) === e.files[path] ? readFileSync(join(p.root, path), "utf8") : null;

@@ -137,11 +137,10 @@ folder:
 { "specRoot": "ail" }
 ```
 
-A node whose spec changed is written anew by default. Add
-`"recompile": "edit"` to have the model change its current code instead,
-only as far as the spec's change needs, for smaller diffs. A change to the
-target settings or tokens it uses, or `ail build <Node> --force`, still
-writes it anew.
+A node whose spec changed is rebuilt by editing its current code: the model
+changes it only as far as the spec's change needs, so diffs stay small. A
+change to the target settings or tokens it uses, hand edits to its code, or
+`ail build <Node> --force` write it anew.
 
 ```
 my-app/

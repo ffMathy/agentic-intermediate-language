@@ -67,14 +67,14 @@ test("a node names tokens by full name or by family, and terms by their words, p
 test("a token's new value rebuilds nothing: code reaches tokens by name", () => {
   const dir = kata();
   const before = hashes(loadProject(dir));
-  edit(join(dir, "ail/tictactoe.ail.md"), "color.player.x=#2563eb", "color.player.x=#1d4ed8");
+  edit(join(dir, "ail/tictactoe.ail.md"), /color\.player\.x=#[0-9a-fA-F]+/, "color.player.x=#000001");
   expect(rebuilt(before, hashes(loadProject(dir)))).toEqual([]);
 });
 
 test("a new token, or a renamed one, rebuilds only the nodes that name it", () => {
   const dir = kata();
   const before = hashes(loadProject(dir));
-  edit(join(dir, "ail/tictactoe.ail.md"), "color.focus=#2563eb", "color.focus=#2563eb  color.brand=#000000");
+  edit(join(dir, "ail/tictactoe.ail.md"), /(color\.focus=#[0-9a-fA-F]+)/, "$1  color.brand=#000000");
   expect(rebuilt(before, hashes(loadProject(dir)))).toEqual([]);
   edit(join(dir, "ail/ui/button/button.ail.md"), "background color.action,", "background color.brand,");
   expect(rebuilt(before, hashes(loadProject(dir)))).toEqual(["Button"]);

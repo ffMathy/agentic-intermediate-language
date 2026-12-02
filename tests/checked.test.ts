@@ -87,7 +87,9 @@ test("a token's value changed: only the nodes that use it run again", () => {
   const dir = repo();
   allChecked(loadProject(dir));
   const root = join(dir, "ail/tictactoe.ail.md");
-  Bun.write(root, readFileSync(root, "utf8").replace("color.player.x=#2563eb", "color.player.x=#1d4ed8"));
+  const text = readFileSync(root, "utf8");
+  expect(text).toMatch(/color\.player\.x=#[0-9a-fA-F]+/);
+  Bun.write(root, text.replace(/color\.player\.x=#[0-9a-fA-F]+/, "color.player.x=#000001"));
   const p = loadProject(dir);
   expect(changedSinceChecked(checkKeys(p)!, readLock(p)).sort()).toEqual(["BoardView", "PlayAGame", "StatusLine"]);
 });

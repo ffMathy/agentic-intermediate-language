@@ -16,7 +16,7 @@ import { checksDir, derivedCheckFile, foreignChecks, junitResults, runForeignChe
 export { junitResults, type TestResult } from "./verify.ts";
 import { reportTests } from "./tests.ts";
 import { isCompilable } from "./project.ts";
-import { adoptedFresh } from "./plan.ts";
+import { adoptedFresh, renderKey } from "./plan.ts";
 
 export interface Shot { node: string; test: string; file: string }
 
@@ -42,9 +42,11 @@ export function handBuilt(p: Project, n: AilNode): boolean {
   return !isCompilable(p, n) || adoptedFresh(p, n, readLock(p).nodes[n.name]);
 }
 
-/** What a node's screenshots are keyed to: its build (compile hash), or, built by hand, its derived check's pin. */
+/** What a node's screenshots are keyed to: its build (compile hash) with the values of the tokens it uses, or, built by hand, its derived check's pin. */
 export function shotKey(p: Project, n: AilNode): string | null {
-  return handBuilt(p, n) ? derivedCheckFile(p, n).pinned : readLock(p).nodes[n.name]?.hash ?? null;
+  if (handBuilt(p, n)) return derivedCheckFile(p, n).pinned;
+  const hash = readLock(p).nodes[n.name]?.hash;
+  return hash ? renderKey(p, n, hash) : null;
 }
 
 /**

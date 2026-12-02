@@ -30,8 +30,24 @@ test("unrelated nodes are not in the context", () => {
 test("the target and the tokens come from the project's own spec", () => {
   const c = ctx("Rules");
   expect(c).toContain("## Target (the project's conventions — normative)");
-  expect(c).toContain("color.player.x=#2563eb");
   expect(c).not.toContain("golden");
+});
+
+test("of what the project shares, a node sees only what it uses: so changing the rest rebuilds nothing", () => {
+  const view = ctx("BoardView"), rules = ctx("Rules");
+  // Tokens: by name, since code reaches them as CSS variables; only those the node names.
+  expect(view).toContain("color.player.x");
+  expect(view).not.toContain("#2563eb");
+  expect(view).not.toContain("color.action.text");
+  expect(view).toContain("tokens-css");
+  expect(rules).not.toContain("## Design tokens");
+  expect(rules).not.toContain("tokens-css");
+  // Where every kind of node goes, and which paths are generated, are not conventions of its code.
+  expect(rules).not.toContain("path.view");
+  expect(rules).not.toContain("- generated:");
+  // Terms: those its spec (or a contract it sees) uses.
+  expect(ctx("ComputerPlayer")).toContain("- computer:");
+  expect(ctx("Button")).not.toContain("## Glossary");
 });
 
 test("context is deterministic", () => {

@@ -1,19 +1,29 @@
 // What a change affects: the nodes whose checks need to run again, and the
-// only ones a pull request's checks show. A node is affected when its meaning
-// changed in the spec, when one of its own files changed (its generated code,
-// its checks), or when it uses an affected node, directly or not. A change
-// that belongs to no one node (the root's target or tokens, the config, the
-// package manifest, the page) can reach anything, so it affects every node.
-// Code written by hand belongs to the nodes whose `sources` name it, and a
-// project's documentation (its README, licence, changelog) reaches no node.
-import { basename, posix, relative } from "node:path";
+// only ones a pull request's checks show (the same nodes checked.ts runs). A
+// node is affected when its meaning changed in the spec (a `why` alone is
+// intent, and changes nothing), when a target setting, token value or term it
+// uses changed, when one of its own files changed (its generated code, its
+// checks), or when the contract of a node it uses changed. What it uses counts
+// by its contract alone (encapsulation): a change to how a node works reaches
+// no node above it, but for those with an end-to-end check, which runs the
+// whole app: they are affected by any change to what they use, directly or
+// not. A file that belongs to no one node (the config, the package manifest,
+// the page) can reach anything, so it affects every node. Code written by hand
+// belongs to the nodes whose `sources` name it, the spec module to the nodes
+// whose code imports it, and a project's documentation (its README, licence,
+// changelog) reaches no node.
+import { basename, dirname, posix, relative } from "node:path";
 import { e2eCheckPath } from "./adopt.ts";
+import { behaviourOf, contractOf } from "./hash.ts";
+import { checkInputs } from "./inputs.ts";
 import { changedNodes } from "./lens.ts";
 import { lockPath } from "./lock.ts";
 import type { AilNode } from "./parse.ts";
-import { dependants, modulePath, type Project } from "./project.ts";
+import { dependencies, modulePath, specModulePath, type Project } from "./project.ts";
 import { isShotFile, legacyShotsDir } from "./shots.ts";
+import { importSpecifier } from "./context.ts";
 import { derivedCheckFile } from "./verify.ts";
+import { existsSync, readFileSync } from "node:fs";
 
 export interface Affected {
   since: string;
@@ -71,8 +81,11 @@ export function nodeFiles(p: Project): Map<string, string[]> {
     const list = owners.get(rel) ?? owners.set(rel, []).get(rel)!;
     if (!list.includes(node)) list.push(node);
   };
+  const sm = specModulePath(p);
   for (const n of p.ordered) {
     own(modulePath(p, n), n.name);
+    // The spec module (glue, written from the spec files) belongs to the nodes whose code imports it.
+    if (sm && importsSpecModule(p, modulePath(p, n), sm)) own(sm, n.name);
     own(derivedCheckFile(p, n).file, n.name);
     own(e2eCheckPath(p, n), n.name);
     for (const f of sourceFiles(n)) own(f, n.name);
@@ -80,22 +93,40 @@ export function nodeFiles(p: Project): Map<string, string[]> {
   return owners;
 }
 
+/** Does the code at `path` import the spec module? */
+function importsSpecModule(p: Project, path: string | null, sm: string): boolean {
+  if (!path || !existsSync(`${p.root}/${path}`)) return false;
+  const code = readFileSync(`${p.root}/${path}`, "utf8");
+  return code.includes(`"${importSpecifier(path, sm)}"`) || code.includes(`'${importSpecifier(path, sm)}'`);
+}
+
+/** The glue a build writes from the spec that no node's code is built from: the tokens' CSS, the spec module's types. */
+function specGlue(p: Project): string[] {
+  const sm = specModulePath(p), css = p.target?.settings["tokens-css"];
+  return [...(css ? [css] : []), ...(sm ? [posix.join(dirname(sm), "assets.d.ts")] : [])].map((f) => posix.normalize(f));
+}
+
 /** A project's documentation, by its conventional names: no app reads it, so a change to it reaches no node. */
 const DOCS = /^(readme|changelog|changes|history|license|licence|copying|notice|authors|contributors|contributing|code_of_conduct|security|support|agents|claude)(\.[a-z0-9]+)?$/i;
 
 /**
  * Files that reach no node: what a build writes from what is already covered (the spec, the lock, the screenshots,
- * ail's own scratch space), and the project's documentation.
+ * the tokens' CSS, which each node's key covers by the values of the tokens it uses, ail's own scratch space), and the
+ * project's documentation.
  */
 export function reachesNoNode(p: Project): (file: string) => boolean {
   const lock = relative(p.root, lockPath(p)).split("\\").join("/");
   const legacy = relative(p.root, legacyShotsDir(p)).split("\\").join("/") + "/";
-  return (f) => f.endsWith(".ail.md") || f === lock || isShotFile(p, f) || f.startsWith(legacy) || f.startsWith(".ail/") || f.includes("node_modules/") || DOCS.test(basename(f));
+  const glue = new Set(specGlue(p));
+  return (f) => f.endsWith(".ail.md") || f === lock || glue.has(f) || isShotFile(p, f) || f.startsWith(legacy) || f.startsWith(".ail/") || f.includes("node_modules/") || DOCS.test(basename(f));
 }
 
 export function affectedNodes(p: Project, since: string): Affected {
-  const { changed, added } = changedNodes(p, since);
-  const direct = new Set([...changed, ...added]);
+  const { changed, added, before, shared } = changedNodes(p, since);
+  const direct = new Set(added);
+  for (const name of changed) if (behaviourOf(before.get(name)!) !== behaviourOf(p.nodes.get(name)!)) direct.add(name);
+  // A target setting, token value or term a node uses changed.
+  for (const n of p.ordered) if (!direct.has(n.name) && before.has(n.name) && checkInputs(p, n, shared) !== checkInputs(p, n)) direct.add(n.name);
   const ignored = reachesNoNode(p);
   const owners = nodeFiles(p);
   const everything: string[] = [];
@@ -104,12 +135,13 @@ export function affectedNodes(p: Project, since: string): Affected {
     const ns = owners.get(f);
     if (ns) for (const n of ns) direct.add(n); else everything.push(f);
   }
-  // The root holds the target and the tokens every node is built with.
-  const root = p.ordered.find((n) => n.kind === "system");
-  if (root && changed.includes(root.name)) everything.push(`${root.name} (the target and tokens every node is built with)`);
   if (everything.length) return { since, nodes: p.ordered.map((n) => n.name), everything };
   const all = new Set(direct);
-  for (const d of direct) for (const u of dependants(p, d)) all.add(u.name);
+  // A changed contract reaches the nodes that use it; nothing above them, since their own contracts stand.
+  const contracts = changed.filter((name) => contractOf(before.get(name)!) !== contractOf(p.nodes.get(name)!));
+  for (const n of p.ordered) if (n.uses.some((u) => contracts.includes(u))) all.add(n.name);
+  // An end-to-end check runs the whole app: anything it uses, directly or not, reaches it.
+  for (const n of p.ordered) if (existsSync(e2eCheckPath(p, n)) && [...dependencies(p, n.name)].some((d) => all.has(d))) all.add(n.name);
   return { since, nodes: p.ordered.filter((n) => all.has(n.name)).map((n) => n.name) };
 }
 

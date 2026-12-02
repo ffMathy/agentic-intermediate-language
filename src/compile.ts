@@ -6,16 +6,16 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync, rmSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { buildContext, checkImports } from "./context.ts";
-import { compileHash, oracleHash, sha256 } from "./hash.ts";
+import { compileHash, conventionsHash, intentHash, oracleHash, sha256 } from "./hash.ts";
 import { fileHash, readLock, writeLock } from "./lock.ts";
 import { hasLook, lookCheck, recordLook, type LookResult } from "./look.ts";
 import { parseFile, type AilNode } from "./parse.ts";
-import { adoptedFresh, plan } from "./plan.ts";
+import { adoptedFresh, plan, upgradeLock } from "./plan.ts";
 import { AIL_HOME, isCompilable, kebab, modulePath, SHOTS, specModulePath, topoByUses, type Project } from "./project.ts";
 import type { Provider } from "./providers/index.ts";
 import { e2eCheckPath } from "./tests.ts";
 import { checkHeader, checkPath, checksDir, DERIVED_HEADER, derivedCheckFile, foreignCheckPaths, foreignChecks, loadPrompt, needsDerivedCheck, needsHandCheck, stampCheck, verifyNode, type VerifyResult } from "./verify.ts";
-import { handBuilt, shotFileName } from "./shots.ts";
+import { handBuilt, lookKey, recordedFor, shotFileName } from "./shots.ts";
 export { checkPath, loadPrompt } from "./verify.ts";
 
 export interface ParsedReply { stop: string | null; files: Record<string, string> }
@@ -200,7 +200,7 @@ export function submit(p: Project, n: AilNode, files: Record<string, string>, by
   // The node moved (e.g. into a subfolder): remove its old, untouched output.
   for (const [old, h] of Object.entries(lock.nodes[n.name]?.files ?? {}))
     if (old !== path && fileHash(p, old) === h) rmSync(join(p.root, old));
-  lock.nodes[n.name] = { hash: compileHash(p, n), files: { [path]: sha256(files[path]!) }, by };
+  lock.nodes[n.name] = { hash: compileHash(p, n), files: { [path]: sha256(files[path]!) }, by, intent: intentHash(p, n), conventions: conventionsHash(p, n) };
   writeLock(p, lock);
   return { ok: true, node: n.name, verify };
 }
@@ -272,11 +272,21 @@ export interface CompileOptions {
 
 export interface CompileOutcome { node: string; status: "fresh" | "compiled" | "stopped" | "failed" | "skipped"; attempts: number; detail: string }
 
-export function compileTask(p: Project, n: AilNode): string {
+export function compileTask(p: Project, n: AilNode, current?: string | null): string {
   return [
     buildContext(p, n),
+    ...(current == null ? [] : [
+      "## The current code",
+      `${modulePath(p, n)} was built from an earlier version of this spec (of the node, or of a dependency's contract). Change it only as far as the spec as now written needs: keep every part the change does not concern exactly as it is, names and order included.`,
+      "```",
+      current.trimEnd(),
+      "```",
+      "",
+    ]),
     "## Task",
-    `Implement ${n.name} as specified. The only file you may write is ${modulePath(p, n)}.`,
+    current == null
+      ? `Implement ${n.name} as specified. The only file you may write is ${modulePath(p, n)}.`
+      : `Update ${n.name}'s current code so it implements the spec exactly as now written. The only file you may write is ${modulePath(p, n)}.`,
     "Reply with exactly one block:",
     `=== FILE: ${modulePath(p, n)} ===`,
     "<complete file contents>",
@@ -294,6 +304,19 @@ export async function compileNode(p: Project, n: AilNode, opts: CompileOptions, 
     meta: { node: n.name, sample, purpose: "compile" },
   });
   return { reply: parseReply(raw), raw };
+}
+
+/**
+ * The code a rebuild edits instead of rewriting, or null to write it anew. A node built before by ail is rebuilt by
+ * changing its current code only as far as its spec's change needs, for small diffs: when that code is untouched and
+ * its conventions (the target settings and tokens it uses) are those it was built with. A new convention, hand edits
+ * to its code, or `--force` write it anew.
+ */
+export function editable(p: Project, n: AilNode, opts: { force?: boolean }, status?: string): string | null {
+  if (opts.force || (status !== "stale" && status !== "fresh")) return null;
+  const e = readLock(p).nodes[n.name], path = modulePath(p, n);
+  if (!e || e.adopted || !path || !e.files[path] || e.conventions !== conventionsHash(p, n)) return null;
+  return fileHash(p, path) === e.files[path] ? readFileSync(join(p.root, path), "utf8") : null;
 }
 
 /** Run `fn` over `items` with at most `limit` running at once; results keep input order. */
@@ -332,6 +355,8 @@ export async function compile(p: Project, names: string[], opts: CompileOptions)
   const pruned = prune(p);
   if (pruned.removed.length) log(`pruned: ${pruned.removed.join(", ")}`);
   if (pruned.kept.length) log(`left hand-edited files of removed nodes in place: ${pruned.kept.join(", ")}`);
+  const upgraded = upgradeLock(p);
+  if (upgraded.length) log(`lock: ${upgraded.length} node(s) built by an earlier ail stand as built; their entries are brought up to date`);
   const statuses = new Map(plan(p).map((e) => [e.node, e.status]));
   // A node built by hand with a look is never compiled here: its screens not matching its look is reported, not rebuilt.
   const targets = topoByUses(p, p.ordered.filter((n) => isCompilable(p, n) && !needsHandCheck(p, n) && (!names.length || names.includes(n.name))));
@@ -357,7 +382,7 @@ export async function compile(p: Project, names: string[], opts: CompileOptions)
     };
     let feedback: string | null = null;
     if (!opts.force && statuses.get(n.name) === "fresh") {
-      if (!judgeLook || readLock(p).nodes[n.name]?.look === readLock(p).nodes[n.name]?.hash) return { node: n.name, status: "fresh", attempts: 0, detail: "cache hit" };
+      if (!judgeLook || recordedFor(p, n, "look") === lookKey(p, n)) return { node: n.name, status: "fresh", attempts: 0, detail: "cache hit" };
       feedback = await limit(looks);
       if (!feedback) return { node: n.name, status: "fresh", attempts: 0, detail: "cache hit" };
       log(`${n.name}: its screens don't match its look; rebuilding\n${feedback}`);
@@ -375,7 +400,10 @@ export async function compile(p: Project, names: string[], opts: CompileOptions)
         derived = true;
         log(`${n.name}: wrote ${r.file}; review it, since it now defines "correct"`);
       }
-      let prompt = feedback ? `${compileTask(p, n)}\n\n## The current build was rejected\n${feedback}\n\nScreenshots of its tests were compared with the look and copy above.` : compileTask(p, n);
+      const current = editable(p, n, opts, statuses.get(n.name));
+      if (current != null) log(`${n.name}: editing its current code`);
+      const task = () => compileTask(p, n, current);
+      let prompt = feedback ? `${task()}\n\n## The current build was rejected\n${feedback}\n\nScreenshots of its tests were compared with the look and copy above.` : task();
       const max = opts.maxAttempts ?? 3;
       let lastLook: string | null = null;
       for (let attempt = 1; attempt <= max; attempt++) {
@@ -400,7 +428,7 @@ export async function compile(p: Project, names: string[], opts: CompileOptions)
           try { await derive(p, n, opts.provider, { errors: checkBuildErrors(failures, rel, abs)!, previous: readFileSync(abs, "utf8") }); }
           catch (e) { log(`${n.name}: deriving its check again failed: ${(e as Error).message}`); }
         }
-        prompt = `${compileTask(p, n)}\n\n## Your previous attempt was rejected\n${failures}\n\nPrevious attempt:\n${raw}`;
+        prompt = `${task()}\n\n## Your previous attempt was rejected\n${failures}\n\nPrevious attempt:\n${raw}`;
       }
       if (lastLook) return { node: n.name, status: "failed" as const, attempts: max, detail: `it passes its checks, but its screens still don't match its look (the last attempt is kept; see .ail/look/). Either the look is ambiguous, or the judge is wrong:\n${lastLook}` };
       const check = needsDerivedCheck(n, p) ? derivedCheckFile(p, n).file : null;

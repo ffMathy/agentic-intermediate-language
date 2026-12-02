@@ -26,14 +26,46 @@ test("nothing changed: nothing to check", () => {
   expect(formatAffected(a)).toContain("none needed");
 });
 
-test("a node's check changed: that node and every node that uses it, directly or not", () => {
+test("a node's check changed: that node, and the end-to-end checks that reach it; not the nodes that use it", () => {
   const dir = repo();
   appendFileSync(join(dir, "checks/ui/text/text.test.tsx"), "\n// a new case\n");
   const a = affectedNodes(loadProject(dir), "HEAD");
-  expect(a.nodes).toEqual(expect.arrayContaining(["Text", "StatusLine", "PlayAGame", "TicTacToe"]));
-  expect(a.nodes).not.toContain("Rules");
-  expect(a.nodes).not.toContain("Button");
+  expect(a.nodes).toEqual(["PlayAGame", "Text"]);
   expect(a.everything).toBeUndefined();
+});
+
+test("a node's contract changed: it and the nodes that use it, not those above them", () => {
+  const dir = repo();
+  const spec = join(dir, "ail/engine/rules/rules.ail.md");
+  writeFileSync(spec, readFileSync(spec, "utf8").replace("otherwise → playing", "otherwise → playing, always"));
+  expect(affectedNodes(loadProject(dir), "HEAD").nodes).toEqual(["PlayAGame", "Rules", "GameReducer", "ComputerPlayer"]);
+});
+
+test("a why changed: nothing is affected", () => {
+  const dir = repo();
+  const spec = join(dir, "ail/engine/rules/rules.ail.md");
+  writeFileSync(spec, readFileSync(spec, "utf8").replace("The one definition of a win and a draw.", "The one definition of a win, and of a draw."));
+  expect(affectedNodes(loadProject(dir), "HEAD").nodes).toEqual([]);
+});
+
+test("the root changed: only what it says, not everything", () => {
+  const dir = repo();
+  const root = join(dir, "ail/tictactoe.ail.md");
+  writeFileSync(root, readFileSync(root, "utf8").replace("A quick, familiar game", "A quick and familiar game").replace("color.player.x=#2563eb", "color.player.x=#1d4ed8"));
+  const a = affectedNodes(loadProject(dir), "HEAD");
+  expect(a.everything).toBeUndefined();
+  expect(a.nodes).toEqual(["PlayAGame", "BoardView", "StatusLine"]);
+});
+
+test("a glossary term changed: the nodes that use it", () => {
+  const dir = repo();
+  const root = join(dir, "ail/tictactoe.ail.md");
+  writeFileSync(root, readFileSync(root, "utf8").replace('plain "the built-in opponent, which always plays O"', 'plain "the opponent built in, which always plays O"'));
+  const p = loadProject(dir);
+  const a = affectedNodes(p, "HEAD");
+  expect(a.nodes.length).toBeGreaterThan(0);
+  expect(a.nodes.length).toBeLessThan(p.ordered.length);
+  expect(a.nodes).not.toContain("Button");
 });
 
 test("a node's generated code changed: it is affected", () => {

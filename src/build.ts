@@ -8,7 +8,7 @@ import { formatCheck, runCheck, type CheckReport } from "./check.ts";
 import { checkBuildErrors, checksToDerive, compile, derive, mapLimit, writeGlue, type CompileOutcome } from "./compile.ts";
 import { diverge, formatDiverge } from "./diverge.ts";
 import { formatDiagnostics, lint } from "./lint.ts";
-import { plan } from "./plan.ts";
+import { intentChanged, plan, upgradeLock } from "./plan.ts";
 import { isCompilable, type Project } from "./project.ts";
 import { getProvider, modelUnavailable, resolveModels } from "./providers/index.ts";
 import { clearShots, handBuilt, nodeShotsDir, readShotsIndex, relocateShots, orphanShots, refreshNodeShots, staleShots, takeShots, visualNodes } from "./shots.ts";
@@ -66,6 +66,9 @@ export async function build(p: Project, o: BuildOptions = {}): Promise<BuildResu
   if (relocateShots(p)) log("proof screenshots moved to their place beside each spec file");
   // A project's first build is the moment to set up review of what it generates.
   const firstBuild = Object.keys(readLock(p).nodes).length === 0;
+  // A lock written by an earlier ail: its builds stand, and their entries take the current hashes.
+  const upgraded = upgradeLock(p);
+  if (upgraded.length) log(`lock: ${upgraded.length} node(s) built by an earlier ail stand as built; their entries are brought up to date`);
   const specs = resolveModels(o.models ?? [], p.config.models);
   const noModel = modelUnavailable(specs[0]!);
   const targets = p.ordered.filter((n) => isCompilable(p, n) && (!names.length || names.includes(n.name)));
@@ -131,8 +134,11 @@ export async function build(p: Project, o: BuildOptions = {}): Promise<BuildResu
   const report = runCheck(p, names, { scope });
   let ok = report.ok && out.every((x) => x.status === "fresh" || x.status === "compiled");
   const icon = { fresh: "✓", compiled: "✓", stopped: "?", failed: "✗", skipped: "…" };
+  // A `why` changed above nodes it did not rebuild: said once, since their code still does what the spec says.
+  const intent = intentChanged(p).filter((n) => !out.some((x) => x.node === n && x.status === "compiled"));
   const sections = [
     out.filter((x) => x.status !== "fresh").map((x) => `${icon[x.status]} ${x.node.padEnd(18)} ${x.status}${x.status === "stopped" || x.status === "skipped" || x.status === "failed" ? `: ${x.detail}` : ""}`).join("\n"),
+    intent.length ? `· intent  the \`why\` above ${intent.join(", ")} changed; ${intent.length === 1 ? "it was" : "they were"} not rebuilt, since ${intent.length === 1 ? "its" : "their"} spec still holds. \`ail build <Node> --force\` rebuilds one with its new intent` : "",
     [affected && formatAffected(affected), formatChanged(scope.length, shown.length, !!o.force || !keys), formatCheck(report)].filter(Boolean).join("\n"),
   ];
   if (o.samples && o.samples > 0) {

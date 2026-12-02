@@ -1,6 +1,6 @@
 import type { Beat } from "../../walkthrough";
 
-/** BUILD_FIRST_HALF: list of Beat — the first five chapters of the build walkthrough: from the edit to the rejected first attempt. */
+/** The first five chapters of the build walkthrough: from the edit to the rejected first attempt. */
 export const BUILD_FIRST_HALF: Beat[] = [
   {
     id: "edit",
@@ -29,17 +29,17 @@ export const BUILD_FIRST_HALF: Beat[] = [
     branch: false,
     title: "What is out of date",
     caption:
-      "A compile hash covers a node's spec, its ancestors' why, the target and the contracts it uses. WatchADemo changed, so it is stale; App uses its contract, so it is too.",
+      "A compile hash covers a node's spec, the contracts it uses, and the target settings, tokens and terms it uses. A why is intent, and rebuilds nothing. WatchADemo changed, so it is stale; App uses its contract, so it is too.",
     lines: [],
     states: { WatchADemo: "stale", App: "stale" },
     inset: {
       kind: "card",
       label: "A node's compile hash covers",
       lines: [
-        "its own spec",
-        "its ancestors' why",
-        "the target",
+        "its own spec, but its why",
         "the contract (what + binds) of each node it uses",
+        "the target settings it uses",
+        "the tokens and glossary terms it uses",
       ],
     },
   },
@@ -75,7 +75,7 @@ export const BUILD_FIRST_HALF: Beat[] = [
     branch: false,
     title: "Each node sees only its slice",
     caption:
-      "WatchADemo is compiled alone. The model gets the target, tokens, glossary, its parents' why, its full spec and only the contracts of what it uses. It may write one file.",
+      "WatchADemo is compiled alone. The model gets the target settings, tokens and terms it uses, its parents' why, its full spec and only the contracts of what it uses. It may write one file.",
     lines: ["· WatchADemo: attempt 1 with claude-code"],
     states: {
       WatchADemo: "compiling",
@@ -92,7 +92,7 @@ export const BUILD_FIRST_HALF: Beat[] = [
       kind: "card",
       label: "Compile context: WatchADemo",
       lines: [
-        "Target, design tokens, glossary",
+        "The target settings, tokens and terms it uses",
         "Why chain: TicTacToe → App",
         "The node to implement: WatchADemo, full spec",
         "Contracts only: StatusLine, BoardView, GameState, GameReducer, ComputerPlayer, Stack, Button",

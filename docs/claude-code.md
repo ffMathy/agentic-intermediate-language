@@ -137,6 +137,11 @@ folder:
 { "specRoot": "ail" }
 ```
 
+A node whose spec changed is rebuilt by editing its current code: the model
+changes it only as far as the spec's change needs, so diffs stay small. A
+change to the target settings or tokens it uses, hand edits to its code, or
+`ail build <Node> --force` write it anew.
+
 ```
 my-app/
   ail.config.json

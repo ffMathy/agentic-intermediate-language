@@ -151,10 +151,13 @@ repository runs the GitHub Action:
 1. Run `ail_build` with `since` set to the branch the pull request merges
    into (e.g. `origin/main`), and make sure it passes. It runs only the checks
    of the nodes the change affects (changed in the spec, in their code or
-   checks, and every node that uses them), so the description lists only
+   checks, or in a target setting, token or term they use; the nodes that
+   use a changed contract; and every node whose end-to-end check reaches a
+   change). A change to a node's code or `how` doesn't reach the nodes that
+   use it, and a `why` alone reaches nothing. So the description lists only
    those. Code written by hand belongs to the nodes whose `sources` name it
-   by path. A change no one node owns (the config, the root's target, code no
-   node's `sources` names) runs everything; the project's documentation
+   by path. A change no one node owns (the config, the package manifest, code
+   no node's `sources` names) runs everything; the project's documentation
    (README, licence, changelog) runs nothing. Commit what it wrote, the screenshots in each spec folder's
    `shots/` included, and push.
 2. Call `ail_show` with `map` and the same `since`. It returns the map: a

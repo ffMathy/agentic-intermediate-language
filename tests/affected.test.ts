@@ -51,7 +51,8 @@ test("a why changed: nothing is affected", () => {
 test("the root changed: only what it says, not everything", () => {
   const dir = repo();
   const root = join(dir, "ail/tictactoe.ail.md");
-  writeFileSync(root, readFileSync(root, "utf8").replace("A quick, familiar game", "A quick and familiar game").replace("color.player.x=#2563eb", "color.player.x=#1d4ed8"));
+  expect(readFileSync(root, "utf8")).toMatch(/color\.player\.x=#[0-9a-fA-F]+/);
+  writeFileSync(root, readFileSync(root, "utf8").replace("A quick, familiar game", "A quick and familiar game").replace(/color\.player\.x=#[0-9a-fA-F]+/, "color.player.x=#000001"));
   const a = affectedNodes(loadProject(dir), "HEAD");
   expect(a.everything).toBeUndefined();
   expect(a.nodes).toEqual(["PlayAGame", "BoardView", "StatusLine"]);

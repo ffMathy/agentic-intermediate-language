@@ -37,7 +37,7 @@ test("of what the project shares, a node sees only what it uses: so changing the
   const view = ctx("BoardView"), rules = ctx("Rules");
   // Tokens: by name, since code reaches them as CSS variables; only those the node names.
   expect(view).toContain("color.player.x");
-  expect(view).not.toContain("#2563eb");
+  expect(view).not.toContain(p.tokens["color.player.x"]!);
   expect(view).not.toContain("color.action.text");
   expect(view).toContain("tokens-css");
   expect(rules).not.toContain("## Design tokens");

@@ -71,6 +71,10 @@ export interface Config {
    * every adopted node. "node-by-node": an adopted node stays built by the existing app until its own spec
    * changes or it is built by name with `ail build <Node> --force`; the target only shapes generated code. */
   migrate?: "all-at-once" | "node-by-node";
+  /** How a node whose spec changed is built again. "rewrite" (the default): its code is written anew from the spec.
+   * "edit": the model is given its current code and changes only what the spec's change needs, for smaller diffs;
+   * a change to the target settings or tokens it uses, or `--force`, still writes it anew. */
+  recompile?: "rewrite" | "edit";
 }
 
 /** What the code is generated for: the project's own conventions, written in its spec. */

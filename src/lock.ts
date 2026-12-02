@@ -18,6 +18,10 @@ export interface LockEntry {
   adopted?: boolean;
   /** For an adopted node: the hash of its spec alone, without the target (hash.ts, specHash). */
   spec?: string;
+  /** The intent (the `why`s, its own and above it) it was built with: a change rebuilds nothing, and is reported once (hash.ts, intentHash). */
+  intent?: string;
+  /** The conventions (target settings and tokens it uses) it was built with: while they stand, a rebuild may edit its code (hash.ts, conventionsHash). */
+  conventions?: string;
 }
 /**
  * A node with a look whose code is written by hand (adopted, `@existing`, or of a kind the target doesn't build):

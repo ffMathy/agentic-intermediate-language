@@ -9,6 +9,8 @@ import { specText, type AilNode } from "./parse.ts";
 import { ancestors, isExisting, modulePath, specModulePath, type Project } from "./project.ts";
 import { checkHeader, checkPath, derivedCheckFile, foreignChecks, loadPrompt, needsDerivedCheck } from "./verify.ts";
 import { oracleHash } from "./hash.ts";
+import { compileInputs, whatOnly } from "./inputs.ts";
+export { whatOnly } from "./inputs.ts";
 
 function importSpecifier(fromPath: string, toPath: string): string {
   let rel = relative(dirname(fromPath), toPath).replace(/\.tsx?$/, "").replace(/(^|\/)index$/, "$1").replace(/\/$/, "");
@@ -17,13 +19,6 @@ function importSpecifier(fromPath: string, toPath: string): string {
 }
 
 const fence = (body: string, lang = "ail") => "```" + lang + "\n" + body.trimEnd() + "\n```";
-
-/** A dependency as its dependants see it: `what` and `binds`, never `how`. */
-export function whatOnly(n: AilNode): string {
-  const header = n.raw[0]!;
-  const visible = n.sections.filter((s) => s.key === "what" || s.key === "binds");
-  return [header, ...(visible.length ? visible.flatMap((s) => s.raw) : ["  ; (no public contract)"])].join("\n");
-}
 
 /** Where a derived check imports from: its paths differ from the module's, since it lives elsewhere. */
 export function checkImports(p: Project, n: AilNode, check: string): string {
@@ -43,25 +38,26 @@ export function buildContext(p: Project, n: AilNode): string {
   out.push(`kind: ${n.kind} · level: ${n.level ?? "?"}${n.tags.length ? " · tags: " + n.tags.map((t) => "@" + t).join(" ") : ""}`);
   out.push(`output file: ${path ?? "(none — this node's kind has no path in the target)"}`);
 
-  if (p.target) {
-    const t = p.target;
+  // Of what the project shares, only what this node uses: so a change to anything else does not rebuild it.
+  const inputs = compileInputs(p, n);
+  if (inputs.settings.length) {
     out.push(`\n## Target (the project's conventions — normative)`);
-    out.push(t.order.map((k) => `- ${k}: ${t.settings[k]}`).join("\n"));
+    out.push(inputs.settings.map(([k, v]) => `- ${k}: ${v}`).join("\n"));
   }
-  if (Object.keys(p.tokens).length) {
-    out.push(`\n## Design tokens`);
-    out.push(Object.entries(p.tokens).map(([k, v]) => (v ? `${k}=${v}` : k)).join("  "));
+  if (inputs.tokens.length) {
+    out.push(`\n## Design tokens (those this node uses)`);
+    out.push(inputs.tokens.map(([k, v]) => (v ? `${k}=${v}` : k)).join("  "));
     const css = p.target?.settings["tokens-css"];
-    if (css) out.push(`They are CSS variables defined in ${css}: token a.b.c → var(--a-b-c).`);
+    if (css) out.push(`They are CSS variables defined in ${css}: token a.b.c → var(--a-b-c). Use them by name; their values may change without this code changing.`);
   }
   const sm = specModulePath(p);
   if (sm && path) {
     out.push(`\n## Spec files, as data`);
     out.push(`"${importSpecifier(path, sm)}" exports specProjects: one entry per project ({ key, name, nodeCount, files, shots }), where files is every spec file ({ path, text }), paths relative to that project's spec folder, in explorer order (within each folder, its own files first, then its subfolders, each by name), and shots is the project's committed proof screenshots ({ node, test, path, src }: the node, the name of the test whose final screen it shows, the image's path relative to that project's spec folder (beside its node's spec file, in its folder's shots/), and an image URL for an img src), empty unless the project includes them. Import it only if this node's spec shows spec files or screenshots.`);
   }
-  if (p.glossary.length) {
-    out.push(`\n## Glossary`);
-    out.push(p.glossary.map((t) => `- ${t.term}: ${t.plain} — formally ${t.formal}`).join("\n"));
+  if (inputs.terms.length) {
+    out.push(`\n## Glossary (the terms this node's spec uses)`);
+    out.push(inputs.terms.map((t) => `- ${t.term}: ${t.plain} — formally ${t.formal}`).join("\n"));
   }
 
   const anc = ancestors(p, n.name);

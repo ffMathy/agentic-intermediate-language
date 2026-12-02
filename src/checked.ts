@@ -1,9 +1,13 @@
 // Checks run only when something they test changed. Each node has a key: a hash
-// of its spec (with the contracts of what it uses), of its own files (its code,
-// its derived check, its end-to-end check, the hand-written code its `sources`
-// names), of the keys of the nodes it uses, and of every file of the project
-// that no node owns (the config, the manifests, app code no node names): those
-// can reach anything. The project's documentation reaches nothing. When a node's checks
+// of its spec (with the contracts of what it uses, and the target settings,
+// token values and terms it uses), of its own files (its code, its derived
+// check, its end-to-end check, the hand-written code its `sources` names), and
+// of every file of the project that no node owns (the config, the manifests,
+// app code no node names): those can reach anything. What it uses counts by its
+// contract only (encapsulation): that contract is proven by its own checks, so
+// a change to how it works runs its checks, not those of every node above it.
+// A node with an end-to-end check is the exception: that check runs the whole
+// app, so its key also holds the keys of the nodes it uses, directly or not. The project's documentation reaches nothing. When a node's checks
 // pass, the build records its key in the lock, with the names of the tests that
 // passed; a later build runs that node's checks again only once its key differs.
 // The lock is committed, so a clone, a teammate and CI agree on what is checked.
@@ -11,9 +15,11 @@ import { createHash } from "node:crypto";
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { nodeFiles, reachesNoNode } from "./affected.ts";
-import { specHash } from "./hash.ts";
+import { checkSpecHash } from "./hash.ts";
+import { e2eCheckPath } from "./tests.ts";
 import type { Lock } from "./lock.ts";
-import type { Project } from "./project.ts";
+import type { AilNode } from "./parse.ts";
+import { dependencies, type Project } from "./project.ts";
 
 /** What a node's last passing checks were: the key they passed at, and the tests that passed. */
 export interface CheckedEntry {
@@ -52,12 +58,13 @@ export function checkKeys(p: Project): Map<string, string> | null {
   if (!files) return null;
   const owned = nodeFiles(p);
   const ignored = reachesNoNode(p);
-  const shared: (string | Buffer)[] = ["ail-checked-v1"];
+  const shared: (string | Buffer)[] = ["ail-checked-v2"];
   for (const f of files) if (!owned.has(f) && !ignored(f)) shared.push(f, contents(p, f));
   const everything = hashOf(shared);
   const own = new Map<string, string[]>();
   for (const [f, nodes] of owned) if (!ignored(f)) for (const node of nodes) (own.get(node) ?? own.set(node, []).get(node)!).push(f);
 
+  const e2e = (n: AilNode) => existsSync(e2eCheckPath(p, n));
   const keys = new Map<string, string>();
   const visiting = new Set<string>();
   const keyOf = (name: string): string => {
@@ -69,8 +76,8 @@ export function checkKeys(p: Project): Map<string, string> | null {
     if (visiting.has(name)) return "cycle";
     visiting.add(name);
     const mine = (own.get(name) ?? []).sort().flatMap((f) => [f, contents(p, f)]);
-    const deps = [...new Set(n.uses)].sort().map((u) => `${u}=${keyOf(u)}`);
-    const key = hashOf([everything, specHash(p, n), ...mine, ...deps]);
+    const deps = e2e(n) ? [...dependencies(p, name)].sort().map((u) => `${u}=${keyOf(u)}`) : [];
+    const key = hashOf([everything, checkSpecHash(p, n), ...mine, ...deps]);
     visiting.delete(name);
     keys.set(name, key);
     return key;

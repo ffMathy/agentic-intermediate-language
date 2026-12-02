@@ -4,6 +4,7 @@ import { canonicalNode } from "./hash.ts";
 import { parseFile, type AilNode, LEVELS } from "./parse.ts";
 import { ancestors, dependants, type Project } from "./project.ts";
 import { contractOf } from "./hash.ts";
+import type { Shared } from "./inputs.ts";
 
 const AUDIENCE: Record<string, string> = {
   product: "stakeholders / product",
@@ -22,10 +23,13 @@ function block(n: AilNode, keys: string[] | "all"): string {
 const where = (n: AilNode) => (n.dir ? `${n.dir}/` : "./");
 
 /** Nodes whose meaning changed relative to a git ref (cosmetic edits ignored). */
-export function changedNodes(p: Project, ref: string): { changed: string[]; added: string[]; removed: string[]; before: Map<string, AilNode> } {
+export function changedNodes(p: Project, ref: string): { changed: string[]; added: string[]; removed: string[]; before: Map<string, AilNode>; shared: Shared } {
   // Read every spec file that existed at the ref, wherever it lived then, so
   // moving the spec (e.g. into ail/) does not make every node look new.
   const before = new Map<string, AilNode>();
+  // What every node shared at the ref: its target, tokens and glossary.
+  const fresh = (): Shared => ({ target: null, tokens: {}, glossary: [] });
+  const ours = fresh(), elsewhere = fresh();
   const ls = Bun.spawnSync(["git", "ls-tree", "-r", "--name-only", "--full-name", ref, "--", "."], { cwd: p.root, stdout: "pipe", stderr: "pipe" });
   const top = Bun.spawnSync(["git", "rev-parse", "--show-prefix"], { cwd: p.root, stdout: "pipe" }).stdout.toString().trim();
   // The files the project reads now come first, so a same-named node elsewhere
@@ -39,7 +43,13 @@ export function changedNodes(p: Project, ref: string): { changed: string[]; adde
     const r = Bun.spawnSync(["git", "show", `${ref}:${full}`], { cwd: p.root, stdout: "pipe", stderr: "pipe" });
     if (r.exitCode !== 0) continue;
     const rel = full.startsWith(top) ? full.slice(top.length) : full;
-    for (const n of parseFile(rel, r.stdout.toString()).nodes) if (!before.has(n.name)) before.set(n.name, n);
+    const parsed = parseFile(rel, r.stdout.toString());
+    for (const n of parsed.nodes) if (!before.has(n.name)) before.set(n.name, n);
+    // From the files the project reads now; from the others only if none of those was there (the spec moved).
+    const into = current.has(full) ? ours : elsewhere;
+    if (!into.target && parsed.targets[0]) into.target = { ...parsed.targets[0], file: rel };
+    for (const c of parsed.catalogs) Object.assign(into.tokens, c.tokens);
+    into.glossary.push(...parsed.glossary);
   }
   const changed: string[] = [], added: string[] = [];
   for (const n of p.ordered) {
@@ -48,7 +58,8 @@ export function changedNodes(p: Project, ref: string): { changed: string[]; adde
     else if (canonicalNode(b) !== canonicalNode(n)) changed.push(n.name);
   }
   const removed = [...before.keys()].filter((k) => !p.nodes.has(k));
-  return { changed, added, removed, before };
+  const shared = ours.target || Object.keys(ours.tokens).length || ours.glossary.length ? ours : elsewhere;
+  return { changed, added, removed, before, shared };
 }
 
 export function renderReview(p: Project, ref: string): string {

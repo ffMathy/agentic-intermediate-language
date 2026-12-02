@@ -128,7 +128,9 @@ depths:
 | Executable `what` | `expr => expected` examples are translated mechanically into tests. Scenarios and `verify` items become derived checks, generated once, reviewed, and pinned to a hash of the spec. |
 | Explicit freedom | Anything not in `free` must follow from the spec. Otherwise the compiler replies `STOP: <question>` instead of guessing. |
 | Encapsulated context | Each leaf is compiled from a small, fixed slice of the spec. A smaller context means less variance. |
-| Content hashing | Canonical forms ignore comments, whitespace and section order. Cosmetic edits never recompile anything; changing a dependency's `how` doesn't recompile its dependants. |
+| Content hashing | Canonical forms ignore comments, whitespace and section order. Cosmetic edits never recompile anything; changing a dependency's `how` doesn't recompile its dependants. A node is hashed with only the target settings, tokens and terms it uses, so a change to one of them rebuilds only the nodes that use it. A `why` is intent for tie-breaking: changing one rebuilds nothing, and the build says once which nodes it was not rebuilt for (`--force` rebuilds one). A lock written by an earlier `ail` is brought up to date instead of rebuilt. |
+| Edits, not rewrites | With `"recompile": "edit"` in `ail.config.json`, a node rebuilt because its spec (or a contract it uses) changed is given its current code, and changes only what the spec's change needs. A change to the conventions it uses, or `--force`, writes it anew. |
+| Encapsulated checks | A node's checks run again when its spec, its code, its checks, or the contract of a node it uses changes: not when the code of a node it uses changes, since that node's own checks prove its contract. End-to-end checks run the whole app, so they run again when anything they use changes, directly or not. |
 | Divergence sampling | `ail build --samples N` compares N samples × M models on verification, export surface and `probes`. |
 | Drift detection | Hand edits to generated code are caught by the lock file. A hook blocks them, and CI fails on them. The fix is a spec change and a rebuild. |
 

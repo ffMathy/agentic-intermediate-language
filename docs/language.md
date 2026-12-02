@@ -62,6 +62,15 @@ in another language names its own `[checks-incomplete]`:
 
 A `checks.` setting describes the checks only: changing it rebuilds no
 module, and checks are re-derived only when their node's spec changes.
+Changing one runs every node's checks again.
+
+A node is built with only the target settings, tokens and glossary terms it
+uses, so changing one rebuilds only the nodes that use it. `path.*` and
+`generated` settings are not conventions of any node's code: changing them
+moves files, and rebuilds nothing on that account. A node's code reaches
+design tokens by name when there is a `tokens-css`, so a token's new value
+rebuilds nothing; the screenshots of the nodes that name it are taken again,
+and their checks run again.
 
 Its examples are then written into that check alongside the scenarios (see
 Checks), since they can't be translated mechanically into its language.

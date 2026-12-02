@@ -47,15 +47,58 @@ test("nothing changed since the checks passed: nothing runs, the lock and the sc
   expect(changedSinceChecked(checkKeys(loadProject(dir))!, readLock(p))).toEqual([]);
 });
 
-test("a node's check changed: that node and every node that uses it, directly or not, run again", () => {
+test("a node's check changed: that node runs again, and the end-to-end checks that reach it; not the nodes that use it", () => {
   const dir = repo();
   allChecked(loadProject(dir));
   appendFileSync(join(dir, "checks/ui/text/text.test.tsx"), "\n// a new case\n");
   const p = loadProject(dir);
   const run = changedSinceChecked(checkKeys(p)!, readLock(p));
-  expect(run).toEqual(expect.arrayContaining(["Text", "StatusLine", "PlayAGame", "TicTacToe"]));
-  expect(run).not.toContain("Rules");
-  expect(run).not.toContain("Button");
+  // PlayAGame has an end-to-end check, which runs the whole app; StatusLine, BoardView and TicTacToe use Text by its contract.
+  expect(run.sort()).toEqual(["PlayAGame", "Text"]);
+});
+
+test("a node's code changed: the nodes that use it see only its contract, so they don't run again", () => {
+  const dir = repo();
+  allChecked(loadProject(dir));
+  appendFileSync(join(dir, "src/gen/engine/rules/rules.ts"), "\n");
+  const p = loadProject(dir);
+  expect(changedSinceChecked(checkKeys(p)!, readLock(p)).sort()).toEqual(["PlayAGame", "Rules"]);
+});
+
+test("a node's contract changed: the nodes that use it run again, not those above them", () => {
+  const dir = repo();
+  allChecked(loadProject(dir));
+  const spec = join(dir, "ail/engine/rules/rules.ail.md");
+  Bun.write(spec, readFileSync(spec, "utf8").replace("otherwise → playing", "otherwise → playing, always"));
+  const p = loadProject(dir);
+  expect(changedSinceChecked(checkKeys(p)!, readLock(p)).sort()).toEqual(["ComputerPlayer", "GameReducer", "PlayAGame", "Rules"]);
+});
+
+test("a why changed: it is intent, and nothing runs again", () => {
+  const dir = repo();
+  allChecked(loadProject(dir));
+  const spec = join(dir, "ail/engine/rules/rules.ail.md");
+  Bun.write(spec, readFileSync(spec, "utf8").replace("The one definition of a win and a draw.", "The one definition of a win, and of a draw."));
+  const p = loadProject(dir);
+  expect(changedSinceChecked(checkKeys(p)!, readLock(p))).toEqual([]);
+});
+
+test("a token's value changed: only the nodes that use it run again", () => {
+  const dir = repo();
+  allChecked(loadProject(dir));
+  const root = join(dir, "ail/tictactoe.ail.md");
+  Bun.write(root, readFileSync(root, "utf8").replace("color.player.x=#2563eb", "color.player.x=#1d4ed8"));
+  const p = loadProject(dir);
+  expect(changedSinceChecked(checkKeys(p)!, readLock(p)).sort()).toEqual(["BoardView", "PlayAGame", "StatusLine"]);
+});
+
+test("how checks are run changed: every node's checks run again", () => {
+  const dir = repo();
+  allChecked(loadProject(dir));
+  const root = join(dir, "ail/tictactoe.ail.md");
+  Bun.write(root, readFileSync(root, "utf8").replace(/target\n/, "target\n  checks.harness  a harness that runs the app\n"));
+  const p = loadProject(dir);
+  expect(changedSinceChecked(checkKeys(p)!, readLock(p)).length).toBe(p.ordered.length);
 });
 
 test("a blank line in a spec is no change: only a change of meaning runs a node's checks again", () => {
@@ -70,7 +113,7 @@ test("a node's spec changed: it and what uses it run again, not the nodes beside
   const dir = repo();
   allChecked(loadProject(dir));
   const spec = join(dir, "ail/engine/rules/rules.ail.md");
-  Bun.write(spec, readFileSync(spec, "utf8").replace("The one definition of a win and a draw.", "The one definition of a win, and of a draw."));
+  Bun.write(spec, readFileSync(spec, "utf8").replace("rows top to bottom", "rows from the top to the bottom"));
   const p = loadProject(dir);
   const run = changedSinceChecked(checkKeys(p)!, readLock(p));
   expect(run).toContain("Rules");

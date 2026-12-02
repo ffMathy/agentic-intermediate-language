@@ -51,7 +51,7 @@
         "src/gen/engine/computer-player/computer-player.ts": "910fbd907a02d7a44f4f7777b2cc78fe2cf6554456d819b6617faf89d7d51d2a"
       },
       "by": "claude-code",
-      "intent": "b10ed3b71ec0f7e29d420aea309e3d8dd7ab203148c707da57528f92ad1fb302",
+      "intent": "08690d4bad86a320b951481ee86f3654558cc2015b9b975906179c1323ddab00",
       "conventions": "9d2a123133e53d6550d14c6bd59eb52e98ad669c323babdccf577fda6f42dae0"
     },
     "GameReducer": {
@@ -60,7 +60,7 @@
         "src/gen/engine/game-reducer/game-reducer.ts": "c7abd18a819db32f56a62db7bfad14ce8403adb5ce33a82ec10133dcd070dcd6"
       },
       "by": "claude-code",
-      "intent": "a847eacc38d1a96d46e2d27086b452f075943390d69a171c0673528a5a666865",
+      "intent": "17c53c98c3ae1aa1dd40a1e1307ec1a8168cf2f4146198e7b31d3e7b5495ea1d",
       "conventions": "9d2a123133e53d6550d14c6bd59eb52e98ad669c323babdccf577fda6f42dae0"
     },
     "GameState": {
@@ -69,7 +69,7 @@
         "src/gen/engine/game-state/game-state.ts": "7628ce14add11a26216b64092077394e7f603514a799193a2349f9cac4166ec0"
       },
       "by": "claude-code",
-      "intent": "46ca9a44f9bd688404b6ac43afb176dc6931e45e67ad372b12aa48b5d8ca937b",
+      "intent": "ec68d48aa878a6756c712db66c70dc93fd693063fcd8fffb2865a046c11c43a1",
       "conventions": "9d2a123133e53d6550d14c6bd59eb52e98ad669c323babdccf577fda6f42dae0"
     },
     "NewGameButton": {
@@ -100,7 +100,7 @@
         "src/gen/engine/rules/rules.ts": "f0d1fbc5392e047d471a017261f36e755c42d40bcf88cb64bc6d071e9fe1f3a2"
       },
       "by": "claude-code",
-      "intent": "1f83c85c70d21a81aaa59091436b8e0b938b6681c51374c486657473d7949025",
+      "intent": "08745c95fa75d67d11568a761f763d7f1ef4ec3e3bbcc4f93cabae46c161d89d",
       "conventions": "9d2a123133e53d6550d14c6bd59eb52e98ad669c323babdccf577fda6f42dae0"
     },
     "Segmented": {

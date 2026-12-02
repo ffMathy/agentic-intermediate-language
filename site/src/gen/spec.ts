@@ -162,7 +162,7 @@ export const specProjects: SpecProject[] = [
       },
       {
         "path": "engine/engine.ail.md",
-        "text": "# Engine\n\nShared game logic. The computer player grew big enough to get its own\nfolder: [`computer-player/`](computer-player/computer-player.ail.md).\n\nMore nodes, each in a folder of its own: [`GameState`](game-state/game-state.ail.md), [`GameReducer`](game-reducer/game-reducer.ail.md), [`Rules`](rules/rules.ail.md).\n\n```ail\nnode Engine : library   level: system\n  why   One set of rules for every part of the game, so playing and watching can never disagree.   <- TicTacToe\n  children  GameState, Rules, GameReducer, ComputerPlayer\n```\n"
+        "text": "# Engine\n\nShared game logic. The computer player grew big enough to get its own\nfolder: [`computer-player/`](computer-player/computer-player.ail.md).\n\nMore nodes, each in a folder of its own: [`GameState`](game-state/game-state.ail.md), [`GameReducer`](game-reducer/game-reducer.ail.md), [`Rules`](rules/rules.ail.md).\n\n```ail\nnode Engine : library   level: system\n  why   One rulebook for the whole game, so playing and watching always agree.   <- TicTacToe\n  children  GameState, Rules, GameReducer, ComputerPlayer\n```\n"
       },
       {
         "path": "engine/computer-player/computer-player.ail.md",

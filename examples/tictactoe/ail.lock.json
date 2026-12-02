@@ -24,15 +24,15 @@
       "conventions": "73bcc02ee1c54ffa90b7dbf902ad38250cf55692e06c22a9206edf503bbbd3b7"
     },
     "Button": {
-      "hash": "b667dea39bed674b8cbe8dc147d7f8770c62905f8ea83621b14a4655d549a2c1",
+      "hash": "cb8f2de2cee5929e01b7ceccfbf71df1dc23c4fdcd2108c9a1d19e79ca4f6184",
       "files": {
-        "src/gen/ui/button/button.tsx": "5a50f9b0513ecbf956d424837f6bd3c1e2fe48197f5c0912891c16526cc5ca96"
+        "src/gen/ui/button/button.tsx": "481cf7c2979efe103fb54302b2372f4ca8587d08f3a8d2efc4896a2f6c169091"
       },
       "by": "claude-code",
-      "shots": "1e5940a60fd7a00e79606edd0a218429557b20825e524058b47d3e44a7f76d63",
-      "look": "1e5940a60fd7a00e79606edd0a218429557b20825e524058b47d3e44a7f76d63",
       "intent": "2cb090350bc85f646bd0dddac4d3cbb27006404e652fafb26c9f75c63aad3b87",
-      "conventions": "9a4e8e8394d9ae8a0543dc4eebd02092cd2829d1fe7b80aabc62a045079117d0"
+      "conventions": "9a4e8e8394d9ae8a0543dc4eebd02092cd2829d1fe7b80aabc62a045079117d0",
+      "shots": "ea1e76e9074f8a174ebf1c2f44a589121c2ad8ed6226931941a2de40c9825cb0",
+      "look": "ea1e76e9074f8a174ebf1c2f44a589121c2ad8ed6226931941a2de40c9825cb0"
     },
     "ChooseOpponent": {
       "hash": "a78ee3a7fc2160dfd28a3a47e5a6b3e78de535b07ad08e4d7869d0d6d5bc8892",
@@ -191,7 +191,7 @@
       ]
     },
     "Button": {
-      "key": "cdb74c99b5da95611f6583a9c261b69e7efb10f9ae1b0c0b60bb5a6e726da21b",
+      "key": "6caf138cc72ffe53702c7374e8607e0acf5e6921253597bc8debd9ba79b72208",
       "tests": [
         "pressing"
       ]
@@ -246,7 +246,7 @@
       ]
     },
     "PlayAGame": {
-      "key": "846a8ab56d7ddbb5b689b1ad16291ee374b702802f899e938984f10b8900d947",
+      "key": "3f6b373968d6d6fc5422dfb57462466cd787a3faac7d52f5c9c9ae1efaf63ecb",
       "tests": [
         "X always starts",
         "taking turns",

@@ -703,7 +703,7 @@
   },
   "glue": {
     "src/gen/assets.d.ts": "8b9044f3e94a4669ea033bbea49000ccc17e32622e282441d78862e4780ea0aa",
-    "src/gen/spec.ts": "d39296447742ad52108f4b1022f35111f6d93288d438ddf31455266e75e670b1",
+    "src/gen/spec.ts": "a29b4f234608e9ed466dcbf81d85ca50d03757fa2090df4b6affda7828384159",
     "src/gen/tokens.css": "7bbb97ebb74409b3ed971ac9b054588620ec3b1652e3b22ce61e0ae8ddbcff31"
   },
   "checked": {
@@ -913,7 +913,7 @@
       ]
     },
     "ProofScreens": {
-      "key": "3a8542cb97ff7952ef04e939978590e9bedbcf4e695e1fca8202cdefe6a8ac39",
+      "key": "9e656b888caf23309a3d005db7a9191aaef6fb30a29fb6aeb6996fb599adfa5e",
       "tests": [
         "the screens"
       ]
@@ -958,7 +958,7 @@
       ]
     },
     "SamplePullRequest": {
-      "key": "23b27bdfad3ee1c8aefff45ebd07939459ba83879cfeee3872271e9489e17af4",
+      "key": "daee4276fea5083c15be1bad166348b29a4291370b2d758eb83c8e57cdf3bda2",
       "tests": [
         "the parts to review are open",
         "what the build wrote is collapsed"
@@ -978,7 +978,7 @@
       ]
     },
     "SpecBrowser": {
-      "key": "5f38b2d4265897b25688cdc90138ab674b41c94063422822154e6966c96eaa32",
+      "key": "d62c338e917b8ac480706b5f669d0dc4c32e08c1d0aa65c388a5a6cdde7622e7",
       "tests": [
         "the demo's spec is shown first",
         "picking another file",
@@ -1105,7 +1105,7 @@
       ]
     },
     "WalkInset": {
-      "key": "dafcc5c7d4e3e96b92b4e170b46cac90411de5d6a452801831c7931487c3d3e5",
+      "key": "8a0eed1d2584fb4566271f9f891a93c74010841ec302421e43257e3d87dff45c",
       "tests": [
         "a card",
         "a screenshot",

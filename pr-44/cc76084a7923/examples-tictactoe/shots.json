@@ -1,0 +1,32 @@
+[
+  {
+    "node": "NewGameButton",
+    "test": "pressing it",
+    "file": "app/play/new-game-button/new-game-button/01-pressing-it.png"
+  },
+  {
+    "node": "WatchADemo",
+    "test": "the demo starts on its own",
+    "file": "app/demo/watch-a-demo/01-the-demo-starts-on-its-own.png"
+  },
+  {
+    "node": "WatchADemo",
+    "test": "the computer plays both sides",
+    "file": "app/demo/watch-a-demo/02-the-computer-plays-both-sides.png"
+  },
+  {
+    "node": "WatchADemo",
+    "test": "perfect play ends in a draw",
+    "file": "app/demo/watch-a-demo/03-perfect-play-ends-in-a-draw.png"
+  },
+  {
+    "node": "WatchADemo",
+    "test": "watch again",
+    "file": "app/demo/watch-a-demo/04-watch-again.png"
+  },
+  {
+    "node": "Button",
+    "test": "pressing",
+    "file": "ui/button/button/01-pressing.png"
+  }
+]

@@ -111,15 +111,20 @@ Then ask for features in plain words. The agent changes the spec, never the code
 
 Then change the `target` and run `ail build`. The same checks prove the new app behaves like the old one. Example: [`examples/tictactoe/checks/e2e/`](examples/tictactoe/checks/e2e).
 
+## In pull requests
+
+The agent does it: whenever it opens a pull request for an AIL project, or
+pushes to one, its `pull-request` skill builds what the change affects,
+commits and pushes the screenshots the build wrote beside the spec, and puts
+the map of changed nodes and every check, with the screen each one ended on,
+in the description. No CI job has to run for that.
+
 ## In CI
 
-```yaml
-- uses: ffMathy/agentic-intermediate-language@main
-  with:
-    project: path/to/your/project
-```
-
-Needs `contents: write`, `pull-requests: write` and `fetch-depth: 0`. On pull requests it comments a review of the spec changes with screenshots, and writes every check into the description.
+Run `ail build` (with `--since <base branch>` on pull requests) in each AIL
+project. With what the build wrote committed, it needs no model: it checks
+the spec and that the code is built from it, and runs only the checks the
+committed lock does not record as passed.
 
 ## One language, for every target
 

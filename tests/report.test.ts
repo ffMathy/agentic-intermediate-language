@@ -117,7 +117,7 @@ test("screens link to the committed screenshot on GitHub, at the commit the buil
   expect(projectKey(p)).toBe("examples/tictactoe");
 });
 
-test("for an agent, the last build's checks come between the markers the GitHub Action uses", () => {
+test("for an agent, the last build's checks come between the project's markers", () => {
   const p = loadProject(KATA);
   const file = lastReportPath(p);
   const before = existsSync(file) ? readFileSync(file, "utf8") : null;

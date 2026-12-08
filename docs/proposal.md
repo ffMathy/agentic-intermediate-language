@@ -144,8 +144,7 @@ The surface is deliberately small:
 | `ail build` | Write the token CSS, prune what was removed, derive tests from scenarios, then compile every node that changed (independent nodes in parallel). |
 | `ail show` | The tree, a node, or the changes (a semantic diff against a git ref). |
 | MCP server | two tools: `ail_show`, and `ail_build` (the same build as the CLI) |
-| Plugin | for Claude Code, Cursor and GitHub Copilot (CLI and VS Code): the `ail` skill, the `build` and `adopt` commands, the MCP server, and hooks that block edits to generated files and lint every `.ail.md` edit |
-| GitHub Action | `ail build`, plus the spec changes in the job summary |
+| Plugin | for Claude Code, Cursor and GitHub Copilot (CLI and VS Code): the `ail` and `pull-request` skills, the `build` and `adopt` commands, the MCP server, and hooks that block edits to generated files and lint every `.ail.md` edit |
 
 Plumbing for the plugin (`ail mcp`, `ail hook`) stays out of the main help.
 

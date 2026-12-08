@@ -27,6 +27,10 @@
   markers, or add them at the end, map first, and leave the rest of the
   description alone. Paste each exactly as it comes, the map's graph and links
   and the checks' screenshot images included: never shorten or summarize them.
+  You write it (the `pull-request` skill): as soon as the pull request exists,
+  even while checks still fail or run, and again after every push. No CI job
+  writes it; the screenshots are the committed files in each spec folder's
+  `shots/`.
 
 ## In this repository (the toolchain)
 

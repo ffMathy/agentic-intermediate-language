@@ -10,13 +10,13 @@ means every node that changed). It can take minutes. Then report, briefly:
 - the result of the check
 
 If this work is for a pull request, or will be (one is open for the branch,
-or you are about to open one), follow "Open or update a pull request" in the
-`ail` skill: build with `since` set to the branch it merges into, so the
-checks of what the change affects are reported (those already passed for what
-they are now are not run again), then commit, push, and put
-`ail_show map` (with the same `since`) and `ail_show checks` in the
-description, exactly as they return them, the map's graph and links and the
-screenshot images included.
+or you are about to open one), follow the `pull-request` skill: build with
+`since` set to the branch it merges into, so the checks of what the change
+affects are reported (those already passed for what they are now are not run
+again), then commit, push, and put `ail_show map` (with the same `since`) and
+`ail_show checks` in the description, exactly as they return them, the map's
+graph and links and the screenshot images included. Do it as soon as the pull
+request exists, and again after every push; no CI job does it for you.
 
 If the result suggests `.gitattributes` lines (it does on a project's first
 build), ask the user whether to add them. They keep the generated code out of

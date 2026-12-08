@@ -192,7 +192,7 @@ export function githubLink(p: Project, sha: string, raw = true): ((file: string)
   return (file) => `https://github.com/${m[1]}/${m[2]}/blob/${sha}/${relative(top, file).split("\\").join("/")}${raw ? "?raw=true" : ""}`;
 }
 
-/** The project's name in a description's markers: its folder in the repository, as the GitHub Action names it. */
+/** The project's name in a description's markers: its folder in the repository. */
 export function projectKey(p: Project): string {
   const top = git(p.root, "rev-parse", "--show-toplevel");
   return (top && relative(top, p.root).split("\\").join("/")) || ".";
@@ -200,8 +200,8 @@ export function projectKey(p: Project): string {
 
 /**
  * The checks of the last build, as a section for a pull request's
- * description, between the markers the GitHub Action uses (so either can
- * replace the other's). Screens link to the committed screenshots at the
+ * description, between its project's markers (so a later build's section
+ * replaces it). Screens link to the committed screenshots at the
  * commit the build ran on, which must be pushed for them to show.
  */
 /**

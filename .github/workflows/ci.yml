@@ -18,31 +18,34 @@ jobs:
       - run: bun run typecheck
       - run: bun test
 
-  kata:
+  # `ail build` in each AIL project: the spec is sound, the code is built from it, and the checks of what changed
+  # since they last passed (as the committed lock records) pass. The screenshots in a pull request come from the
+  # agent's pull-request skill, not from CI.
+  build:
+    name: ail build (${{ matrix.project }})
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [examples/tictactoe, site]
     runs-on: ubuntu-latest
-    permissions:
-      contents: write        # screenshots go to the ail-shots branch
-      pull-requests: write   # one review comment per project
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: ./
-        with:
-          project: examples/tictactoe
-
-  site:
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write        # screenshots go to the ail-shots branch
-      pull-requests: write   # one review comment per project
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - uses: ./
-        with:
-          project: site
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile && bun link
+      - name: Install the project
+        working-directory: ${{ matrix.project }}
+        run: if [ -f package.json ]; then bun install --frozen-lockfile; fi
+      - run: bunx playwright install --with-deps chromium   # end-to-end checks and screens
+      - name: ail build
+        working-directory: ${{ matrix.project }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            bun "$GITHUB_WORKSPACE/src/cli.ts" build --since "origin/$GITHUB_BASE_REF"
+          else
+            bun "$GITHUB_WORKSPACE/src/cli.ts" build
+          fi
 
   vscode:
     runs-on: ubuntu-latest

@@ -98,35 +98,16 @@ Each node is compiled with `claude -p`, with Claude Code's tools disabled and
 from an empty directory, so only the node's slice of the spec reaches the
 model.
 
+You don't need CI for the screenshots in a pull request: the plugin's
+`pull-request` skill has Claude Code put the map of changed nodes and every
+check, with its screens, in the description whenever it opens or pushes to a
+pull request. The screenshots are committed beside the spec, so the
+description links them at the pushed commit.
+
 In CI, give Claude Code a token from `claude setup-token` as
 `CLAUDE_CODE_OAUTH_TOKEN` if the job needs to build. Usually it doesn't:
-commit what `ail build` produced, and let CI run `ail build` through the
-bundled GitHub Action:
-
-```yaml
-jobs:
-  spec:
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write        # screenshots are pushed to the ail-shots branch
-      pull-requests: write   # one review comment per project
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - uses: ffMathy/agentic-intermediate-language@main
-        with:
-          project: path/to/your/project
-```
-
-On pull requests, the action comments with the review of the spec changes
-and screenshots of the proofs: the final screen of each scenario of every
-changed node with a `look`, and of the nodes that use it. It also keeps
-every check of the build in the description: one collapsible section per
-check, each test with ✅ or ❌ and the screen it ended on. Set
-`screenshots: false`, `comment: false` or `description: false` to turn
-any of them off. On forks, whose
-token can't push or comment, those steps only warn.
+commit what `ail build` produced, and have CI run `ail build` (with
+`--since <base branch>` on pull requests), which then only checks.
 
 ## Starting a new project
 

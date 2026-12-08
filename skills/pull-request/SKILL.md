@@ -1,0 +1,65 @@
+---
+name: pull-request
+description: Put the AIL map and every check, with its screenshots, in a pull request's description. Use whenever you open a pull request that changes an AIL project (a folder with ail.config.json), push commits to one, or are asked why a pull request shows no screenshots. No CI job writes it; the agent writes the description itself.
+---
+# Screenshots in the pull request
+
+A reviewer of an AIL change reads the spec and looks at the proof: the screen
+every check ended on. That proof goes in the pull request's description, and
+**you** put it there. Nothing else will: no CI job or bot writes it. The screenshots are files the build writes beside the spec (each
+spec folder's `shots/`), so once they are committed and pushed, the
+description links them at the pushed commit and GitHub shows them.
+
+## When
+
+- Right after you open the pull request, in the same turn. Never open one and
+  leave its sections empty to "fill in later".
+- After every later push to it, so the sections show the pushed head.
+- Also while checks still fail or are still running: put in what the build
+  has. A ❌ with its screen and its failure is something to review; an empty
+  section is not. Update it again when the build passes. A pull request can
+  be merged at any moment, and then whatever its description holds is what
+  is left.
+
+## How, for each AIL project the pull request changes
+
+1. Build with `ail_build` and `since` set to the branch the pull request
+   merges into (e.g. `origin/main`): `ail build --since origin/main` in a
+   terminal. It runs only the checks of the nodes the change affects (changed
+   in the spec, in their code or checks, or in a target setting, token or term
+   they use; the nodes that use a changed contract; and every node whose
+   end-to-end check reaches a change). A change no one node owns (the config,
+   the package manifest, code no node's `sources` names) runs everything; the
+   project's documentation (README, licence, changelog) runs nothing. A build
+   can take long: if the tool returns before it ends, the build goes on, and
+   `ail_show` with `checks` shows the last build's results meanwhile.
+2. Commit what it wrote, `ail.lock.json` and every spec folder's `shots/`
+   included, and push. Images that are not pushed do not show.
+3. Call `ail_show` with `map` and the same `since` (`ail show map --since
+   origin/main`). It returns the map: a callout for each contract change and
+   every node it reaches, a Mermaid graph of the changed nodes with their
+   ancestors, what they use and what uses them, and a table with one row per
+   changed node, each linked to its file at the pushed commit.
+4. Call `ail_show` with `checks` (`ail show checks`). It returns one
+   collapsible block per check with screens or a failure, each test with ✅ or
+   ❌ and, under it, the screen it ended on (an `<img>` linked at the pushed
+   commit), and one line for the checks that passed without screens.
+5. Lines either returns that start with `!` say something is off (the commit
+   is not pushed, the screenshots are not committed). Fix that and call it
+   again. Never put those lines in the description.
+6. Write the description. Replace the block between
+   `<!-- ail-map:<project> -->` and `<!-- /ail-map:<project> -->` with the
+   map, and the block between `<!-- ail-checks:<project> -->` and
+   `<!-- /ail-checks:<project> -->` with the checks, each exactly as
+   returned. Where a block is missing, add it at the end, map first. Read the
+   description as it is now, change only those blocks, and write it back
+   whole: with your host's tool for pull requests, or with
+   `gh api -X PATCH repos/<owner>/<repo>/pulls/<number> -F body=@<file>`.
+7. Read the description back and check that every `<img>` tag of the checks
+   is there.
+
+Copy both sections whole: every line, the map's graph and links, and every
+`<img>` tag. Never shorten, summarize, redraw or rewrite them, and never
+replace the images with a count: the screens are the proof a reviewer looks
+at. Leave the rest of the description as it is, the other projects' sections
+included.

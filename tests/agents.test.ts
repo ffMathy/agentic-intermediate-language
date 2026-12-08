@@ -2,7 +2,7 @@
 // one MCP server, one skill, the same commands, and hooks that speak each
 // agent's format.
 import { expect, test } from "bun:test";
-import { chmodSync, existsSync, mkdtempSync, writeFileSync } from "node:fs";
+import { chmodSync, existsSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { agentOf, postHook, preHook, respond, targetPath } from "../src/hooks.ts";
@@ -101,6 +101,7 @@ test("every agent gets the same MCP server, skill and commands, with no pinned v
   expect(existsSync(join(ROOT, cursor.logo))).toBe(true);
   for (const path of [copilot.skills, copilot.commands]) expect(existsSync(join(ROOT, path))).toBe(true);
   expect(existsSync(join(ROOT, "skills/ail/SKILL.md"))).toBe(true);
+  expect(existsSync(join(ROOT, "skills/pull-request/SKILL.md"))).toBe(true);
   const market = await json(".cursor-plugin/marketplace.json");
   expect(market.plugins).toEqual([expect.objectContaining({ name: "ail", source: "./" })]);
   expect(market.plugins[0].version).toBeUndefined();
@@ -144,4 +145,17 @@ test("the Cursor and Copilot CLIs compile read-only, from an empty folder, with 
   } finally {
     process.env.PATH = PATH;
   }
+});
+
+test("every skill is named after its folder, and the agent puts the screenshots in a pull request itself", () => {
+  const skills = readdirSync(join(ROOT, "skills"));
+  expect(skills).toEqual(expect.arrayContaining(["ail", "pull-request"]));
+  for (const name of skills) {
+    const text = readFileSync(join(ROOT, "skills", name, "SKILL.md"), "utf8");
+    expect(text).toMatch(new RegExp(`^---\\nname: ${name}\\ndescription: .+\\n---\\n`));
+  }
+  const pr = readFileSync(join(ROOT, "skills/pull-request/SKILL.md"), "utf8");
+  for (const needed of ["ail-map:", "ail-checks:", "shots/", "<img>", "No CI job writes it"]) expect(pr).toContain(needed);
+  expect(readFileSync(join(ROOT, "skills/ail/SKILL.md"), "utf8")).toContain("`pull-request` skill");
+  expect(readFileSync(join(ROOT, "commands/build.md"), "utf8")).toContain("`pull-request` skill");
 });

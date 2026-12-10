@@ -89,9 +89,7 @@
       },
       "by": "claude-code",
       "intent": "241cae56890f99364c404ab8fdd892d127de8ee2beb8a2a1544698b62d928bc4",
-      "conventions": "39f8775e5778cd83b31296bc1334e24a82372d4e50f86d8d20dceeb77ed77936",
-      "shots": "680332f082463cd2034b86313a33127b23b11e6fdd51613642556701c62908d0",
-      "look": "680332f082463cd2034b86313a33127b23b11e6fdd51613642556701c62908d0"
+      "conventions": "39f8775e5778cd83b31296bc1334e24a82372d4e50f86d8d20dceeb77ed77936"
     },
     "Rules": {
       "hash": "e7eb12c6d4f6351248cb2dbecb1367ead9bdc0e1d7f39e80a39322bfc1524c7d",
@@ -154,9 +152,7 @@
       },
       "by": "claude-code",
       "intent": "7ae5b49d8027e6e7cb063f127268f50419fe6a1c871f2af02dc05e5b5bfd703e",
-      "conventions": "39f8775e5778cd83b31296bc1334e24a82372d4e50f86d8d20dceeb77ed77936",
-      "shots": "d2d4160ccfc2eedcaf82dec70b9d88bddcabede772cf142b967946c2665e5f66",
-      "look": "d2d4160ccfc2eedcaf82dec70b9d88bddcabede772cf142b967946c2665e5f66"
+      "conventions": "39f8775e5778cd83b31296bc1334e24a82372d4e50f86d8d20dceeb77ed77936"
     }
   },
   "glue": {
@@ -164,7 +160,7 @@
   },
   "checked": {
     "App": {
-      "key": "0460deea1c9b45065a4d6a58db659a7f4a645d626de4e7f3e1d2b57cbef0270b",
+      "key": "d392de90bb3502b8195c17d80e5fce9b12be915cca7176c2a0877244c89eea03",
       "tests": [
         "switching to the demo",
         "switching back starts a new game"
@@ -194,7 +190,7 @@
       ]
     },
     "ComputerPlayer": {
-      "key": "bac4995a1183fa91ac6888f8e9925593cbb8b66332b7e312001eccac5705c162",
+      "key": "16cfb154119b46d372d84299e0e73a5a44af0d292739384b102717452bbbdd6f",
       "tests": [
         "ComputerPlayer example 1: choose(boardFrom(\"XX_/O__/___\")) => 2",
         "ComputerPlayer example 2: choose(boardFrom(\"OO_/XX_/X__\")) => 2",
@@ -244,7 +240,7 @@
       ]
     },
     "PlayAGame": {
-      "key": "1ae3b16dda2c22462e05a45d358e17f28d47ca59c9507f9bb37be69ef63750fc",
+      "key": "04ac99749c2a675b83e7dde319396937453e64d164bbb6564cf45cf1baaacfe0",
       "tests": [
         "X always starts",
         "taking turns",
@@ -299,7 +295,7 @@
       "key": "12f4bf1d2ad419db610673eb15060cd0aa9b07861a022817e3d320d929de0ce7"
     },
     "WatchADemo": {
-      "key": "6f82ee5650310963aecaaba034259f58df566ce432b61afb1028dd4f35e5b7f9",
+      "key": "2b31f0ca80c1ed6b1a3bba0e40301e46328d550e34e42f941a732b42a4a8093c",
       "tests": [
         "the demo starts on its own",
         "the computer plays both sides",

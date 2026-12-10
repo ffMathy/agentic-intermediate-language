@@ -1,6 +1,6 @@
 # App · switching back starts a new game
 
-✅ **Holds.** After picking Watch and then Play, all nine squares are listed as empty in the Board grid and the status says "X's turn". The Mode control shows Play checked.
+✅ **Holds.** After picking "Watch" and then "Play", the Play area is shown again. All nine squares are labelled "empty" (the X placed in the centre is gone) and the status says "X's turn".
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 
@@ -15,7 +15,7 @@ Then every square is empty and the status says "X's turn"
 
 **Test data**
 
-- a game in progress where X had taken the centre square (row 2, column 2)
+- a game in progress where X took the centre square (row 2, column 2)
 
 **Steps** (3)
 

@@ -1,6 +1,6 @@
 # WatchADemo · perfect play ends in a draw
 
-✅ **Holds.** After clicking "Watch", the demo played nine moves, alternating X and O. The last move was X in the bottom right, at about 6 s. The status now says "It's a draw" and a "Watch again" button is shown below the full board.
+✅ **Holds.** After "Watch" was picked, the demo played nine moves by itself, alternating X and O about every 600 ms, until the board was full. The status now says "It's a draw" and the "Watch again" button is shown below the board.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 
@@ -18,7 +18,7 @@ And "Watch again" is shown
 
 - nothing typed or made beyond what the steps below show
 
-**Steps** (11)
+**Steps** (12)
 
 _Each screen is the app just before the agent's action, or what it showed while the agent watched._
 
@@ -54,6 +54,9 @@ _Each screen is the app just before the agent's action, or what it showed while 
 
 11. 👁 watched, 6 s after click “Watch”<br>
    <img src="step-11.png" width="320" alt="step 11: 👁 watched, 6 s after click “Watch”">
+
+12. 👁 watched, 6.6 s after click “Watch”<br>
+   <img src="step-12.png" width="320" alt="step 12: 👁 watched, 6.6 s after click “Watch”">
 
 **The screen it ended on**
 

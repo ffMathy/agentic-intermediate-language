@@ -7,7 +7,7 @@
       "file": "01-the-demo-starts-on-its-own/final.png",
       "doc": "01-the-demo-starts-on-its-own/README.md",
       "ok": true,
-      "why": "In the screens watched 0.2 s and 0.4 s after opening Watch, all nine squares were empty and the status said \"X's turn\". The demo had started without any input (X was later placed by the computer).",
+      "why": "Right after picking \"Watch\", the screens at 0.2 s and 0.4 s show all nine squares empty and the status \"X's turn\". The demo then played on its own: X is in row 1, column 1 and the status now says \"O's turn\".",
       "steps": [
         {
           "action": "click “Watch”",
@@ -31,7 +31,7 @@
       "file": "02-the-computer-plays-both-sides/final.png",
       "doc": "02-the-computer-plays-both-sides/README.md",
       "ok": true,
-      "why": "After pressing \"Watch\" the board was empty with \"X's turn\" (0.2–0.4 s). At 0.6 s one square (row 1, column 1) showed X and the status said \"O's turn\". About 600 ms later (1.4 s) one square (row 2, column 2) showed O and the status said \"X's turn\". The board stays locked (all cells disabled) throughout.",
+      "why": "Right after Watch the board was empty with \"X's turn\". About 0.6 s later (screen at 0.7 s) row 1 column 1 showed X and the status said \"O's turn\". About 0.6 s after that (screen at 1.4 s) row 2 column 2 showed O and the status said \"X's turn\". Exactly one X and then one O were on the board.",
       "steps": [
         {
           "action": "click “Watch”",
@@ -48,7 +48,7 @@
           "watched": true
         },
         {
-          "action": "0.6 s after click “Watch”",
+          "action": "0.7 s after click “Watch”",
           "file": "02-the-computer-plays-both-sides/step-04.png",
           "watched": true
         },
@@ -80,7 +80,7 @@
       "file": "03-perfect-play-ends-in-a-draw/final.png",
       "doc": "03-perfect-play-ends-in-a-draw/README.md",
       "ok": true,
-      "why": "After clicking \"Watch\", the demo played nine moves, alternating X and O. The last move was X in the bottom right, at about 6 s. The status now says \"It's a draw\" and a \"Watch again\" button is shown below the full board.",
+      "why": "After \"Watch\" was picked, the demo played nine moves by itself, alternating X and O about every 600 ms, until the board was full. The status now says \"It's a draw\" and the \"Watch again\" button is shown below the board.",
       "steps": [
         {
           "action": "click “Watch”",
@@ -135,6 +135,11 @@
           "action": "6 s after click “Watch”",
           "file": "03-perfect-play-ends-in-a-draw/step-11.png",
           "watched": true
+        },
+        {
+          "action": "6.6 s after click “Watch”",
+          "file": "03-perfect-play-ends-in-a-draw/step-12.png",
+          "watched": true
         }
       ]
     },
@@ -144,63 +149,28 @@
       "file": "04-watch-again/final.png",
       "doc": "04-watch-again/README.md",
       "ok": true,
-      "why": "The demo had ended and showed a \"Watch again\" button, which I pressed. 0.2 s later all nine squares were empty, the status read \"X's turn\", and the \"Watch again\" button was gone. It stayed that way at 0.4 s, and the demo then played its first X at 0.6 s.",
-      "data": [
-        "a full demo game played by the computer to its end, so that \"Watch again\" was shown"
-      ],
+      "why": "The screens 0.2 s and 0.4 s after pressing \"Watch again\" show an empty board, the status \"X's turn\", and no \"Watch again\" button. The demo then went on by itself: the screen now shows X in row 1, column 1 and \"O's turn\", with the board still disabled.",
       "steps": [
         {
           "action": "click “Watch”",
           "file": "04-watch-again/step-01.png"
         },
         {
-          "action": "1 s after click “Watch”",
-          "file": "04-watch-again/step-02.png",
-          "watched": true
+          "action": "wait 6 s",
+          "file": "04-watch-again/step-02.png"
         },
         {
-          "action": "2 s after click “Watch”",
-          "file": "04-watch-again/step-03.png",
-          "watched": true
+          "action": "click “Watch again”",
+          "file": "04-watch-again/step-03.png"
         },
         {
-          "action": "3 s after click “Watch”",
+          "action": "0.2 s after click “Watch again”",
           "file": "04-watch-again/step-04.png",
           "watched": true
         },
         {
-          "action": "4 s after click “Watch”",
-          "file": "04-watch-again/step-05.png",
-          "watched": true
-        },
-        {
-          "action": "5 s after click “Watch”",
-          "file": "04-watch-again/step-06.png",
-          "watched": true
-        },
-        {
-          "action": "click “Watch again”",
-          "file": "04-watch-again/step-07.png",
-          "watched": true
-        },
-        {
-          "action": "0.2 s after click “Watch again”",
-          "file": "04-watch-again/step-08.png",
-          "watched": true
-        },
-        {
           "action": "0.4 s after click “Watch again”",
-          "file": "04-watch-again/step-09.png",
-          "watched": true
-        },
-        {
-          "action": "0.6 s after click “Watch again”",
-          "file": "04-watch-again/step-10.png",
-          "watched": true
-        },
-        {
-          "action": "0.8 s after click “Watch again”",
-          "file": "04-watch-again/step-11.png",
+          "file": "04-watch-again/step-05.png",
           "watched": true
         }
       ]

@@ -1,6 +1,6 @@
 # WatchADemo · the computer plays both sides
 
-✅ **Holds.** After pressing "Watch" the board was empty with "X's turn" (0.2–0.4 s). At 0.6 s one square (row 1, column 1) showed X and the status said "O's turn". About 600 ms later (1.4 s) one square (row 2, column 2) showed O and the status said "X's turn". The board stays locked (all cells disabled) throughout.
+✅ **Holds.** Right after Watch the board was empty with "X's turn". About 0.6 s later (screen at 0.7 s) row 1 column 1 showed X and the status said "O's turn". About 0.6 s after that (screen at 1.4 s) row 2 column 2 showed O and the status said "X's turn". Exactly one X and then one O were on the board.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 
@@ -32,8 +32,8 @@ _Each screen is the app just before the agent's action, or what it showed while 
 3. 👁 watched, 0.4 s after click “Watch”<br>
    <img src="step-03.png" width="320" alt="step 3: 👁 watched, 0.4 s after click “Watch”">
 
-4. 👁 watched, 0.6 s after click “Watch”<br>
-   <img src="step-04.png" width="320" alt="step 4: 👁 watched, 0.6 s after click “Watch”">
+4. 👁 watched, 0.7 s after click “Watch”<br>
+   <img src="step-04.png" width="320" alt="step 4: 👁 watched, 0.7 s after click “Watch”">
 
 5. 👁 watched, 0.8 s after click “Watch”<br>
    <img src="step-05.png" width="320" alt="step 5: 👁 watched, 0.8 s after click “Watch”">

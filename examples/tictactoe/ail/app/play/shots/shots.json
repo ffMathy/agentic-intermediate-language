@@ -7,13 +7,7 @@
       "file": "01-x-always-starts/final.png",
       "doc": "01-x-always-starts/README.md",
       "ok": true,
-      "why": "After pressing \"New game\" every square is listed as empty and the status line reads \"X's turn\".",
-      "steps": [
-        {
-          "action": "click “New game”",
-          "file": "01-x-always-starts/step-01.png"
-        }
-      ]
+      "why": "On a fresh game (app just opened, all nine squares empty, Play mode, Friend opponent), the status line reads \"X's turn\"."
     },
     {
       "test": "taking turns",
@@ -21,7 +15,7 @@
       "file": "02-taking-turns/final.png",
       "doc": "02-taking-turns/README.md",
       "ok": true,
-      "why": "After X picked the center square, that square shows \"X\" (\"Row 2, column 2, X\") and the status says \"O's turn\". Every other square is still empty.",
+      "why": "After X picked the centre square, it shows \"X\" (its accessible name is \"Row 2, column 2, X\") and the status line says \"O's turn\". Every other square is still empty.",
       "steps": [
         {
           "action": "click “Row 2, column 2, empty”",
@@ -35,9 +29,9 @@
       "file": "03-a-taken-square-can-t-be-picked/final.png",
       "doc": "03-a-taken-square-can-t-be-picked/README.md",
       "ok": true,
-      "why": "After X took the centre, O's click on \"Row 2, column 2, X\" was refused because the button is [disabled]. The board is unchanged: X in the centre, all eight other squares empty. The status still says \"O's turn\".",
+      "why": "After X took the centre, the centre square shows \"X\" and is disabled. O's click on it could not be made (the button is disabled), and the board is unchanged: only the centre holds X, every other square is empty. The status still says \"O's turn\".",
       "data": [
-        "a Friend game where X took the centre square"
+        "a Friend game where X took the centre square (row 2, column 2)"
       ],
       "steps": [
         {
@@ -56,9 +50,9 @@
       "file": "04-winning/final.png",
       "doc": "04-winning/README.md",
       "ok": true,
-      "why": "After X picked the top-right square the status says \"X wins!\", the three top-row squares (X, X, X) are highlighted in yellow while the others stay grey, and every square button on the board is disabled, so no more squares can be picked.",
+      "why": "After X picked the top-right square, the status says \"X wins!\". The three top-row squares (X, X, X) are highlighted yellow. Every square button in the Board grid is now [disabled], including the empty ones, so no more squares can be picked.",
       "data": [
-        "a Friend game: X top-left, O center, X top-middle, O bottom-left, then X top-right"
+        "a Friend game where X took top-left and top-middle while O took the centre and bottom-left, then X took top-right"
       ],
       "steps": [
         {
@@ -89,9 +83,9 @@
       "file": "05-draw/final.png",
       "doc": "05-draw/README.md",
       "ok": true,
-      "why": "After the last square (row 3, column 3) was picked, all nine squares are filled with no line of three (X O X / X O O / O X X), and the status says \"It's a draw\".",
+      "why": "After X picked the last square (row 3, column 3), all nine squares are filled with no line of three. The status says \"It's a draw\".",
       "data": [
-        "a Friend game: X r1c1, O r1c2, X r1c3, O r2c2, X r2c1, O r3c1, X r3c2, O r2c3, then X r3c3 as the last square, filling the board with no line"
+        "a Friend game where X took r1c1, r1c3, r2c1, r3c2, r3c3 and O took r1c2, r2c2, r2c3, r3c1, ending with X on r3c3 as the last square"
       ],
       "steps": [
         {
@@ -115,7 +109,7 @@
           "file": "05-draw/step-05.png"
         },
         {
-          "action": "click “Row 3, column 1, empty”",
+          "action": "click “Row 2, column 3, empty”",
           "file": "05-draw/step-06.png"
         },
         {
@@ -123,7 +117,7 @@
           "file": "05-draw/step-07.png"
         },
         {
-          "action": "click “Row 2, column 3, empty”",
+          "action": "click “Row 3, column 1, empty”",
           "file": "05-draw/step-08.png"
         },
         {
@@ -138,9 +132,9 @@
       "file": "06-new-game/final.png",
       "doc": "06-new-game/README.md",
       "ok": true,
-      "why": "After pressing \"New game\" on the finished game, all nine squares read \"empty\" in the board grid and none shows a mark. The status line reads \"X's turn\".",
+      "why": "After pressing \"New game\" on the finished game (X won along the top row), all nine squares are labelled \"empty\" and the status says \"X's turn\".",
       "data": [
-        "a game X won with the top row: X r1c1, O r2c1, X r1c2, O r2c2, X r1c3"
+        "a game won by X: X at row 1 columns 1, 2 and 3; O at the centre and row 3 column 1"
       ],
       "steps": [
         {
@@ -148,7 +142,7 @@
           "file": "06-new-game/step-01.png"
         },
         {
-          "action": "click “Row 2, column 1, empty”",
+          "action": "click “Row 2, column 2, empty”",
           "file": "06-new-game/step-02.png"
         },
         {
@@ -156,7 +150,7 @@
           "file": "06-new-game/step-03.png"
         },
         {
-          "action": "click “Row 2, column 2, empty”",
+          "action": "click “Row 3, column 1, empty”",
           "file": "06-new-game/step-04.png"
         },
         {
@@ -175,7 +169,10 @@
       "file": "07-the-computer-answers/final.png",
       "doc": "07-the-computer-answers/README.md",
       "ok": true,
-      "why": "With the opponent set to Computer, X picked the center square. At 0.3 s the status read \"O's turn\" with only X on the board. By 0.5 s the computer had placed an O in row 1, column 1. The status now says \"X's turn\" again, as the tree and the final screen show.",
+      "why": "With Computer chosen as opponent, X took the center. 0.3 s later the status said \"O's turn\" with no O yet. By 0.5 s the computer had placed an O in row 1, column 1, and the status said \"X's turn\" again, which stayed on the later screens.",
+      "data": [
+        "a game against the computer where X took the center square"
+      ],
       "steps": [
         {
           "action": "click “Computer”",

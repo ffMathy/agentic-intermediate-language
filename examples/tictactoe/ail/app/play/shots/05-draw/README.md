@@ -1,6 +1,6 @@
 # PlayAGame · draw
 
-✅ **Holds.** After the last square (row 3, column 3) was picked, all nine squares are filled with no line of three (X O X / X O O / O X X), and the status says "It's a draw".
+✅ **Holds.** After X picked the last square (row 3, column 3), all nine squares are filled with no line of three. The status says "It's a draw".
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 
@@ -15,7 +15,7 @@ Then the status says "It's a draw"
 
 **Test data**
 
-- a Friend game: X r1c1, O r1c2, X r1c3, O r2c2, X r2c1, O r3c1, X r3c2, O r2c3, then X r3c3 as the last square, filling the board with no line
+- a Friend game where X took r1c1, r1c3, r2c1, r3c2, r3c3 and O took r1c2, r2c2, r2c3, r3c1, ending with X on r3c3 as the last square
 
 **Steps** (9)
 
@@ -36,14 +36,14 @@ _Each screen is the app just before the agent's action, or what it showed while 
 5. before: click “Row 2, column 1, empty”<br>
    <img src="step-05.png" width="320" alt="step 5: before: click “Row 2, column 1, empty”">
 
-6. before: click “Row 3, column 1, empty”<br>
-   <img src="step-06.png" width="320" alt="step 6: before: click “Row 3, column 1, empty”">
+6. before: click “Row 2, column 3, empty”<br>
+   <img src="step-06.png" width="320" alt="step 6: before: click “Row 2, column 3, empty”">
 
 7. before: click “Row 3, column 2, empty”<br>
    <img src="step-07.png" width="320" alt="step 7: before: click “Row 3, column 2, empty”">
 
-8. before: click “Row 2, column 3, empty”<br>
-   <img src="step-08.png" width="320" alt="step 8: before: click “Row 2, column 3, empty”">
+8. before: click “Row 3, column 1, empty”<br>
+   <img src="step-08.png" width="320" alt="step 8: before: click “Row 3, column 1, empty”">
 
 9. before: click “Row 3, column 3, empty”<br>
    <img src="step-09.png" width="320" alt="step 9: before: click “Row 3, column 3, empty”">

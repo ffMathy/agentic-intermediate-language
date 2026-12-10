@@ -1,6 +1,6 @@
 # PlayAGame · taking turns
 
-✅ **Holds.** After X picked the centre square, it shows "X" (its accessible name is "Row 2, column 2, X") and the status line says "O's turn". Every other square is still empty.
+✅ **Holds.** After X picked the center square, the board's 'Row 2, column 2' shows X (all other squares empty) and the status line says "O's turn".
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 

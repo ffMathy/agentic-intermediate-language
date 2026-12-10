@@ -1,6 +1,6 @@
 # PlayAGame · X always starts
 
-✅ **Holds.** On a fresh game (app just opened, all nine squares empty, Play mode, Friend opponent), the status line reads "X's turn".
+✅ **Holds.** After pressing "New game", all nine squares are empty and the status line says "X's turn".
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 
@@ -14,11 +14,14 @@ Then the status says "X's turn"
 
 **Test data**
 
-- none: the scenario starts from the app as it opens
+- nothing typed or made beyond what the steps below show
 
-**Steps** (0)
+**Steps** (1)
 
-The agent took no action: it judged the screen the app opened on.
+_Each screen is the app just before the agent's action, or what it showed while the agent watched._
+
+1. before: click “New game”<br>
+   <img src="step-01.png" width="320" alt="step 1: before: click “New game”">
 
 **The screen it ended on**
 

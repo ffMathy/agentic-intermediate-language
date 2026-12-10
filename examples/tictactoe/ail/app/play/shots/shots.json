@@ -7,7 +7,13 @@
       "file": "01-x-always-starts/final.png",
       "doc": "01-x-always-starts/README.md",
       "ok": true,
-      "why": "On a fresh game (app just opened, all nine squares empty, Play mode, Friend opponent), the status line reads \"X's turn\"."
+      "why": "After pressing \"New game\", all nine squares are empty and the status line says \"X's turn\".",
+      "steps": [
+        {
+          "action": "click “New game”",
+          "file": "01-x-always-starts/step-01.png"
+        }
+      ]
     },
     {
       "test": "taking turns",
@@ -15,7 +21,7 @@
       "file": "02-taking-turns/final.png",
       "doc": "02-taking-turns/README.md",
       "ok": true,
-      "why": "After X picked the centre square, it shows \"X\" (its accessible name is \"Row 2, column 2, X\") and the status line says \"O's turn\". Every other square is still empty.",
+      "why": "After X picked the center square, the board's 'Row 2, column 2' shows X (all other squares empty) and the status line says \"O's turn\".",
       "steps": [
         {
           "action": "click “Row 2, column 2, empty”",
@@ -29,9 +35,9 @@
       "file": "03-a-taken-square-can-t-be-picked/final.png",
       "doc": "03-a-taken-square-can-t-be-picked/README.md",
       "ok": true,
-      "why": "After X took the centre, the centre square shows \"X\" and is disabled. O's click on it could not be made (the button is disabled), and the board is unchanged: only the centre holds X, every other square is empty. The status still says \"O's turn\".",
+      "why": "After X took the center, the square shows as \"Row 2, column 2, X\" and is disabled. O's click on it could not be carried out, so it was refused. The board is unchanged: X in the center, all eight other squares empty. The status still reads \"O's turn\".",
       "data": [
-        "a Friend game where X took the centre square (row 2, column 2)"
+        "a Friend game where X took the center square"
       ],
       "steps": [
         {
@@ -50,9 +56,9 @@
       "file": "04-winning/final.png",
       "doc": "04-winning/README.md",
       "ok": true,
-      "why": "After X picked the top-right square, the status says \"X wins!\". The three top-row squares (X, X, X) are highlighted yellow. Every square button in the Board grid is now [disabled], including the empty ones, so no more squares can be picked.",
+      "why": "After X picked the top-right square the status says \"X wins!\". The three top-row squares (all X) are highlighted in yellow. Every square in the Board grid is now disabled, so none can be picked.",
       "data": [
-        "a Friend game where X took top-left and top-middle while O took the centre and bottom-left, then X took top-right"
+        "a Friend game: X took the top-left, O the center, X the top-middle and O the bottom-left, then X took the top-right"
       ],
       "steps": [
         {
@@ -83,9 +89,9 @@
       "file": "05-draw/final.png",
       "doc": "05-draw/README.md",
       "ok": true,
-      "why": "After X picked the last square (row 3, column 3), all nine squares are filled with no line of three. The status says \"It's a draw\".",
+      "why": "After X picked the last square (row 3, column 3), the board is full with no line of three, and the status says \"It's a draw\".",
       "data": [
-        "a Friend game where X took r1c1, r1c3, r2c1, r3c2, r3c3 and O took r1c2, r2c2, r2c3, r3c1, ending with X on r3c3 as the last square"
+        "a Friend game: X r1c1, O r1c2, X r1c3, O r2c2, X r2c1, O r2c3, X r3c2, O r3c1, then X r3c3 as the last square"
       ],
       "steps": [
         {
@@ -132,9 +138,9 @@
       "file": "06-new-game/final.png",
       "doc": "06-new-game/README.md",
       "ok": true,
-      "why": "After pressing \"New game\" on the finished game (X won along the top row), all nine squares are labelled \"empty\" and the status says \"X's turn\".",
+      "why": "After \"New game\" was pressed on a finished game, all nine squares read \"empty\" in the accessibility tree and on screen. The status line says \"X's turn\".",
       "data": [
-        "a game won by X: X at row 1 columns 1, 2 and 3; O at the centre and row 3 column 1"
+        "a finished game where X won the top row (X: r1c1, r1c2, r1c3; O: r2c1, r2c2)"
       ],
       "steps": [
         {
@@ -142,7 +148,7 @@
           "file": "06-new-game/step-01.png"
         },
         {
-          "action": "click “Row 2, column 2, empty”",
+          "action": "click “Row 2, column 1, empty”",
           "file": "06-new-game/step-02.png"
         },
         {
@@ -150,7 +156,7 @@
           "file": "06-new-game/step-03.png"
         },
         {
-          "action": "click “Row 3, column 1, empty”",
+          "action": "click “Row 2, column 2, empty”",
           "file": "06-new-game/step-04.png"
         },
         {
@@ -169,9 +175,9 @@
       "file": "07-the-computer-answers/final.png",
       "doc": "07-the-computer-answers/README.md",
       "ok": true,
-      "why": "With Computer chosen as opponent, X took the center. 0.3 s later the status said \"O's turn\" with no O yet. By 0.5 s the computer had placed an O in row 1, column 1, and the status said \"X's turn\" again, which stayed on the later screens.",
+      "why": "With the opponent set to Computer, X took the centre. 0.3 s later the status said \"O's turn\". By 0.5 s the computer had placed an O in row 1, column 1, and the status read \"X's turn\" again. It still does on the screen now.",
       "data": [
-        "a game against the computer where X took the center square"
+        "a game against the computer where X took the centre and the computer answered with the top-left square"
       ],
       "steps": [
         {

@@ -7,7 +7,7 @@
       "file": "01-switching-to-the-demo/final.png",
       "doc": "01-switching-to-the-demo/README.md",
       "ok": true,
-      "why": "Right after picking \"Watch\" (0.5 s screen) the Mode control has \"Watch\" checked, the demo board is shown empty and the status says \"X's turn\". The demo then plays by itself (X, O, X, O, X), and every square button in the Board grid is [disabled], so nothing can be picked.",
+      "why": "After picking \"Watch\", the Mode control shows Watch checked. The demo is shown: the board plays by itself, with X at row 1 column 1 after 1 s and O in the centre after 1.5 s. All nine board squares are disabled, so nothing can be picked. At 0.5 s the board was empty and the status said \"X's turn\".",
       "steps": [
         {
           "action": "click “Watch”",
@@ -27,21 +27,6 @@
           "action": "1.5 s after click “Watch”",
           "file": "01-switching-to-the-demo/step-04.png",
           "watched": true
-        },
-        {
-          "action": "2 s after click “Watch”",
-          "file": "01-switching-to-the-demo/step-05.png",
-          "watched": true
-        },
-        {
-          "action": "2.5 s after click “Watch”",
-          "file": "01-switching-to-the-demo/step-06.png",
-          "watched": true
-        },
-        {
-          "action": "3 s after click “Watch”",
-          "file": "01-switching-to-the-demo/step-07.png",
-          "watched": true
         }
       ]
     },
@@ -51,9 +36,9 @@
       "file": "02-switching-back-starts-a-new-game/final.png",
       "doc": "02-switching-back-starts-a-new-game/README.md",
       "ok": true,
-      "why": "After picking \"Watch\" and then \"Play\", the Play area is shown again. All nine squares are labelled \"empty\" (the X placed in the centre is gone) and the status says \"X's turn\".",
+      "why": "After picking Watch and then Play, all nine squares on the board read \"empty\" and the status says \"X's turn\". Play is checked in Mode.",
       "data": [
-        "a game in progress where X took the centre square (row 2, column 2)"
+        "a Friend game in progress: X in the centre, O in the top-left square"
       ],
       "steps": [
         {
@@ -61,12 +46,16 @@
           "file": "02-switching-back-starts-a-new-game/step-01.png"
         },
         {
-          "action": "click “Watch”",
+          "action": "click “Row 1, column 1, empty”",
           "file": "02-switching-back-starts-a-new-game/step-02.png"
         },
         {
-          "action": "click “Play”",
+          "action": "click “Watch”",
           "file": "02-switching-back-starts-a-new-game/step-03.png"
+        },
+        {
+          "action": "click “Play”",
+          "file": "02-switching-back-starts-a-new-game/step-04.png"
         }
       ]
     }

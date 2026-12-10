@@ -1,11 +1,11 @@
 import type { CSSProperties } from "react";
 
-type SegmentedOption<V extends string> = {
+export type SegmentedOption<V extends string> = {
   value: V;
   label: string;
 };
 
-type SegmentedProps<V extends string> = {
+export type SegmentedProps<V extends string> = {
   label: string;
   options: SegmentedOption<V>[];
   value: V;
@@ -25,12 +25,15 @@ const groupStyle: CSSProperties = {
 
 const optionStyle: CSSProperties = {
   flex: "1 1 0",
-  padding: "var(--space-2) var(--space-4)",
+  minWidth: 0,
+  paddingTop: "var(--space-2)",
+  paddingBottom: "var(--space-2)",
+  paddingLeft: "var(--space-4)",
+  paddingRight: "var(--space-4)",
   borderRadius: "var(--radius-md)",
   border: "none",
   cursor: "pointer",
-  fontFamily: "inherit",
-  fontSize: "inherit",
+  font: "inherit",
 };
 
 const pickedStyle: CSSProperties = {
@@ -47,7 +50,7 @@ const otherStyle: CSSProperties = {
   fontWeight: 400,
 };
 
-/** a group of options with exactly one picked, named with its label */
+/** "a group of options with exactly one picked, named with its label; picking an option asks for that option's value; what shows as picked follows the value it is given" */
 export function Segmented<V extends string>({
   label,
   options,

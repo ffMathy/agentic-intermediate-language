@@ -1,6 +1,6 @@
 # PlayAGame · a taken square can't be picked
 
-✅ **Holds.** After X took the centre, the centre square shows "X" and is disabled. O's click on it could not be made (the button is disabled), and the board is unchanged: only the centre holds X, every other square is empty. The status still says "O's turn".
+✅ **Holds.** After X took the center, the square shows as "Row 2, column 2, X" and is disabled. O's click on it could not be carried out, so it was refused. The board is unchanged: X in the center, all eight other squares empty. The status still reads "O's turn".
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 
@@ -15,7 +15,7 @@ Then nothing changes and the status still says "O's turn"
 
 **Test data**
 
-- a Friend game where X took the centre square (row 2, column 2)
+- a Friend game where X took the center square
 
 **Steps** (2)
 

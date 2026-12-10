@@ -21,99 +21,97 @@ import shot18 from "../../../examples/tictactoe/ail/board/status-line/shots/01-w
 import shot19 from "../../../examples/tictactoe/ail/board/status-line/shots/02-a-win/final.png";
 import shot20 from "../../../examples/tictactoe/ail/board/status-line/shots/03-a-draw/final.png";
 import shot21 from "../../../examples/tictactoe/ail/ui/button/shots/01-pressing/final.png";
-import shot22 from "../../../examples/tictactoe/ail/ui/kit-gallery/shots/01-the-parts-are-shown/final.png";
-import shot23 from "../../../examples/tictactoe/ail/ui/kit-gallery/shots/02-what-segmented-asks-for-is-listed/final.png";
-import shot24 from "../../../examples/tictactoe/ail/ui/segmented/shots/01-picking-another-option/final.png";
-import shot25 from "../../../examples/tictactoe/ail/ui/stack/shots/01-children-keep-their-order/final.png";
-import shot26 from "../../../examples/tictactoe/ail/ui/text/shots/01-content-is-shown/final.png";
-import shot27 from "../../ail/home/adopt/adopt-figure/shots/01-the-picture/final.png";
-import shot28 from "../../ail/home/adopt/shots/01-adopting-is-explained/final.png";
-import shot29 from "../../ail/home/build-loop/shots/01-four-steps/final.png";
-import shot30 from "../../ail/home/hero/hero-figure/shots/01-the-picture-is-described/final.png";
-import shot31 from "../../ail/home/hero/shots/01-the-links-go-to-the-right-places/final.png";
-import shot32 from "../../ail/home/journey/journey-stop/shots/01-a-stop/final.png";
-import shot33 from "../../ail/home/journey/jump-gauge/shots/01-every-pill-leads-to-its-stop/final.png";
-import shot34 from "../../ail/home/journey/jump-gauge/shots/02-the-gauge-shows-which-stops-are-the-spec/final.png";
-import shot35 from "../../ail/home/journey/shots/01-eight-stops-in-order/final.png";
-import shot36 from "../../ail/home/journey/shots/02-the-thread-is-explained/final.png";
-import shot37 from "../../ail/home/journey/stops/stop-build/build-figure/shots/01-the-picture/final.png";
-import shot38 from "../../ail/home/journey/stops/stop-build/shots/01-the-build/final.png";
-import shot39 from "../../ail/home/journey/stops/stop-experience/experience-figure/shots/01-the-picture/final.png";
-import shot40 from "../../ail/home/journey/stops/stop-experience/shots/01-the-experience-level/final.png";
-import shot41 from "../../ail/home/journey/stops/stop-idea/idea-figure/shots/01-the-picture/final.png";
-import shot42 from "../../ail/home/journey/stops/stop-idea/shots/01-the-idea/final.png";
-import shot43 from "../../ail/home/journey/stops/stop-product/product-figure/shots/01-the-picture/final.png";
-import shot44 from "../../ail/home/journey/stops/stop-product/shots/01-the-product-level/final.png";
-import shot45 from "../../ail/home/journey/stops/stop-proof/proof-screens/shots/01-the-screens/final.png";
-import shot46 from "../../ail/home/journey/stops/stop-proof/shots/01-the-proof/final.png";
-import shot47 from "../../ail/home/journey/stops/stop-result/result-frame/shots/01-the-game-is-embedded/final.png";
-import shot48 from "../../ail/home/journey/stops/stop-result/result-frame/shots/02-the-game-fits-a-phone/final.png";
-import shot49 from "../../ail/home/journey/stops/stop-result/shots/01-the-result/final.png";
-import shot50 from "../../ail/home/journey/stops/stop-system/shots/01-the-system-level/final.png";
-import shot51 from "../../ail/home/journey/stops/stop-system/system-figure/shots/01-the-picture/final.png";
-import shot52 from "../../ail/home/readers/readers-tree/shots/01-the-stakeholder-s-level/final.png";
-import shot53 from "../../ail/home/readers/shots/01-the-first-reader/final.png";
-import shot54 from "../../ail/home/readers/shots/02-picking-another-reader/final.png";
-import shot55 from "../../ail/home/readers/shots/03-arrow-keys/final.png";
-import shot56 from "../../ail/home/review/sample-pull-request/pull-request-diff/shots/01-the-spec-change/final.png";
-import shot57 from "../../ail/home/review/sample-pull-request/shots/01-the-parts-to-review-are-open/final.png";
-import shot58 from "../../ail/home/review/sample-pull-request/shots/02-what-the-build-wrote-is-collapsed/final.png";
-import shot59 from "../../ail/home/review/shots/01-what-a-reviewer-reads/final.png";
-import shot60 from "../../ail/home/sections/footer/shots/01-the-links/final.png";
-import shot61 from "../../ail/home/sections/gap-strip/shots/01-three-cards/final.png";
-import shot62 from "../../ail/home/sections/get-started/agent-cards/shots/01-in-cursor/final.png";
-import shot63 from "../../ail/home/sections/get-started/agent-cards/shots/02-in-github-copilot/final.png";
-import shot64 from "../../ail/home/sections/get-started/review-note/shots/01-generated-code-stays-out-of-review/final.png";
-import shot65 from "../../ail/home/sections/get-started/shots/01-in-claude-code/final.png";
-import shot66 from "../../ail/home/sections/get-started/shots/02-in-a-terminal/final.png";
-import shot67 from "../../ail/home/sections/get-started/shots/03-what-to-do-next/final.png";
-import shot68 from "../../ail/home/sections/spec-browser/shots/01-the-demo-s-spec-is-shown-first/final.png";
-import shot69 from "../../ail/home/sections/spec-browser/shots/02-picking-another-file/final.png";
-import shot70 from "../../ail/home/sections/spec-browser/shots/03-showing-this-website-s-spec/final.png";
-import shot71 from "../../ail/home/sections/spec-browser/shots/04-a-screenshot-beside-its-spec/final.png";
-import shot72 from "../../ail/home/sections/spec-browser/shots/05-opened-from-a-link/final.png";
-import shot73 from "../../ail/home/sections/spec-browser/shots/06-the-language-is-defined/final.png";
-import shot74 from "../../ail/home/sections/spec-browser/shots/07-following-the-same-link-twice/final.png";
-import shot75 from "../../ail/home/sections/spec-browser/spec-tree/shots/01-screenshots-beside-their-spec/final.png";
-import shot76 from "../../ail/home/sections/top-bar/shots/01-the-links-lead-to-the-right-places/final.png";
-import shot77 from "../../ail/home/shots/01-one-story-in-order/final.png";
-import shot78 from "../../ail/home/shots/02-every-top-bar-link-has-a-place-to-land/final.png";
-import shot79 from "../../ail/home/tree/shots/01-the-tree-is-explained/final.png";
-import shot80 from "../../ail/home/tree/tree-figure/shots/01-the-picture/final.png";
-import shot81 from "../../ail/home/watch/shots/01-the-section/final.png";
-import shot82 from "../../ail/home/watch/walkthrough-player/shots/01-it-opens-paused/final.png";
-import shot83 from "../../ail/home/watch/walkthrough-player/shots/02-the-other-walkthrough/final.png";
-import shot84 from "../../ail/home/watch/walkthrough-player/shots/03-picking-a-chapter/final.png";
-import shot85 from "../../ail/home/watch/walkthrough-player/shots/04-next-and-previous/final.png";
-import shot86 from "../../ail/home/watch/walkthrough-player/shots/05-arrow-keys/final.png";
-import shot87 from "../../ail/home/watch/walkthrough-player/shots/06-playing/final.png";
-import shot88 from "../../ail/home/watch/walkthrough-player/walk-caption/shots/01-a-branch-chapter/final.png";
-import shot89 from "../../ail/home/watch/walkthrough-player/walk-controls/shots/01-on-the-first-chapter/final.png";
-import shot90 from "../../ail/home/watch/walkthrough-player/walk-controls/shots/02-moving-on/final.png";
-import shot91 from "../../ail/home/watch/walkthrough-player/walk-picture/shots/01-a-stale-chapter/final.png";
-import shot92 from "../../ail/home/watch/walkthrough-player/walk-picture/shots/02-nodes-with-no-spec-yet/final.png";
-import shot93 from "../../ail/home/watch/walkthrough-player/walk-picture/walk-inset/shots/01-a-card/final.png";
-import shot94 from "../../ail/home/watch/walkthrough-player/walk-picture/walk-inset/shots/02-a-screenshot/final.png";
-import shot95 from "../../ail/home/watch/walkthrough-player/walk-terminal/shots/01-lines-kept-exactly/final.png";
-import shot96 from "../../ail/home/watch/walkthrough-player/walk-terminal/shots/02-the-caret/final.png";
-import shot97 from "../../ail/home/watch/walkthrough-player/walk-terminal/shots/03-nothing-printed/final.png";
-import shot98 from "../../ail/home/watch/walkthrough-player/walk-timeline/shots/01-the-chapters/final.png";
-import shot99 from "../../ail/home/watch/walkthrough-player/walk-timeline/shots/02-picking-a-chapter/final.png";
-import shot100 from "../../ail/home/watch/walkthrough-player/walk-title-bar/shots/01-the-tabs/final.png";
-import shot101 from "../../ail/home/watch/walkthrough-player/walk-title-bar/shots/02-arrow-keys/final.png";
-import shot102 from "../../ail/parts/code-block/shots/01-shown-exactly/final.png";
-import shot103 from "../../ail/parts/code-block/shots/02-the-thread-is-marked/final.png";
-import shot104 from "../../ail/parts/code-block/shots/03-a-caption/final.png";
-import shot105 from "../../ail/parts/code-block/shots/04-a-long-line-wraps-under-itself/final.png";
-import shot106 from "../../ail/parts/copy-command/shots/01-copying/final.png";
-import shot107 from "../../ail/parts/mini-board/shots/01-marks/final.png";
-import shot108 from "../../ail/parts/mini-board/shots/02-numbers-in-empty-squares/final.png";
-import shot109 from "../../ail/parts/section-heading/shots/01-a-full-heading/final.png";
-import shot110 from "../../ail/parts/section-heading/shots/02-just-a-heading/final.png";
-import shot111 from "../../ail/parts/section/shots/01-an-anchored-band/final.png";
-import shot112 from "../../ail/parts/spec-editor/shots/01-readable-before-the-editor-loads/final.png";
-import shot113 from "../../ail/parts/spec-shot/shots/01-a-screenshot-is-shown/final.png";
-import shot114 from "../../ail/parts/stack/shots/01-children-keep-their-order/final.png";
+import shot22 from "../../../examples/tictactoe/ail/ui/segmented/shots/01-picking-another-option/final.png";
+import shot23 from "../../../examples/tictactoe/ail/ui/stack/shots/01-children-keep-their-order/final.png";
+import shot24 from "../../../examples/tictactoe/ail/ui/text/shots/01-content-is-shown/final.png";
+import shot25 from "../../ail/home/adopt/adopt-figure/shots/01-the-picture/final.png";
+import shot26 from "../../ail/home/adopt/shots/01-adopting-is-explained/final.png";
+import shot27 from "../../ail/home/build-loop/shots/01-four-steps/final.png";
+import shot28 from "../../ail/home/hero/hero-figure/shots/01-the-picture-is-described/final.png";
+import shot29 from "../../ail/home/hero/shots/01-the-links-go-to-the-right-places/final.png";
+import shot30 from "../../ail/home/journey/journey-stop/shots/01-a-stop/final.png";
+import shot31 from "../../ail/home/journey/jump-gauge/shots/01-every-pill-leads-to-its-stop/final.png";
+import shot32 from "../../ail/home/journey/jump-gauge/shots/02-the-gauge-shows-which-stops-are-the-spec/final.png";
+import shot33 from "../../ail/home/journey/shots/01-eight-stops-in-order/final.png";
+import shot34 from "../../ail/home/journey/shots/02-the-thread-is-explained/final.png";
+import shot35 from "../../ail/home/journey/stops/stop-build/build-figure/shots/01-the-picture/final.png";
+import shot36 from "../../ail/home/journey/stops/stop-build/shots/01-the-build/final.png";
+import shot37 from "../../ail/home/journey/stops/stop-experience/experience-figure/shots/01-the-picture/final.png";
+import shot38 from "../../ail/home/journey/stops/stop-experience/shots/01-the-experience-level/final.png";
+import shot39 from "../../ail/home/journey/stops/stop-idea/idea-figure/shots/01-the-picture/final.png";
+import shot40 from "../../ail/home/journey/stops/stop-idea/shots/01-the-idea/final.png";
+import shot41 from "../../ail/home/journey/stops/stop-product/product-figure/shots/01-the-picture/final.png";
+import shot42 from "../../ail/home/journey/stops/stop-product/shots/01-the-product-level/final.png";
+import shot43 from "../../ail/home/journey/stops/stop-proof/proof-screens/shots/01-the-screens/final.png";
+import shot44 from "../../ail/home/journey/stops/stop-proof/shots/01-the-proof/final.png";
+import shot45 from "../../ail/home/journey/stops/stop-result/result-frame/shots/01-the-game-is-embedded/final.png";
+import shot46 from "../../ail/home/journey/stops/stop-result/result-frame/shots/02-the-game-fits-a-phone/final.png";
+import shot47 from "../../ail/home/journey/stops/stop-result/shots/01-the-result/final.png";
+import shot48 from "../../ail/home/journey/stops/stop-system/shots/01-the-system-level/final.png";
+import shot49 from "../../ail/home/journey/stops/stop-system/system-figure/shots/01-the-picture/final.png";
+import shot50 from "../../ail/home/readers/readers-tree/shots/01-the-stakeholder-s-level/final.png";
+import shot51 from "../../ail/home/readers/shots/01-the-first-reader/final.png";
+import shot52 from "../../ail/home/readers/shots/02-picking-another-reader/final.png";
+import shot53 from "../../ail/home/readers/shots/03-arrow-keys/final.png";
+import shot54 from "../../ail/home/review/sample-pull-request/pull-request-diff/shots/01-the-spec-change/final.png";
+import shot55 from "../../ail/home/review/sample-pull-request/shots/01-the-parts-to-review-are-open/final.png";
+import shot56 from "../../ail/home/review/sample-pull-request/shots/02-what-the-build-wrote-is-collapsed/final.png";
+import shot57 from "../../ail/home/review/shots/01-what-a-reviewer-reads/final.png";
+import shot58 from "../../ail/home/sections/footer/shots/01-the-links/final.png";
+import shot59 from "../../ail/home/sections/gap-strip/shots/01-three-cards/final.png";
+import shot60 from "../../ail/home/sections/get-started/agent-cards/shots/01-in-cursor/final.png";
+import shot61 from "../../ail/home/sections/get-started/agent-cards/shots/02-in-github-copilot/final.png";
+import shot62 from "../../ail/home/sections/get-started/review-note/shots/01-generated-code-stays-out-of-review/final.png";
+import shot63 from "../../ail/home/sections/get-started/shots/01-in-claude-code/final.png";
+import shot64 from "../../ail/home/sections/get-started/shots/02-in-a-terminal/final.png";
+import shot65 from "../../ail/home/sections/get-started/shots/03-what-to-do-next/final.png";
+import shot66 from "../../ail/home/sections/spec-browser/shots/01-the-demo-s-spec-is-shown-first/final.png";
+import shot67 from "../../ail/home/sections/spec-browser/shots/02-picking-another-file/final.png";
+import shot68 from "../../ail/home/sections/spec-browser/shots/03-showing-this-website-s-spec/final.png";
+import shot69 from "../../ail/home/sections/spec-browser/shots/04-a-screenshot-beside-its-spec/final.png";
+import shot70 from "../../ail/home/sections/spec-browser/shots/05-opened-from-a-link/final.png";
+import shot71 from "../../ail/home/sections/spec-browser/shots/06-the-language-is-defined/final.png";
+import shot72 from "../../ail/home/sections/spec-browser/shots/07-following-the-same-link-twice/final.png";
+import shot73 from "../../ail/home/sections/spec-browser/spec-tree/shots/01-screenshots-beside-their-spec/final.png";
+import shot74 from "../../ail/home/sections/top-bar/shots/01-the-links-lead-to-the-right-places/final.png";
+import shot75 from "../../ail/home/shots/01-one-story-in-order/final.png";
+import shot76 from "../../ail/home/shots/02-every-top-bar-link-has-a-place-to-land/final.png";
+import shot77 from "../../ail/home/tree/shots/01-the-tree-is-explained/final.png";
+import shot78 from "../../ail/home/tree/tree-figure/shots/01-the-picture/final.png";
+import shot79 from "../../ail/home/watch/shots/01-the-section/final.png";
+import shot80 from "../../ail/home/watch/walkthrough-player/shots/01-it-opens-paused/final.png";
+import shot81 from "../../ail/home/watch/walkthrough-player/shots/02-the-other-walkthrough/final.png";
+import shot82 from "../../ail/home/watch/walkthrough-player/shots/03-picking-a-chapter/final.png";
+import shot83 from "../../ail/home/watch/walkthrough-player/shots/04-next-and-previous/final.png";
+import shot84 from "../../ail/home/watch/walkthrough-player/shots/05-arrow-keys/final.png";
+import shot85 from "../../ail/home/watch/walkthrough-player/shots/06-playing/final.png";
+import shot86 from "../../ail/home/watch/walkthrough-player/walk-caption/shots/01-a-branch-chapter/final.png";
+import shot87 from "../../ail/home/watch/walkthrough-player/walk-controls/shots/01-on-the-first-chapter/final.png";
+import shot88 from "../../ail/home/watch/walkthrough-player/walk-controls/shots/02-moving-on/final.png";
+import shot89 from "../../ail/home/watch/walkthrough-player/walk-picture/shots/01-a-stale-chapter/final.png";
+import shot90 from "../../ail/home/watch/walkthrough-player/walk-picture/shots/02-nodes-with-no-spec-yet/final.png";
+import shot91 from "../../ail/home/watch/walkthrough-player/walk-picture/walk-inset/shots/01-a-card/final.png";
+import shot92 from "../../ail/home/watch/walkthrough-player/walk-picture/walk-inset/shots/02-a-screenshot/final.png";
+import shot93 from "../../ail/home/watch/walkthrough-player/walk-terminal/shots/01-lines-kept-exactly/final.png";
+import shot94 from "../../ail/home/watch/walkthrough-player/walk-terminal/shots/02-the-caret/final.png";
+import shot95 from "../../ail/home/watch/walkthrough-player/walk-terminal/shots/03-nothing-printed/final.png";
+import shot96 from "../../ail/home/watch/walkthrough-player/walk-timeline/shots/01-the-chapters/final.png";
+import shot97 from "../../ail/home/watch/walkthrough-player/walk-timeline/shots/02-picking-a-chapter/final.png";
+import shot98 from "../../ail/home/watch/walkthrough-player/walk-title-bar/shots/01-the-tabs/final.png";
+import shot99 from "../../ail/home/watch/walkthrough-player/walk-title-bar/shots/02-arrow-keys/final.png";
+import shot100 from "../../ail/parts/code-block/shots/01-shown-exactly/final.png";
+import shot101 from "../../ail/parts/code-block/shots/02-the-thread-is-marked/final.png";
+import shot102 from "../../ail/parts/code-block/shots/03-a-caption/final.png";
+import shot103 from "../../ail/parts/code-block/shots/04-a-long-line-wraps-under-itself/final.png";
+import shot104 from "../../ail/parts/copy-command/shots/01-copying/final.png";
+import shot105 from "../../ail/parts/mini-board/shots/01-marks/final.png";
+import shot106 from "../../ail/parts/mini-board/shots/02-numbers-in-empty-squares/final.png";
+import shot107 from "../../ail/parts/section-heading/shots/01-a-full-heading/final.png";
+import shot108 from "../../ail/parts/section-heading/shots/02-just-a-heading/final.png";
+import shot109 from "../../ail/parts/section/shots/01-an-anchored-band/final.png";
+import shot110 from "../../ail/parts/spec-editor/shots/01-readable-before-the-editor-loads/final.png";
+import shot111 from "../../ail/parts/spec-shot/shots/01-a-screenshot-is-shown/final.png";
+import shot112 from "../../ail/parts/stack/shots/01-children-keep-their-order/final.png";
 export type SpecFile = { path: string; text: string };
 export type SpecShot = { node: string; test: string; path: string; src: string };
 export type SpecProject = { key: string; name: string; nodeCount: number; files: SpecFile[]; shots: SpecShot[] };
@@ -121,15 +119,15 @@ export const specProjects: SpecProject[] = [
   {
     "key": "tictactoe",
     "name": "Tic-Tac-Toe demo",
-    "nodeCount": 20,
+    "nodeCount": 19,
     "files": [
       {
         "path": "tictactoe.ail.md",
-        "text": "# Tic-Tac-Toe\n\nThe whole product, specified as an AIL tree. Read from the top: each level is\nmore detailed than the one above it, and you can stop reading wherever the\ndetail stops mattering to you.\n\nThe folders mirror the tree. Shared parts sit in `library` nodes with one\nowner, and each area lists them under `uses`:\n\n```\ntictactoe.ail.md          🟢 TicTacToe (this file)\napp/                      🟡 App: switches between the two areas\n  play/                   🟡 PlayAGame, with new-game-button/ and choose-opponent/\n  demo/                   🟡 WatchADemo\nui/                       🟡 UiKit (library), with stack/, text/, button/, segmented/, kit-gallery/\nboard/                    🟡 BoardKit (library), with board-view/ and status-line/\nengine/                   🟠 Engine (library), with game-state/, rules/, game-reducer/\n  computer-player/        🟠 ComputerPlayer\n```\n\nBoth areas, play and watch, reuse the same board, status line, rules and\ncomputer player. Every node has a folder of its own, with its proof\nscreenshots in `shots/`. Generated code mirrors these folders under `src/gen/`.\n\n## Target\n\nWhat to generate, and the conventions every compiler must follow. It is part\nof the spec, so it is reviewed like everything else.\n\n```ail\ntarget\n  code         TypeScript 5 in strict mode, ES modules, no `any`; React 19 function components only\n  libs         react react-dom\n  exports      named exports only; a view or flow exports a component named exactly like its node; export every name `what` mentions and nothing else except types\n  props        named exactly as `binds` lists them\n  state        a flow owns exactly the state `binds.state` names (useReducer for a reducer, useState for a single value); logic lives in fn modules; never mutate inputs\n  effects      only flows use useEffect, and only for the timers `binds` names, cleared in the effect's cleanup\n  styling      inline style objects; design tokens as CSS variables (token a.b.c → \"var(--a-b-c)\"); px only where `look` gives px\n  layout       stack(v|h, gap: t, align: a, pad: t) [ A, B ] means the Stack node with those props and those children, in that order\n  copy         user-visible text is the `copy` text verbatim, with {placeholders} filled in\n  a11y         interactive elements are native buttons, or have a role and keyboard handling; accessible names come from `copy`\n  comments     one JSDoc line per export quoting the clause it implements; no other comments\n  formatting   2-space indent, double quotes, semicolons, trailing commas in multi-line literals\n  entry        the system node compiles to an entry module that renders its `entry` node into the element with id \"root\"\n  path.system  src/gen/main.tsx\n  path.data    src/gen/{dir}/{kebab}.ts\n  path.fn      src/gen/{dir}/{kebab}.ts\n  path.view    src/gen/{dir}/{kebab}.tsx\n  path.flow    src/gen/{dir}/{kebab}.tsx\n  tokens-css   src/gen/tokens.css\n  generated    src/gen/**\n  tests        bun test with @testing-library/react and happy-dom\n```\n\n## Glossary\n\n```ail\nglossary\n  term mark         plain \"an X or an O\"                                  formal Mark = \"X\" | \"O\"\n  term turn         plain \"whose go it is\"                                formal Game.next\n  term square       plain \"one of the nine places on the board\"          formal Board index 0–8, row by row\n  term line         plain \"three squares in a row, column or diagonal\"   formal an entry of Rules.LINES\n  term win          plain \"three of your marks in a line\"                formal status.kind = \"won\"\n  term draw         plain \"the board is full and nobody won\"             formal status.kind = \"draw\"\n  term \"game over\"  plain \"someone won, or it's a draw\"                  formal status.kind ≠ \"playing\"\n  term computer     plain \"the built-in opponent, which always plays O\"  formal ComputerPlayer\n```\n\n## Design tokens\n\n```ail\ncatalog\n  tokens\n    space.1=4px  space.2=8px  space.4=16px  space.6=24px  radius.md=8px\n    font.body=16px  font.status=18px  font.mark=40px\n    color.surface=#ffffff  color.surface.raised=#f3f4f6  color.border=#d1d5db\n    color.text=#111827  color.text.muted=#6b7280  color.action=#111827  color.action.text=#ffffff\n    color.player.x=#2563eb  color.player.o=#dc2626  color.highlight=#fde68a  color.focus=#2563eb\n```\n\n---\n\n## 🟢 Product\n\n```ail\nnode TicTacToe : system   level: 1-product\n  why   A quick, familiar game people can finish in under a minute,\n        alone or with a friend on the same device.\n  what\n    1. Two players take turns placing their mark on a 3 × 3 board.          refined-by: PlayAGame\n    2. Three marks in a line wins; a full board with no winner is a draw.   refined-by: Rules\n    3. You can play against a friend or against the computer.               refined-by: ChooseOpponent\n    4. The computer never loses.                                            refined-by: ComputerPlayer\n    5. You can start a new game at any time.                                refined-by: NewGameButton\n    6. You can watch the computer play itself, move by move.                refined-by: WatchADemo\n  entry     App\n  children  App, BoardKit, Engine, UiKit\n```\n"
+        "text": "# Tic-Tac-Toe\n\nThe whole product, specified as an AIL tree. Read from the top: each level is\nmore detailed than the one above it, and you can stop reading wherever the\ndetail stops mattering to you.\n\nThe folders mirror the tree. Shared parts sit in `library` nodes with one\nowner, and each area lists them under `uses`:\n\n```\ntictactoe.ail.md          🟢 TicTacToe (this file)\napp/                      🟡 App: switches between the two areas\n  play/                   🟡 PlayAGame, with new-game-button/ and choose-opponent/\n  demo/                   🟡 WatchADemo\nui/                       🟡 UiKit (library), with stack/, text/, button/, segmented/\nboard/                    🟡 BoardKit (library), with board-view/ and status-line/\nengine/                   🟠 Engine (library), with game-state/, rules/, game-reducer/\n  computer-player/        🟠 ComputerPlayer\n```\n\nBoth areas, play and watch, reuse the same board, status line, rules and\ncomputer player. Every node has a folder of its own, with its proof\nscreenshots in `shots/`. Generated code mirrors these folders under `src/gen/`.\n\n## Target\n\nWhat to generate, and the conventions every compiler must follow. It is part\nof the spec, so it is reviewed like everything else.\n\n```ail\ntarget\n  code         TypeScript 5 in strict mode, ES modules, no `any`; React 19 function components only\n  libs         react react-dom\n  exports      named exports only; a view or flow exports a component named exactly like its node; export every name `what` mentions and nothing else except types\n  props        named exactly as `binds` lists them\n  state        a flow owns exactly the state `binds.state` names (useReducer for a reducer, useState for a single value); logic lives in fn modules; never mutate inputs\n  effects      only flows use useEffect, and only for the timers `binds` names, cleared in the effect's cleanup\n  styling      inline style objects; design tokens as CSS variables (token a.b.c → \"var(--a-b-c)\"); px only where `look` gives px\n  layout       stack(v|h, gap: t, align: a, pad: t) [ A, B ] means the Stack node with those props and those children, in that order\n  copy         user-visible text is the `copy` text verbatim, with {placeholders} filled in\n  a11y         interactive elements are native buttons, or have a role and keyboard handling; accessible names come from `copy`\n  comments     one JSDoc line per export quoting the clause it implements; no other comments\n  formatting   2-space indent, double quotes, semicolons, trailing commas in multi-line literals\n  entry        the system node compiles to an entry module that renders its `entry` node into the element with id \"root\"\n  stage        a part's stage exports `stages`: an object from each of its page paths to a React function component, taking no props, that shows that page; state a page keeps so the part's events take effect lives in that component (useState)\n  parts        the parts site's entry renders into the element with id \"root\" the component that a stage's `stages` gives for location.pathname (one trailing slash ignored), importing every part's stage module; at any other path, an h1 \"Parts\" and, under an h2 with each part's name, a list of links to its pages\n  path.system  src/gen/main.tsx\n  path.data    src/gen/{dir}/{kebab}.ts\n  path.fn      src/gen/{dir}/{kebab}.ts\n  path.view    src/gen/{dir}/{kebab}.tsx\n  path.flow    src/gen/{dir}/{kebab}.tsx\n  path.stage   src/gen/{dir}/{kebab}.stage.tsx\n  path.parts   src/gen/parts.tsx\n  tokens-css   src/gen/tokens.css\n  generated    src/gen/**\n  tests        bun test with @testing-library/react and happy-dom\n```\n\n## Glossary\n\n```ail\nglossary\n  term mark         plain \"an X or an O\"                                  formal Mark = \"X\" | \"O\"\n  term turn         plain \"whose go it is\"                                formal Game.next\n  term square       plain \"one of the nine places on the board\"          formal Board index 0–8, row by row\n  term line         plain \"three squares in a row, column or diagonal\"   formal an entry of Rules.LINES\n  term win          plain \"three of your marks in a line\"                formal status.kind = \"won\"\n  term draw         plain \"the board is full and nobody won\"             formal status.kind = \"draw\"\n  term \"game over\"  plain \"someone won, or it's a draw\"                  formal status.kind ≠ \"playing\"\n  term computer     plain \"the built-in opponent, which always plays O\"  formal ComputerPlayer\n```\n\n## Design tokens\n\n```ail\ncatalog\n  tokens\n    space.1=4px  space.2=8px  space.4=16px  space.6=24px  radius.md=8px\n    font.body=16px  font.status=18px  font.mark=40px\n    color.surface=#ffffff  color.surface.raised=#f3f4f6  color.border=#d1d5db\n    color.text=#111827  color.text.muted=#6b7280  color.action=#111827  color.action.text=#ffffff\n    color.player.x=#2563eb  color.player.o=#dc2626  color.highlight=#fde68a  color.focus=#2563eb\n```\n\n---\n\n## 🟢 Product\n\n```ail\nnode TicTacToe : system   level: 1-product\n  why   A quick, familiar game people can finish in under a minute,\n        alone or with a friend on the same device.\n  what\n    1. Two players take turns placing their mark on a 3 × 3 board.          refined-by: PlayAGame\n    2. Three marks in a line wins; a full board with no winner is a draw.   refined-by: Rules\n    3. You can play against a friend or against the computer.               refined-by: ChooseOpponent\n    4. The computer never loses.                                            refined-by: ComputerPlayer\n    5. You can start a new game at any time.                                refined-by: NewGameButton\n    6. You can watch the computer play itself, move by move.                refined-by: WatchADemo\n  entry     App\n  children  App, BoardKit, Engine, UiKit\n```\n"
       },
       {
         "path": "app/app.ail.md",
-        "text": "# App\n\nThe shell around the two areas, play and watch.\n\n```ail\nnode App : flow   level: 2-experience\n  why   There are two things to do here, play or watch, and switching takes one tap.   <- TicTacToe\n  what\n    two areas, \"Play\" and \"Watch\", picked with one control named \"Mode\"; \"Play\" is shown first\n    each time an area is picked, it starts fresh\n    at the address ending with \"#kit\", the KitGallery is shown instead, alone\n    Scenario: switching to the demo\n      Given the play area is shown\n      When the viewer picks \"Watch\"\n      Then the demo is shown, nothing can be picked, and the status says \"X's turn\"\n    Scenario: switching back starts a new game\n      Given a game in progress\n      When the viewer picks \"Watch\" and then \"Play\"\n      Then every square is empty and the status says \"X's turn\"\n  look\n    layout       stack(v, gap: space.4, align: stretch, pad: space.6) [ mode, area ]\n    mode         Segmented, which fills the width by itself (no wrapper)\n    width        at most 360px, centered horizontally on the page\n    background   color.surface\n  copy\n    mode.label  \"Mode\"\n    mode.play   \"Play\"\n    mode.watch  \"Watch\"\n  binds\n    state   area: \"play\" | \"watch\", starting at \"play\"\n    mode    value = area, onChange(a) = set area\n    area    PlayAGame when \"play\", WatchADemo when \"watch\"\n    kit     KitGallery alone, instead of everything else, while the page's address ends with \"#kit\"; follows the address as it changes\n  uses      PlayAGame, WatchADemo, KitGallery, Stack, Segmented\n  children  PlayAGame, WatchADemo\n```\n"
+        "text": "# App\n\nThe shell around the two areas, play and watch.\n\n```ail\nnode App : flow   level: 2-experience\n  why   There are two things to do here, play or watch, and switching takes one tap.   <- TicTacToe\n  what\n    two areas, \"Play\" and \"Watch\", picked with one control named \"Mode\"; \"Play\" is shown first\n    each time an area is picked, it starts fresh\n    Scenario: switching to the demo\n      Given the play area is shown\n      When the viewer picks \"Watch\"\n      Then the demo is shown, nothing can be picked, and the status says \"X's turn\"\n    Scenario: switching back starts a new game\n      Given a game in progress\n      When the viewer picks \"Watch\" and then \"Play\"\n      Then every square is empty and the status says \"X's turn\"\n  look\n    layout       stack(v, gap: space.4, align: stretch, pad: space.6) [ mode, area ]\n    mode         Segmented, which fills the width by itself (no wrapper)\n    width        at most 360px, centered horizontally on the page\n    background   color.surface\n  copy\n    mode.label  \"Mode\"\n    mode.play   \"Play\"\n    mode.watch  \"Watch\"\n  binds\n    state   area: \"play\" | \"watch\", starting at \"play\"\n    mode    value = area, onChange(a) = set area\n    area    PlayAGame when \"play\", WatchADemo when \"watch\"\n  uses      PlayAGame, WatchADemo, Stack, Segmented\n  children  PlayAGame, WatchADemo\n```\n"
       },
       {
         "path": "app/demo/demo.ail.md",
@@ -181,15 +179,11 @@ export const specProjects: SpecProject[] = [
       },
       {
         "path": "ui/ui.ail.md",
-        "text": "# UI kit\n\nThe few building blocks every screen is made of. They are ordinary nodes,\nspecified and compiled like the rest of the game. Only the variants the game\nactually uses exist.\n\nMore nodes, each in a folder of its own: [`Stack`](stack/stack.ail.md), [`Text`](text/text.ail.md), [`Button`](button/button.ail.md), [`Segmented`](segmented/segmented.ail.md), and [`KitGallery`](kit-gallery/kit-gallery.ail.md), the page that shows them on their own.\n\n```ail\nnode UiKit : library   level: 2-experience\n  why   Every screen is built from the same few parts, so the game looks consistent everywhere.   <- TicTacToe\n  children  Stack, Text, Button, Segmented, KitGallery\n```\n"
+        "text": "# UI kit\n\nThe few building blocks every screen is made of. They are ordinary nodes,\nspecified and compiled like the rest of the game. Only the variants the game\nactually uses exist.\n\nMore nodes, each in a folder of its own: [`Stack`](stack/stack.ail.md), [`Text`](text/text.ail.md), [`Button`](button/button.ail.md), [`Segmented`](segmented/segmented.ail.md).\n\n```ail\nnode UiKit : library   level: 2-experience\n  why   Every screen is built from the same few parts, so the game looks consistent everywhere.   <- TicTacToe\n  children  Stack, Text, Button, Segmented\n```\n"
       },
       {
         "path": "ui/button/button.ail.md",
         "text": "# Button\n\n```ail\nnode Button : view   level: 2-experience\n  why   Every action looks and behaves like an action.   <- UiKit\n  what\n    a native button that runs its action once each time it is pressed\n    Scenario: pressing\n      Given a button showing \"New game\"\n      When it is pressed\n      Then its action runs once\n  look\n    shape      radius.md, pad space.2 above and below and space.4 left and right, font.body, weight 600, the page's font family, a pointer cursor\n    primary    background color.action, text color.action.text, a 1px color.action border\n    secondary  background color.surface, text color.text, a 1px color.border border\n  binds\n    props      variant: \"primary\" | \"secondary\", onPress(), children\n    element    a button with type \"button\"\n```\n"
-      },
-      {
-        "path": "ui/kit-gallery/kit-gallery.ail.md",
-        "text": "# Kit gallery\n\nA page that shows the parts of the UI kit on their own, in the states their\nscenarios name, so an agent can try each one in the running app, the way a\nperson would, rather than through test code. Nothing in the game links to it.\n\n```ail\nnode KitGallery : flow   level: 2-experience\n  why   Each part of the kit can be seen and tried on its own, in the states its scenarios name, so what it does is shown on a screen.   <- UiKit\n  what\n    opened at the page's address with \"#kit\" at the end; the game is not shown there\n    a section for Stack: a Stack (column, gap space.2) of three body texts \"a\", \"b\" and \"c\", in that order\n    a section for Segmented: options \"Friend\" and \"Computer\" named \"Opponent\", \"Friend\" always picked; below it, every value it has asked for, in order\n    Scenario: the parts are shown\n      Given the gallery is open\n      Then it shows a section named \"Stack\" and one named \"Segmented\"\n    Scenario: what Segmented asks for is listed\n      Given the gallery is open\n      When \"Computer\" is picked in the Segmented section\n      Then the list below it reads \"computer\"\n  look\n    layout     stack(v, gap: space.6, align: stretch, pad: space.6) [ title, stackSection, segmentedSection ]\n    width      at most 360px, centered horizontally on the page\n    title      an <h1> with no margin, holding a Text in the mark style\n    section    stack(v, gap: space.2, align: stretch) [ heading, part ], each a <section> named by its heading (aria-labelledby)\n    heading    an <h2> with no margin, holding a Text in the status style\n    asked      Text, body style, color.text.muted\n  copy\n    title             \"UI kit\"\n    stack.heading     \"Stack\"\n    segmented.heading \"Segmented\"\n    segmented.label   \"Opponent\"\n    friend            \"Friend\"\n    computer          \"Computer\"\n    asked             \"Asked for: {values}\", the values joined with \", \"; \"Asked for: nothing yet\" while there are none\n  binds\n    state       asked: list of Opponent, starting empty\n    Segmented   value = \"friend\" always, onChange(v) = append v to asked\n  uses      Stack, Text, Segmented, GameState\n```\n"
       },
       {
         "path": "ui/segmented/segmented.ail.md",
@@ -201,7 +195,7 @@ export const specProjects: SpecProject[] = [
       },
       {
         "path": "ui/text/text.ail.md",
-        "text": "# Text\n\n```ail\nnode Text : view   level: 2-experience\n  why   Text that plays the same role looks the same everywhere.   <- UiKit\n  what\n    shows its content as a block, in the status, mark or body style\n    can be announced to screen readers when it changes\n    Scenario: content is shown\n      Given the content \"X wins!\" in the status style\n      Then exactly that text is shown\n  look\n    status  font.status, weight 600, color.text\n    mark    font.mark, weight 800, line height 1\n    body    font.body, color.text\n    color   when given, that color token replaces the style's color\n    align   start or center, when given\n  binds\n    props   variant: \"status\" | \"mark\" | \"body\", color?: token name, align?: \"start\" | \"center\", live?: \"polite\", children\n    element a span shown as a block, with aria-live set to live\n```\n"
+        "text": "# Text\n\n```ail\nnode Text : view   level: 2-experience\n  why   Text that plays the same role looks the same everywhere.   <- UiKit\n  what\n    shows its content as a block, in the status, mark or body style\n    can be announced to screen readers when it changes\n    Scenario: content is shown\n      Given the content \"X wins!\" in the status style\n      Then exactly that text is shown\n  look\n    status  font size font.status, weight 600, color.text\n    mark    font size font.mark, weight 800, line height 1\n    body    font size font.body, color.text\n    color   when given, that color token replaces the style's color\n    align   start or center, when given\n  binds\n    props   variant: \"status\" | \"mark\" | \"body\", color?: token name, align?: \"start\" | \"center\", live?: \"polite\", children\n    element a span shown as a block, with aria-live set to live\n```\n"
       }
     ],
     "shots": [
@@ -338,34 +332,22 @@ export const specProjects: SpecProject[] = [
         "src": shot21
       },
       {
-        "node": "KitGallery",
-        "test": "the parts are shown",
-        "path": "ui/kit-gallery/shots/01-the-parts-are-shown/final.png",
-        "src": shot22
-      },
-      {
-        "node": "KitGallery",
-        "test": "what Segmented asks for is listed",
-        "path": "ui/kit-gallery/shots/02-what-segmented-asks-for-is-listed/final.png",
-        "src": shot23
-      },
-      {
         "node": "Segmented",
         "test": "picking another option",
         "path": "ui/segmented/shots/01-picking-another-option/final.png",
-        "src": shot24
+        "src": shot22
       },
       {
         "node": "Stack",
         "test": "children keep their order",
         "path": "ui/stack/shots/01-children-keep-their-order/final.png",
-        "src": shot25
+        "src": shot23
       },
       {
         "node": "Text",
         "test": "content is shown",
         "path": "ui/text/shots/01-content-is-shown/final.png",
-        "src": shot26
+        "src": shot24
       }
     ]
   },
@@ -376,7 +358,7 @@ export const specProjects: SpecProject[] = [
     "files": [
       {
         "path": "site.ail.md",
-        "text": "# The AIL website\n\nThis page is itself written in AIL and compiled by `ail build`. The GitHub\nPages workflow runs `ail build` on it (with nothing to compile, that only\nchecks) and bundles what is committed. The\nTic-Tac-Toe demo is published next to it at `./demo/`.\n\nThe page tells one story: a single sentence from the real Tic-Tac-Toe spec,\n\"The computer never loses.\", followed from the product level down to the code\nthat keeps it, the check that proves it, and the game you can play.\n\n```\nsite.ail.md               🟢 AIL (this file)\nhome/                     🟡 HomePage: the one page, top to bottom\n  sections/               🟡 TopBar, GapStrip, SpecBrowser, GetStarted, Footer, each in its folder\n  hero/                   🟡 Hero, with hero-figure/\n  journey/                🟡 Journey, with jump-gauge/, journey-stop/ and stops/: the seven stops\n  watch/                  🟡 WatchSection, with walkthrough-player/ and its parts\n  readers/                🟡 Readers, with readers-tree/\n  build-loop/             🟡 BuildLoop\n  review/                 🟡 ReviewSection, with sample-pull-request/\n  adopt/                  🟡 AdoptSection, with adopt-figure/\nparts/                    🟡 Parts (library): stack/, section/, section-heading/, code-block/,\n                             copy-command/, mini-board/, spec-editor/, spec-shot/\n```\n\n## Target\n\n```ail\ntarget\n  code         TypeScript 5 in strict mode, ES modules, no `any`; React 19 function components only\n  libs         react react-dom @monaco-editor/react\n  exports      named exports only; a view or flow exports a component named exactly like its node; export every name `what` mentions and nothing else except types\n  props        named exactly as `binds` lists them\n  state        a flow owns exactly the state `binds.state` names, with useState; never mutate inputs\n  effects      only flows use useEffect, and only for the timers `binds` names, cleared in the effect's cleanup\n  styling      inline style objects only, no class names and no style elements; design tokens as CSS variables (token a.b.c → \"var(--a-b-c)\"); literal px, %, fr, ch, em and rgba values only where `look` gives them\n  responsive   no media queries and no width measuring in components: wrapping comes from grid auto-fit with minmax, flex-wrap, clamp() and max-width, exactly as `look` gives them. The only exception is two classes defined in index.html: an element with class \"ail-wide\" shows only at 600px viewport width or more, and one with class \"ail-narrow\" only below 600px\n  svg          inline SVG elements with exactly the viewBox, shapes, coordinates and colors `look` gives; numbers in `look` are SVG user units; SVG text uses font-family var(--font-sans) unless `look` says mono, which is var(--font-mono)\n  images       no image files, icon fonts or external scripts; every picture is inline SVG\n  motion       animations only through the keyframes defined in index.html (ail-thread, ail-dash), referenced from inline styles; index.html turns them off under reduced motion\n  layout       stack(v|h, gap: t, align: a, pad: t) [ A, B ] means the Stack node with those props and those children, in that order\n  copy         user-visible text is the `copy` text verbatim, with {placeholders} filled in; a copy value is everything between the first and the last double quote on its line, so inner quotes and leading spaces are part of the text\n  links        plain anchor elements with exactly the href `binds` gives and no target attribute\n  a11y         interactive elements are native buttons or links, or have a role and keyboard handling; accessible names come from `copy`; decorative SVGs are aria-hidden, informative ones have role img and an aria-label from `copy`\n  comments     one JSDoc line per export quoting the clause it implements; no other comments\n  formatting   2-space indent, double quotes, semicolons, trailing commas in multi-line literals\n  entry        the system node compiles to an entry module that renders its `entry` node into the element with id \"root\"\n  path.system  src/gen/main.tsx\n  path.data    src/gen/{dir}/{kebab}.ts\n  path.fn      src/gen/{dir}/{kebab}.ts\n  path.view    src/gen/{dir}/{kebab}.tsx\n  path.flow    src/gen/{dir}/{kebab}.tsx\n  tokens-css   src/gen/tokens.css\n  generated    src/gen/**\n  tests        bun test with @testing-library/react and happy-dom\n```\n\n## Glossary\n\n```ail\nglossary\n  term spec      plain \"the description people write and review\"                    formal the *.ail.md files\n  term node      plain \"one part of the spec, with its why, what and how\"           formal an AIL node\n  term level     plain \"how detailed a part of the spec is, and who it is for\"      formal product, experience or system\n  term reader    plain \"the kind of person a level is written for\"                  formal a level of the spec\n  term build     plain \"turning the spec into working code\"                         formal ail build\n  term check     plain \"proving the code still does what the spec says\"             formal the check that ends every ail build\n  term thread    plain \"the one promise this page follows down the spec\"            formal \"The computer never loses.\" in examples/tictactoe\n  term stop      plain \"one step of the journey down the spec\"                      formal JourneyStop\n  term demo      plain \"the Tic-Tac-Toe game built entirely from a spec\"            formal examples/tictactoe, published at ./demo/\n```\n\n## Design tokens\n\nAIL sounds like ale, so the page is poured like one: a cream page like the\nhead on a glass, amber for actions and links, code on a stout-dark panel, and\nthe golden thread we follow down the spec. Headings are set in a serif with\nsome character, like a brewery's label. Values contain no spaces, because\nthe catalog separates tokens with spaces.\n\n```ail\ncatalog\n  tokens\n    space.1=4px  space.2=8px  space.3=12px  space.4=16px  space.6=24px  space.8=32px  space.12=48px  space.16=64px\n    radius.sm=6px  radius.md=8px  radius.lg=12px  radius.xl=20px  radius.pill=999px\n    width.content=1080px  width.prose=68ch\n    font.sans=Inter,system-ui,sans-serif  font.mono=Inconsolata,ui-monospace,monospace  font.display=Fraunces,Georgia,serif\n    font.hero=clamp(34px,5.5vw,56px)  font.heading=clamp(26px,3.5vw,36px)  font.stop=clamp(22px,2.6vw,28px)\n    font.lead=18px  font.body=16px  font.small=14px  font.code=14px  font.tiny=12px  font.micro=11px\n    color.page=#fffaf0  color.surface=#fffdf8  color.surface.raised=#f6ead3  color.border=#e3cfa9\n    color.text=#2a1a0e  color.text.muted=#6b5340  color.on.accent=#ffffff\n    color.accent=#b45309  color.accent.soft=#fdf1dc  color.focus=#c2410c\n    color.code.bar=#140c06  color.code.side=#20150c  color.code.pick=#3a2716  color.dot.red=#ef4444  color.dot.amber=#f59e0b  color.dot.green=#22c55e\n    color.code=#1b120a  color.code.text=#f6ead6  color.code.muted=#b8a084  color.code.border=#4a3422\n    color.thread=#fde68a  color.thread.soft=rgba(253,230,138,0.22)  color.thread.strong=#d97706\n    color.level.product=#4d7c0f  color.level.experience=#ca8a04  color.level.system=#c2410c  color.level.build=#57534e\n    color.step.check=#0f766e  color.pass=#15803d  color.stop.soft=#fff7e6  color.stop.text=#9a3412\n    color.player.x=#2563eb  color.player.o=#dc2626\n```\n\n---\n\n## 🟢 Product\n\n```ail\nnode AIL : system   level: 1-product\n  why   Someone who has never heard of AIL should understand what it does, see it work on a real example, and know how to start, in a few minutes of scrolling.\n  what\n    1. A visitor learns what AIL is in one sentence, before scrolling.                       refined-by: Hero\n    2. A visitor sees why a layer between a request and the code is worth having.            refined-by: GapStrip\n    3. A visitor follows one real sentence through every level of a real spec.               refined-by: Journey\n    4. A visitor sees the code and the check that the sentence turns into.                   refined-by: StopBuild, StopProof\n    5. A visitor plays the finished product built from that spec, on the same page.          refined-by: StopResult\n    6. A visitor sees that each level is written for a different kind of reader.            refined-by: Readers\n    7. A visitor sees how a change to the spec becomes checked code.                         refined-by: BuildLoop\n    8. A visitor can start from Claude Code, Cursor, GitHub Copilot or a terminal.           refined-by: GetStarted\n    9. A visitor can browse the specs of this page and of the demo in a code editor.         refined-by: SpecBrowser\n  entry     HomePage\n  children  HomePage, Parts\n```\n"
+        "text": "# The AIL website\n\nThis page is itself written in AIL and compiled by `ail build`. The GitHub\nPages workflow runs `ail build` on it (with nothing to compile, that only\nchecks) and bundles what is committed. The\nTic-Tac-Toe demo is published next to it at `./demo/`.\n\nThe page tells one story: a single sentence from the real Tic-Tac-Toe spec,\n\"The computer never loses.\", followed from the product level down to the code\nthat keeps it, the check that proves it, and the game you can play.\n\n```\nsite.ail.md               🟢 AIL (this file)\nhome/                     🟡 HomePage: the one page, top to bottom\n  sections/               🟡 TopBar, GapStrip, SpecBrowser, GetStarted, Footer, each in its folder\n  hero/                   🟡 Hero, with hero-figure/\n  journey/                🟡 Journey, with jump-gauge/, journey-stop/ and stops/: the seven stops\n  watch/                  🟡 WatchSection, with walkthrough-player/ and its parts\n  readers/                🟡 Readers, with readers-tree/\n  build-loop/             🟡 BuildLoop\n  review/                 🟡 ReviewSection, with sample-pull-request/\n  adopt/                  🟡 AdoptSection, with adopt-figure/\nparts/                    🟡 Parts (library): stack/, section/, section-heading/, code-block/,\n                             copy-command/, mini-board/, spec-editor/, spec-shot/\n```\n\n## Target\n\n```ail\ntarget\n  code         TypeScript 5 in strict mode, ES modules, no `any`; React 19 function components only\n  libs         react react-dom @monaco-editor/react\n  exports      named exports only; a view or flow exports a component named exactly like its node; export every name `what` mentions and nothing else except types\n  props        named exactly as `binds` lists them\n  state        a flow owns exactly the state `binds.state` names, with useState; never mutate inputs\n  effects      only flows use useEffect, and only for the timers `binds` names, cleared in the effect's cleanup\n  styling      inline style objects only, no class names and no style elements; design tokens as CSS variables (token a.b.c → \"var(--a-b-c)\"); literal px, %, fr, ch, em and rgba values only where `look` gives them\n  responsive   no media queries and no width measuring in components: wrapping comes from grid auto-fit with minmax, flex-wrap, clamp() and max-width, exactly as `look` gives them. The only exception is two classes defined in index.html: an element with class \"ail-wide\" shows only at 600px viewport width or more, and one with class \"ail-narrow\" only below 600px\n  svg          inline SVG elements with exactly the viewBox, shapes, coordinates and colors `look` gives; numbers in `look` are SVG user units; SVG text uses font-family var(--font-sans) unless `look` says mono, which is var(--font-mono)\n  images       no image files, icon fonts or external scripts; every picture is inline SVG\n  motion       animations only through the keyframes defined in index.html (ail-thread, ail-dash), referenced from inline styles; index.html turns them off under reduced motion\n  layout       stack(v|h, gap: t, align: a, pad: t) [ A, B ] means the Stack node with those props and those children, in that order\n  copy         user-visible text is the `copy` text verbatim, with {placeholders} filled in; a copy value is everything between the first and the last double quote on its line, so inner quotes and leading spaces are part of the text\n  links        plain anchor elements with exactly the href `binds` gives and no target attribute\n  a11y         interactive elements are native buttons or links, or have a role and keyboard handling; accessible names come from `copy`; decorative SVGs are aria-hidden, informative ones have role img and an aria-label from `copy`\n  comments     one JSDoc line per export quoting the clause it implements; no other comments\n  formatting   2-space indent, double quotes, semicolons, trailing commas in multi-line literals\n  entry        the system node compiles to an entry module that renders its `entry` node into the element with id \"root\"\n  stage        a part's stage exports `stages`: an object from each of its page paths to a React function component, taking no props, that shows that page; state a page keeps so the part's events take effect lives in that component (useState)\n  parts        the parts site's entry renders into the element with id \"root\" the component that a stage's `stages` gives for location.pathname (one trailing slash ignored), importing every part's stage module; at any other path, an h1 \"Parts\" and, under an h2 with each part's name, a list of links to its pages\n  path.system  src/gen/main.tsx\n  path.data    src/gen/{dir}/{kebab}.ts\n  path.fn      src/gen/{dir}/{kebab}.ts\n  path.view    src/gen/{dir}/{kebab}.tsx\n  path.flow    src/gen/{dir}/{kebab}.tsx\n  path.stage   src/gen/{dir}/{kebab}.stage.tsx\n  path.parts   src/gen/parts.tsx\n  tokens-css   src/gen/tokens.css\n  generated    src/gen/**\n  tests        bun test with @testing-library/react and happy-dom\n```\n\n## Glossary\n\n```ail\nglossary\n  term spec      plain \"the description people write and review\"                    formal the *.ail.md files\n  term node      plain \"one part of the spec, with its why, what and how\"           formal an AIL node\n  term level     plain \"how detailed a part of the spec is, and who it is for\"      formal product, experience or system\n  term reader    plain \"the kind of person a level is written for\"                  formal a level of the spec\n  term build     plain \"turning the spec into working code\"                         formal ail build\n  term check     plain \"proving the code still does what the spec says\"             formal the check that ends every ail build\n  term thread    plain \"the one promise this page follows down the spec\"            formal \"The computer never loses.\" in examples/tictactoe\n  term stop      plain \"one step of the journey down the spec\"                      formal JourneyStop\n  term demo      plain \"the Tic-Tac-Toe game built entirely from a spec\"            formal examples/tictactoe, published at ./demo/\n```\n\n## Design tokens\n\nAIL sounds like ale, so the page is poured like one: a cream page like the\nhead on a glass, amber for actions and links, code on a stout-dark panel, and\nthe golden thread we follow down the spec. Headings are set in a serif with\nsome character, like a brewery's label. Values contain no spaces, because\nthe catalog separates tokens with spaces.\n\n```ail\ncatalog\n  tokens\n    space.1=4px  space.2=8px  space.3=12px  space.4=16px  space.6=24px  space.8=32px  space.12=48px  space.16=64px\n    radius.sm=6px  radius.md=8px  radius.lg=12px  radius.xl=20px  radius.pill=999px\n    width.content=1080px  width.prose=68ch\n    font.sans=Inter,system-ui,sans-serif  font.mono=Inconsolata,ui-monospace,monospace  font.display=Fraunces,Georgia,serif\n    font.hero=clamp(34px,5.5vw,56px)  font.heading=clamp(26px,3.5vw,36px)  font.stop=clamp(22px,2.6vw,28px)\n    font.lead=18px  font.body=16px  font.small=14px  font.code=14px  font.tiny=12px  font.micro=11px\n    color.page=#fffaf0  color.surface=#fffdf8  color.surface.raised=#f6ead3  color.border=#e3cfa9\n    color.text=#2a1a0e  color.text.muted=#6b5340  color.on.accent=#ffffff\n    color.accent=#b45309  color.accent.soft=#fdf1dc  color.focus=#c2410c\n    color.code.bar=#140c06  color.code.side=#20150c  color.code.pick=#3a2716  color.dot.red=#ef4444  color.dot.amber=#f59e0b  color.dot.green=#22c55e\n    color.code=#1b120a  color.code.text=#f6ead6  color.code.muted=#b8a084  color.code.border=#4a3422\n    color.thread=#fde68a  color.thread.soft=rgba(253,230,138,0.22)  color.thread.strong=#d97706\n    color.level.product=#4d7c0f  color.level.experience=#ca8a04  color.level.system=#c2410c  color.level.build=#57534e\n    color.step.check=#0f766e  color.pass=#15803d  color.stop.soft=#fff7e6  color.stop.text=#9a3412\n    color.player.x=#2563eb  color.player.o=#dc2626\n```\n\n---\n\n## 🟢 Product\n\n```ail\nnode AIL : system   level: 1-product\n  why   Someone who has never heard of AIL should understand what it does, see it work on a real example, and know how to start, in a few minutes of scrolling.\n  what\n    1. A visitor learns what AIL is in one sentence, before scrolling.                       refined-by: Hero\n    2. A visitor sees why a layer between a request and the code is worth having.            refined-by: GapStrip\n    3. A visitor follows one real sentence through every level of a real spec.               refined-by: Journey\n    4. A visitor sees the code and the check that the sentence turns into.                   refined-by: StopBuild, StopProof\n    5. A visitor plays the finished product built from that spec, on the same page.          refined-by: StopResult\n    6. A visitor sees that each level is written for a different kind of reader.            refined-by: Readers\n    7. A visitor sees how a change to the spec becomes checked code.                         refined-by: BuildLoop\n    8. A visitor can start from Claude Code, Cursor, GitHub Copilot or a terminal.           refined-by: GetStarted\n    9. A visitor can browse the specs of this page and of the demo in a code editor.         refined-by: SpecBrowser\n  entry     HomePage\n  children  HomePage, Parts\n```\n"
       },
       {
         "path": "home/home.ail.md",
@@ -408,7 +390,7 @@ export const specProjects: SpecProject[] = [
       },
       {
         "path": "home/journey/journey-stop/journey-stop.ail.md",
-        "text": "# Journey stop\n\n```ail\nnode JourneyStop : view   level: 2-experience\n  why   Every stop has the same anatomy, so the visitor compares levels instead of learning a new layout each time.   <- Journey\n  what\n    a numbered marker on a vertical rail in the stop's color, with a short depth label under the marker\n    in this order: the level chip, who reads this level, a level 3 heading, an explanation and a figure, the spec excerpt with the thread highlighted, and what this level turns into\n    the explanation sits beside the figure when there is room, and above it when there is not; the excerpt and what it turns into run the full width of the stop below them\n    when the stop names a spec file to browse, a link under the excerpt opens that whole file in the spec browser\n    on a 390px-wide screen each figure's drawing is at least 300px wide, so a 360-unit figure draws at no less than 0.83 scale\n    the last stop's rail ends at its marker\n    the depth label is a short word of at most 7 characters (such as \"depth 3\" or \"result\"), so it fits its 56px box\n    Scenario: a stop\n      Given the number 4, the color \"color.level.system\", the depth \"depth 3\", the chip \"SYSTEM\", the reader \"engineers\", the headline \"System level\", the excerpt label \"Spec excerpt\" and the turns-into text \"Tests.\"\n      Then an article with the id \"stop-4\" shows the marker \"4\", \"SYSTEM\", \"Who reads this: engineers\" and a level 3 heading \"System level\"\n      And it holds the region named \"Spec excerpt\" and the text \"Turns into:\" followed by \"Tests.\"\n    Scenario: a stop with a file to browse\n      Given a stop with the browse link \"#spec/tictactoe/ail-file.ail.md\"\n      Then a link reading \"Open the whole file in the spec browser ↓\" leads to \"#spec/tictactoe/ail-file.ail.md\"\n  look\n    stop      an article with id \"stop-{number}\": display grid, grid-template-columns clamp(32px, 9vw, 56px) minmax(0, 1fr) (the rail column), column-gap clamp(12px, 3vw, 16px), pad 0 0 space.12 0, scroll-margin-top space.4\n    rail      column 1, position relative\n    segment   an aria-hidden div, position absolute, left calc(clamp(32px, 9vw, 56px) / 2 - 2px) (centred in the rail column), top 0, width 4px, background the stop's color; bottom 0, or height 36px when last\n    marker    an aria-hidden div, position relative, margin-left calc((clamp(32px, 9vw, 56px) - clamp(28px, 7vw, 36px)) / 2), width clamp(28px, 7vw, 36px), height clamp(28px, 7vw, 36px), box-sizing border-box, radius.pill, background the stop's color, a 3px solid color.surface border, box-shadow 0 0 0 1px the stop's color, color color.on.accent, font size clamp(var(--font-micro), 3vw, var(--font-small)), weight 700, display flex, centered\n    depth     a div with class \"ail-wide\" (so it is not shown below 600px viewport width; the chip already names the level), position relative, margin-top space.2, width 56px, text-align center, font.micro, weight 700, uppercase, letter-spacing 0.08em, color.text.muted, background color.page, pad space.1 0\n    content   column 2; stack(v, gap: space.4, align: stretch) [ top, headline, body, excerpt, browse, turns ]\n    top       stack(h, gap: space.3, align: center, wrap: true) [ chip, reader ]\n    chip      a span: background the stop's color, color color.on.accent, font.micro, weight 700, letter-spacing 0.08em, radius.pill, pad space.1 space.3\n    reader    font.small, color.text.muted\n    headline  an h3: font.display at font.stop, weight 700, line-height 1.15, letter-spacing -0.01em, color.text, margin 0\n    body      a div: display grid, grid-template-columns repeat(auto-fit, minmax(min(300px, 100%), 1fr)), gap space.6, align-items start; holds explain, then figure\n    explain   a p: font.body, line-height 1.6, color.text.muted, max-width width.prose, margin 0\n    excerpt   CodeBlock with lines, label, caption from file, highlight, and edge the stop's color\n    browse    only when browse is given: a link, align-self flex-start, font.small, weight 600, color color.accent, no underline\n    turns     a p: max-width width.prose, background color.accent.soft, radius.md, pad space.2 space.4, font.small, line-height 1.5, color.text, margin 0; the label in weight 700 color.accent, then one space, then the text\n    figure    a div: background color.surface.raised, radius.lg, pad clamp(12px, 2vw, 16px) clamp(4px, 2vw, 16px), min-height 200px, min-width 0, display flex, align-items center, justify-content center\n  copy\n    stop.reader  \"Who reads this: {reader}\"\n    stop.turns   \"Turns into:\"\n    stop.browse  \"Open the whole file in the spec browser ↓\"\n  binds\n    color    the color prop is a token name such as \"color.level.system\", used as the CSS variable var(--color-level-system)\n    props    number: integer, color: token name, depth: text, chip: text, reader: text, headline: text, explanation: text, lines: list of text, label: text, file: text, highlight: list of text, turnsInto: text, figure: a rendered view (an instance that the stop shows as it is, not the view to render), last?: boolean, browse?: text (the link's target)\n  uses  Stack, CodeBlock\n```\n"
+        "text": "# Journey stop\n\n```ail\nnode JourneyStop : view   level: 2-experience\n  why   Every stop has the same anatomy, so the visitor compares levels instead of learning a new layout each time.   <- Journey\n  what\n    a numbered marker on a vertical rail in the stop's color, with a short depth label under the marker\n    in this order: the level chip, who reads this level, a level 3 heading, an explanation and a figure, the spec excerpt with the thread highlighted, and what this level turns into\n    the explanation sits beside the figure when there is room, and above it when there is not; the excerpt and what it turns into run the full width of the stop below them\n    when the stop names a spec file to browse, a link under the excerpt opens that whole file in the spec browser\n    on a 390px-wide screen each figure's drawing is at least 300px wide, so a 360-unit figure draws at no less than 0.83 scale\n    the rail runs unbroken from each stop's marker to the next one's; the last stop's rail ends at its marker\n    the depth label is a short word of at most 7 characters (such as \"depth 3\" or \"result\"), so it fits its 56px box\n    Scenario: a stop\n      Given the number 4, the color \"color.level.system\", the depth \"depth 3\", the chip \"SYSTEM\", the reader \"engineers\", the headline \"System level\", the excerpt label \"Spec excerpt\" and the turns-into text \"Tests.\"\n      Then an article with the id \"stop-4\" shows the marker \"4\", \"SYSTEM\", \"Who reads this: engineers\" and a level 3 heading \"System level\"\n      And it holds the region named \"Spec excerpt\" and the text \"Turns into:\" followed by \"Tests.\"\n    Scenario: a stop with a file to browse\n      Given a stop with the browse link \"#spec/tictactoe/ail-file.ail.md\"\n      Then a link reading \"Open the whole file in the spec browser ↓\" leads to \"#spec/tictactoe/ail-file.ail.md\"\n  look\n    stop      an article with id \"stop-{number}\": display grid, grid-template-columns clamp(32px, 9vw, 56px) minmax(0, 1fr) (the rail column), column-gap clamp(12px, 3vw, 16px), pad 0 0 space.12 0, scroll-margin-top space.4\n    rail      column 1, position relative\n    segment   an aria-hidden div, position absolute, left calc(clamp(32px, 9vw, 56px) / 2 - 2px) (centred in the rail column), top 0, width 4px, background the stop's color; bottom calc(-1 * var(--space-12)), so it runs on through the stop's bottom padding and meets the next stop's marker, or height 36px when last\n    marker    an aria-hidden div, position relative, margin-left calc((clamp(32px, 9vw, 56px) - clamp(28px, 7vw, 36px)) / 2), width clamp(28px, 7vw, 36px), height clamp(28px, 7vw, 36px), box-sizing border-box, radius.pill, background the stop's color, a 3px solid color.surface border, box-shadow 0 0 0 1px the stop's color, color color.on.accent, font size clamp(var(--font-micro), 3vw, var(--font-small)), weight 700, display flex, centered\n    depth     a div with class \"ail-wide\" (so it is not shown below 600px viewport width; the chip already names the level), position relative, margin-top space.2, width 56px, text-align center, font.micro, weight 700, uppercase, letter-spacing 0.08em, color.text.muted, background color.page, pad space.1 0\n    content   column 2; stack(v, gap: space.4, align: stretch) [ top, headline, body, excerpt, browse, turns ]\n    top       stack(h, gap: space.3, align: center, wrap: true) [ chip, reader ]\n    chip      a span: background the stop's color, color color.on.accent, font.micro, weight 700, letter-spacing 0.08em, radius.pill, pad space.1 space.3\n    reader    font.small, color.text.muted\n    headline  an h3: font.display at font.stop, weight 700, line-height 1.15, letter-spacing -0.01em, color.text, margin 0\n    body      a div: display grid, grid-template-columns repeat(auto-fit, minmax(min(300px, 100%), 1fr)), gap space.6, align-items start; holds explain, then figure\n    explain   a p: font.body, line-height 1.6, color.text.muted, max-width width.prose, margin 0\n    excerpt   CodeBlock with lines, label, caption from file, highlight, and edge the stop's color\n    browse    only when browse is given: a link, align-self flex-start, font.small, weight 600, color color.accent, no underline\n    turns     a p: max-width width.prose, background color.accent.soft, radius.md, pad space.2 space.4, font.small, line-height 1.5, color.text, margin 0; the label in weight 700 color.accent, then one space, then the text\n    figure    a div: background color.surface.raised, radius.lg, pad clamp(12px, 2vw, 16px) clamp(4px, 2vw, 16px), min-height 200px, min-width 0, display flex, align-items center, justify-content center\n  copy\n    stop.reader  \"Who reads this: {reader}\"\n    stop.turns   \"Turns into:\"\n    stop.browse  \"Open the whole file in the spec browser ↓\"\n  binds\n    color    the color prop is a token name such as \"color.level.system\", used as the CSS variable var(--color-level-system)\n    props    number: integer, color: token name, depth: text, chip: text, reader: text, headline: text, explanation: text, lines: list of text, label: text, file: text, highlight: list of text, turnsInto: text, figure: a rendered view (an instance that the stop shows as it is, not the view to render), last?: boolean, browse?: text (the link's target)\n  uses  Stack, CodeBlock\n```\n"
       },
       {
         "path": "home/journey/jump-gauge/jump-gauge.ail.md",
@@ -500,7 +482,7 @@ export const specProjects: SpecProject[] = [
       },
       {
         "path": "home/sections/get-started/get-started.ail.md",
-        "text": "# Get started\n\nMore nodes, each in a folder of its own: [`ReviewNote`](review-note/review-note.ail.md).\n\n```ail\nnode GetStarted : view   level: 2-experience\n  why   Turn interest into a first try, from wherever the visitor already works: Claude Code, Cursor, GitHub Copilot or a terminal.   <- HomePage\n  what\n    the section has the id \"start\", so the page can link to it\n    four cards, \"In Claude Code\", then the two AgentCards (\"In Cursor\" and \"In GitHub Copilot\"), then \"In a terminal\", in that order, side by side when there is room\n    every command has its own copy button\n    the terminal card lists the three commands that make up the whole tool\n    the terminal card says the commands run inside a project, meaning a folder with an ail.config.json, and ends with copyable steps to try the tic-tac-toe demo from this page\n    under the cards, a note on keeping generated code out of pull request diffs while it stays committed, with the lines to copy\n    under the note, two links point to what to read or try next: the Tic-Tac-Toe spec and the repository\n    Scenario: in Claude Code\n      Given the page is open\n      Then the card \"In Claude Code\" shows the commands \"/plugin marketplace add ffMathy/agentic-intermediate-language\" and \"/plugin install ail@agentic-intermediate-language\", in that order\n    Scenario: in a terminal\n      Given the page is open\n      Then the card \"In a terminal\" shows the command \"bun add -g github:ffMathy/agentic-intermediate-language\"\n      And a table lists \"ail build\", \"ail show [what]\" and \"ail adopt\", in that order, each with what it does\n      And after the table it says the commands run inside a folder with an ail.config.json\n      And it shows the commands \"git clone https://github.com/ffMathy/agentic-intermediate-language\", \"cd agentic-intermediate-language && bun install && bun link\", \"cd examples/tictactoe && bun install && ail build\" and \"ail show\", in that order\n    Scenario: what to do next\n      Given the page is open\n      Then the heading \"Start in two minutes\" is followed by the lead \"Install it, then describe a feature in plain words. You get a spec you can review, and code that is checked against it.\"\n      And under the cards, the link \"Read the Tic-Tac-Toe spec\" leads to the example's spec folder and the link \"View on GitHub ↗\" leads to the repository, in that order\n  look\n    band      Section with id \"start\", tone plain\n    layout    stack(v, gap: space.6, align: stretch) [ head, cards, ReviewNote, next ]\n    head      SectionHeading with text from start.heading, lead from start.lead\n    cards     a div: display grid, grid-template-columns repeat(auto-fit, minmax(min(320px, 100%), 1fr)), gap space.6, align-items start; holding [ claude card, AgentCards, cli card ]\n    card      background color.surface, a 1px solid color.border border, radius.lg, pad clamp(16px, 4vw, 24px), min-width 0; stack(v, gap: space.3, align: stretch)\n    title     an h3: font.lead, weight 700, color.text, margin 0\n    subtitle  a p: font.small, color.text.muted, margin 0\n    commands  one CopyCommand per command\n    text      a p: font.body, line-height 1.6, color.text.muted, margin 0\n    table     class \"ail-wide\" (shown only at 600px viewport width or more); width 100%, border-collapse collapse; every row has a 1px solid color.border bottom border; cells pad space.2 space.2 space.2 0, vertical-align top, font.small, text-align left\n    command   the first cell in font.mono at font.code, weight 600, color.accent, white-space nowrap\n    list      a ul with class \"ail-narrow\" (shown only below 600px viewport width): list-style none, margin 0, pad 0; one li per row of the table, in the same order, with pad space.2 0 and a 1px solid color.border bottom border; in it the command as a p in font.mono at font.code, weight 600, color.accent, margin 0, then its description as a p in font.small, line-height 1.5, color.text, margin space.1 0 0; the header row is not repeated\n    closing   a p: font.small, weight 600, color.text, margin 0\n    next      stack(h, gap: space.3, align: center, wrap: true) [ example, repo ]\n    example   a link: background color.accent, color color.on.accent, a 2px solid color.accent border, radius.md, pad space.3 space.6, weight 700, no underline, flex 1 1 220px, max-width 360px, text-align center, box-sizing border-box\n    repo      a link: background color.surface, color color.accent, a 2px solid color.accent border, radius.md, pad space.3 space.6, weight 700, no underline, flex 1 1 220px, max-width 360px, text-align center, box-sizing border-box\n  copy\n    start.heading          \"Start in two minutes\"\n    start.lead             \"Install it, then describe a feature in plain words. You get a spec you can review, and code that is checked against it.\"\n    start.claude.title     \"In Claude Code\"\n    start.claude.subtitle  \"No API key. It runs on your Claude subscription.\"\n    start.claude.1         \"/plugin marketplace add ffMathy/agentic-intermediate-language\"\n    start.claude.2         \"/plugin install ail@agentic-intermediate-language\"\n    start.claude.text      \"Then ask for features in plain words. Claude changes the spec, and /ail:build compiles whatever changed.\"\n    start.cli.title        \"In a terminal\"\n    start.cli.subtitle     \"Needs Bun 1.2 or later.\"\n    start.cli.1            \"bun add -g github:ffMathy/agentic-intermediate-language\"\n    start.cli.col.command  \"Command\"\n    start.cli.col.does     \"What it does\"\n    start.cli.build        \"ail build\"\n    start.cli.build.does   \"Compile whatever changed, then check what changed: the spec and the code in full, and the tests and screens of every node that changed since they last passed.\"\n    start.cli.show         \"ail show [what]\"\n    start.cli.show.does    \"The tree, one node, or what changed since a git ref.\"\n    start.cli.adopt        \"ail adopt\"\n    start.cli.adopt.does   \"Does an existing app behave as its spec says? For bringing an app under AIL, and proving a rebuilt one behaves the same.\"\n    start.cli.closing      \"That's the whole tool: three commands.\"\n    start.cli.where        \"Run these inside a project, meaning any folder with an ail.config.json. To try the tic-tac-toe demo from this page:\"\n    start.cli.2            \"git clone https://github.com/ffMathy/agentic-intermediate-language\"\n    start.cli.3            \"cd agentic-intermediate-language && bun install && bun link\"\n    start.cli.4            \"cd examples/tictactoe && bun install && ail build\"\n    start.cli.5            \"ail show\"\n    start.example          \"Read the Tic-Tac-Toe spec\"\n    start.repo             \"View on GitHub ↗\"\n  binds\n    claude   a card with an h3 from start.claude.title, the subtitle, CopyCommand with start.claude.1, CopyCommand with start.claude.2, then the text\n    cli      a card with an h3 from start.cli.title, the subtitle, CopyCommand with start.cli.1, the table with a header row, then the narrow list of the same rows, the closing line, then a p from start.cli.where styled as text, CopyCommand with start.cli.2, CopyCommand with start.cli.3, CopyCommand with start.cli.4, CopyCommand with start.cli.5\n    example  a link to \"https://github.com/ffMathy/agentic-intermediate-language/tree/main/examples/tictactoe\"\n    repo     a link to \"https://github.com/ffMathy/agentic-intermediate-language\"\n    cards    each card is a region named by its h3\n  uses  Section, SectionHeading, Stack, CopyCommand, AgentCards, ReviewNote\n  children  AgentCards, ReviewNote\n```\n"
+        "text": "# Get started\n\nMore nodes, each in a folder of its own: [`ReviewNote`](review-note/review-note.ail.md).\n\n```ail\nnode GetStarted : view   level: 2-experience\n  why   Turn interest into a first try, from wherever the visitor already works: Claude Code, Cursor, GitHub Copilot or a terminal.   <- HomePage\n  what\n    the section has the id \"start\", so the page can link to it\n    four cards, \"In Claude Code\", then the two AgentCards (\"In Cursor\" and \"In GitHub Copilot\"), then \"In a terminal\", in that order, side by side when there is room\n    every command has its own copy button, the three in the terminal card's table included\n    the terminal card lists the three commands that make up the whole tool\n    the terminal card says the commands run inside a project, meaning a folder with an ail.config.json, and ends with copyable steps to try the tic-tac-toe demo from this page\n    under the cards, a note on keeping generated code out of pull request diffs while it stays committed, with the lines to copy\n    under the note, two links point to what to read or try next: the Tic-Tac-Toe spec and the repository\n    Scenario: in Claude Code\n      Given the page is open\n      Then the card \"In Claude Code\" shows the commands \"/plugin marketplace add ffMathy/agentic-intermediate-language\" and \"/plugin install ail@agentic-intermediate-language\", in that order\n    Scenario: in a terminal\n      Given the page is open\n      Then the card \"In a terminal\" shows the command \"bun add -g github:ffMathy/agentic-intermediate-language\"\n      And a table lists \"ail build\", \"ail show [what]\" and \"ail adopt\", in that order, each with what it does and a button that copies it\n      And after the table it says the commands run inside a folder with an ail.config.json\n      And it shows the commands \"git clone https://github.com/ffMathy/agentic-intermediate-language\", \"cd agentic-intermediate-language && bun install && bun link\", \"cd examples/tictactoe && bun install && ail build\" and \"ail show\", in that order\n    Scenario: what to do next\n      Given the page is open\n      Then the heading \"Start in two minutes\" is followed by the lead \"Install it, then describe a feature in plain words. You get a spec you can review, and code that is checked against it.\"\n      And under the cards, the link \"Read the Tic-Tac-Toe spec\" leads to the example's spec folder and the link \"View on GitHub ↗\" leads to the repository, in that order\n  look\n    band      Section with id \"start\", tone plain\n    layout    stack(v, gap: space.6, align: stretch) [ head, cards, ReviewNote, next ]\n    head      SectionHeading with text from start.heading, lead from start.lead\n    cards     a div: display grid, grid-template-columns repeat(auto-fit, minmax(min(320px, 100%), 1fr)), gap space.6, align-items start; holding [ claude card, AgentCards, cli card ]\n    card      background color.surface, a 1px solid color.border border, radius.lg, pad clamp(16px, 4vw, 24px), min-width 0; stack(v, gap: space.3, align: stretch)\n    title     an h3: font.lead, weight 700, color.text, margin 0\n    subtitle  a p: font.small, color.text.muted, margin 0\n    commands  one CopyCommand per command\n    text      a p: font.body, line-height 1.6, color.text.muted, margin 0\n    table     class \"ail-wide\" (shown only at 600px viewport width or more); width 100%, border-collapse collapse; every row has a 1px solid color.border bottom border; cells pad space.2 space.2 space.2 0, vertical-align top, font.small, text-align left\n    command   the first cell holds CopyCommand with the command, with a min-width of 220px so the command and its button fit side by side\n    list      a ul with class \"ail-narrow\" (shown only below 600px viewport width): list-style none, margin 0, pad 0; one li per row of the table, in the same order, with pad space.2 0 and a 1px solid color.border bottom border; in it CopyCommand with the command, then its description as a p in font.small, line-height 1.5, color.text, margin space.1 0 0; the header row is not repeated\n    closing   a p: font.small, weight 600, color.text, margin 0\n    next      stack(h, gap: space.3, align: center, wrap: true) [ example, repo ]\n    example   a link: background color.accent, color color.on.accent, a 2px solid color.accent border, radius.md, pad space.3 space.6, weight 700, no underline, flex 1 1 220px, max-width 360px, text-align center, box-sizing border-box\n    repo      a link: background color.surface, color color.accent, a 2px solid color.accent border, radius.md, pad space.3 space.6, weight 700, no underline, flex 1 1 220px, max-width 360px, text-align center, box-sizing border-box\n  copy\n    start.heading          \"Start in two minutes\"\n    start.lead             \"Install it, then describe a feature in plain words. You get a spec you can review, and code that is checked against it.\"\n    start.claude.title     \"In Claude Code\"\n    start.claude.subtitle  \"No API key. It runs on your Claude subscription.\"\n    start.claude.1         \"/plugin marketplace add ffMathy/agentic-intermediate-language\"\n    start.claude.2         \"/plugin install ail@agentic-intermediate-language\"\n    start.claude.text      \"Then ask for features in plain words. Claude changes the spec, and /ail:build compiles whatever changed.\"\n    start.cli.title        \"In a terminal\"\n    start.cli.subtitle     \"Needs Bun 1.2 or later.\"\n    start.cli.1            \"bun add -g github:ffMathy/agentic-intermediate-language\"\n    start.cli.col.command  \"Command\"\n    start.cli.col.does     \"What it does\"\n    start.cli.build        \"ail build\"\n    start.cli.build.does   \"Compile whatever changed, then check what changed: the spec and the code in full, and the tests and screens of every node that changed since they last passed.\"\n    start.cli.show         \"ail show [what]\"\n    start.cli.show.does    \"The tree, one node, or what changed since a git ref.\"\n    start.cli.adopt        \"ail adopt\"\n    start.cli.adopt.does   \"Does an existing app behave as its spec says? For bringing an app under AIL, and proving a rebuilt one behaves the same.\"\n    start.cli.closing      \"That's the whole tool: three commands.\"\n    start.cli.where        \"Run these inside a project, meaning any folder with an ail.config.json. To try the tic-tac-toe demo from this page:\"\n    start.cli.2            \"git clone https://github.com/ffMathy/agentic-intermediate-language\"\n    start.cli.3            \"cd agentic-intermediate-language && bun install && bun link\"\n    start.cli.4            \"cd examples/tictactoe && bun install && ail build\"\n    start.cli.5            \"ail show\"\n    start.example          \"Read the Tic-Tac-Toe spec\"\n    start.repo             \"View on GitHub ↗\"\n  binds\n    claude   a card with an h3 from start.claude.title, the subtitle, CopyCommand with start.claude.1, CopyCommand with start.claude.2, then the text\n    cli      a card with an h3 from start.cli.title, the subtitle, CopyCommand with start.cli.1, the table with a header row, then the narrow list of the same rows, the closing line, then a p from start.cli.where styled as text, CopyCommand with start.cli.2, CopyCommand with start.cli.3, CopyCommand with start.cli.4, CopyCommand with start.cli.5\n    example  a link to \"https://github.com/ffMathy/agentic-intermediate-language/tree/main/examples/tictactoe\"\n    repo     a link to \"https://github.com/ffMathy/agentic-intermediate-language\"\n    cards    each card is a region named by its h3\n  uses  Section, SectionHeading, Stack, CopyCommand, AgentCards, ReviewNote\n  children  AgentCards, ReviewNote\n```\n"
       },
       {
         "path": "home/sections/get-started/agent-cards/agent-cards.ail.md",
@@ -512,7 +494,7 @@ export const specProjects: SpecProject[] = [
       },
       {
         "path": "home/sections/spec-browser/spec-browser.ail.md",
-        "text": "# Spec browser\n\nBoth example specs, browsable like code. The files are not copied into the\nspec by hand: `ail build` writes them into a data module (the `specModule`\nin ail.config.json), so the browser always shows the current specs, including\nthe one that describes this browser. The proof screenshots are in the same\ntree, beside the spec they prove, exactly where they are in the repository.\n\n```ail\nnode SpecBrowser : flow   level: 2-experience\n  why   Reading real specs is the fastest way to learn AIL, so both example specs can be browsed the way developers read code.   <- HomePage\n  what\n    the section has the id \"specs\", so the page can link to it\n    two projects can be browsed: the Tic-Tac-Toe demo and this website; the demo is shown first\n    for the shown project: how big its spec is (counted from the spec itself: how many nodes, in how many files, with how many screenshots), its spec files and its proof screenshots together, grouped by folder as they are in the repository (each screenshot in the shots/ folder beside its node's spec file), and the picked one: a spec file in a read-only editor, a screenshot as the image itself\n    at first the demo's root file is picked: the top of its spec; showing another project picks its first file\n    a link anywhere on the page can open a file here: when the page address ends with \"#spec/\", a project's key, \"/\" and the path of one of its spec files or screenshots, that project and file are shown and this section scrolls into view\n    following such a link again works too, even when the page address already ends with it\n    below 600px viewport width the file list is a drop-down of the same files, so the editor follows straight after it, and the size line is left out\n    under the browser, one line points to the language definition, which says what every part of a spec means\n    Scenario: the demo's spec is shown first\n      Given the page is open\n      Then the project \"Tic-Tac-Toe demo\" is shown as picked\n      And the file \"tictactoe.ail.md\" is shown as picked\n      And the region named \"Source of tictactoe.ail.md\" contains \"node TicTacToe : system\"\n    Scenario: picking another file\n      Given the page is open\n      When the visitor picks the file \"board/board-view/board-view.ail.md\"\n      Then \"board/board-view/board-view.ail.md\" is shown as picked and \"tictactoe.ail.md\" is not\n      And the region named \"Source of board/board-view/board-view.ail.md\" contains \"node BoardView : view\"\n    Scenario: showing this website's spec\n      Given the page is open\n      When the visitor picks the project \"This website\"\n      Then that project is shown as picked and its first file is picked\n      And the size line reads the website's number of nodes and of files\n    Scenario: a screenshot beside its spec\n      Given the page is open\n      When the visitor picks the file \"board/board-view/shots/01-picking-an-empty-square.png\"\n      Then that file is shown as picked\n      And the image named \"Screenshot at the end of the check “picking an empty square”\" is shown\n      And the folder \"board/board-view/shots/\" is listed after the file \"board/board-view/board-view.ail.md\"\n    Scenario: opened from a link\n      Given the page address ends with \"#spec/tictactoe/app/play/play.ail.md\"\n      When the page opens\n      Then the project \"Tic-Tac-Toe demo\" and the file \"app/play/play.ail.md\" are shown as picked\n    Scenario: the language is defined\n      Given the page is open\n      Then the section with the id \"specs\" has a link \"the language definition\" that leads to the language definition\n    Scenario: following the same link twice\n      Given the page address ends with \"#spec/tictactoe/app/play/play.ail.md\" and the page is open\n      When the visitor picks the file \"tictactoe.ail.md\"\n      And the visitor clicks a link on the page to \"#spec/tictactoe/app/play/play.ail.md\"\n      Then the file \"app/play/play.ail.md\" is shown as picked again\n  look\n    band      Section with id \"specs\", tone raised\n    layout    stack(v, gap: space.6, align: stretch) [ head, window, language ]\n    head      SectionHeading with eyebrow from browse.eyebrow, text from browse.heading, lead from browse.lead\n    window    a div: radius.lg, overflow hidden, a 1px solid color.code.border border, background color.code, box-shadow 0 12px 32px rgba(15, 23, 42, 0.18)\n    titlebar  a div: display flex, flex-wrap wrap, align-items center, gap space.3, pad space.1 space.3, background color.code.bar, a 1px solid color.code.border bottom border; holding [ dots, projects, size ]\n    dots      an aria-hidden div with three 10px circles 6px apart: color.dot.red, color.dot.amber, color.dot.green\n    projects  a div with role group named by browse.projects: display flex, gap space.1; one project button per project\n    project   a button with type \"button\": font.small, weight 600, min-height 44px, pad space.1 space.3, radius.md, border none, background transparent, color color.code.muted, cursor pointer; the picked one instead has background color.code.pick and color color.code.text\n    size      a p with class \"ail-wide\": margin 0 0 0 auto, font.mono at font.tiny, color color.code.muted\n    body      a div: display flex, flex-wrap wrap; holding [ SpecTree, editor ]\n    editor    a div: flex 999 1 420px, min-width 0, max-width 100%, overflow hidden, height clamp(380px, 120vw, 560px); holding SpecEditor for a spec file, or SpecShot for a screenshot\n    language  a p: margin 0, font.body, line-height 1.6, color.text.muted, max-width width.prose; the text browse.language.before, then the link, then browse.language.after; the link: color color.accent, weight 600, underline\n  copy\n    browse.eyebrow    \"Dogfooding\"\n    browse.heading    \"Browse the specs\"\n    browse.lead       \"Read both example specs the way you read code: the Tic-Tac-Toe demo, and this website itself, which is written in AIL and compiled by ail build too. Every screenshot that proves a part of the spec sits in a shots/ folder beside it. The files come straight from the repository at build time, so they are always current.\"\n    browse.size       \"{nodes} nodes in {files} files, {shots} screenshots\"\n    browse.projects   \"Projects\"\n    browse.source     \"Source of {path}\"\n    browse.language.before  \"Every section, the notation for types and values, and the rules ail build enforces are in \"\n    browse.language.link    \"the language definition\"\n    browse.language.after   \". A spec never uses a programming language's syntax: each compiler translates it into its target's own conventions.\"\n  binds\n    data      specProjects from the spec module, in this order: \"tictactoe\" (the demo), then \"site\" (this website)\n    state     project: text, the shown project's key, starting at \"tictactoe\"; file: text, the picked file's path, starting at \"tictactoe.ail.md\"\n    language  the link leads to \"https://github.com/ffMathy/agentic-intermediate-language/blob/main/docs/language.md\"\n    hash      open(hash): when hash starts with \"#spec/\", the rest up to its first \"/\" is a project key and the remainder a path; if that project has a file or a shot with that path, show both and scroll the section element into view\n    links     call open(location.hash) on mount and on every hashchange event of window; also listen for click events on document, and when the click's target is inside an a element whose href attribute starts with \"#spec/\", call open with that attribute (a link equal to the current address fires no hashchange); remove both listeners on unmount\n    project   one button per entry of specProjects, in order, showing its name; aria-pressed true on the shown one; pressing another one shows it and picks its first file\n    size      nodes is the shown project's nodeCount, files the number of its files, shots the number of its shots\n    editor    when the picked path is a file's: SpecEditor with text = the picked file's text, path = the shown project's key + \"/\" + the picked path, label = browse.source with {path} filled in with the picked path\n    shot      when the picked path is a shot's: SpecShot with that shot's node, test, path and src\n    tree      SpecTree with files = the shown project's file paths, shots = its shot paths, picked = the picked path, onPick(path) picks that path\n  uses  Section, SectionHeading, SpecEditor, SpecShot, SpecTree, Stack\n  children  SpecTree\n```\n"
+        "text": "# Spec browser\n\nBoth example specs, browsable like code. The files are not copied into the\nspec by hand: `ail build` writes them into a data module (the `specModule`\nin ail.config.json), so the browser always shows the current specs, including\nthe one that describes this browser. The proof screenshots are in the same\ntree, beside the spec they prove, exactly where they are in the repository.\n\n```ail\nnode SpecBrowser : flow   level: 2-experience\n  why   Reading real specs is the fastest way to learn AIL, so both example specs can be browsed the way developers read code.   <- HomePage\n  what\n    the section has the id \"specs\", so the page can link to it\n    two projects can be browsed: the Tic-Tac-Toe demo and this website; the demo is shown first\n    for the shown project: how big its spec is (counted from the spec itself: how many nodes, in how many files, with how many screenshots), its spec files and its proof screenshots together, grouped by folder as they are in the repository (each screenshot in the shots/ folder beside its node's spec file), and the picked one: a spec file in a read-only editor, a screenshot as the image itself\n    at first the demo's root file is picked: the top of its spec; showing another project picks its first file\n    a link anywhere on the page can open a file here: when the page address ends with \"#spec/\", a project's key, \"/\" and the path of one of its spec files or screenshots, that project and file are shown and this section scrolls into view\n    following such a link again works too, even when the page address already ends with it\n    below 600px viewport width the file list is a drop-down of the same files, so the editor follows straight after it, and the size line is left out\n    under the browser, one line points to the language definition, which says what every part of a spec means\n    Scenario: the demo's spec is shown first\n      Given the page is open\n      Then the project \"Tic-Tac-Toe demo\" is shown as picked\n      And the file \"tictactoe.ail.md\" is shown as picked\n      And the region named \"Source of tictactoe.ail.md\" contains \"node TicTacToe : system\"\n    Scenario: picking another file\n      Given the page is open\n      When the visitor picks the file \"board/board-view/board-view.ail.md\"\n      Then \"board/board-view/board-view.ail.md\" is shown as picked and \"tictactoe.ail.md\" is not\n      And the region named \"Source of board/board-view/board-view.ail.md\" contains \"node BoardView : view\"\n    Scenario: showing this website's spec\n      Given the page is open\n      When the visitor picks the project \"This website\"\n      Then that project is shown as picked and its first file is picked\n      And the size line reads the website's number of nodes and of files\n    Scenario: a screenshot beside its spec\n      Given the page is open\n      When the visitor picks the file \"board/board-view/shots/01-picking-an-empty-square/final.png\"\n      Then that file is shown as picked\n      And the image named \"Screenshot at the end of the check “picking an empty square”\" is shown\n      And the folder \"board/board-view/shots/\" is listed after the file \"board/board-view/board-view.ail.md\"\n    Scenario: opened from a link\n      Given the page address ends with \"#spec/tictactoe/app/play/play.ail.md\"\n      When the page opens\n      Then the project \"Tic-Tac-Toe demo\" and the file \"app/play/play.ail.md\" are shown as picked\n    Scenario: the language is defined\n      Given the page is open\n      Then the section with the id \"specs\" has a link \"the language definition\" that leads to the language definition\n    Scenario: following the same link twice\n      Given the page address ends with \"#spec/tictactoe/app/play/play.ail.md\" and the page is open\n      When the visitor picks the file \"tictactoe.ail.md\"\n      And the visitor clicks a link on the page to \"#spec/tictactoe/app/play/play.ail.md\"\n      Then the file \"app/play/play.ail.md\" is shown as picked again\n  look\n    band      Section with id \"specs\", tone raised\n    layout    stack(v, gap: space.6, align: stretch) [ head, window, language ]\n    head      SectionHeading with eyebrow from browse.eyebrow, text from browse.heading, lead from browse.lead\n    window    a div: radius.lg, overflow hidden, a 1px solid color.code.border border, background color.code, box-shadow 0 12px 32px rgba(15, 23, 42, 0.18)\n    titlebar  a div: display flex, flex-wrap wrap, align-items center, gap space.3, pad space.1 space.3, background color.code.bar, a 1px solid color.code.border bottom border; holding [ dots, projects, size ]\n    dots      an aria-hidden div with three 10px circles 6px apart: color.dot.red, color.dot.amber, color.dot.green\n    projects  a div with role group named by browse.projects: display flex, gap space.1; one project button per project\n    project   a button with type \"button\": font.small, weight 600, min-height 44px, pad space.1 space.3, radius.md, border none, background transparent, color color.code.muted, cursor pointer; the picked one instead has background color.code.pick and color color.code.text\n    size      a p with class \"ail-wide\": margin 0 0 0 auto, font.mono at font.tiny, color color.code.muted\n    body      a div: display flex, flex-wrap wrap; holding [ SpecTree, editor ]\n    editor    a div: flex 999 1 420px, min-width 0, max-width 100%, overflow hidden, height clamp(380px, 120vw, 560px); holding SpecEditor for a spec file, or SpecShot for a screenshot\n    language  a p: margin 0, font.body, line-height 1.6, color.text.muted, max-width width.prose; the text browse.language.before, then the link, then browse.language.after; the link: color color.accent, weight 600, underline\n  copy\n    browse.eyebrow    \"Dogfooding\"\n    browse.heading    \"Browse the specs\"\n    browse.lead       \"Read both example specs the way you read code: the Tic-Tac-Toe demo, and this website itself, which is written in AIL and compiled by ail build too. Every screenshot that proves a part of the spec sits in a shots/ folder beside it. The files come straight from the repository at build time, so they are always current.\"\n    browse.size       \"{nodes} nodes in {files} files, {shots} screenshots\"\n    browse.projects   \"Projects\"\n    browse.source     \"Source of {path}\"\n    browse.language.before  \"Every section, the notation for types and values, and the rules ail build enforces are in \"\n    browse.language.link    \"the language definition\"\n    browse.language.after   \". A spec never uses a programming language's syntax: each compiler translates it into its target's own conventions.\"\n  binds\n    data      specProjects from the spec module, in this order: \"tictactoe\" (the demo), then \"site\" (this website)\n    state     project: text, the shown project's key, starting at \"tictactoe\"; file: text, the picked file's path, starting at \"tictactoe.ail.md\"\n    language  the link leads to \"https://github.com/ffMathy/agentic-intermediate-language/blob/main/docs/language.md\"\n    hash      open(hash): when hash starts with \"#spec/\", the rest up to its first \"/\" is a project key and the remainder a path; if that project has a file or a shot with that path, show both and scroll the section element into view\n    links     call open(location.hash) on mount and on every hashchange event of window; also listen for click events on document, and when the click's target is inside an a element whose href attribute starts with \"#spec/\", call open with that attribute (a link equal to the current address fires no hashchange); remove both listeners on unmount\n    project   one button per entry of specProjects, in order, showing its name; aria-pressed true on the shown one; pressing another one shows it and picks its first file\n    size      nodes is the shown project's nodeCount, files the number of its files, shots the number of its shots\n    editor    when the picked path is a file's: SpecEditor with text = the picked file's text, path = the shown project's key + \"/\" + the picked path, label = browse.source with {path} filled in with the picked path\n    shot      when the picked path is a shot's: SpecShot with that shot's node, test, path and src\n    tree      SpecTree with files = the shown project's file paths, shots = its shot paths, picked = the picked path, onPick(path) picks that path\n  uses  Section, SectionHeading, SpecEditor, SpecShot, SpecTree, Stack\n  children  SpecTree\n```\n"
       },
       {
         "path": "home/sections/spec-browser/spec-tree/spec-tree.ail.md",
@@ -620,7 +602,7 @@ export const specProjects: SpecProject[] = [
       },
       {
         "path": "parts/spec-editor/spec-editor.ail.md",
-        "text": "# Spec editor\n\nA read-only code editor (Monaco, the editor inside VS Code) for spec files.\nMonaco loads from a CDN at runtime; until then, and wherever it cannot load,\nthe same text is shown as a plain code block.\n\n```ail\nnode SpecEditor : view   level: 2-experience\n  why   Specs are read like code, so they are shown in the editor developers already know, and never changed there.   <- Parts\n  what\n    shows the given text in a read-only code editor with AIL colours, line numbers and wrapped lines\n    while the editor is loading, or wherever it cannot load, the same text is shown as a plain code block, so the text is always readable\n    the text can be selected and copied, never changed\n    Scenario: readable before the editor loads\n      Given the text \"node A : fn   level: 3-system\" and the label \"Source of a.ail.md\"\n      Then the region named \"Source of a.ail.md\" contains \"node A : fn   level: 3-system\"\n  look\n    box       a div: width 100%, max-width 100%, min-width 0, height 100%, min-height 320px, overflow hidden, background color.code\n    editor    the Monaco editor filling the box, theme \"ail-dark\"\n    fallback  CodeBlock with the text's lines and the label, inside a div with height 100% and overflow-y auto\n  binds\n    props     text: text, path: text, label: text\n    lines     the text split on line breaks, without a trailing empty line\n    editor    the default export Editor of @monaco-editor/react with value = text, path = \"ail:\" + path, language \"ail\", theme \"ail-dark\", height \"100%\", loading = the fallback, and options: readOnly true, domReadOnly true, minimap enabled false, wordWrap \"on\", lineNumbers \"on\", lineNumbersMinChars 3, glyphMargin false, folding false, lineDecorationsWidth 8, scrollBeyondLastLine false, fontSize 13, fontFamily \"Inconsolata, ui-monospace, monospace\", renderLineHighlight \"none\", automaticLayout true, padding top 12 and bottom 12, ariaLabel = label\n    language  in beforeMount, only if no registered language has the id \"ail\": register the language \"ail\" and set its Monarch tokenizer to one root state with these rules, in this order:\n                /^#.*$/ → \"keyword.md\"\n                /^```.*$/ → \"comment\"\n                /^;.*$/ → \"comment\" (a line that starts with \";\")\n                /\\s;.*$/ → \"comment\" (a \";\" after whitespace, to the end of the line; a \";\" right after a word is ordinary text, as in AIL itself)\n                /\"[^\"]*\"/ → \"string\"\n                /<-\\s*\\w+/ → \"type\"\n                /refined-by:/ → \"type\"\n                /^(node)(\\s+)(\\w+)/ → the groups \"keyword\", \"white\", \"type.identifier\"\n                /^(target|catalog|glossary)\\b/ → \"keyword\"\n                /^\\s+(why|what|how|look|copy|binds|free|uses|children|verify|entry|tokens|term|decide|because|rejected|examples|probes)\\b/ → \"keyword\"\n                /Scenario:/ → \"tag\"\n                /\\b(Given|When|Then|And)\\b/ → \"tag\"\n                /\\blevel:\\s*[\\w-]+/ → \"attribute.name\"\n                /@\\w+/ → \"attribute.name\"\n                /=>/ → \"operator\"\n              there is no rule for other capitalised words, so prose keeps the default colour\n    theme     also in beforeMount: define the theme \"ail-dark\" with base \"vs-dark\", inherit true, rules keyword #fbbf24 bold, keyword.md #f6ead6 bold, comment #8a7259, string #fde68a, type #a3e635, type.identifier #fdba74, tag #f9a8d4, attribute.name #fca5a5, operator #f6ead6, and colors editor.background #1b120a, editorLineNumber.foreground #6b5340, editorGutter.background #1b120a (the stout panel of the ale palette)\n  uses  CodeBlock\n```\n"
+        "text": "# Spec editor\n\nA read-only code editor (Monaco, the editor inside VS Code) for spec files.\nMonaco loads from a CDN at runtime; until then, and wherever it cannot load,\nthe same text is shown as a plain code block.\n\n```ail\nnode SpecEditor : view   level: 2-experience\n  why   Specs are read like code, so they are shown in the editor developers already know, and never changed there.   <- Parts\n  what\n    shows the given text in a read-only code editor with AIL colours, line numbers and wrapped lines\n    while the editor is loading, or wherever it cannot load, the same text is shown as a plain code block, so the text is always readable\n    the text can be selected and copied, never changed\n    the box is a region named by the label, loaded or not, so the text can always be found by it\n    Scenario: readable before the editor loads\n      Given the text \"node A : fn   level: 3-system\" and the label \"Source of a.ail.md\"\n      Then the region named \"Source of a.ail.md\" contains \"node A : fn   level: 3-system\"\n  look\n    box       a section element with aria-label = label (a region named by it): width 100%, max-width 100%, min-width 0, height 100%, min-height 320px, overflow hidden, background color.code\n    editor    the Monaco editor filling the box, theme \"ail-dark\"\n    fallback  CodeBlock with the text's lines and the label, inside a div with height 100% and overflow-y auto\n  binds\n    props     text: text, path: text, label: text\n    lines     the text split on line breaks, without a trailing empty line\n    editor    the default export Editor of @monaco-editor/react with value = text, path = \"ail:\" + path, language \"ail\", theme \"ail-dark\", height \"100%\", loading = the fallback, and options: readOnly true, domReadOnly true, minimap enabled false, wordWrap \"on\", lineNumbers \"on\", lineNumbersMinChars 3, glyphMargin false, folding false, lineDecorationsWidth 8, scrollBeyondLastLine false, fontSize 13, fontFamily \"Inconsolata, ui-monospace, monospace\", renderLineHighlight \"none\", automaticLayout true, padding top 12 and bottom 12, ariaLabel = label\n    language  in beforeMount, only if no registered language has the id \"ail\": register the language \"ail\" and set its Monarch tokenizer to one root state with these rules, in this order:\n                /^#.*$/ → \"keyword.md\"\n                /^```.*$/ → \"comment\"\n                /^;.*$/ → \"comment\" (a line that starts with \";\")\n                /\\s;.*$/ → \"comment\" (a \";\" after whitespace, to the end of the line; a \";\" right after a word is ordinary text, as in AIL itself)\n                /\"[^\"]*\"/ → \"string\"\n                /<-\\s*\\w+/ → \"type\"\n                /refined-by:/ → \"type\"\n                /^(node)(\\s+)(\\w+)/ → the groups \"keyword\", \"white\", \"type.identifier\"\n                /^(target|catalog|glossary)\\b/ → \"keyword\"\n                /^\\s+(why|what|how|look|copy|binds|free|uses|children|verify|entry|tokens|term|decide|because|rejected|examples|probes)\\b/ → \"keyword\"\n                /Scenario:/ → \"tag\"\n                /\\b(Given|When|Then|And)\\b/ → \"tag\"\n                /\\blevel:\\s*[\\w-]+/ → \"attribute.name\"\n                /@\\w+/ → \"attribute.name\"\n                /=>/ → \"operator\"\n              there is no rule for other capitalised words, so prose keeps the default colour\n    theme     also in beforeMount: define the theme \"ail-dark\" with base \"vs-dark\", inherit true, rules keyword #fbbf24 bold, keyword.md #f6ead6 bold, comment #8a7259, string #fde68a, type #a3e635, type.identifier #fdba74, tag #f9a8d4, attribute.name #fca5a5, operator #f6ead6, and colors editor.background #1b120a, editorLineNumber.foreground #6b5340, editorGutter.background #1b120a (the stout panel of the ale palette)\n  uses  CodeBlock\n```\n"
       },
       {
         "path": "parts/spec-shot/spec-shot.ail.md",
@@ -636,529 +618,529 @@ export const specProjects: SpecProject[] = [
         "node": "AdoptFigure",
         "test": "the picture",
         "path": "home/adopt/adopt-figure/shots/01-the-picture/final.png",
-        "src": shot27
+        "src": shot25
       },
       {
         "node": "AdoptSection",
         "test": "adopting is explained",
         "path": "home/adopt/shots/01-adopting-is-explained/final.png",
-        "src": shot28
+        "src": shot26
       },
       {
         "node": "BuildLoop",
         "test": "four steps",
         "path": "home/build-loop/shots/01-four-steps/final.png",
-        "src": shot29
+        "src": shot27
       },
       {
         "node": "HeroFigure",
         "test": "the picture is described",
         "path": "home/hero/hero-figure/shots/01-the-picture-is-described/final.png",
-        "src": shot30
+        "src": shot28
       },
       {
         "node": "Hero",
         "test": "the links go to the right places",
         "path": "home/hero/shots/01-the-links-go-to-the-right-places/final.png",
-        "src": shot31
+        "src": shot29
       },
       {
         "node": "JourneyStop",
         "test": "a stop",
         "path": "home/journey/journey-stop/shots/01-a-stop/final.png",
-        "src": shot32
+        "src": shot30
       },
       {
         "node": "JumpGauge",
         "test": "every pill leads to its stop",
         "path": "home/journey/jump-gauge/shots/01-every-pill-leads-to-its-stop/final.png",
-        "src": shot33
+        "src": shot31
       },
       {
         "node": "JumpGauge",
         "test": "the gauge shows which stops are the spec",
         "path": "home/journey/jump-gauge/shots/02-the-gauge-shows-which-stops-are-the-spec/final.png",
-        "src": shot34
+        "src": shot32
       },
       {
         "node": "Journey",
         "test": "eight stops in order",
         "path": "home/journey/shots/01-eight-stops-in-order/final.png",
-        "src": shot35
+        "src": shot33
       },
       {
         "node": "Journey",
         "test": "the thread is explained",
         "path": "home/journey/shots/02-the-thread-is-explained/final.png",
-        "src": shot36
+        "src": shot34
       },
       {
         "node": "BuildFigure",
         "test": "the picture",
         "path": "home/journey/stops/stop-build/build-figure/shots/01-the-picture/final.png",
-        "src": shot37
+        "src": shot35
       },
       {
         "node": "StopBuild",
         "test": "the build",
         "path": "home/journey/stops/stop-build/shots/01-the-build/final.png",
-        "src": shot38
+        "src": shot36
       },
       {
         "node": "ExperienceFigure",
         "test": "the picture",
         "path": "home/journey/stops/stop-experience/experience-figure/shots/01-the-picture/final.png",
-        "src": shot39
+        "src": shot37
       },
       {
         "node": "StopExperience",
         "test": "the experience level",
         "path": "home/journey/stops/stop-experience/shots/01-the-experience-level/final.png",
-        "src": shot40
+        "src": shot38
       },
       {
         "node": "IdeaFigure",
         "test": "the picture",
         "path": "home/journey/stops/stop-idea/idea-figure/shots/01-the-picture/final.png",
-        "src": shot41
+        "src": shot39
       },
       {
         "node": "StopIdea",
         "test": "the idea",
         "path": "home/journey/stops/stop-idea/shots/01-the-idea/final.png",
-        "src": shot42
+        "src": shot40
       },
       {
         "node": "ProductFigure",
         "test": "the picture",
         "path": "home/journey/stops/stop-product/product-figure/shots/01-the-picture/final.png",
-        "src": shot43
+        "src": shot41
       },
       {
         "node": "StopProduct",
         "test": "the product level",
         "path": "home/journey/stops/stop-product/shots/01-the-product-level/final.png",
-        "src": shot44
+        "src": shot42
       },
       {
         "node": "ProofScreens",
         "test": "the screens",
         "path": "home/journey/stops/stop-proof/proof-screens/shots/01-the-screens/final.png",
-        "src": shot45
+        "src": shot43
       },
       {
         "node": "StopProof",
         "test": "the proof",
         "path": "home/journey/stops/stop-proof/shots/01-the-proof/final.png",
-        "src": shot46
+        "src": shot44
       },
       {
         "node": "ResultFrame",
         "test": "the game is embedded",
         "path": "home/journey/stops/stop-result/result-frame/shots/01-the-game-is-embedded/final.png",
-        "src": shot47
+        "src": shot45
       },
       {
         "node": "ResultFrame",
         "test": "the game fits a phone",
         "path": "home/journey/stops/stop-result/result-frame/shots/02-the-game-fits-a-phone/final.png",
-        "src": shot48
+        "src": shot46
       },
       {
         "node": "StopResult",
         "test": "the result",
         "path": "home/journey/stops/stop-result/shots/01-the-result/final.png",
-        "src": shot49
+        "src": shot47
       },
       {
         "node": "StopSystem",
         "test": "the system level",
         "path": "home/journey/stops/stop-system/shots/01-the-system-level/final.png",
-        "src": shot50
+        "src": shot48
       },
       {
         "node": "SystemFigure",
         "test": "the picture",
         "path": "home/journey/stops/stop-system/system-figure/shots/01-the-picture/final.png",
-        "src": shot51
+        "src": shot49
       },
       {
         "node": "ReadersTree",
         "test": "the stakeholder's level",
         "path": "home/readers/readers-tree/shots/01-the-stakeholder-s-level/final.png",
-        "src": shot52
+        "src": shot50
       },
       {
         "node": "Readers",
         "test": "the first reader",
         "path": "home/readers/shots/01-the-first-reader/final.png",
-        "src": shot53
+        "src": shot51
       },
       {
         "node": "Readers",
         "test": "picking another reader",
         "path": "home/readers/shots/02-picking-another-reader/final.png",
-        "src": shot54
+        "src": shot52
       },
       {
         "node": "Readers",
         "test": "arrow keys",
         "path": "home/readers/shots/03-arrow-keys/final.png",
-        "src": shot55
+        "src": shot53
       },
       {
         "node": "PullRequestDiff",
         "test": "the spec change",
         "path": "home/review/sample-pull-request/pull-request-diff/shots/01-the-spec-change/final.png",
-        "src": shot56
+        "src": shot54
       },
       {
         "node": "SamplePullRequest",
         "test": "the parts to review are open",
         "path": "home/review/sample-pull-request/shots/01-the-parts-to-review-are-open/final.png",
-        "src": shot57
+        "src": shot55
       },
       {
         "node": "SamplePullRequest",
         "test": "what the build wrote is collapsed",
         "path": "home/review/sample-pull-request/shots/02-what-the-build-wrote-is-collapsed/final.png",
-        "src": shot58
+        "src": shot56
       },
       {
         "node": "ReviewSection",
         "test": "what a reviewer reads",
         "path": "home/review/shots/01-what-a-reviewer-reads/final.png",
-        "src": shot59
+        "src": shot57
       },
       {
         "node": "Footer",
         "test": "the links",
         "path": "home/sections/footer/shots/01-the-links/final.png",
-        "src": shot60
+        "src": shot58
       },
       {
         "node": "GapStrip",
         "test": "three cards",
         "path": "home/sections/gap-strip/shots/01-three-cards/final.png",
-        "src": shot61
+        "src": shot59
       },
       {
         "node": "AgentCards",
         "test": "in Cursor",
         "path": "home/sections/get-started/agent-cards/shots/01-in-cursor/final.png",
-        "src": shot62
+        "src": shot60
       },
       {
         "node": "AgentCards",
         "test": "in GitHub Copilot",
         "path": "home/sections/get-started/agent-cards/shots/02-in-github-copilot/final.png",
-        "src": shot63
+        "src": shot61
       },
       {
         "node": "ReviewNote",
         "test": "generated code stays out of review",
         "path": "home/sections/get-started/review-note/shots/01-generated-code-stays-out-of-review/final.png",
-        "src": shot64
+        "src": shot62
       },
       {
         "node": "GetStarted",
         "test": "in Claude Code",
         "path": "home/sections/get-started/shots/01-in-claude-code/final.png",
-        "src": shot65
+        "src": shot63
       },
       {
         "node": "GetStarted",
         "test": "in a terminal",
         "path": "home/sections/get-started/shots/02-in-a-terminal/final.png",
-        "src": shot66
+        "src": shot64
       },
       {
         "node": "GetStarted",
         "test": "what to do next",
         "path": "home/sections/get-started/shots/03-what-to-do-next/final.png",
-        "src": shot67
+        "src": shot65
       },
       {
         "node": "SpecBrowser",
         "test": "the demo's spec is shown first",
         "path": "home/sections/spec-browser/shots/01-the-demo-s-spec-is-shown-first/final.png",
-        "src": shot68
+        "src": shot66
       },
       {
         "node": "SpecBrowser",
         "test": "picking another file",
         "path": "home/sections/spec-browser/shots/02-picking-another-file/final.png",
-        "src": shot69
+        "src": shot67
       },
       {
         "node": "SpecBrowser",
         "test": "showing this website's spec",
         "path": "home/sections/spec-browser/shots/03-showing-this-website-s-spec/final.png",
-        "src": shot70
+        "src": shot68
       },
       {
         "node": "SpecBrowser",
         "test": "a screenshot beside its spec",
         "path": "home/sections/spec-browser/shots/04-a-screenshot-beside-its-spec/final.png",
-        "src": shot71
+        "src": shot69
       },
       {
         "node": "SpecBrowser",
         "test": "opened from a link",
         "path": "home/sections/spec-browser/shots/05-opened-from-a-link/final.png",
-        "src": shot72
+        "src": shot70
       },
       {
         "node": "SpecBrowser",
         "test": "the language is defined",
         "path": "home/sections/spec-browser/shots/06-the-language-is-defined/final.png",
-        "src": shot73
+        "src": shot71
       },
       {
         "node": "SpecBrowser",
         "test": "following the same link twice",
         "path": "home/sections/spec-browser/shots/07-following-the-same-link-twice/final.png",
-        "src": shot74
+        "src": shot72
       },
       {
         "node": "SpecTree",
         "test": "screenshots beside their spec",
         "path": "home/sections/spec-browser/spec-tree/shots/01-screenshots-beside-their-spec/final.png",
-        "src": shot75
+        "src": shot73
       },
       {
         "node": "TopBar",
         "test": "the links lead to the right places",
         "path": "home/sections/top-bar/shots/01-the-links-lead-to-the-right-places/final.png",
-        "src": shot76
+        "src": shot74
       },
       {
         "node": "HomePage",
         "test": "one story, in order",
         "path": "home/shots/01-one-story-in-order/final.png",
-        "src": shot77
+        "src": shot75
       },
       {
         "node": "HomePage",
         "test": "every top bar link has a place to land",
         "path": "home/shots/02-every-top-bar-link-has-a-place-to-land/final.png",
-        "src": shot78
+        "src": shot76
       },
       {
         "node": "TreeSection",
         "test": "the tree is explained",
         "path": "home/tree/shots/01-the-tree-is-explained/final.png",
-        "src": shot79
+        "src": shot77
       },
       {
         "node": "TreeFigure",
         "test": "the picture",
         "path": "home/tree/tree-figure/shots/01-the-picture/final.png",
-        "src": shot80
+        "src": shot78
       },
       {
         "node": "WatchSection",
         "test": "the section",
         "path": "home/watch/shots/01-the-section/final.png",
-        "src": shot81
+        "src": shot79
       },
       {
         "node": "WalkthroughPlayer",
         "test": "it opens paused",
         "path": "home/watch/walkthrough-player/shots/01-it-opens-paused/final.png",
-        "src": shot82
+        "src": shot80
       },
       {
         "node": "WalkthroughPlayer",
         "test": "the other walkthrough",
         "path": "home/watch/walkthrough-player/shots/02-the-other-walkthrough/final.png",
-        "src": shot83
+        "src": shot81
       },
       {
         "node": "WalkthroughPlayer",
         "test": "picking a chapter",
         "path": "home/watch/walkthrough-player/shots/03-picking-a-chapter/final.png",
-        "src": shot84
+        "src": shot82
       },
       {
         "node": "WalkthroughPlayer",
         "test": "next and previous",
         "path": "home/watch/walkthrough-player/shots/04-next-and-previous/final.png",
-        "src": shot85
+        "src": shot83
       },
       {
         "node": "WalkthroughPlayer",
         "test": "arrow keys",
         "path": "home/watch/walkthrough-player/shots/05-arrow-keys/final.png",
-        "src": shot86
+        "src": shot84
       },
       {
         "node": "WalkthroughPlayer",
         "test": "playing",
         "path": "home/watch/walkthrough-player/shots/06-playing/final.png",
-        "src": shot87
+        "src": shot85
       },
       {
         "node": "WalkCaption",
         "test": "a branch chapter",
         "path": "home/watch/walkthrough-player/walk-caption/shots/01-a-branch-chapter/final.png",
-        "src": shot88
+        "src": shot86
       },
       {
         "node": "WalkControls",
         "test": "on the first chapter",
         "path": "home/watch/walkthrough-player/walk-controls/shots/01-on-the-first-chapter/final.png",
-        "src": shot89
+        "src": shot87
       },
       {
         "node": "WalkControls",
         "test": "moving on",
         "path": "home/watch/walkthrough-player/walk-controls/shots/02-moving-on/final.png",
-        "src": shot90
+        "src": shot88
       },
       {
         "node": "WalkPicture",
         "test": "a stale chapter",
         "path": "home/watch/walkthrough-player/walk-picture/shots/01-a-stale-chapter/final.png",
-        "src": shot91
+        "src": shot89
       },
       {
         "node": "WalkPicture",
         "test": "nodes with no spec yet",
         "path": "home/watch/walkthrough-player/walk-picture/shots/02-nodes-with-no-spec-yet/final.png",
-        "src": shot92
+        "src": shot90
       },
       {
         "node": "WalkInset",
         "test": "a card",
         "path": "home/watch/walkthrough-player/walk-picture/walk-inset/shots/01-a-card/final.png",
-        "src": shot93
+        "src": shot91
       },
       {
         "node": "WalkInset",
         "test": "a screenshot",
         "path": "home/watch/walkthrough-player/walk-picture/walk-inset/shots/02-a-screenshot/final.png",
-        "src": shot94
+        "src": shot92
       },
       {
         "node": "WalkTerminal",
         "test": "lines kept exactly",
         "path": "home/watch/walkthrough-player/walk-terminal/shots/01-lines-kept-exactly/final.png",
-        "src": shot95
+        "src": shot93
       },
       {
         "node": "WalkTerminal",
         "test": "the caret",
         "path": "home/watch/walkthrough-player/walk-terminal/shots/02-the-caret/final.png",
-        "src": shot96
+        "src": shot94
       },
       {
         "node": "WalkTerminal",
         "test": "nothing printed",
         "path": "home/watch/walkthrough-player/walk-terminal/shots/03-nothing-printed/final.png",
-        "src": shot97
+        "src": shot95
       },
       {
         "node": "WalkTimeline",
         "test": "the chapters",
         "path": "home/watch/walkthrough-player/walk-timeline/shots/01-the-chapters/final.png",
-        "src": shot98
+        "src": shot96
       },
       {
         "node": "WalkTimeline",
         "test": "picking a chapter",
         "path": "home/watch/walkthrough-player/walk-timeline/shots/02-picking-a-chapter/final.png",
-        "src": shot99
+        "src": shot97
       },
       {
         "node": "WalkTitleBar",
         "test": "the tabs",
         "path": "home/watch/walkthrough-player/walk-title-bar/shots/01-the-tabs/final.png",
-        "src": shot100
+        "src": shot98
       },
       {
         "node": "WalkTitleBar",
         "test": "arrow keys",
         "path": "home/watch/walkthrough-player/walk-title-bar/shots/02-arrow-keys/final.png",
-        "src": shot101
+        "src": shot99
       },
       {
         "node": "CodeBlock",
         "test": "shown exactly",
         "path": "parts/code-block/shots/01-shown-exactly/final.png",
-        "src": shot102
+        "src": shot100
       },
       {
         "node": "CodeBlock",
         "test": "the thread is marked",
         "path": "parts/code-block/shots/02-the-thread-is-marked/final.png",
-        "src": shot103
+        "src": shot101
       },
       {
         "node": "CodeBlock",
         "test": "a caption",
         "path": "parts/code-block/shots/03-a-caption/final.png",
-        "src": shot104
+        "src": shot102
       },
       {
         "node": "CodeBlock",
         "test": "a long line wraps under itself",
         "path": "parts/code-block/shots/04-a-long-line-wraps-under-itself/final.png",
-        "src": shot105
+        "src": shot103
       },
       {
         "node": "CopyCommand",
         "test": "copying",
         "path": "parts/copy-command/shots/01-copying/final.png",
-        "src": shot106
+        "src": shot104
       },
       {
         "node": "MiniBoard",
         "test": "marks",
         "path": "parts/mini-board/shots/01-marks/final.png",
-        "src": shot107
+        "src": shot105
       },
       {
         "node": "MiniBoard",
         "test": "numbers in empty squares",
         "path": "parts/mini-board/shots/02-numbers-in-empty-squares/final.png",
-        "src": shot108
+        "src": shot106
       },
       {
         "node": "SectionHeading",
         "test": "a full heading",
         "path": "parts/section-heading/shots/01-a-full-heading/final.png",
-        "src": shot109
+        "src": shot107
       },
       {
         "node": "SectionHeading",
         "test": "just a heading",
         "path": "parts/section-heading/shots/02-just-a-heading/final.png",
-        "src": shot110
+        "src": shot108
       },
       {
         "node": "Section",
         "test": "an anchored band",
         "path": "parts/section/shots/01-an-anchored-band/final.png",
-        "src": shot111
+        "src": shot109
       },
       {
         "node": "SpecEditor",
         "test": "readable before the editor loads",
         "path": "parts/spec-editor/shots/01-readable-before-the-editor-loads/final.png",
-        "src": shot112
+        "src": shot110
       },
       {
         "node": "SpecShot",
         "test": "a screenshot is shown",
         "path": "parts/spec-shot/shots/01-a-screenshot-is-shown/final.png",
-        "src": shot113
+        "src": shot111
       },
       {
         "node": "Stack",
         "test": "children keep their order",
         "path": "parts/stack/shots/01-children-keep-their-order/final.png",
-        "src": shot114
+        "src": shot112
       }
     ]
   }

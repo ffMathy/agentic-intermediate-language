@@ -1,6 +1,6 @@
 # PlayAGame · the computer answers
 
-✅ **Holds.** With Computer chosen as opponent, X took the center. 0.3 s later the status said "O's turn" with no O yet. By 0.5 s the computer had placed an O in row 1, column 1, and the status said "X's turn" again, which stayed on the later screens.
+✅ **Holds.** With the opponent set to Computer, X took the centre. 0.3 s later the status said "O's turn". By 0.5 s the computer had placed an O in row 1, column 1, and the status read "X's turn" again. It still does on the screen now.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 
@@ -16,7 +16,7 @@ And the status says "X's turn" again
 
 **Test data**
 
-- a game against the computer where X took the center square
+- a game against the computer where X took the centre and the computer answered with the top-left square
 
 **Steps** (8)
 

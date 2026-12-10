@@ -1,6 +1,6 @@
 # BoardView · picking an empty square
 
-✅ **Holds.** In Play mode against a Friend, on a board where every other square is still empty, pressing "Row 2, column 2, empty" placed the mark there. That square is now "Row 2, column 2, X" and disabled, and the status reads "O's turn". So the board asked to place the current mark on square 4 and the game accepted it.
+✅ **Holds.** After pressing "Row 2, column 2, empty" once, the page reports "Asked for: square 4", so the board asked to place a mark on square 4.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 

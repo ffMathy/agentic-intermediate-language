@@ -1,6 +1,6 @@
 # App · switching back starts a new game
 
-✅ **Holds.** After picking "Watch" and then "Play", the Play area is shown again. All nine squares are labelled "empty" (the X placed in the centre is gone) and the status says "X's turn".
+✅ **Holds.** After picking Watch and then Play, all nine squares on the board read "empty" and the status says "X's turn". Play is checked in Mode.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 
@@ -15,20 +15,23 @@ Then every square is empty and the status says "X's turn"
 
 **Test data**
 
-- a game in progress where X took the centre square (row 2, column 2)
+- a Friend game in progress: X in the centre, O in the top-left square
 
-**Steps** (3)
+**Steps** (4)
 
 _Each screen is the app just before the agent's action, or what it showed while the agent watched._
 
 1. before: click “Row 2, column 2, empty”<br>
    <img src="step-01.png" width="320" alt="step 1: before: click “Row 2, column 2, empty”">
 
-2. before: click “Watch”<br>
-   <img src="step-02.png" width="320" alt="step 2: before: click “Watch”">
+2. before: click “Row 1, column 1, empty”<br>
+   <img src="step-02.png" width="320" alt="step 2: before: click “Row 1, column 1, empty”">
 
-3. before: click “Play”<br>
-   <img src="step-03.png" width="320" alt="step 3: before: click “Play”">
+3. before: click “Watch”<br>
+   <img src="step-03.png" width="320" alt="step 3: before: click “Watch”">
+
+4. before: click “Play”<br>
+   <img src="step-04.png" width="320" alt="step 4: before: click “Play”">
 
 **The screen it ended on**
 

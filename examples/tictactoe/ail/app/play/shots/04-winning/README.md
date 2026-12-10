@@ -1,6 +1,6 @@
 # PlayAGame · winning
 
-✅ **Holds.** After X picked the top-right square, the status says "X wins!". The three top-row squares (X, X, X) are highlighted yellow. Every square button in the Board grid is now [disabled], including the empty ones, so no more squares can be picked.
+✅ **Holds.** After X picked the top-right square the status says "X wins!". The three top-row squares (all X) are highlighted in yellow. Every square in the Board grid is now disabled, so none can be picked.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 
@@ -17,7 +17,7 @@ And no more squares can be picked
 
 **Test data**
 
-- a Friend game where X took top-left and top-middle while O took the centre and bottom-left, then X took top-right
+- a Friend game: X took the top-left, O the center, X the top-middle and O the bottom-left, then X took the top-right
 
 **Steps** (5)
 

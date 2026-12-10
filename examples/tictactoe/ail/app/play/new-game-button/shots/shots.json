@@ -7,18 +7,11 @@
       "file": "01-pressing-it/final.png",
       "doc": "01-pressing-it/README.md",
       "ok": true,
-      "why": "After a move at row 2, column 2, one press of \"New game\" left all nine cells empty and the status reads \"X's turn\": one fresh game, with nothing else reset or skipped.",
-      "data": [
-        "a game where X had played the centre (row 2, column 2)"
-      ],
+      "why": "After one press of \"New game\" the page shows \"Asked for: new game × 1\": a new game was asked for, once.",
       "steps": [
         {
-          "action": "click “Row 2, column 2, empty”",
-          "file": "01-pressing-it/step-01.png"
-        },
-        {
           "action": "click “New game”",
-          "file": "01-pressing-it/step-02.png"
+          "file": "01-pressing-it/step-01.png"
         }
       ]
     }

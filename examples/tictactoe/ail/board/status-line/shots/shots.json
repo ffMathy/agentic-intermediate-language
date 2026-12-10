@@ -7,16 +7,7 @@
       "file": "01-whose-turn/final.png",
       "doc": "01-whose-turn/README.md",
       "ok": true,
-      "why": "After X took the top-left square it is O's turn, and the status line above the board reads \"O's turn\".",
-      "data": [
-        "a Friend game where X has played the top-left square"
-      ],
-      "steps": [
-        {
-          "action": "click “Row 1, column 1, empty”",
-          "file": "01-whose-turn/step-01.png"
-        }
-      ]
+      "why": "The parts site, set up with O to move, shows the status \"O's turn\" (the O in red), as the scenario says."
     },
     {
       "test": "a win",
@@ -24,32 +15,7 @@
       "file": "02-a-win/final.png",
       "doc": "02-a-win/README.md",
       "ok": true,
-      "why": "After X took the top row (r1c1, r1c2, r1c3) the status line reads \"X wins!\", the top row is highlighted and the board is disabled.",
-      "data": [
-        "a Friend game where X took the top row while O took row 2 columns 1 and 2"
-      ],
-      "steps": [
-        {
-          "action": "click “Row 1, column 1, empty”",
-          "file": "02-a-win/step-01.png"
-        },
-        {
-          "action": "click “Row 2, column 1, empty”",
-          "file": "02-a-win/step-02.png"
-        },
-        {
-          "action": "click “Row 1, column 2, empty”",
-          "file": "02-a-win/step-03.png"
-        },
-        {
-          "action": "click “Row 2, column 2, empty”",
-          "file": "02-a-win/step-04.png"
-        },
-        {
-          "action": "click “Row 1, column 3, empty”",
-          "file": "02-a-win/step-05.png"
-        }
-      ]
+      "why": "The part, set up with X as the winner, shows the single status text \"X wins!\" (the accessibility tree reads \"X wins!\"), matching the scenario's Then."
     },
     {
       "test": "a draw",
@@ -57,48 +23,7 @@
       "file": "03-a-draw/final.png",
       "doc": "03-a-draw/README.md",
       "ok": true,
-      "why": "After filling all nine cells with no line of three for either player, the status line reads \"It's a draw\" and every cell button is disabled.",
-      "data": [
-        "a Friend game played to a draw: X r1c1, O r1c2, X r1c3, O r2c2, X r2c1, O r2c3, X r3c2, O r3c1, X r3c3"
-      ],
-      "steps": [
-        {
-          "action": "click “Row 1, column 1, empty”",
-          "file": "03-a-draw/step-01.png"
-        },
-        {
-          "action": "click “Row 1, column 2, empty”",
-          "file": "03-a-draw/step-02.png"
-        },
-        {
-          "action": "click “Row 1, column 3, empty”",
-          "file": "03-a-draw/step-03.png"
-        },
-        {
-          "action": "click “Row 2, column 2, empty”",
-          "file": "03-a-draw/step-04.png"
-        },
-        {
-          "action": "click “Row 2, column 1, empty”",
-          "file": "03-a-draw/step-05.png"
-        },
-        {
-          "action": "click “Row 2, column 3, empty”",
-          "file": "03-a-draw/step-06.png"
-        },
-        {
-          "action": "click “Row 3, column 2, empty”",
-          "file": "03-a-draw/step-07.png"
-        },
-        {
-          "action": "click “Row 3, column 1, empty”",
-          "file": "03-a-draw/step-08.png"
-        },
-        {
-          "action": "click “Row 3, column 3, empty”",
-          "file": "03-a-draw/step-09.png"
-        }
-      ]
+      "why": "The parts site shows StatusLine set up as a draw, and the status reads \"It's a draw\", as the scenario says."
     }
   ]
 }

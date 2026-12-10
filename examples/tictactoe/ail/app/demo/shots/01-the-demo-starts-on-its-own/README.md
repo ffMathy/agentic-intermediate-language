@@ -1,6 +1,6 @@
 # WatchADemo · the demo starts on its own
 
-✅ **Holds.** Right after picking "Watch", the screens at 0.2 s and 0.4 s show all nine squares empty and the status "X's turn". The demo then played on its own: X is in row 1, column 1 and the status now says "O's turn".
+✅ **Holds.** Just after "Watch" was picked, the screens at 0.2 s and 0.4 s both show all nine squares empty and the status "X's turn". The demo then went on by itself: X was placed in row 1, column 1 and the status became "O's turn".
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 

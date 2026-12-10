@@ -1,6 +1,6 @@
 # StatusLine · whose turn
 
-✅ **Holds.** After X took the top-left square it is O's turn, and the status line above the board reads "O's turn".
+✅ **Holds.** The parts site, set up with O to move, shows the status "O's turn" (the O in red), as the scenario says.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 
@@ -14,14 +14,11 @@ Then the status reads "O's turn"
 
 **Test data**
 
-- a Friend game where X has played the top-left square
+- none: the scenario starts from the app as it opens
 
-**Steps** (1)
+**Steps** (0)
 
-_Each screen is the app just before the agent's action, or what it showed while the agent watched._
-
-1. before: click “Row 1, column 1, empty”<br>
-   <img src="step-01.png" width="320" alt="step 1: before: click “Row 1, column 1, empty”">
+The agent took no action: it judged the screen the app opened on.
 
 **The screen it ended on**
 

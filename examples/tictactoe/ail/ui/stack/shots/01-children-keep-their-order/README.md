@@ -1,6 +1,6 @@
 # Stack · children keep their order
 
-✅ **Holds.** In the Stack section on the #kit page, the three texts appear top to bottom as "a", "b", "c". That is the order they were given in, and the accessibility tree reads "a b c".
+✅ **Holds.** The Stack shows its children "a", "b" and "c" from top to bottom in that order, and the accessibility tree reads "a b c".
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 
@@ -14,14 +14,11 @@ Then they appear in that order
 
 **Test data**
 
-- nothing typed or made beyond what the steps below show
+- none: the scenario starts from the app as it opens
 
-**Steps** (1)
+**Steps** (0)
 
-_Each screen is the app just before the agent's action, or what it showed while the agent watched._
-
-1. before: go to /#kit<br>
-   <img src="step-01.png" width="320" alt="step 1: before: go to /#kit">
+The agent took no action: it judged the screen the app opened on.
 
 **The screen it ended on**
 

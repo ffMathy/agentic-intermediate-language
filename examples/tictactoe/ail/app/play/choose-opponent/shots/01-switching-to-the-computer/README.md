@@ -1,6 +1,6 @@
 # ChooseOpponent · switching to the computer
 
-✅ **Holds.** Given Friend checked in the "Opponent" group; after clicking "Computer" the group shows radio "Computer" [checked] and "Friend" unchecked, with the Computer segment highlighted on screen, so the computer is now the requested opponent.
+✅ **Holds.** After choosing "Computer" in the "Opponent" radiogroup (which began on Friend), the part reported "Asked for: computer", so the computer was asked for as the new opponent.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 

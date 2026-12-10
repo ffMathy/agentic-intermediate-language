@@ -1,12 +1,12 @@
 import type { CSSProperties, ReactNode } from "react";
 
-/** props variant: "status" | "mark" | "body", color?: token name, align?: "start" | "center", live?: "polite", children */
+/** variant: "status" | "mark" | "body", color?: token name, align?: "start" | "center", live?: "polite", children */
 export type TextProps = {
   variant: "status" | "mark" | "body";
   color?: string;
   align?: "start" | "center";
   live?: "polite";
-  children?: ReactNode;
+  children: ReactNode;
 };
 
 const variantStyles: Record<TextProps["variant"], CSSProperties> = {

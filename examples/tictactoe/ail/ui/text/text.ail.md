@@ -10,9 +10,9 @@ node Text : view   level: 2-experience
       Given the content "X wins!" in the status style
       Then exactly that text is shown
   look
-    status  font.status, weight 600, color.text
-    mark    font.mark, weight 800, line height 1
-    body    font.body, color.text
+    status  font size font.status, weight 600, color.text
+    mark    font size font.mark, weight 800, line height 1
+    body    font size font.body, color.text
     color   when given, that color token replaces the style's color
     align   start or center, when given
   binds

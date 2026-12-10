@@ -202,7 +202,8 @@ const sig = (png: Buffer) => createHash("sha256").update(png).digest("hex");
 export async function performScenario(p: Project, n: AilNode, task: Task, opts: { provider: Provider; browser: Browser; url: string; page?: string; log?: (s: string) => void }): Promise<ScenarioRun & { stop?: string }> {
   // A part starts on its scenario's page of the parts site; anything else on the app's start page.
   const start = opts.page ? new URL(opts.page.replace(/^\//, ""), opts.url.endsWith("/") ? opts.url : `${opts.url}/`).toString() : opts.url;
-  const context = await opts.browser.newContext({ viewport: VIEWPORT, deviceScaleFactor: 1 });
+  // A person's browser lets a page they act in write to the clipboard; a headless one only does when it is granted.
+  const context = await opts.browser.newContext({ viewport: VIEWPORT, deviceScaleFactor: 1, permissions: ["clipboard-read", "clipboard-write"] });
   const page = await context.newPage();
   const history: string[] = [];
   const steps: PerformedStep[] = [];

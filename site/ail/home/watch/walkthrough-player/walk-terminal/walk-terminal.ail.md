@@ -15,7 +15,7 @@ node WalkTerminal : view   level: 2-experience
       Then the region named "Terminal output" shows exactly those two lines, each on its own line, with their spaces kept
       And the first line's prompt "$ " is a part of its own
     Scenario: the caret
-      Given the lines "· App: deriving checks from its scenarios" and a caret
+      Given the lines "· WatchADemo: an agent performs its scenarios in the app (http://localhost:4173)" and a caret
       Then exactly one caret is shown, after that line
     Scenario: nothing printed
       Given no lines

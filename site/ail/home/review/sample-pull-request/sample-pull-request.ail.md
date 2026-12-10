@@ -15,7 +15,7 @@ node SamplePullRequest : view   level: 2-experience
       And it shows the images named "Screenshot at the end of the check “perfect play ends in a draw”" and "Screenshot at the end of the check “watch again”", in that order
     Scenario: what the build wrote is collapsed
       Given the section is shown
-      Then the region named "Sample pull request" contains "examples/tictactoe/src/gen/app/demo/watch-a-demo.tsx", "examples/tictactoe/checks/app/demo/watch-a-demo.test.tsx" and "examples/tictactoe/ail.lock.json"
+      Then the region named "Sample pull request" contains "examples/tictactoe/src/gen/app/demo/watch-a-demo.tsx", "examples/tictactoe/ail/app/demo/shots/shots.json" and "examples/tictactoe/ail.lock.json"
       And none of their contents is shown
   look
     window     a div with role region named by pr.label: background color.surface, a 1px solid color.border border, radius.lg, overflow hidden, box-shadow 0 12px 32px rgba(42, 26, 14, 0.10)
@@ -48,7 +48,7 @@ node SamplePullRequest : view   level: 2-experience
     pr.shot.alt     "Screenshot at the end of the check “{test}”"
     pr.shot.mark    "✓"
     pr.gen.1        "examples/tictactoe/src/gen/app/demo/watch-a-demo.tsx"
-    pr.gen.2        "examples/tictactoe/checks/app/demo/watch-a-demo.test.tsx"
+    pr.gen.2        "examples/tictactoe/ail/app/demo/shots/shots.json"
     pr.gen.3        "examples/tictactoe/ail.lock.json"
     pr.generated    "Generated files are not rendered by default."
     pr.load         "Load diff"

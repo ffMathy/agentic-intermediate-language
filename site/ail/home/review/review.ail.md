@@ -1,9 +1,10 @@
 # Reviewing a change
 
 What a pull request looks like when the spec changes. `ail build` writes the
-code, the derived checks and the lock, and retakes the screens the change
-touched. This repository's `.gitattributes` marks what the build writes as
-generated, so GitHub collapses it, and the screenshots sit beside the spec.
+code and the lock, and an agent performs the scenarios the change touched,
+screenshotting every step. This repository's `.gitattributes` marks what the
+build writes as generated, so GitHub collapses it, screenshots included, and
+each scenario's README sits beside the spec.
 A reviewer reads two things: the spec, and the screens.
 
 The sample is a real change to the Tic-Tac-Toe demo: the "Watch again"
@@ -30,8 +31,8 @@ node ReviewSection : view   level: 2-experience
   copy
     reviewing.eyebrow  "REVIEWING A CHANGE"
     reviewing.heading  "Review the spec and the screens. That's all."
-    reviewing.lead     "When the spec changes, ail build writes the code, the checks and the lock, and retakes every screen the change touched. In the pull request, what the build wrote is committed but collapsed. What is left to read is what the spec now says, and what the app now looks like, side by side in the same folder."
-    reviewing.note     "This is how pull requests in this repository read: .gitattributes marks what ail build writes as generated, so GitHub collapses it, and ail show checks puts every test, with the screen it ends on, into the description. The code is still there, one click away, and the checks have already proven it does what the spec says."
+    reviewing.lead     "When the spec changes, ail build writes the code and the lock, and an agent performs every scenario the change touched, screenshotting each step. In the pull request, what the build wrote is committed but collapsed. What is left to read is what the spec now says, and what the app now looks like, side by side in the same folder."
+    reviewing.note     "This is how pull requests in this repository read: .gitattributes marks what ail build writes as generated, so GitHub collapses it, each scenario's README stays in the diff, and ail show checks puts every scenario, with its steps and screens, into the description. The code is still there, one click away, and the checks have already proven it does what the spec says."
   uses      Section, SectionHeading, Stack, SamplePullRequest
   children  SamplePullRequest
 ```

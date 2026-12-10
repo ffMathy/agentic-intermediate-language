@@ -51,7 +51,8 @@ Two graphs live in one file:
 
 - **children** form the *review tree*. A parent's claims are refined by its
   descendants (`refined-by:`). You read top-down and stop where the detail
-  stops mattering to you.
+  stops mattering to you. A product claim nothing refines yet is open work:
+  the backlog lives in the spec, as sentences anyone can write (section 3).
 - **uses** form the *dependency graph*. A node sees only the `what` of the
   nodes it uses, never their `how`. That is encapsulation, enforced by the
   compiler rather than by convention.
@@ -99,7 +100,7 @@ Node folders are measured from `specRoot`, so `ail/app/play/` generates
 
 | level | reader | allowed language |
 |---|---|---|
-| product | anyone | plain sentences; every claim `refined-by` a descendant |
+| product | anyone | plain sentences; a claim is `refined-by` a descendant, or open |
 | experience | design, QA, product | glossary terms, Given/When/Then, look and copy |
 | system | generalist engineers | types, contracts, `expr => expected`, decisions |
 | specialist | experts | invariants, algorithms, proofs |
@@ -118,6 +119,26 @@ depths:
 - Each reader reads down to the level written for them and stops there; the
   levels themselves are the views, so no separate rendering per audience is
   needed.
+
+### Who writes which level
+
+The levels say who can *read* a node. Writing follows the work:
+
+- **A ticket is a spec edit.** Product work is a stream of changes ("add an
+  undo"), not a description of the whole product. So a product manager adds a
+  claim to a product node, or a scenario to an experience node, which is what
+  a ticket's acceptance criteria already are. They need no node names.
+- **Breaking work down is refining it.** A product claim without `refined-by`
+  is open: wanted, not yet designed. Every build lists it (`open-claim`), and
+  it checks nothing, so it fails no build. Engineers, or agents, break it down
+  by writing the nodes that make it true and adding `refined-by`. The task
+  breakdown a tracker would hold is the refinement, kept in the tree.
+- **Review is per level.** The pull request's map shows each changed node at
+  its level, so the product owner reviews the sentences they wrote, now traced
+  down to the checks that prove them.
+
+The product level stays thin: the reason the product exists and the promises
+that last. The experience level is where product, design and QA write most.
 
 ## 4. How the output becomes deterministic
 

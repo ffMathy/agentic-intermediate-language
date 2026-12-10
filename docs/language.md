@@ -105,7 +105,7 @@ node Name : kind   level: product|experience|system|specialist   @tag …
 
 | level | reader | language |
 |---|---|---|
-| product | anyone | plain sentences; each claim ends `refined-by: Node` |
+| product | anyone | plain sentences; a claim ends `refined-by: Node` once a node makes it true |
 | experience | design, QA, product | glossary words, Given/When/Then, look and copy |
 | system | engineers | AIL notation: types, signatures, examples, decisions |
 | specialist | experts | invariants and algorithms |
@@ -140,8 +140,12 @@ A node sees only the `what` of the nodes it `uses`, never their `how`.
 `what` is a list of items. An item is a line at the section's indent plus
 the lines indented under it. Each item is one of these:
 
-- **A claim**: a sentence. At the product level it ends `refined-by: Node, …`
-  `[missing-refinement]`.
+- **A claim**: a sentence. At the product level it ends `refined-by: Node, …`,
+  naming the nodes that make it true. A product claim without one is open
+  work: wanted, not yet designed. Writing it needs no node names, so whoever
+  owns the product can add it; whoever breaks it down adds the `refined-by`.
+  It checks nothing and fails no build, and every build lists it until it is
+  refined `[open-claim]` (a warning).
 - **A type**: `type Name = <type>` (section 5). It is exported.
 - **A signature**: `name(param: Type, other: Type = default) -> Type`,
   optionally followed by `— what it does`, or by indented lines that say

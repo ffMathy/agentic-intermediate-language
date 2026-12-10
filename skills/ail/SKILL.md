@@ -65,10 +65,16 @@ A node's sections are only those above, and `what`'s only labels are
 ## Levels: who reads what
 | level | reader | language |
 |---|---|---|
-| product | anyone | plain sentences; each claim ends `refined-by: Node` |
+| product | anyone | plain sentences; a claim ends `refined-by: Node` once a node makes it true |
 | experience | design, QA, product | glossary words, Given/When/Then, look and copy |
 | system | engineers | types, contracts, `expr => expected` examples, decisions |
 | specialist | experts | invariants and algorithms |
+
+A product claim without `refined-by` is open work: someone wants it and no
+node makes it true yet. It is a warning (`open-claim`), not an error, so a
+product owner can add one without knowing the tree. To build it, write the
+nodes that make it true, then add `refined-by`. Never remove an open claim to
+silence the warning.
 
 A child is never less detailed than its parent. Jargon and code notation are
 lint errors in product and experience prose. Put notation in `look`, `copy`
@@ -135,7 +141,7 @@ change reaches. For each node, ask:
 - Is every new behaviour pinned?
 - Does every decision have a `because`?
 - Did `free` grow?
-- Is every product claim still refined?
+- Is every product claim still refined, or deliberately open?
 
 Screens are compared too: every build has a model check the final screen of
 each scenario of a node's derived check against the node's `look` and `copy`.

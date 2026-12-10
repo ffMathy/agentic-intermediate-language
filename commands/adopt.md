@@ -105,10 +105,12 @@ Follow the `ail` skill for how nodes are written. On top of it:
    comparing the screens with each node's `look`.
 6. **Report.** Report the nodes written, what `ail_adopt` says, and every
    open question, each with who could answer it. If `ail_adopt` suggests
-   `.gitattributes` lines, ask the user whether to add them. They keep the
-   generated code out of pull request diffs while it stays committed, so
-   review is of the spec. If the user agrees, add them to the `.gitattributes`
-   at the repository's root.
+   `.gitattributes` lines, ask the user whether to add them. They mark the
+   generated code, the lock file and everything in each spec folder's
+   `shots/` as generated, except each scenario's `README.md`: all stay
+   committed, but GitHub collapses them in pull request diffs, so review is of
+   the spec and the scenarios' READMEs. If the user agrees, add them to the
+   `.gitattributes` at the repository's root.
 
 To move to another technology afterwards:
 1. Change the root's `target` and run `/ail:build`.

@@ -20,9 +20,11 @@ graph and links and the screenshot images included. Do it as soon as the pull
 request exists, and again after every push; no CI job does it for you.
 
 If the result suggests `.gitattributes` lines (it does on a project's first
-build), ask the user whether to add them. They keep the generated code out of
-pull request diffs while it stays committed, so reviewers read the spec. If the
-user agrees, add the lines to the `.gitattributes` at the repository's root.
+build), ask the user whether to add them. They mark the generated code, the
+lock file and everything in each spec folder's `shots/` as generated, except
+each scenario's `README.md`: all stay committed, but GitHub collapses them in
+pull request diffs, so reviewers read the spec and the scenarios' READMEs. If
+the user agrees, add the lines to the `.gitattributes` at the repository's root.
 
 A node's checks run only when something they test changed since they last
 passed; the lock records each pass, so commit it. A build passes only when

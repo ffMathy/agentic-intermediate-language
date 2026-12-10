@@ -133,7 +133,7 @@ export function reviewAttributes(p: Project): { file: string; missing: string[] 
 /** The suggestion, when lines are missing; empty otherwise. */
 export function formatReview(review: { file: string; missing: string[] }): string {
   if (!review.missing.length) return "";
-  return `    · to keep generated code out of pull request diffs (it stays committed, and GitHub collapses it), add to ${review.file}:\n${review.missing.map((l) => `        ${l}`).join("\n")}`;
+  return `    · so pull request diffs show the spec and each scenario's README.md, while generated code, the lock file and the proof screenshots stay committed but collapsed, add to ${review.file}:\n${review.missing.map((l) => `        ${l}`).join("\n")}`;
 }
 
 export function formatAdopt(r: AdoptReport): string {

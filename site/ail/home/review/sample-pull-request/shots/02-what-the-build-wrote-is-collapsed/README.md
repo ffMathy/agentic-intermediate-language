@@ -1,6 +1,6 @@
 # SamplePullRequest · what the build wrote is collapsed
 
-✅ **Holds.** Inside the Sample pull request window, after the screens file, three collapsed rows list "examples/tictactoe/src/gen/app/demo/watch-a-demo.tsx", "examples/tictactoe/checks/app/demo/watch-a-demo.test.tsx" and "examples/tictactoe/ail.lock.json". Each row shows only its path, "Generated files are not rendered by default." and "Load diff". None of their contents is shown.
+✅ **Holds.** The sample pull request lists the three paths "examples/tictactoe/src/gen/app/demo/watch-a-demo.tsx", "examples/tictactoe/checks/app/demo/watch-a-demo.test.tsx" and "examples/tictactoe/ail.lock.json" in collapsed rows. They sit after the two screens in the same pull request window. Each row shows only its path, "Generated files are not rendered by default." and "Load diff", with no file contents below.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 
@@ -27,8 +27,8 @@ _Each screen is the app just before the agent's action, or what it showed while 
 2. before: scroll to “Sample pull request”<br>
    <img src="step-02.png" width="320" alt="step 2: before: scroll to “Sample pull request”">
 
-3. before: scroll to “examples/tictactoe/src/gen/app/demo/wat…”<br>
-   <img src="step-03.png" width="320" alt="step 3: before: scroll to “examples/tictactoe/src/gen/app/demo/wat…”">
+3. before: scroll to “examples/tictactoe/ail.lock.json”<br>
+   <img src="step-03.png" width="320" alt="step 3: before: scroll to “examples/tictactoe/ail.lock.json”">
 
 **The screen it ended on**
 

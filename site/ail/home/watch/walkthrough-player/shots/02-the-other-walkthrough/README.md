@@ -1,6 +1,6 @@
 # WalkthroughPlayer · the other walkthrough
 
-✅ **Holds.** After picking "ail adopt", that tab is shown selected (highlighted) and "ail build" is not. The chapter reads "Chapter 1 of 10" with the heading "An old app, no spec", and the title bar's time reads "0:06 / 1:38". The accessibility tree was cut short before the tabs, so I judged which tab is selected from the screen.
+✅ **Holds.** After picking "ail adopt", that tab is shown highlighted and "ail build" is not, and the title bar time reads "0:06 / 1:38". The chapter heading "An old app, no spec" was found by that name when scrolled to after the click. The tabs' selected state was judged from the highlight, since the accessibility tree was cut short before the player.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 
@@ -31,11 +31,11 @@ _Each screen is the app just before the agent's action, or what it showed while 
 3. before: scroll to “An old app, no spec”<br>
    <img src="step-03.png" width="320" alt="step 3: before: scroll to “An old app, no spec”">
 
-4. before: scroll to “ail adopt”<br>
-   <img src="step-04.png" width="320" alt="step 4: before: scroll to “ail adopt”">
+4. before: scroll to “Walkthrough player”<br>
+   <img src="step-04.png" width="320" alt="step 4: before: scroll to “Walkthrough player”">
 
-5. before: make the window 1024 × 1400<br>
-   <img src="step-05.png" width="320" alt="step 5: before: make the window 1024 × 1400">
+5. before: scroll to “ail adopt”<br>
+   <img src="step-05.png" width="320" alt="step 5: before: scroll to “ail adopt”">
 
 **The screen it ended on**
 

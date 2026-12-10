@@ -1,6 +1,6 @@
 # WalkthroughPlayer · playing
 
-✅ **Holds.** After pressing "Play", the watched screens showed the "Pause" button with no "Play the walkthrough (1:25)" button. The time read "0:00 / 1:25" and then "0:01 / 1:25" about 1500 ms later. After pressing "Pause", the player stopped at 0:09 / 1:25 on chapter 2 and the button reads "Play" again.
+✅ **Holds.** After pressing "Play", the watched screens showed the "Pause" button and no "Play the walkthrough (1:25)" button. The time first read "0:00 / 1:25", then "0:01 / 1:25" about 1500 ms later. After pressing "Pause", the controls show the "Play" button again (the player is paused at 0:08 / 1:25).
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 
@@ -21,63 +21,81 @@ Then the button "Play" is shown
 
 - nothing typed or made beyond what the steps below show
 
-**Steps** (18)
+**Steps** (24)
 
 _Each screen is the app just before the agent's action, or what it showed while the agent watched._
 
-1. before: click “Watch it work”<br>
-   <img src="step-01.png" width="320" alt="step 1: before: click “Watch it work”">
+1. before: scroll to “Walkthrough player”<br>
+   <img src="step-01.png" width="320" alt="step 1: before: scroll to “Walkthrough player”">
 
-2. before: scroll to “Walkthrough player”<br>
-   <img src="step-02.png" width="320" alt="step 2: before: scroll to “Walkthrough player”">
+2. before: click “Play”<br>
+   <img src="step-02.png" width="320" alt="step 2: before: click “Play”">
 
-3. before: click “Play”<br>
-   <img src="step-03.png" width="320" alt="step 3: before: click “Play”">
+3. 👁 watched, 0.5 s after click “Play”<br>
+   <img src="step-03.png" width="320" alt="step 3: 👁 watched, 0.5 s after click “Play”">
 
-4. 👁 watched, 0.4 s after click “Play”<br>
-   <img src="step-04.png" width="320" alt="step 4: 👁 watched, 0.4 s after click “Play”">
+4. 👁 watched, 1 s after click “Play”<br>
+   <img src="step-04.png" width="320" alt="step 4: 👁 watched, 1 s after click “Play”">
 
-5. 👁 watched, 0.8 s after click “Play”<br>
-   <img src="step-05.png" width="320" alt="step 5: 👁 watched, 0.8 s after click “Play”">
+5. 👁 watched, 1.6 s after click “Play”<br>
+   <img src="step-05.png" width="320" alt="step 5: 👁 watched, 1.6 s after click “Play”">
 
-6. 👁 watched, 1.2 s after click “Play”<br>
-   <img src="step-06.png" width="320" alt="step 6: 👁 watched, 1.2 s after click “Play”">
+6. 👁 watched, 2 s after click “Play”<br>
+   <img src="step-06.png" width="320" alt="step 6: 👁 watched, 2 s after click “Play”">
 
-7. 👁 watched, 1.6 s after click “Play”<br>
-   <img src="step-07.png" width="320" alt="step 7: 👁 watched, 1.6 s after click “Play”">
+7. before: go to /<br>
+   <img src="step-07.png" width="320" alt="step 7: before: go to /">
 
-8. before: scroll to “Walkthrough player”<br>
-   <img src="step-08.png" width="320" alt="step 8: before: scroll to “Walkthrough player”">
+8. before: scroll to “ail build”<br>
+   <img src="step-08.png" width="320" alt="step 8: before: scroll to “ail build”">
 
-9. before: go to /<br>
-   <img src="step-09.png" width="320" alt="step 9: before: go to /">
+9. before: click “Play”<br>
+   <img src="step-09.png" width="320" alt="step 9: before: click “Play”">
 
-10. before: make the window 1024 × 1400<br>
-   <img src="step-10.png" width="320" alt="step 10: before: make the window 1024 × 1400">
+10. 👁 watched, 0.5 s after click “Play”<br>
+   <img src="step-10.png" width="320" alt="step 10: 👁 watched, 0.5 s after click “Play”">
 
-11. before: scroll to “Walkthrough player”<br>
-   <img src="step-11.png" width="320" alt="step 11: before: scroll to “Walkthrough player”">
+11. 👁 watched, 1 s after click “Play”<br>
+   <img src="step-11.png" width="320" alt="step 11: 👁 watched, 1 s after click “Play”">
 
-12. before: click “Play”<br>
-   <img src="step-12.png" width="320" alt="step 12: before: click “Play”">
+12. 👁 watched, 1.5 s after click “Play”<br>
+   <img src="step-12.png" width="320" alt="step 12: 👁 watched, 1.5 s after click “Play”">
 
-13. 👁 watched, 0.5 s after click “Play”<br>
-   <img src="step-13.png" width="320" alt="step 13: 👁 watched, 0.5 s after click “Play”">
+13. 👁 watched, 2 s after click “Play”<br>
+   <img src="step-13.png" width="320" alt="step 13: 👁 watched, 2 s after click “Play”">
 
-14. 👁 watched, 0.8 s after click “Play”<br>
-   <img src="step-14.png" width="320" alt="step 14: 👁 watched, 0.8 s after click “Play”">
+14. 👁 watched, 2.5 s after click “Play”<br>
+   <img src="step-14.png" width="320" alt="step 14: 👁 watched, 2.5 s after click “Play”">
 
-15. 👁 watched, 1.3 s after click “Play”<br>
-   <img src="step-15.png" width="320" alt="step 15: 👁 watched, 1.3 s after click “Play”">
+15. before: go to /<br>
+   <img src="step-15.png" width="320" alt="step 15: before: go to /">
 
-16. 👁 watched, 1.7 s after click “Play”<br>
-   <img src="step-16.png" width="320" alt="step 16: 👁 watched, 1.7 s after click “Play”">
+16. before: make the window 1024 × 1400<br>
+   <img src="step-16.png" width="320" alt="step 16: before: make the window 1024 × 1400">
 
-17. 👁 watched, 2.1 s after click “Play”<br>
-   <img src="step-17.png" width="320" alt="step 17: 👁 watched, 2.1 s after click “Play”">
+17. before: scroll to “Walkthrough player”<br>
+   <img src="step-17.png" width="320" alt="step 17: before: scroll to “Walkthrough player”">
 
-18. before: click “Pause”<br>
-   <img src="step-18.png" width="320" alt="step 18: before: click “Pause”">
+18. before: click “Play”<br>
+   <img src="step-18.png" width="320" alt="step 18: before: click “Play”">
+
+19. 👁 watched, 0.6 s after click “Play”<br>
+   <img src="step-19.png" width="320" alt="step 19: 👁 watched, 0.6 s after click “Play”">
+
+20. 👁 watched, 1 s after click “Play”<br>
+   <img src="step-20.png" width="320" alt="step 20: 👁 watched, 1 s after click “Play”">
+
+21. 👁 watched, 1.6 s after click “Play”<br>
+   <img src="step-21.png" width="320" alt="step 21: 👁 watched, 1.6 s after click “Play”">
+
+22. 👁 watched, 2 s after click “Play”<br>
+   <img src="step-22.png" width="320" alt="step 22: 👁 watched, 2 s after click “Play”">
+
+23. 👁 watched, 2.6 s after click “Play”<br>
+   <img src="step-23.png" width="320" alt="step 23: 👁 watched, 2.6 s after click “Play”">
+
+24. before: click “Pause”<br>
+   <img src="step-24.png" width="320" alt="step 24: before: click “Pause”">
 
 **The screen it ended on**
 

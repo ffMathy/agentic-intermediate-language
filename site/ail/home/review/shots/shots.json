@@ -7,7 +7,7 @@
       "file": "01-what-a-reviewer-reads/final.png",
       "doc": "01-what-a-reviewer-reads/README.md",
       "ok": true,
-      "why": "Inside the section with id \"review\" (opened via /#review), the heading reads \"Review the spec and the screens. That's all.\" in heading style below the eyebrow \"REVIEWING A CHANGE\". The region named \"Sample pull request\" sits under it, showing the sample PR \"Let viewers watch the demo again\". Earlier scrolls to the heading and to the region both matched. The tree shown here is cut short before this section, so the heading's level 2 and the region's name come from those earlier matches, not from this screen.",
+      "why": "Opening /#review lands on the review section. The heading \"Review the spec and the screens. That's all.\" matched by role heading and is styled like the page's other level 2 section headings; its level 2 is inferred from that, since the accessibility tree is cut off before this section. The region \"Sample pull request\" matched by role and name, and the screen shows it: the PR \"Let viewers watch the demo again\" with \"To review: 1 spec file, 2 screens\".",
       "steps": [
         {
           "action": "go to /#review",
@@ -32,6 +32,10 @@
         {
           "action": "scroll to “Review the spec and the screens. That's…”",
           "file": "01-what-a-reviewer-reads/step-06.png"
+        },
+        {
+          "action": "scroll to “Sample pull request”",
+          "file": "01-what-a-reviewer-reads/step-07.png"
         }
       ]
     }

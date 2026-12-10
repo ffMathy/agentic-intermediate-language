@@ -1,6 +1,6 @@
 # WalkInset · a screenshot
 
-✅ **Holds.** The image named "Screenshot of the app at the end of the check “winning”" is shown, showing the won tic-tac-toe board. The caption above it shows "Your app today · localhost:3000" and the green "MATCHES" pill.
+✅ **Holds.** The figure shows the img named "Screenshot of the app at the end of the check “winning”" (a tic-tac-toe board with X winning the top row). Above it is the caption "Your app today · localhost:3000" followed by the "MATCHES" pill.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 

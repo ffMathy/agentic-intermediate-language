@@ -7,7 +7,7 @@
       "file": "01-the-screens/final.png",
       "doc": "01-the-screens/README.md",
       "ok": true,
-      "why": "In the Proof stop (stop 6), the accessibility tree shows two images in order: \"Screenshot at the end of the check “winning”\", then \"Screenshot at the end of the check “the computer answers”\". The screen shows them side by side with ✓ “winning” and ✓ “the computer answers” under them. Below them is the line \"Committed beside the spec, in examples/tictactoe/ail/app/play/shots/\".",
+      "why": "Stop 6 shows the img \"Screenshot at the end of the check “winning”\" followed by the img \"Screenshot at the end of the check “the computer answers”\", side by side with captions ✓ “winning” and ✓ “the computer answers”, and below them the line \"Committed beside the spec, in examples/tictactoe/ail/app/play/shots/\".",
       "steps": [
         {
           "action": "scroll to “Screenshot at the end of the check “win…”",

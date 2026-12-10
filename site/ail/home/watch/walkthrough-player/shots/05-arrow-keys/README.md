@@ -1,6 +1,6 @@
 # WalkthroughPlayer · arrow keys
 
-✅ **Holds.** After ArrowRight on "ail build", the tab "ail adopt" was selected and focused, and the time read "0:06 / 1:38". After ArrowLeft, the tab "ail build" is selected (highlighted) and has the focus outline, and the time reads "0:06 / 1:25".
+✅ **Holds.** Pressing the right arrow on the focused "ail build" tab selected and focused "ail adopt". Pressing the left arrow then brought selection and focus back to "ail build": it now shows the selected style with a focus ring, and the time reads "0:06 / 1:25", the build walkthrough.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 

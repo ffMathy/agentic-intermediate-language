@@ -1,6 +1,6 @@
 # StopProof · the proof
 
-✅ **Holds.** The sixth article, PROOF, which the journey map's "6 Proof" link (#stop-6) points to, has the level 3 heading "Proof: the verify line becomes a test that plays every game." Below it, the "Derived check excerpt" region shows seven lines: "// ail-derived-from: ComputerPlayer@0c990bfbddc62e20", "test("never loses", () =&gt; {", "…", "explore(Array(9).fill(null), "X");", "expect(games).toBeGreaterThan(0);", "expect(xWins).toBe(0);" and "});". "never loses" is highlighted in yellow.
+✅ **Holds.** Stop 6 ("proof", "PROOF") is an article, reached through the "6 Proof" link to #stop-6, and has the level 3 heading "Proof: the verify line becomes a test that plays every game." Its region "Derived check excerpt" shows all seven lines: "// ail-derived-from: ComputerPlayer@0c990bfbddc62e20", "test("never loses", () =&gt; {", "…", "explore(Array(9).fill(null), "X");", "expect(games).toBeGreaterThan(0);", "expect(xWins).toBe(0);" and "});". "never loses" is highlighted in yellow.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 

@@ -1,6 +1,6 @@
 # WalkthroughPlayer · it opens paused
 
-✅ **Holds.** The player opened paused. The "ail build" tab is highlighted as selected, the terminal shows "$ ail build", the time reads "0:06 / 1:25", and the large "Play the walkthrough (1:25)" button is over the terminal (this screen). On the earlier screen below it, the heading read "The spec changes, not code" with "Chapter 1 of 10" and the "Play" button.
+✅ **Holds.** On opening, the player shows the "ail build" tab selected (highlighted, with "ail adopt" not). The chapter heading reads "The spec changes, not code" with "Chapter 1 of 10". The terminal shows "$ ail build" and the time reads "0:06 / 1:25". The large "Play the walkthrough (1:25)" button is over the terminal and the "Play" button is in the controls.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 
@@ -18,7 +18,7 @@ And the buttons "Play the walkthrough (1:25)" and "Play" are shown
 
 - nothing typed or made beyond what the steps below show
 
-**Steps** (5)
+**Steps** (4)
 
 _Each screen is the app just before the agent's action, or what it showed while the agent watched._
 
@@ -28,14 +28,11 @@ _Each screen is the app just before the agent's action, or what it showed while 
 2. before: scroll to “Walkthrough player”<br>
    <img src="step-02.png" width="320" alt="step 2: before: scroll to “Walkthrough player”">
 
-3. before: scroll to “Chapter 1 of 10”<br>
-   <img src="step-03.png" width="320" alt="step 3: before: scroll to “Chapter 1 of 10”">
+3. before: scroll to “The spec changes, not code”<br>
+   <img src="step-03.png" width="320" alt="step 3: before: scroll to “The spec changes, not code”">
 
 4. before: scroll to “ail build”<br>
    <img src="step-04.png" width="320" alt="step 4: before: scroll to “ail build”">
-
-5. before: scroll to “Play the walkthrough (1:25)”<br>
-   <img src="step-05.png" width="320" alt="step 5: before: scroll to “Play the walkthrough (1:25)”">
 
 **The screen it ended on**
 

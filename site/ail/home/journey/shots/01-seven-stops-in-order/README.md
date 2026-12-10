@@ -1,6 +1,6 @@
 # Journey · seven stops in order
 
-✅ **Holds.** The section linked as #journey holds seven level 3 headings, in order: "It starts with what the product owner wants.", the Product, Experience, System, Build and Proof headings, and "The result: try to beat it.". Going to /#stop-1 through /#stop-7 landed on the stops in that order: 1 IDEA, 2 PRODUCT, 3 EXPERIENCE, 4 SYSTEM, 5 BUILD, 6 PROOF (the screen now) and 7 RESULT.
+✅ **Holds.** The journey section (reached by the "#journey" link) holds seven level 3 stop headings in order. The first is "It starts with what the product owner wants.", then the Product, Experience, System, Build and Proof stops, and the last is "The result: try to beat it." Each map link #stop-1 to #stop-7 brings its own stop into view, in order: Idea, Product, Experience, System, Build, Proof, Result. The screen now shows stop 6 (Proof) after the #stop-6 jump.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 
@@ -17,39 +17,51 @@ And the stops have the ids "stop-1" to "stop-7", in order
 
 - nothing typed or made beyond what the steps below show
 
-**Steps** (10)
+**Steps** (14)
 
 _Each screen is the app just before the agent's action, or what it showed while the agent watched._
 
 1. before: scroll to “Follow one sentence all the way down”<br>
    <img src="step-01.png" width="320" alt="step 1: before: scroll to “Follow one sentence all the way down”">
 
-2. before: scroll to “The result: try to beat it.”<br>
-   <img src="step-02.png" width="320" alt="step 2: before: scroll to “The result: try to beat it.”">
+2. before: click “7 Play”<br>
+   <img src="step-02.png" width="320" alt="step 2: before: click “7 Play”">
 
-3. before: go to /#stop-7<br>
-   <img src="step-03.png" width="320" alt="step 3: before: go to /#stop-7">
+3. before: scroll to “The result: try to beat it.”<br>
+   <img src="step-03.png" width="320" alt="step 3: before: scroll to “The result: try to beat it.”">
 
 4. before: go to /#stop-1<br>
    <img src="step-04.png" width="320" alt="step 4: before: go to /#stop-1">
 
-5. before: wait 1 s<br>
-   <img src="step-05.png" width="320" alt="step 5: before: wait 1 s">
+5. before: click “1 Idea”<br>
+   <img src="step-05.png" width="320" alt="step 5: before: click “1 Idea”">
 
-6. before: go to /#stop-2<br>
-   <img src="step-06.png" width="320" alt="step 6: before: go to /#stop-2">
+6. before: click “2 Product”<br>
+   <img src="step-06.png" width="320" alt="step 6: before: click “2 Product”">
 
-7. before: go to /#stop-3<br>
-   <img src="step-07.png" width="320" alt="step 7: before: go to /#stop-3">
+7. before: click “3 Experience”<br>
+   <img src="step-07.png" width="320" alt="step 7: before: click “3 Experience”">
 
-8. before: go to /#stop-4<br>
-   <img src="step-08.png" width="320" alt="step 8: before: go to /#stop-4">
+8. before: wait 1.5 s<br>
+   <img src="step-08.png" width="320" alt="step 8: before: wait 1.5 s">
 
-9. before: go to /#stop-5<br>
-   <img src="step-09.png" width="320" alt="step 9: before: go to /#stop-5">
+9. before: click “4 System”<br>
+   <img src="step-09.png" width="320" alt="step 9: before: click “4 System”">
 
-10. before: go to /#stop-6<br>
-   <img src="step-10.png" width="320" alt="step 10: before: go to /#stop-6">
+10. before: wait 1.5 s<br>
+   <img src="step-10.png" width="320" alt="step 10: before: wait 1.5 s">
+
+11. before: click “5 Build”<br>
+   <img src="step-11.png" width="320" alt="step 11: before: click “5 Build”">
+
+12. before: wait 1.5 s<br>
+   <img src="step-12.png" width="320" alt="step 12: before: wait 1.5 s">
+
+13. before: click “6 Proof”<br>
+   <img src="step-13.png" width="320" alt="step 13: before: click “6 Proof”">
+
+14. before: wait 1.5 s<br>
+   <img src="step-14.png" width="320" alt="step 14: before: wait 1.5 s">
 
 **The screen it ended on**
 

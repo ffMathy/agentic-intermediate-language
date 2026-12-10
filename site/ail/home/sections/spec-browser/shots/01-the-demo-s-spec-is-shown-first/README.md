@@ -1,6 +1,6 @@
 # SpecBrowser · the demo's spec is shown first
 
-✅ **Holds.** With the page just opened, the "Tic-Tac-Toe demo" project tab has the picked background and light text, while "This website" is muted. In the file list, "tictactoe.ail.md" is highlighted (accent bar on the left). The source editor shows line 1 "# Tic-Tac-Toe", a blank line, then line 3 starting "The whole product, specified as an AIL tree."
+✅ **Holds.** Project button "Tic-Tac-Toe demo" has the picked background ("This website" does not); "tictactoe.ail.md" is highlighted as the picked file; the source editor starts with "# Tic-Tac-Toe" (line 1) followed by "The whole product, specified as an AIL tree." (line 3, after a blank line).
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 

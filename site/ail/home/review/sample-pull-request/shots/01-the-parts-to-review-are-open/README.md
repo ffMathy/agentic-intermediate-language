@@ -1,6 +1,6 @@
 # SamplePullRequest · the parts to review are open
 
-✅ **Holds.** The region "Sample pull request" shows the diff of "examples/tictactoe/ail/app/demo/demo.ail.md", which contains "+    Scenario: watch again". Below it, the screens grid has the image named "Screenshot at the end of the check “perfect play ends in a draw”" first (left: the drawn board, "It's a draw", "Watch again"), then "Screenshot at the end of the check “watch again”" (right). Earlier scrolls found both images by name.
+✅ **Holds.** The "Sample pull request" region shows the path "examples/tictactoe/ail/app/demo/demo.ail.md" and the added line "+    Scenario: watch again" (both seen in step 3). It also shows the images named "Screenshot at the end of the check “perfect play ends in a draw”" and "Screenshot at the end of the check “watch again”". They sit side by side in that order, first on the left (captioned final.png ✓ “perfect play ends in a draw”), second on the right (final.png ✓ “watch again”).
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 
@@ -18,7 +18,7 @@ And it shows the images named "Screenshot at the end of the check “perfect pla
 
 - nothing typed or made beyond what the steps below show
 
-**Steps** (4)
+**Steps** (5)
 
 _Each screen is the app just before the agent's action, or what it showed while the agent watched._
 
@@ -31,8 +31,11 @@ _Each screen is the app just before the agent's action, or what it showed while 
 3. before: scroll to “Screenshot at the end of the check “wat…”<br>
    <img src="step-03.png" width="320" alt="step 3: before: scroll to “Screenshot at the end of the check “wat…”">
 
-4. before: scroll to “Screenshot at the end of the check “wat…”<br>
-   <img src="step-04.png" width="320" alt="step 4: before: scroll to “Screenshot at the end of the check “wat…”">
+4. before: scroll to ““watch again””<br>
+   <img src="step-04.png" width="320" alt="step 4: before: scroll to ““watch again””">
+
+5. before: scroll to “Screenshot at the end of the check “per…”<br>
+   <img src="step-05.png" width="320" alt="step 5: before: scroll to “Screenshot at the end of the check “per…”">
 
 **The screen it ended on**
 

@@ -1,6 +1,6 @@
 # GetStarted · what to do next
 
-✅ **Holds.** The heading "Start in two minutes" is followed by the lead "Install it, then describe a feature in plain words. You get a spec you can review, and code that is checked against it." Under the cards, "Read the Tic-Tac-Toe spec" comes first and opened github.com/ffMathy/agentic-intermediate-language/tree/main/examples/tictactoe, the example's spec folder. "View on GitHub ↗" comes right after it and opened https://github.com/ffMathy/agentic-intermediate-language, the repository.
+✅ **Holds.** The heading "Start in two minutes" is followed by the lead "Install it, then describe a feature in plain words. You get a spec you can review, and code that is checked against it." Under the cards, "Read the Tic-Tac-Toe spec" comes first and opened github.com/ffMathy/agentic-intermediate-language/tree/main/examples/tictactoe, the example's spec folder. "View on GitHub ↗" comes after it and opened github.com/ffMathy/agentic-intermediate-language, the repository.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 
@@ -17,7 +17,7 @@ And under the cards, the link "Read the Tic-Tac-Toe spec" leads to the example's
 
 - nothing typed or made beyond what the steps below show
 
-**Steps** (7)
+**Steps** (6)
 
 _Each screen is the app just before the agent's action, or what it showed while the agent watched._
 
@@ -36,11 +36,8 @@ _Each screen is the app just before the agent's action, or what it showed while 
 5. before: scroll to “Read the Tic-Tac-Toe spec”<br>
    <img src="step-05.png" width="320" alt="step 5: before: scroll to “Read the Tic-Tac-Toe spec”">
 
-6. before: press Tab on “Read the Tic-Tac-Toe spec”<br>
-   <img src="step-06.png" width="320" alt="step 6: before: press Tab on “Read the Tic-Tac-Toe spec”">
-
-7. before: press Enter on “View on GitHub ↗”<br>
-   <img src="step-07.png" width="320" alt="step 7: before: press Enter on “View on GitHub ↗”">
+6. before: click “View on GitHub ↗”<br>
+   <img src="step-06.png" width="320" alt="step 6: before: click “View on GitHub ↗”">
 
 **The screen it ended on**
 

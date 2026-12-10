@@ -7,15 +7,11 @@
       "file": "01-generated-code-stays-out-of-review/final.png",
       "doc": "01-generated-code-stays-out-of-review/README.md",
       "ok": true,
-      "why": "The note headed \"Review the spec, not the generated code\" is on screen. Its code block shows \"# .gitattributes, at the root of the repository\", \"src/gen/** linguist-generated=true\" and \"ail.lock.json linguist-generated=true\".",
+      "why": "Under the heading \"Review the spec, not the generated code\" the code block shows \"# .gitattributes, at the root of the repository\", then \"src/gen/** linguist-generated=true\", \"ail.lock.json linguist-generated=true\", \"**/shots/** linguist-generated=true\" and \"**/shots/**/README.md -linguist-generated\". That is the order the scenario states.",
       "steps": [
         {
-          "action": "click “Get started”",
-          "file": "01-generated-code-stays-out-of-review/step-01.png"
-        },
-        {
           "action": "scroll to “Review the spec, not the generated code”",
-          "file": "01-generated-code-stays-out-of-review/step-02.png"
+          "file": "01-generated-code-stays-out-of-review/step-01.png"
         }
       ]
     }

@@ -1,6 +1,6 @@
 # ProofScreens · the screens
 
-✅ **Holds.** In the Proof stop (stop 6), the accessibility tree shows two images in order: "Screenshot at the end of the check “winning”", then "Screenshot at the end of the check “the computer answers”". The screen shows them side by side with ✓ “winning” and ✓ “the computer answers” under them. Below them is the line "Committed beside the spec, in examples/tictactoe/ail/app/play/shots/".
+✅ **Holds.** Stop 6 shows the img "Screenshot at the end of the check “winning”" followed by the img "Screenshot at the end of the check “the computer answers”", side by side with captions ✓ “winning” and ✓ “the computer answers”, and below them the line "Committed beside the spec, in examples/tictactoe/ail/app/play/shots/".
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 

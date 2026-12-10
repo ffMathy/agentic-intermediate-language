@@ -3,11 +3,31 @@
   "shots": [
     {
       "test": "switching to the demo",
-      "file": "01-switching-to-the-demo.png"
+      "file": "01-switching-to-the-demo.png",
+      "steps": [
+        {
+          "action": "click “Watch”",
+          "file": "01-switching-to-the-demo-step-01.png"
+        }
+      ]
     },
     {
       "test": "switching back starts a new game",
-      "file": "02-switching-back-starts-a-new-game.png"
+      "file": "02-switching-back-starts-a-new-game.png",
+      "steps": [
+        {
+          "action": "click “Row 2, column 2, empty”",
+          "file": "02-switching-back-starts-a-new-game-step-01.png"
+        },
+        {
+          "action": "click “Watch”",
+          "file": "02-switching-back-starts-a-new-game-step-02.png"
+        },
+        {
+          "action": "click “Play”",
+          "file": "02-switching-back-starts-a-new-game-step-03.png"
+        }
+      ]
     }
   ]
 }

@@ -7,27 +7,139 @@
     },
     {
       "test": "taking turns",
-      "file": "02-taking-turns.png"
+      "file": "02-taking-turns.png",
+      "steps": [
+        {
+          "action": "click “Row 2, column 2, empty”",
+          "file": "02-taking-turns-step-01.png"
+        }
+      ]
     },
     {
       "test": "a taken square can't be picked",
-      "file": "03-a-taken-square-can-t-be-picked.png"
+      "file": "03-a-taken-square-can-t-be-picked.png",
+      "steps": [
+        {
+          "action": "click “Row 2, column 2, empty”",
+          "file": "03-a-taken-square-can-t-be-picked-step-01.png"
+        }
+      ]
     },
     {
       "test": "winning",
-      "file": "04-winning.png"
+      "file": "04-winning.png",
+      "steps": [
+        {
+          "action": "click “Row 1, column 1, empty”",
+          "file": "04-winning-step-01.png"
+        },
+        {
+          "action": "click “Row 2, column 2, empty”",
+          "file": "04-winning-step-02.png"
+        },
+        {
+          "action": "click “Row 1, column 2, empty”",
+          "file": "04-winning-step-03.png"
+        },
+        {
+          "action": "click “Row 3, column 1, empty”",
+          "file": "04-winning-step-04.png"
+        },
+        {
+          "action": "click “Row 1, column 3, empty”",
+          "file": "04-winning-step-05.png"
+        }
+      ]
     },
     {
       "test": "draw",
-      "file": "05-draw.png"
+      "file": "05-draw.png",
+      "steps": [
+        {
+          "action": "click “Row 1, column 1, empty”",
+          "file": "05-draw-step-01.png"
+        },
+        {
+          "action": "click “Row 1, column 2, empty”",
+          "file": "05-draw-step-02.png"
+        },
+        {
+          "action": "click “Row 1, column 3, empty”",
+          "file": "05-draw-step-03.png"
+        },
+        {
+          "action": "click “Row 2, column 2, empty”",
+          "file": "05-draw-step-04.png"
+        },
+        {
+          "action": "click “Row 2, column 1, empty”",
+          "file": "05-draw-step-05.png"
+        },
+        {
+          "action": "click “Row 2, column 3, empty”",
+          "file": "05-draw-step-06.png"
+        },
+        {
+          "action": "click “Row 3, column 2, empty”",
+          "file": "05-draw-step-07.png"
+        },
+        {
+          "action": "click “Row 3, column 1, empty”",
+          "file": "05-draw-step-08.png"
+        },
+        {
+          "action": "click “Row 3, column 3, empty”",
+          "file": "05-draw-step-09.png"
+        }
+      ]
     },
     {
       "test": "new game",
-      "file": "06-new-game.png"
+      "file": "06-new-game.png",
+      "steps": [
+        {
+          "action": "click “Row 1, column 1, empty”",
+          "file": "06-new-game-step-01.png"
+        },
+        {
+          "action": "click “Row 2, column 1, empty”",
+          "file": "06-new-game-step-02.png"
+        },
+        {
+          "action": "click “Row 1, column 2, empty”",
+          "file": "06-new-game-step-03.png"
+        },
+        {
+          "action": "click “Row 2, column 2, empty”",
+          "file": "06-new-game-step-04.png"
+        },
+        {
+          "action": "click “Row 1, column 3, empty”",
+          "file": "06-new-game-step-05.png"
+        },
+        {
+          "action": "click “New game”",
+          "file": "06-new-game-step-06.png"
+        }
+      ]
     },
     {
       "test": "the computer answers",
-      "file": "07-the-computer-answers.png"
+      "file": "07-the-computer-answers.png",
+      "steps": [
+        {
+          "action": "click “Computer”",
+          "file": "07-the-computer-answers-step-01.png"
+        },
+        {
+          "action": "click “Row 2, column 2, empty”",
+          "file": "07-the-computer-answers-step-02.png"
+        },
+        {
+          "action": "time passes",
+          "file": "07-the-computer-answers-step-03.png"
+        }
+      ]
     }
   ]
 }

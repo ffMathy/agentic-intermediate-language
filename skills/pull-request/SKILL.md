@@ -43,7 +43,9 @@ description links them at the pushed commit and GitHub shows them.
 4. Call `ail_show` with `checks` (`ail show checks`). It returns one
    collapsible block per check with screens or a failure, each test with ✅ or
    ❌ and, under it, the screen it ended on (an `<img>` linked at the pushed
-   commit), and one line for the checks that passed without screens.
+   commit) and, collapsed below that, the steps that led there (the screen
+   before each action the test took), and one line for the checks that
+   passed without screens.
 5. Lines either returns that start with `!` say something is off (the commit
    is not pushed, the screenshots are not committed). Fix that and call it
    again. Never put those lines in the description.
@@ -59,7 +61,7 @@ description links them at the pushed commit and GitHub shows them.
    is there.
 
 Copy both sections whole: every line, the map's graph and links, and every
-`<img>` tag. Never shorten, summarize, redraw or rewrite them, and never
+`<img>` tag, the steps' included. Never shorten, summarize, redraw or rewrite them, and never
 replace the images with a count: the screens are the proof a reviewer looks
 at. Leave the rest of the description as it is, the other projects' sections
 included.

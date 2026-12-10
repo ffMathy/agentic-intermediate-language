@@ -89,3 +89,50 @@ test.skipIf(!installed || !chromium)("retaking a node's screenshots keeps the ol
   expect(shots.length).toBe(3);
   expect(readdirSync(shotsDir).filter((f) => f.endsWith(".png")).length).toBe(3);
 });
+
+test.skipIf(!installed)("each final screen comes with the steps that led to it: the screen before each action, and before time moves the app on", () => {
+  const p = loadProject(KATA);
+  const play = captureScreens(p, derivedCheckFile(p, p.nodes.get("PlayAGame")!).file!);
+  const steps = (test: string) => play.find((s) => s.test === test)!.steps.map((s) => s.action);
+  expect(steps("X always starts")).toEqual([]);
+  // The test sets the board up with five moves: each one's screen is a step, named for the square clicked next.
+  expect(steps("winning")).toEqual(["Row 1, column 1", "Row 2, column 2", "Row 1, column 2", "Row 3, column 1", "Row 1, column 3"].map((sq) => `click “${sq}, empty”`));
+  const win = play.find((s) => s.test === "winning")!;
+  expect(win.steps[0]!.html.match(/, empty"/g)?.length).toBe(9);
+  expect(win.steps.at(-1)!.html).not.toBe(win.html);
+  // The second click on a taken square changes nothing: the final screen shows that, so it is no step of its own.
+  expect(steps("a taken square can't be picked")).toEqual(["click “Row 2, column 2, empty”"]);
+  expect(steps("the computer answers")).toEqual(["click “Computer”", "click “Row 2, column 2, empty”", "time passes"]);
+  // The demo moves on by itself; the test then clicks on the screen a poll last saw, and the step says so.
+  const demo = captureScreens(p, derivedCheckFile(p, p.nodes.get("WatchADemo")!).file!).find((s) => s.test === "watch again")!;
+  expect(demo.steps.slice(0, -1).every((s) => s.action === "time passes")).toBe(true);
+  expect(demo.steps.at(-1)!.action).toBe("click “Watch again”");
+  expect(demo.steps.length).toBeLessThanOrEqual(12);
+}, 60_000);
+
+test.skipIf(!installed || !chromium)("the steps are rendered beside the final screen, and listed under it in the index", async () => {
+  const { cpSync, readdirSync, symlinkSync } = await import("node:fs");
+  const { refreshNodeShots, nodeShotsDir, readShotsIndex } = await import("../src/shots.ts");
+  const dir = mkdtempSync(join(tmpdir(), "ail-steps-test-"));
+  cpSync(KATA, dir, { recursive: true, filter: (f) => !f.includes("node_modules") });
+  symlinkSync(join(KATA, "node_modules"), join(dir, "node_modules"));
+  const p = loadProject(dir);
+  const q = p.nodes.get("PlayAGame")!;
+  const shots = await refreshNodeShots(p, q);
+  const withSteps = shots.filter((s) => s.steps?.length);
+  expect(withSteps.find((s) => s.test === "winning")!.steps!.length).toBe(5);
+  for (const s of withSteps) for (const [k, st] of s.steps!.entries()) {
+    expect(st.file).toBe(s.file.replace(/\.png$/, `-step-${String(k + 1).padStart(2, "0")}.png`));
+    expect(readFileSync(st.file).subarray(1, 4).toString()).toBe("PNG");
+  }
+  const idx = readShotsIndex(nodeShotsDir(p, q))!;
+  expect(idx.shots.map((s) => s.steps?.map((t) => t.action) ?? [])).toEqual(shots.map((s) => s.steps?.map((t) => t.action) ?? []));
+  expect(readdirSync(nodeShotsDir(p, q)).filter((f) => f.endsWith(".png")).length).toBe(shots.length + withSteps.reduce((a, s) => a + s.steps!.length, 0));
+}, 120_000);
+
+test("the steps are linked under the final screen, collapsed", () => {
+  const md = renderShots([{ node: "PlayAGame", test: "winning", file: "/out/a/04-winning.png", steps: [{ action: "click “Row 1, column 1”", file: "/out/a/04-winning-step-01.png" }] }], "/out", "https://x.test/");
+  expect(md).toContain("<details><summary>How it got there: 1 step(s)</summary>");
+  expect(md).toContain(`1. before click “Row 1, column 1”<br><img src="https://x.test/a/04-winning-step-01.png"`);
+  expect(md.indexOf("04-winning.png")).toBeLessThan(md.indexOf("04-winning-step-01.png"));
+});

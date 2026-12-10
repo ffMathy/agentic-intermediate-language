@@ -7,15 +7,33 @@
     },
     {
       "test": "picking another file",
-      "file": "02-picking-another-file.png"
+      "file": "02-picking-another-file.png",
+      "steps": [
+        {
+          "action": "click “board/board-view/board-view.ail.md”",
+          "file": "02-picking-another-file-step-01.png"
+        }
+      ]
     },
     {
       "test": "showing this website's spec",
-      "file": "03-showing-this-website-s-spec.png"
+      "file": "03-showing-this-website-s-spec.png",
+      "steps": [
+        {
+          "action": "click “This website”",
+          "file": "03-showing-this-website-s-spec-step-01.png"
+        }
+      ]
     },
     {
       "test": "a screenshot beside its spec",
-      "file": "04-a-screenshot-beside-its-spec.png"
+      "file": "04-a-screenshot-beside-its-spec.png",
+      "steps": [
+        {
+          "action": "click “board/board-view/shots/01-picking-an-em…”",
+          "file": "04-a-screenshot-beside-its-spec-step-01.png"
+        }
+      ]
     },
     {
       "test": "opened from a link",
@@ -27,7 +45,17 @@
     },
     {
       "test": "following the same link twice",
-      "file": "07-following-the-same-link-twice.png"
+      "file": "07-following-the-same-link-twice.png",
+      "steps": [
+        {
+          "action": "click “tictactoe.ail.md”",
+          "file": "07-following-the-same-link-twice-step-01.png"
+        },
+        {
+          "action": "click “Open play”",
+          "file": "07-following-the-same-link-twice-step-02.png"
+        }
+      ]
     }
   ]
 }

@@ -121,7 +121,7 @@ Follow the `ail` skill for how nodes are written. On top of it:
    Then `/ail:build` pictures every node with a `look`: its code is the
    app's own, so ail builds nothing for it, but derives a check that renders
    that code and saves each scenario's final screen beside the node's spec,
-   in `shots/`, and a model compares them with the `look`. Say in the
+   in `shots/`, with the steps that led to it, and a model compares them with the `look`. Say in the
    target's `test harness` how a check renders a view without a display and
    saves a PNG (a headless browser for the web, the UI toolkit's headless
    mode for a desktop app). When everything

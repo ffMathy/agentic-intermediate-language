@@ -68,6 +68,15 @@ test("each test's screen sits under it: the one just taken, else the committed o
   expect(existsSync(join(out, "ail/board/board-view/shots/01-picking-an-empty-square.png"))).toBe(true);
 });
 
+test("the steps that led to a screen are collapsed under it", () => {
+  const p = loadProject(KATA);
+  const out = mkdtempSync(join(tmpdir(), "ail-report-"));
+  mkdirSync(join(out, "b"), { recursive: true });
+  for (const f of ["02-a-win.png", "02-a-win-step-01.png"]) writeFileSync(join(out, "b", f), "");
+  const md = renderChecks(p, report(), { outDir: out, base: "https://x.test/s/", shots: [{ node: "BoardView", test: "a win <3", file: join(out, "b/02-a-win.png"), steps: [{ action: "click “Row 1, column 1”", file: join(out, "b/02-a-win-step-01.png") }] }] });
+  expect(md).toContain(`  <img src="https://x.test/s/b/02-a-win.png" width="480" alt="a win &lt;3">\n\n  <details><summary>How it got there: 1 step(s)</summary>\n\n  1. before click “Row 1, column 1”<br><img src="https://x.test/s/b/02-a-win-step-01.png"`);
+});
+
 test("without a place to publish them, only the tests are listed", () => {
   expect(renderChecks(loadProject(KATA), report())).not.toContain("<img");
 });

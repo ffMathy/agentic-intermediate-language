@@ -7,11 +7,23 @@
     },
     {
       "test": "picking another reader",
-      "file": "02-picking-another-reader.png"
+      "file": "02-picking-another-reader.png",
+      "steps": [
+        {
+          "action": "click “Specialist”",
+          "file": "02-picking-another-reader-step-01.png"
+        }
+      ]
     },
     {
       "test": "arrow keys",
-      "file": "03-arrow-keys.png"
+      "file": "03-arrow-keys.png",
+      "steps": [
+        {
+          "action": "press ArrowLeft on “Stakeholder”",
+          "file": "03-arrow-keys-step-01.png"
+        }
+      ]
     }
   ]
 }

@@ -3,7 +3,17 @@
   "shots": [
     {
       "test": "copying",
-      "file": "01-copying.png"
+      "file": "01-copying.png",
+      "steps": [
+        {
+          "action": "click “Copy ail build”",
+          "file": "01-copying-step-01.png"
+        },
+        {
+          "action": "time passes",
+          "file": "01-copying-step-02.png"
+        }
+      ]
     }
   ]
 }

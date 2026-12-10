@@ -139,7 +139,10 @@ change reaches. For each node, ask:
 
 Screens are compared too: every build has a model check the final screen of
 each scenario of a node's derived check against the node's `look` and `copy`.
-The screenshots are beside the spec, in `shots/`. End-to-end checks take none:
+The screenshots are beside the spec, in `shots/`, each final screen with the
+steps that led to it (`<nn>-<test>-step-<kk>.png`: the screen before each
+click, typing or wait of the test), so a reviewer sees how the test got the
+app there. End-to-end checks take none:
 they prove behaviour. A screen that is wrong while every check passes means
 the `look` is missing something. On pull requests, you put the screenshots in
 the description yourself (the `pull-request` skill).

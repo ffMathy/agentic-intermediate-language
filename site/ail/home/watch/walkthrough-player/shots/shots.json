@@ -7,23 +7,73 @@
     },
     {
       "test": "the other walkthrough",
-      "file": "02-the-other-walkthrough.png"
+      "file": "02-the-other-walkthrough.png",
+      "steps": [
+        {
+          "action": "click “ail adopt”",
+          "file": "02-the-other-walkthrough-step-01.png"
+        }
+      ]
     },
     {
       "test": "picking a chapter",
-      "file": "03-picking-a-chapter.png"
+      "file": "03-picking-a-chapter.png",
+      "steps": [
+        {
+          "action": "click “Chapter 3: Checks written once, then pi…”",
+          "file": "03-picking-a-chapter-step-01.png"
+        },
+        {
+          "action": "click “Chapter 10: Everything checks out”",
+          "file": "03-picking-a-chapter-step-02.png"
+        }
+      ]
     },
     {
       "test": "next and previous",
-      "file": "04-next-and-previous.png"
+      "file": "04-next-and-previous.png",
+      "steps": [
+        {
+          "action": "click “Next chapter”",
+          "file": "04-next-and-previous-step-01.png"
+        },
+        {
+          "action": "click “Previous chapter”",
+          "file": "04-next-and-previous-step-02.png"
+        }
+      ]
     },
     {
       "test": "arrow keys",
-      "file": "05-arrow-keys.png"
+      "file": "05-arrow-keys.png",
+      "steps": [
+        {
+          "action": "press ArrowRight on “ail build”",
+          "file": "05-arrow-keys-step-01.png"
+        },
+        {
+          "action": "press ArrowLeft on “ail adopt”",
+          "file": "05-arrow-keys-step-02.png"
+        }
+      ]
     },
     {
       "test": "playing",
-      "file": "06-playing.png"
+      "file": "06-playing.png",
+      "steps": [
+        {
+          "action": "click “Play”",
+          "file": "06-playing-step-01.png"
+        },
+        {
+          "action": "time passes",
+          "file": "06-playing-step-02.png"
+        },
+        {
+          "action": "click “Pause”",
+          "file": "06-playing-step-03.png"
+        }
+      ]
     }
   ]
 }

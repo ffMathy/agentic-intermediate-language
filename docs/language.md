@@ -30,8 +30,8 @@ results that arrive later. How the target spells things is said once, in the
   named after it: `open-picker/open-picker.ail.md` for `OpenPicker`.
 - Folders mirror the tree: a node's folder is in its parent's folder or below
   it `[misplaced-node]`, and generated code mirrors the folders.
-- A node's proof screenshots are kept in its folder's `shots/`. `ail build`
-  writes them. So no spec folder may be called `shots` `[reserved-folder]`.
+- A node's proof screenshots are kept in its folder's `shots/`: the final
+  screen of each test, and the steps that led to it. `ail build` writes them. So no spec folder may be called `shots` `[reserved-folder]`.
 
 ## 2. Statements
 
@@ -274,6 +274,18 @@ into the platform (`svg`, `hash`, `tablist`) and say what it does in words.
   with `AIL_SHOTS_DIR` set, it saves each scenario's final screen there, as
   the scenario's title in lower case with each run of other characters one
   `-`, plus `.png`.
+- Each final screen comes with the steps that led to it, so a reviewer sees
+  how the test got the app there (the test data it set up, what it clicked
+  and typed, the time it waited), not only where it ended. In TypeScript, ail
+  records the screen just before each action a test takes on the page (a
+  click, typing, a change, a submit) and before each timer fires; a step that
+  shows the same screen as the one before is left out, and a test keeps at
+  most 12. A check in another language saves them itself, beside the final
+  screen, as its name with `.step-<nn>-<what the test does next>` before
+  `.png` (`winning.step-01-click-top-left.png`). They are committed beside
+  the final screen as `<nn>-<test>-step-<kk>.png`, listed under it in
+  `shots.json`, and retaken with it. Only final screens are judged against
+  the `look`.
 - A node with a `look` whose code is written by hand (adopted, `@existing`,
   or of a kind the target has no path for) gets a derived check too. It tests
   the app's own code, as the target's `test harness` says, and pictures it.

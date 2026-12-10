@@ -7,15 +7,105 @@
     },
     {
       "test": "the computer plays both sides",
-      "file": "02-the-computer-plays-both-sides.png"
+      "file": "02-the-computer-plays-both-sides.png",
+      "steps": [
+        {
+          "action": "time passes",
+          "file": "02-the-computer-plays-both-sides-step-01.png"
+        },
+        {
+          "action": "time passes",
+          "file": "02-the-computer-plays-both-sides-step-02.png"
+        }
+      ]
     },
     {
       "test": "perfect play ends in a draw",
-      "file": "03-perfect-play-ends-in-a-draw.png"
+      "file": "03-perfect-play-ends-in-a-draw.png",
+      "steps": [
+        {
+          "action": "time passes",
+          "file": "03-perfect-play-ends-in-a-draw-step-01.png"
+        },
+        {
+          "action": "time passes",
+          "file": "03-perfect-play-ends-in-a-draw-step-02.png"
+        },
+        {
+          "action": "time passes",
+          "file": "03-perfect-play-ends-in-a-draw-step-03.png"
+        },
+        {
+          "action": "time passes",
+          "file": "03-perfect-play-ends-in-a-draw-step-04.png"
+        },
+        {
+          "action": "time passes",
+          "file": "03-perfect-play-ends-in-a-draw-step-05.png"
+        },
+        {
+          "action": "time passes",
+          "file": "03-perfect-play-ends-in-a-draw-step-06.png"
+        },
+        {
+          "action": "time passes",
+          "file": "03-perfect-play-ends-in-a-draw-step-07.png"
+        },
+        {
+          "action": "time passes",
+          "file": "03-perfect-play-ends-in-a-draw-step-08.png"
+        },
+        {
+          "action": "time passes",
+          "file": "03-perfect-play-ends-in-a-draw-step-09.png"
+        }
+      ]
     },
     {
       "test": "watch again",
-      "file": "04-watch-again.png"
+      "file": "04-watch-again.png",
+      "steps": [
+        {
+          "action": "time passes",
+          "file": "04-watch-again-step-01.png"
+        },
+        {
+          "action": "time passes",
+          "file": "04-watch-again-step-02.png"
+        },
+        {
+          "action": "time passes",
+          "file": "04-watch-again-step-03.png"
+        },
+        {
+          "action": "time passes",
+          "file": "04-watch-again-step-04.png"
+        },
+        {
+          "action": "time passes",
+          "file": "04-watch-again-step-05.png"
+        },
+        {
+          "action": "time passes",
+          "file": "04-watch-again-step-06.png"
+        },
+        {
+          "action": "time passes",
+          "file": "04-watch-again-step-07.png"
+        },
+        {
+          "action": "time passes",
+          "file": "04-watch-again-step-08.png"
+        },
+        {
+          "action": "time passes",
+          "file": "04-watch-again-step-09.png"
+        },
+        {
+          "action": "click “Watch again”",
+          "file": "04-watch-again-step-10.png"
+        }
+      ]
     }
   ]
 }

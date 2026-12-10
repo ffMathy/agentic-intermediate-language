@@ -95,3 +95,24 @@ test("a kind may have checks of its own, in pairs: a view's need the UI toolkit"
   writeFileSync(root, readFileSync(root, "utf8").replace("  checks.run.view   FAIL=0 sh {files}\n", ""));
   expect(lint(load(dir)).filter((d) => d.code === "checks-incomplete").map((d) => d.message)).toEqual([expect.stringContaining("`checks.path.view` needs `checks.run.view`")]);
 });
+
+test("a check in another language may save the steps of a scenario too: ail numbers them under its screen", async () => {
+  const { dir, p, n } = project();
+  const abs = join(dir, checkPath(p, n));
+  mkdirSync(join(abs, ".."), { recursive: true });
+  writeFileSync(abs, stampCheck(p, n, `[ -n "$AIL_SHOTS_DIR" ] && printf png > "$AIL_SHOTS_DIR/paying.step-02.png" && printf png > "$AIL_SHOTS_DIR/paying.step-01-click-pay.png" && printf png > "$AIL_SHOTS_DIR/paying.png" && printf png > "$AIL_SHOTS_DIR/paying-twice.png"
+exit 0
+`));
+  const q = load(dir), r = q.nodes.get("Receipt")!;
+  const shots = await refreshNodeShots(q, r);
+  expect(shots[0]!.steps!.map((s) => s.action)).toEqual(["click pay", "step 2"]);
+  expect(shots[1]!.steps).toBeUndefined();
+  expect(readdirSync(nodeShotsDir(q, r)).sort()).toEqual(["01-paying-step-01.png", "01-paying-step-02.png", "01-paying.png", "02-paying-twice.png", "shots.json"]);
+  const idx = JSON.parse(readFileSync(join(nodeShotsDir(q, r), "shots.json"), "utf8"));
+  expect(idx.shots[0].steps).toEqual([{ action: "click pay", file: "01-paying-step-01.png" }, { action: "step 2", file: "01-paying-step-02.png" }]);
+});
+
+test("its check is told how to save the steps of each scenario", () => {
+  const { p, n } = project();
+  expect(shotInstructions(p, n).join("\n")).toContain("paying.step-01-click-save.png");
+});

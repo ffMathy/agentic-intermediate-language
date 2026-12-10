@@ -6,6 +6,14 @@
 // saves each scenario's final screen there as <scenario slug>.png. End-to-end
 // checks take no screenshots: they prove the app behaves, the derived checks
 // show what it looks like.
+//
+// Each final screen comes with the steps that led to it: the screen just
+// before each action the test took (a click, typing, a change), so a reviewer
+// sees how the test set the app up and drove it, not only where it ended. They
+// are committed beside the final screen, as <nn>-<test>-step-<kk>.png, and
+// listed under it in shots.json. A check in another language may save them
+// too, as <scenario slug>.step-<kk>.png, or <scenario slug>.step-<kk>-<what it
+// does next>.png.
 import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSync, rmdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, dirname, join, relative, resolve, sep } from "node:path";
@@ -18,7 +26,32 @@ import { reportTests } from "./tests.ts";
 import { isCompilable } from "./project.ts";
 import { adoptedFresh, renderKey } from "./plan.ts";
 
-export interface Shot { node: string; test: string; file: string }
+/** A screen on the way to a test's final one: what the page showed just before the test took `action`. */
+export interface Step { action: string; file: string }
+export interface Shot { node: string; test: string; file: string; steps?: Step[] }
+
+/** A final screen's file name with `-step-<kk>` added: the screen of its k-th step (from 1). */
+export const stepFile = (finalFile: string, k: number) => finalFile.replace(/\.png$/, `-step-${String(k).padStart(2, "0")}.png`);
+
+/** The index entry of a screen: its test, its file (relative to the index's folder) and its steps, when it has any. */
+const indexEntry = (dir: string, s: { test: string; file: string; steps?: Step[] }) => ({
+  test: s.test, file: relative(dir, s.file),
+  ...(s.steps?.length ? { steps: s.steps.map((t) => ({ action: t.action, file: relative(dir, t.file) })) } : {}),
+});
+
+/**
+ * The steps a check in another language saved for one scenario in `dir`: <scenario slug>.step-<kk>.png, or
+ * <scenario slug>.step-<kk>-<what it does next>.png, in step order.
+ */
+export function savedSteps(dir: string, test: string): { action: string; file: string }[] {
+  const base = slugOf(test);
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir).flatMap((f) => {
+    if (!f.startsWith(base + ".step-") || !f.endsWith(".png")) return [];
+    const m = /^(\d+)(?:-(.+))?$/.exec(f.slice(base.length + ".step-".length, -".png".length));
+    return m ? [{ k: Number(m[1]), action: m[2] ? m[2].replace(/-/g, " ") : `step ${Number(m[1])}`, file: join(dir, f) }] : [];
+  }).sort((a, b) => a.k - b.k).map(({ action, file }) => ({ action, file }));
+}
 
 /** The file name a check saves a scenario's screenshot under: the test's name as a slug, plus ".png". */
 export const shotFileName = (test: string) => `${slugOf(test)}.png`;
@@ -28,9 +61,11 @@ export function collectShots(dir: string, node: string, tests: string[]): { shot
   const shots: Shot[] = [], missing: string[] = [];
   for (const t of tests) {
     const f = join(dir, shotFileName(t));
-    if (existsSync(f)) shots.push({ node, test: t, file: f }); else missing.push(t);
+    if (!existsSync(f)) { missing.push(t); continue; }
+    const steps = savedSteps(dir, t);
+    shots.push({ node, test: t, file: f, ...(steps.length ? { steps } : {}) });
   }
-  if (shots.length) writeFileSync(join(dir, "shots.json"), JSON.stringify({ node, shots: shots.map((s) => ({ test: s.test, file: relative(dir, s.file) })) }, null, 2) + "\n");
+  if (shots.length) writeFileSync(join(dir, "shots.json"), JSON.stringify({ node, shots: shots.map((s) => indexEntry(dir, s)) }, null, 2) + "\n");
   return { shots, missing };
 }
 
@@ -96,8 +131,11 @@ export function visualNodes(p: Project, names?: string[]): AilNode[] {
 /** Test names of a JUnit (or TRX) report, in run order, without skipped or todo tests. */
 export const junitTests = (xml: string): string[] => reportTests(xml).map((t) => t.name);
 
-/** The final screen of each test in one check file, paired with its test name. */
-export function captureScreens(p: Project, checkFile: string): { test: string; html: string; head: string }[] {
+/** A screen recorded by the preload: the page's HTML, and the styles added to its head at run time. */
+export interface Screen { html: string; head: string }
+
+/** The final screen of each test in one check file, paired with its test name, with the steps that led there. */
+export function captureScreens(p: Project, checkFile: string): ({ test: string; steps: (Screen & { action: string })[] } & Screen)[] {
   const tmp = mkdtempSync(join(tmpdir(), "ail-shots-"));
   try {
     const out = join(tmp, "screens.json"), report = join(tmp, "report.xml");
@@ -105,9 +143,9 @@ export function captureScreens(p: Project, checkFile: string): { test: string; h
       cwd: p.root, env: { ...process.env, AIL_SHOTS_OUT: out, NO_COLOR: "1" }, stdout: "pipe", stderr: "pipe",
     });
     if (!existsSync(out) || !existsSync(report)) return [];
-    const screens = JSON.parse(readFileSync(out, "utf8")) as { html: string; head: string }[];
+    const screens = JSON.parse(readFileSync(out, "utf8")) as (Screen & { steps?: (Screen & { action: string })[] })[];
     const names = junitTests(readFileSync(report, "utf8"));
-    return screens.slice(0, names.length).map((s, i) => ({ test: names[i]!, ...s })).filter((s) => s.html);
+    return screens.slice(0, names.length).map((s, i) => ({ test: names[i]!, ...s, steps: s.steps ?? [] })).filter((s) => s.html);
   } finally {
     rmSync(tmp, { recursive: true, force: true });
   }
@@ -165,7 +203,12 @@ export function savedShots(p: Project, n: AilNode, dir: string): Shot[] {
       const to = join(dir, `${String(i + 1).padStart(2, "0")}-${slug(sc.title)}.png`);
       mkdirSync(dir, { recursive: true });
       copyFileSync(from, to);
-      shots.push({ node: n.name, test: sc.title, file: to });
+      const steps = savedSteps(tmp, sc.title).map((st, k) => {
+        const file = stepFile(to, k + 1);
+        copyFileSync(st.file, file);
+        return { action: st.action, file };
+      });
+      shots.push({ node: n.name, test: sc.title, file: to, ...(steps.length ? { steps } : {}) });
     });
     return shots;
   } finally {
@@ -207,13 +250,22 @@ export async function takeShots(p: Project, outDir: string, names?: string[], lo
     for (const n of nodes) {
       const screens = captureScreens(p, derivedCheckFile(p, n).file!);
       log(`· ${n.name}: ${screens.length} screen(s)`);
+      const render = async (screen: Screen, file: string) => {
+        await page.setContent(shotPage(styles, screen), { waitUntil: "networkidle", timeout: 15000 }).catch(() => {});
+        await page.evaluate(() => document.fonts.ready).catch(() => {});
+        await page.locator("#ail-shot").screenshot({ path: file, animations: "disabled" });
+      };
       for (const [i, s] of screens.entries()) {
         const file = join(opts.dirOf?.(n) ?? join(outDir, n.dir, kebab(n.name)), `${String(i + 1).padStart(2, "0")}-${slug(s.test)}.png`);
         mkdirSync(dirname(file), { recursive: true });
-        await page.setContent(shotPage(styles, s), { waitUntil: "networkidle", timeout: 15000 }).catch(() => {});
-        await page.evaluate(() => document.fonts.ready).catch(() => {});
-        await page.locator("#ail-shot").screenshot({ path: file, animations: "disabled" });
-        shots.push({ node: n.name, test: s.test, file });
+        const steps: Step[] = [];
+        for (const [k, st] of s.steps.entries()) {
+          const at = stepFile(file, k + 1);
+          await render(st, at);
+          steps.push({ action: st.action, file: at });
+        }
+        await render(s, file);
+        shots.push({ node: n.name, test: s.test, file, ...(steps.length ? { steps } : {}) });
       }
     }
   } finally {
@@ -269,15 +321,16 @@ export async function refreshNodeShots(p: Project, n: AilNode, log: (s: string) 
     const taken = await takeShots(p, tmp, [n.name], log, { scale: 1, manifest: false, dirOf: () => tmp });
     clearShots(dir);
     if (taken.length) mkdirSync(dir, { recursive: true });
-    shots = taken.map((s) => {
-      const file = join(dir, basename(s.file));
-      copyFileSync(s.file, file);
-      return { ...s, file };
-    });
+    const copy = (from: string) => {
+      const to = join(dir, basename(from));
+      copyFileSync(from, to);
+      return to;
+    };
+    shots = taken.map((s) => ({ ...s, file: copy(s.file), ...(s.steps ? { steps: s.steps.map((t) => ({ ...t, file: copy(t.file) })) } : {}) }));
   } finally {
     rmSync(tmp, { recursive: true, force: true });
   }
-  if (shots.length) writeFileSync(join(dir, "shots.json"), JSON.stringify({ node: n.name, shots: shots.map((s) => ({ test: s.test, file: relative(dir, s.file) })) }, null, 2) + "\n");
+  if (shots.length) writeFileSync(join(dir, "shots.json"), JSON.stringify({ node: n.name, shots: shots.map((s) => indexEntry(dir, s)) }, null, 2) + "\n");
   recordFor(p, n, "shots");
   return shots;
 }
@@ -358,11 +411,14 @@ export function relocateShots(p: Project): boolean {
 }
 
 /** A folder's committed screenshots: the index a build wrote, with absolute files. */
-export function readShotsIndex(dir: string): { node: string; shots: { test: string; file: string }[] } | null {
+export function readShotsIndex(dir: string): { node: string; shots: { test: string; file: string; steps?: Step[] }[] } | null {
   const f = join(dir, "shots.json");
   if (!existsSync(f)) return null;
-  const idx = JSON.parse(readFileSync(f, "utf8")) as { node: string; shots: { test: string; file: string }[] };
-  return { node: idx.node, shots: idx.shots.map((s) => ({ test: s.test, file: join(dir, s.file) })) };
+  const idx = JSON.parse(readFileSync(f, "utf8")) as { node: string; shots: { test: string; file: string; steps?: Step[] }[] };
+  return {
+    node: idx.node,
+    shots: idx.shots.map((s) => ({ test: s.test, file: join(dir, s.file), ...(s.steps?.length ? { steps: s.steps.map((t) => ({ action: t.action, file: join(dir, t.file) })) } : {}) })),
+  };
 }
 
 /** Nodes a change can make look different: the changed ones, and the nodes that use them directly (the change in context). */
@@ -375,15 +431,27 @@ export function changedScreens(p: Project, changed: string[]): string[] {
 /** Markdown for screenshots, one collapsible group per node. Image links are `<base>/<path in outDir>`. */
 export function renderShots(shots: Shot[], outDir: string, base = outDir): string {
   if (!shots.length) return "";
-  const out = ["\n## Screens", "", "_The final screen of each scenario's check, rendered in Chromium._"];
+  const out = ["\n## Screens", "", "_The final screen of each scenario's check, rendered in Chromium, with the steps that led to it._"];
   for (const node of [...new Set(shots.map((s) => s.node))]) {
     const mine = shots.filter((s) => s.node === node);
     out.push("", `<details><summary><b>${node}</b> — ${mine.length} screen(s)</summary>`, "");
     for (const s of mine) {
-      const url = `${base.replace(/\/$/, "")}/${relative(outDir, s.file).split("\\").join("/")}`;
-      out.push(`**${s.test.replace(/[<>]/g, "")}**`, "", `<img src="${encodeURI(url)}" width="480" alt="${s.test.replace(/"/g, "&quot;")}">`, "");
+      const url = (file: string) => encodeURI(`${base.replace(/\/$/, "")}/${relative(outDir, file).split("\\").join("/")}`);
+      out.push(`**${s.test.replace(/[<>]/g, "")}**`, "", `<img src="${url(s.file)}" width="480" alt="${s.test.replace(/"/g, "&quot;")}">`, "");
+      if (s.steps?.length) out.push(stepsBlock(s.steps, url), "");
     }
     out.push("</details>");
   }
   return out.join("\n") + "\n";
+}
+
+/** The steps that led to a final screen, as a collapsed block: each screen, captioned with the action the test took on it next. */
+export function stepsBlock(steps: Step[], link: (file: string) => string | null, indent = ""): string {
+  const esc = (x: string) => x.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const shown = steps.flatMap((t, k) => {
+    const url = link(t.file);
+    return url ? [`${indent}${k + 1}. before ${esc(t.action)}<br><img src="${url}" width="320" alt="step ${k + 1}: before ${esc(t.action).replace(/"/g, "&quot;")}">`] : [];
+  });
+  if (!shown.length) return "";
+  return [`${indent}<details><summary>How it got there: ${shown.length} step(s)</summary>`, "", ...shown, "", `${indent}</details>`].join("\n");
 }

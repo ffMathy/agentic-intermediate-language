@@ -11,7 +11,7 @@ import type { CheckReport } from "./check.ts";
 import type { CheckedEntry } from "./checked.ts";
 import type { Project } from "./project.ts";
 import { lockPath } from "./lock.ts";
-import { isShotFile, legacyShotsDir, nodeShotsDir, readShotsIndex, type Shot } from "./shots.ts";
+import { isShotFile, legacyShotsDir, nodeShotsDir, readShotsIndex, stepsBlock, type Shot, type Step } from "./shots.ts";
 import type { TestResult } from "./verify.ts";
 
 export interface BuildReport {
@@ -50,7 +50,7 @@ const OK = "✅", FAIL = "❌", WARN = "⚠️";
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const attr = (s: string) => esc(s).replace(/"/g, "&quot;");
 
-interface Section { title: string; ok: boolean; tests: TestResult[]; problems: string[]; shots: { test: string; file: string }[]; note?: string }
+interface Section { title: string; ok: boolean; tests: TestResult[]; problems: string[]; shots: { test: string; file: string; steps?: Step[] }[]; note?: string }
 
 /**
  * Markdown for every check of a build. Screens are those just taken (`shots`,
@@ -107,6 +107,11 @@ export function renderChecks(p: Project, r: BuildReport, opts: { shots?: Shot[];
     });
   }
 
+  // The screens on the way to a final one, collapsed under it.
+  const steps = (shot: { steps?: Step[] }): string[] => {
+    const block = shot.steps?.length ? stepsBlock(shot.steps, (f) => { const u = link(f); return u && encodeURI(u); }, "  ") : "";
+    return block ? [block, ""] : [];
+  };
   const out: string[] = [];
   const all = sections.flatMap((s) => s.tests);
   const passed = all.filter((t) => t.ok).length;
@@ -133,12 +138,12 @@ export function renderChecks(p: Project, r: BuildReport, opts: { shots?: Shot[];
       out.push(`- ${t.ok ? OK : FAIL} ${esc(t.name)}`);
       const shot = s.shots.find((x) => x.test === t.name);
       const url = shot && link(shot.file);
-      if (shot && url) { shown.add(shot.test); out.push("", `  <img src="${encodeURI(url)}" width="480" alt="${attr(t.name)}">`, ""); }
+      if (shot && url) { shown.add(shot.test); out.push("", `  <img src="${encodeURI(url)}" width="480" alt="${attr(t.name)}">`, "", ...steps(shot)); }
     }
     // Screens whose test is not in this run's results (say, the tests didn't run): still worth seeing.
     for (const shot of s.shots.filter((x) => !shown.has(x.test))) {
       const url = link(shot.file);
-      if (url) out.push(`- 📷 ${esc(shot.test)}`, "", `  <img src="${encodeURI(url)}" width="480" alt="${attr(shot.test)}">`, "");
+      if (url) out.push(`- 📷 ${esc(shot.test)}`, "", `  <img src="${encodeURI(url)}" width="480" alt="${attr(shot.test)}">`, "", ...steps(shot));
     }
     out.push("", "</details>");
   }

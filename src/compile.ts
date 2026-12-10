@@ -506,6 +506,7 @@ export function shotInstructions(p: Project, n: AilNode): string[] {
     "## Screenshots",
     `${n.name} has a look, so its check also pictures it. When the environment variable AIL_SHOTS_DIR is set, each scenario's test ends by saving the screen the scenario ends on, as a PNG in that folder, named exactly:`,
     ...n.scenarios.map((sc) => `- "${sc.title}" → ${shotFileName(sc.title)}`),
+    `Show how each scenario gets there too: just before each step that changes what is shown (the test data a Given sets up, each action of a When, time a test waits for), save the screen as it is then, in the same folder, named as the scenario's file with \`.step-<nn>-<what the test does next>\` before \`.png\`, numbered from 01, the words in lower case joined by "-" (for "${n.scenarios[0]!.title}": ${shotFileName(n.scenarios[0]!.title).replace(/\.png$/, "")}.step-01-click-save.png). Leave out a step whose screen is the same as the one before.`,
     `Picture ${n.name} as a user sees it, rendered by the app's own code (its window, or the view in a window of its own), sized to fit it, as the target's \`test harness\` says. When AIL_SHOTS_DIR is not set, save nothing. A failed save fails the test.`,
   ];
 }

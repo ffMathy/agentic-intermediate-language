@@ -40,7 +40,7 @@ node PlayAGame : flow   level: experience
 </tr>
 </table>
 
-Each scenario becomes a test, and the screen the test ends on is committed beside the spec. A model checks it against the node's `look`.
+Each scenario becomes a test, and the screen the test ends on is committed beside the spec, with the steps that got it there: the screen before each click, typing or wait of the test (`04-winning-step-01.png` …). A model checks the final screen against the node's `look`.
 
 ## A spec is a tree of small tasks
 
@@ -51,7 +51,7 @@ Every node has a folder of its own, with its screens in `shots/`. Folders mirror
 ```
 ail/app/play/
 ├── play.ail.md                    PlayAGame
-├── shots/                         its screens: 01-x-always-starts.png …
+├── shots/                         its screens: 01-x-always-starts.png, 04-winning-step-01.png …
 ├── new-game-button/
 │   ├── new-game-button.ail.md     NewGameButton
 │   └── shots/

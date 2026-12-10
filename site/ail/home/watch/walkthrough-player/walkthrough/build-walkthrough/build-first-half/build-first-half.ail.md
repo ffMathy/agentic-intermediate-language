@@ -1,7 +1,7 @@
 # Build first half
 
 ```ail
-node BuildFirstHalf : data   level: system
+node BuildFirstHalf : data   level: 3-system
   why   The first five chapters of the build walkthrough: from the edit to the rejected first attempt.   <- BuildWalkthrough
   what
     BUILD_FIRST_HALF: list of Beat = [

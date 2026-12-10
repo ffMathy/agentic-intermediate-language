@@ -1,5 +1,5 @@
 ```ail
-node AreaB : fn   level: system
+node AreaB : fn   level: 3-system
   why   The receipt.   <- Shop
   what
     receiptLine(minor: integer) -> text   — "<kroner> kr"

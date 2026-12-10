@@ -1,7 +1,7 @@
 # System figure
 
 ```ail
-node SystemFigure : view   level: experience
+node SystemFigure : view   level: 2-experience
   why   Show that a board is nine numbered squares and that one rule turns any board into exactly one of three answers.   <- StopSystem
   what
     a board with its top row of X marks highlighted and its empty squares numbered, an arrow into the rule, and three possible answers, the first of them lit

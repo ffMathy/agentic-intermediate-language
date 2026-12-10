@@ -3,7 +3,7 @@
 More nodes, each in a folder of its own: [`SpecialistFigure`](specialist-figure/specialist-figure.ail.md).
 
 ```ail
-node StopSpecialist : view   level: experience
+node StopSpecialist : view   level: 2-experience
   why   Show the specialist level, where the promise is finally made true: an algorithm, an invariant and a stated way to prove it.   <- Journey
   what
     the fifth stop, in the specialist color
@@ -21,7 +21,7 @@ node StopSpecialist : view   level: experience
     specialist.body      "This is where “never loses” is made true. The node fixes the algorithm, the exact scoring, the tie-break and an invariant, and says how the promise will be checked. Rejected alternatives stay in the spec, so nobody argues them again."
     specialist.label     "Specialist-level spec excerpt"
     specialist.file      "examples/tictactoe/ail/engine/computer-player/computer-player.ail.md"
-    specialist.line.1    "node ComputerPlayer : fn   level: specialist   @ai"
+    specialist.line.1    "node ComputerPlayer : fn   level: 4-specialist   @ai"
     specialist.line.2    "  why   Make "the computer never loses" true and provable, while still answering instantly.   <- Engine"
     specialist.line.3    "  what"
     specialist.line.4    "    choose(board: Board, me: Mark = "O") -> number    — precondition: the game on board is still playing"

@@ -1,7 +1,7 @@
 # Experience figure
 
 ```ail
-node ExperienceFigure : view   level: experience
+node ExperienceFigure : view   level: 2-experience
   why   Show the scenario as three frames a designer would sketch.   <- StopExperience
   what
     three small boards: empty, then X in the center, then an O answering in the top-left corner, with "300 ms" between the last two and the status line under them

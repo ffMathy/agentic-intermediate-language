@@ -4,7 +4,7 @@ The same plugin runs in Cursor and in GitHub Copilot, so the visitor who
 works there can start there too.
 
 ```ail
-node AgentCards : view   level: experience
+node AgentCards : view   level: 2-experience
   why   Many visitors work in Cursor or GitHub Copilot, not Claude Code: show that the same plugin installs there.   <- GetStarted
   what
     two cards, "In Cursor" and "In GitHub Copilot", in that order; they are placed straight into GetStarted's grid of cards, next to its other cards, with no box of their own around them

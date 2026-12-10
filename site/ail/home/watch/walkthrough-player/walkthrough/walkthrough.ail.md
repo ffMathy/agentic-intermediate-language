@@ -6,7 +6,7 @@ The two walkthroughs themselves are in [`build.ail.md`](build-walkthrough/build-
 output formats of the real tools.
 
 ```ail
-node Walkthrough : data   level: system
+node Walkthrough : data   level: 3-system
   why   Both walkthroughs are told the same way, chapter by chapter, so they are data the player reads, never text written into the player.   <- WalkthroughPlayer
   what
     type NodeState = "fresh" | "stale" | "writing" | "compiling" | "contract" | "checking" | "rejected" | "stopped" | "skipped" | "unwritten" | "slice" | "written" | "adopted" | "proven"

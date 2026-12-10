@@ -7,7 +7,7 @@ the one that describes this browser. The proof screenshots are in the same
 tree, beside the spec they prove, exactly where they are in the repository.
 
 ```ail
-node SpecBrowser : flow   level: experience
+node SpecBrowser : flow   level: 2-experience
   why   Reading real specs is the fastest way to learn AIL, so both example specs can be browsed the way developers read code.   <- HomePage
   what
     the section has the id "specs", so the page can link to it

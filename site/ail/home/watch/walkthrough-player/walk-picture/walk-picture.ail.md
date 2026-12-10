@@ -1,7 +1,7 @@
 # Walk picture
 
 ```ail
-node WalkPicture : view   level: experience
+node WalkPicture : view   level: 2-experience
   why   Show which nodes of the spec a chapter touches and the state of each, so a build reads as work on a tree rather than a wall of log lines.   <- WalkthroughPlayer
   what
     the walkthrough's picture title, then the 16 compiled Tic-Tac-Toe nodes as boxes: the app and its screens as a tree on top, then the three libraries as bands with their nodes inside

@@ -13,7 +13,7 @@ module, so they are always the current ones.
 More nodes, each in a folder of its own: [`SamplePullRequest`](sample-pull-request/sample-pull-request.ail.md), [`PullRequestDiff`](sample-pull-request/pull-request-diff/pull-request-diff.ail.md).
 
 ```ail
-node ReviewSection : view   level: experience
+node ReviewSection : view   level: 2-experience
   why   The point of AIL is a review people can do: show that a change to the spec is reviewed by reading the spec and looking at the screens, and nothing else.   <- HomePage
   what
     the section has the id "review", so the page can link to it

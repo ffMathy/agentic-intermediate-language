@@ -1,7 +1,7 @@
 # Copy command
 
 ```ail
-node CopyCommand : flow   level: experience
+node CopyCommand : flow   level: 2-experience
   why   Install commands get copied, so one press should copy them exactly.   <- Parts
   what
     shows one command on a dark row with a "Copy" button at its right end

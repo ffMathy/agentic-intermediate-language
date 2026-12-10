@@ -7,7 +7,7 @@ the stop tells the visitor to pick the computer first.
 More nodes, each in a folder of its own: [`ResultFrame`](result-frame/result-frame.ail.md).
 
 ```ail
-node StopResult : view   level: experience
+node StopResult : view   level: 2-experience
   why   End the journey with the real product, so the visitor can test the promise with their own hands.   <- Journey
   what
     the last stop, in the accent color; its rail ends at its marker, and its figure is the playable game

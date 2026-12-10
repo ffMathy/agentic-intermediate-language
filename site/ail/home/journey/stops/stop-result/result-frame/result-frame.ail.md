@@ -1,7 +1,7 @@
 # Result frame
 
 ```ail
-node ResultFrame : view   level: experience
+node ResultFrame : view   level: 2-experience
   why   Show the finished game inside the page, with a hint to make the challenge fair, and where each thing on screen came from.   <- StopResult
   what
     a hint to pick the computer, the live game in a dark frame, a link to open it on its own, and three lines that trace what is on screen back to the spec

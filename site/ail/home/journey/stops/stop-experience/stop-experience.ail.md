@@ -3,7 +3,7 @@
 More nodes, each in a folder of its own: [`ExperienceFigure`](experience-figure/experience-figure.ail.md).
 
 ```ail
-node StopExperience : view   level: experience
+node StopExperience : view   level: 2-experience
   why   Show the experience level: the promise shows up as what the player sees, written as scenarios anyone can test.   <- Journey
   what
     the third stop, in the experience color
@@ -21,7 +21,7 @@ node StopExperience : view   level: experience
     experience.body      "One level down, the play screen describes the computer's answer as a Given / When / Then scenario. Decisions record why, and what was rejected: the computer waits 300 ms, so the player's own move feels like it counted."
     experience.label     "Experience-level spec excerpt"
     experience.file      "examples/tictactoe/ail/app/play/play.ail.md"
-    experience.line.1    "node PlayAGame : flow   level: experience"
+    experience.line.1    "node PlayAGame : flow   level: 2-experience"
     experience.line.2    "  …"
     experience.line.3    "    Scenario: the computer answers"
     experience.line.4    "      Given the opponent is the computer"

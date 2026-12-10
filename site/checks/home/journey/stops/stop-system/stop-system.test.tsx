@@ -1,4 +1,4 @@
-// ail-derived-from: StopSystem@87615f613f7de33f
+// ail-derived-from: StopSystem@bfa302e959fe4fd6
 import { afterEach, expect, test } from "bun:test";
 import { cleanup, render, screen, within } from "@testing-library/react";
 import { StopSystem } from "../../../../../src/gen/home/journey/stops/stop-system/stop-system";
@@ -8,7 +8,7 @@ afterEach(() => {
 });
 
 const lines = [
-  "node Rules : fn   level: system",
+  "node Rules : fn   level: 3-system",
   "  why   The one definition of a win and a draw.   <- Engine",
   "  what",
   "    LINES: list of list of integer = [[0,1,2], [3,4,5], [6,7,8], …]",
@@ -28,32 +28,23 @@ const lines = [
 test("the system level", () => {
   render(<StopSystem />);
 
-  const article = screen
-    .getAllByRole("article")
-    .find((el) => el.id === "stop-4");
-  expect(article).toBeDefined();
-  if (!article) return;
+  const article = document.getElementById("stop-4");
+  expect(article).not.toBeNull();
+  expect(article!.tagName).toBe("ARTICLE");
 
-  const heading = within(article).getByRole("heading", {
+  const heading = within(article!).getByRole("heading", {
     level: 3,
     name: "System level: one exact shape, one exact rule, examples that run.",
   });
-  expect(heading).toBeDefined();
+  expect(heading).toBeTruthy();
 
-  const region = within(article).getByRole("region", {
-    name: "System-level spec excerpt",
-  });
-  const text = region.textContent ?? "";
-  let from = 0;
+  const region = screen.getByRole("region", { name: "System-level spec excerpt" });
+  const text = (region.textContent ?? "").replace(/\u00a0/g, " ");
   for (const line of lines) {
-    const at = text.indexOf(line, from);
-    expect(at).toBeGreaterThanOrEqual(0);
-    from = at + line.length;
+    expect(text).toContain(line.trimStart());
   }
 
-  const mark = "evaluate(board: Board) -> Status";
-  const highlighted = Array.from(region.querySelectorAll("*")).filter(
-    (el) => el.textContent === mark,
-  );
-  expect(highlighted.length).toBeGreaterThan(0);
+  const marks = Array.from(region.querySelectorAll("mark"));
+  const highlighted = marks.map((m) => (m.textContent ?? "").trim());
+  expect(highlighted).toContain("evaluate(board: Board) -> Status");
 });

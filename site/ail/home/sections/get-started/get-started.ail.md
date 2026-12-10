@@ -3,7 +3,7 @@
 More nodes, each in a folder of its own: [`ReviewNote`](review-note/review-note.ail.md).
 
 ```ail
-node GetStarted : view   level: experience
+node GetStarted : view   level: 2-experience
   why   Turn interest into a first try, from wherever the visitor already works: Claude Code, Cursor, GitHub Copilot or a terminal.   <- HomePage
   what
     the section has the id "start", so the page can link to it

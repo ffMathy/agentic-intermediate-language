@@ -4,7 +4,7 @@ A small Tic-Tac-Toe board drawn inside the page's figures, in the same colors
 as the demo.
 
 ```ail
-node MiniBoard : view   level: experience
+node MiniBoard : view   level: 2-experience
   why   Several figures show a game position, and it must look like the real board every time.   <- Parts
   what
     draws a 3 by 3 board inside a larger picture, at the position and size it is given

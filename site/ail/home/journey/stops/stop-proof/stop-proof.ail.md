@@ -3,7 +3,7 @@
 More nodes, each in a folder of its own: [`ProofScreens`](proof-screens/proof-screens.ail.md).
 
 ```ail
-node StopProof : view   level: experience
+node StopProof : view   level: 2-experience
   why   Show that the promise is not taken on trust: the verify line became a test that plays every game, and what the player sees is proven and pictured too.   <- Journey
   what
     the seventh stop, in the build color, showing the derived check, and screenshots of the screens the demo's checks end on

@@ -13,7 +13,7 @@ export function StopSystem() {
       headline="System level: one exact shape, one exact rule, examples that run."
       explanation="To prove anything about every game, the engine needs one exact board and one definition of a win. Prose gives way to types and examples, and every example line becomes a unit test, word for word. Playing and watching share this engine, so they can never disagree."
       lines={[
-        "node Rules : fn   level: system",
+        "node Rules : fn   level: 3-system",
         "  why   The one definition of a win and a draw.   <- Engine",
         "  what",
         "    LINES: list of list of integer = [[0,1,2], [3,4,5], [6,7,8], …]",

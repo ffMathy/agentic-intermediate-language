@@ -3,7 +3,7 @@
 More nodes, each in a folder of its own: [`ProductFigure`](product-figure/product-figure.ail.md).
 
 ```ail
-node StopProduct : view   level: experience
+node StopProduct : view   level: 2-experience
   why   Show the product level: the owner's requirements become the promises at the root, and each promise names who keeps it.   <- Journey
   what
     the second stop, in the product color
@@ -21,7 +21,7 @@ node StopProduct : view   level: experience
     product.body      "In the root node, the owner's six requirements become the product's promises, word for word. Each one must name a deeper node that makes it true, and a check rejects code notation at this level, so anyone can review it."
     product.label     "Product-level spec excerpt"
     product.file      "examples/tictactoe/ail/tictactoe.ail.md"
-    product.line.1    "node TicTacToe : system   level: product"
+    product.line.1    "node TicTacToe : system   level: 1-product"
     product.line.2    "  …"
     product.line.3    "  what"
     product.line.4    "    1. Two players take turns placing their mark on a 3 × 3 board.          refined-by: PlayAGame"

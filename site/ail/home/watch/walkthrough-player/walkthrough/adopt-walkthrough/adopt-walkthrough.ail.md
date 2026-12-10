@@ -12,7 +12,7 @@ committed with its checks.
 More nodes, each in a folder of its own: [`AdoptFirstHalf`](adopt-first-half/adopt-first-half.ail.md), [`AdoptSecondHalf`](adopt-second-half/adopt-second-half.ail.md).
 
 ```ail
-node AdoptWalkthrough : data   level: system
+node AdoptWalkthrough : data   level: 3-system
   why   Show how an existing app comes under AIL, chapter by chapter, from the first request to the proof and a new stack.   <- WalkthroughPlayer
   what
     ADOPT: Walkthrough = { command: "/ail:adopt ../legacy-tictactoe", place: "Claude Code · tictactoe-ail/", picture: "tictactoe-ail/ spec, written node by node", rest: "unwritten", beats: the five beats of ADOPT_FIRST_HALF, then the five of ADOPT_SECOND_HALF, in their order }

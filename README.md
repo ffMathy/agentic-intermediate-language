@@ -15,7 +15,7 @@
 [`examples/tictactoe/ail/app/play/play.ail.md`](examples/tictactoe/ail/app/play/play.ail.md)
 
 ```ail
-node PlayAGame : flow   level: experience
+node PlayAGame : flow   level: 2-experience
   why   Make the game understandable without instructions.   <- App
   what
     …

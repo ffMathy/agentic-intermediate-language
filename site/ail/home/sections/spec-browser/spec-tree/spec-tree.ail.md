@@ -5,7 +5,7 @@ screenshots in one tree, as they are in the repository, so every spec folder
 shows its own screenshots right after its files.
 
 ```ail
-node SpecTree : flow   level: experience
+node SpecTree : flow   level: 2-experience
   why   The screenshots are part of the spec folder they prove, so the list shows them where they are: beside the spec, not in a separate place.   <- SpecBrowser
   what
     the spec files and the screenshots together, grouped by folder, the picked one marked

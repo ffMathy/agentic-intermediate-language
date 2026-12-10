@@ -7,7 +7,7 @@
       "file": "01-a-full-heading/final.png",
       "doc": "01-a-full-heading/README.md",
       "ok": true,
-      "why": "A level 2 heading reads \"Follow one sentence all the way down\". The paragraph \"THE JOURNEY\" is shown above it and the paragraph \"Read on.\" below it, in both the tree and the screenshot."
+      "why": "A level 2 heading reads \"Follow one sentence all the way down\". The eyebrow \"THE JOURNEY\" is shown directly above it and the lead \"Read on.\" directly below it, in the order eyebrow, heading, lead."
     },
     {
       "test": "just a heading",
@@ -15,7 +15,7 @@
       "file": "02-just-a-heading/final.png",
       "doc": "02-just-a-heading/README.md",
       "ok": true,
-      "why": "The part shows exactly one level 2 heading reading \"Start in two minutes\". There is no eyebrow above it and no lead below it; the accessibility tree holds only that heading."
+      "why": "The accessibility tree holds one element, a level 2 heading \"Start in two minutes\". The screen shows only that heading, with no eyebrow above it and no lead paragraph below it."
     }
   ]
 }

@@ -7,7 +7,7 @@
       "file": "01-the-picture/final.png",
       "doc": "01-the-picture/README.md",
       "ok": true,
-      "why": "The Idea stop is on screen. Its picture is an img named \"A product owner says: Tic-Tac-Toe. The computer never loses.\", showing a speech bubble with \"Tic-Tac-Toe.\" and \"The computer never loses.\", where \"never loses.\" is highlighted, over a person labelled \"product owner\".",
+      "why": "Stop 1 (Idea) is shown, and the tree has an img named \"A product owner says: Tic-Tac-Toe. The computer never loses.\". On screen it is a speech bubble with \"Tic-Tac-Toe.\" and \"The computer never loses.\" above a person labelled \"product owner\".",
       "steps": [
         {
           "action": "scroll to “A product owner says: Tic-Tac-Toe. The …”",

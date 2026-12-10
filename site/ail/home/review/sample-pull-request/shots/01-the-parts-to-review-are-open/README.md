@@ -1,6 +1,6 @@
 # SamplePullRequest · the parts to review are open
 
-✅ **Holds.** The "Sample pull request" region shows the file examples/tictactoe/ail/app/demo/demo.ail.md and its diff line "+    Scenario: watch again". Both images were found by their alt text, "Screenshot at the end of the check “perfect play ends in a draw”" and "Screenshot at the end of the check “watch again”". The screens grid shows the perfect-play screenshot first (left, captioned ✓ “perfect play ends in a draw”) and the watch-again screenshot second (right, captioned ✓ “watch again”).
+✅ **Holds.** The region "Sample pull request" shows the diff of "examples/tictactoe/ail/app/demo/demo.ail.md", which contains "+    Scenario: watch again". Below it, the screens grid has the image named "Screenshot at the end of the check “perfect play ends in a draw”" first (left: the drawn board, "It's a draw", "Watch again"), then "Screenshot at the end of the check “watch again”" (right). Earlier scrolls found both images by name.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 
@@ -22,17 +22,17 @@ And it shows the images named "Screenshot at the end of the check “perfect pla
 
 _Each screen is the app just before the agent's action, or what it showed while the agent watched._
 
-1. before: scroll to “Sample pull request”<br>
-   <img src="step-01.png" width="320" alt="step 1: before: scroll to “Sample pull request”">
+1. before: go to /#review<br>
+   <img src="step-01.png" width="320" alt="step 1: before: go to /#review">
 
-2. before: scroll to “Let viewers watch the demo again”<br>
-   <img src="step-02.png" width="320" alt="step 2: before: scroll to “Let viewers watch the demo again”">
+2. before: scroll to “Sample pull request”<br>
+   <img src="step-02.png" width="320" alt="step 2: before: scroll to “Sample pull request”">
 
 3. before: scroll to “Screenshot at the end of the check “wat…”<br>
    <img src="step-03.png" width="320" alt="step 3: before: scroll to “Screenshot at the end of the check “wat…”">
 
-4. before: scroll to “Screenshot at the end of the check “per…”<br>
-   <img src="step-04.png" width="320" alt="step 4: before: scroll to “Screenshot at the end of the check “per…”">
+4. before: scroll to “Screenshot at the end of the check “wat…”<br>
+   <img src="step-04.png" width="320" alt="step 4: before: scroll to “Screenshot at the end of the check “wat…”">
 
 **The screen it ended on**
 

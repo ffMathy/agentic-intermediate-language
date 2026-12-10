@@ -1,6 +1,6 @@
 # TopBar · the links lead to the right places
 
-✅ **Holds.** The banner's navigation "Sections" has the links "The journey", "Watch it work", "Three readers", "How it builds", "Adopt an app", "Browse the specs", "Get started" and "GitHub ↗", in that order. In the accessibility tree they point to #journey, #watch, #readers, #loop, #adopt, #specs, #start and https://github.com/ffMathy/agentic-intermediate-language, the project's repository.
+✅ **Holds.** The navigation "Sections" in the banner holds the links "The journey", "Watch it work", "Three readers", "How it builds", "Adopt an app", "Browse the specs", "Get started", "GitHub ↗", in that order. Their hrefs are #journey, #watch, #readers, #loop, #adopt, #specs, #start and https://github.com/ffMathy/agentic-intermediate-language.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 

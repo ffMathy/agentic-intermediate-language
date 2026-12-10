@@ -7,7 +7,7 @@
       "file": "01-marks/final.png",
       "doc": "01-marks/README.md",
       "ok": true,
-      "why": "The MiniBoard for marks \"X___O____\" draws exactly two marks: an X in the top-left square (index 0) and an O in the centre (index 4). The other seven squares are empty, and the image's accessible name is \"X O\".",
+      "why": "The board shows exactly two marks: a blue X in the top-left square and a red O in the centre square. The other seven squares, including the whole bottom row, are empty. The image's accessible name is \"X O\". This matches \"X___O____\".",
       "steps": [
         {
           "action": "make the window 1024 × 1100",
@@ -21,7 +21,7 @@
       "file": "02-numbers-in-empty-squares/final.png",
       "doc": "02-numbers-in-empty-squares/README.md",
       "ok": true,
-      "why": "The board shows X X X in the top row and O O in the first two squares of the middle row. The numbers 5, 6, 7 and 8 are drawn only in the four empty squares, and no other number appears anywhere (the tree reads \"X X X O O 5 6 7 8\").",
+      "why": "With marks \"XXXOO____\" and numbers shown, the board draws X, X, X in the top row and O, O in the middle row. The empty squares show 5, 6, 7 and 8, and no other numbers appear on the board (the img is named \"X X X O O 5 6 7 8\").",
       "steps": [
         {
           "action": "make the window 1024 × 1100",

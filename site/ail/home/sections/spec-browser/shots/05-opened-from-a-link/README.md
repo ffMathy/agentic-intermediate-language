@@ -1,6 +1,6 @@
 # SpecBrowser · opened from a link
 
-✅ **Holds.** Opened at #spec/tictactoe/app/play/play.ail.md, the spec browser shows the "Tic-Tac-Toe demo" project button styled as picked. In the file list, app/play/ › play.ail.md is highlighted as picked. The editor shows that file ("# Play area", "node PlayAGame : flow level: 2-experience").
+✅ **Holds.** After opening with the address ending in "#spec/tictactoe/app/play/play.ail.md", the page scrolled to the "Browse the specs" section. The "Tic-Tac-Toe demo" project button has the picked background. In the file list, "play.ail.md" under "app/play/" is marked as picked. The editor shows that file's source, starting "# Play area" with node PlayAGame.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 
@@ -24,8 +24,8 @@ _Each screen is the app just before the agent's action, or what it showed while 
 1. before: go to /#spec/tictactoe/app/play/play.ail.md<br>
    <img src="step-01.png" width="320" alt="step 1: before: go to /#spec/tictactoe/app/play/play.ail.md">
 
-2. before: scroll to “Browse the specs”<br>
-   <img src="step-02.png" width="320" alt="step 2: before: scroll to “Browse the specs”">
+2. before: wait 1.5 s<br>
+   <img src="step-02.png" width="320" alt="step 2: before: wait 1.5 s">
 
 **The screen it ended on**
 

@@ -7,7 +7,7 @@
       "file": "01-the-picture-is-described/final.png",
       "doc": "01-the-picture-is-described/README.md",
       "ok": true,
-      "why": "The accessibility tree shows img \"One sentence sinks through three levels of spec and comes out as code and a game board\", whose text includes \"Tic-Tac-Toe.\", \"The computer never loses.\", \"Product\", \"Experience\" and \"System\"; the picture is visible beside the hero text with those labels."
+      "why": "The hero shows an img named \"One sentence sinks through three levels of spec and comes out as code and a game board\". Its contents include \"Tic-Tac-Toe.\", \"The computer never loses.\", \"Product\", \"Experience\" and \"System\", and all of them appear in the picture on screen."
     }
   ]
 }

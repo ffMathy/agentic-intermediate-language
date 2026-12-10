@@ -1,6 +1,6 @@
 # BuildLoop · four steps
 
-✅ **Holds.** The 'How it builds' band (the nav's #loop target) shows four step cards side by side: "Write", "Build", "Check", "Ask", in that order. Below them, the STOP example box's note reads "Example question. In the real Tic-Tac-Toe spec the answer is already written down: “New game” keeps the opponent you chose (see the GameReducer node)." That note contains both "Example question." and "(see the GameReducer node)".
+✅ **Holds.** In the How it builds section (id "loop"), the steps read "Write", "Build", "Check" and "Ask" from left to right, and the step titles were seen in the same order on the earlier scroll. The STOP box's note reads "Example question. In the real Tic-Tac-Toe spec the answer is already written down: “New game” keeps the opponent you chose (see the GameReducer node).", so both "Example question." and "(see the GameReducer node)" are shown.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 

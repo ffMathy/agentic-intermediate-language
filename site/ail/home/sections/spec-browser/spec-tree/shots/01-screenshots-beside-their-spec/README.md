@@ -1,6 +1,6 @@
 # SpecTree · screenshots beside their spec
 
-✅ **Holds.** The "Spec files" nav reads, in order: app/, app.ail.md, app/shots/, ▣ 01-a.png, app/play/, play.ail.md, board/, board.ail.md, board/board-view/, board-view.ail.md, board/board-view/shots/, ▣ 01-b.png. That is the stated order, with each shots folder before the other subfolders. The button "board/board.ail.md" is aria-pressed and drawn with the highlighted background and accent left border.
+✅ **Holds.** The explorer reads, in order: "app/", "app.ail.md", "app/shots/", "▣ 01-a.png", "app/play/", "play.ail.md", "board/", "board.ail.md", "board/board-view/", "board-view.ail.md", "board/board-view/shots/", "▣ 01-b.png". That is the scenario's order. The button "board/board.ail.md" is the only one with aria-pressed, and it is drawn with the highlighted background and the accent left border.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 

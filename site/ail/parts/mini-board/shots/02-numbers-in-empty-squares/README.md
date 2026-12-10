@@ -1,6 +1,6 @@
 # MiniBoard · numbers in empty squares
 
-✅ **Holds.** The board shows X X X in the top row and O O in the first two squares of the middle row. The numbers 5, 6, 7 and 8 are drawn only in the four empty squares, and no other number appears anywhere (the tree reads "X X X O O 5 6 7 8").
+✅ **Holds.** With marks "XXXOO____" and numbers shown, the board draws X, X, X in the top row and O, O in the middle row. The empty squares show 5, 6, 7 and 8, and no other numbers appear on the board (the img is named "X X X O O 5 6 7 8").
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 

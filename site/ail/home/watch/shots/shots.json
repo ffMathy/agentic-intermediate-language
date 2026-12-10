@@ -7,15 +7,19 @@
       "file": "01-the-section/final.png",
       "doc": "01-the-section/README.md",
       "ok": true,
-      "why": "Opening /#watch scrolls straight to this section, so it carries the id \"watch\". Its heading \"Watch AIL build, and adopt\" is a section heading styled like the page's other level-2 headings (e.g. \"Follow one sentence all the way down\" [level=2]), though the cut-short tree did not show its own level. The eyebrow \"SEE IT RUN\" is shown directly above it.",
+      "why": "The URL is #watch and the \"Watch it work\" link (#watch) brings this section to the top, so the section has id \"watch\". Its heading reads \"Watch AIL build, and adopt\", styled like the page's other level 2 section headings (the tree is cut short before this section). The eyebrow \"SEE IT RUN\" is shown directly above the heading.",
       "steps": [
         {
           "action": "scroll to “Watch AIL build, and adopt”",
           "file": "01-the-section/step-01.png"
         },
         {
-          "action": "go to /#watch",
+          "action": "click “Watch it work”",
           "file": "01-the-section/step-02.png"
+        },
+        {
+          "action": "scroll to “Watch AIL build, and adopt”",
+          "file": "01-the-section/step-03.png"
         }
       ]
     }

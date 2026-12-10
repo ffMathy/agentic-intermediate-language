@@ -6,14 +6,8 @@
       "dir": "01-readable-before-the-editor-loads",
       "file": "01-readable-before-the-editor-loads/final.png",
       "doc": "01-readable-before-the-editor-loads/README.md",
-      "ok": false,
-      "why": "After waiting over 4.5 s, the region \"Source of a.ail.md\" is on the page, but it shows only an empty dark panel. Its tree holds just a code element with an empty textbox, and no text is visible on screen. Clicking the editor timed out. The scenario says the region contains \"node A : fn   level: 3-system\", and the spec says the text is always readable through the plain code block fallback, but neither the editor nor the fallback shows it.",
-      "steps": [
-        {
-          "action": "click “Source of a.ail.md”",
-          "file": "01-readable-before-the-editor-loads/step-01.png"
-        }
-      ]
+      "ok": true,
+      "why": "The page has a region named \"Source of a.ail.md\". It shows line 1 as \"node A : fn   level: 3-system\", in the code editor with AIL colours."
     }
   ]
 }

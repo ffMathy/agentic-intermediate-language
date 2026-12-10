@@ -1,6 +1,6 @@
 # WalkthroughPlayer · it opens paused
 
-✅ **Holds.** The player opens paused. The "ail build" tab is highlighted as selected, the terminal shows "$ ail build", the time reads "0:06 / 1:25" and the big "Play the walkthrough (1:25)" button is shown. On the earlier scrolled screens the chapter heading read "The spec changes, not code" with "Chapter 1 of 10", and the "Play" button was shown.
+✅ **Holds.** The player opened paused. The "ail build" tab is highlighted as selected, the terminal shows "$ ail build", the time reads "0:06 / 1:25", and the large "Play the walkthrough (1:25)" button is over the terminal (this screen). On the earlier screen below it, the heading read "The spec changes, not code" with "Chapter 1 of 10" and the "Play" button.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 
@@ -28,8 +28,8 @@ _Each screen is the app just before the agent's action, or what it showed while 
 2. before: scroll to “Walkthrough player”<br>
    <img src="step-02.png" width="320" alt="step 2: before: scroll to “Walkthrough player”">
 
-3. before: scroll to “Play”<br>
-   <img src="step-03.png" width="320" alt="step 3: before: scroll to “Play”">
+3. before: scroll to “Chapter 1 of 10”<br>
+   <img src="step-03.png" width="320" alt="step 3: before: scroll to “Chapter 1 of 10”">
 
 4. before: scroll to “ail build”<br>
    <img src="step-04.png" width="320" alt="step 4: before: scroll to “ail build”">

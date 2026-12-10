@@ -1,6 +1,6 @@
 # HomePage · one story, in order
 
-✅ **Holds.** The level 1 heading reads "Write one sentence. Watch it become working software." Scrolling down, the level 2 headings appear in the stated order: "Between a prompt and the code, there is nothing to review.", "A tree of tasks, the same all the way down", "Follow one sentence all the way down", "Watch AIL build, and adopt", "One spec, three readers", "How a spec becomes code you can trust", "Review the spec and the screens. That's all.", "Already have an app? Adopt it.", "Browse the specs", "Start in two minutes". Nothing but the footer follows the last one.
+✅ **Holds.** The level 1 heading reads "Write one sentence. Watch it become working software." Scrolling down the page, the level 2 headings appear in this order: "Between a prompt and the code, there is nothing to review.", "A tree of tasks, the same all the way down", "Follow one sentence all the way down", "Watch AIL build, and adopt", "One spec, three readers", "How a spec becomes code you can trust", "Review the spec and the screens. That's all.", "Already have an app? Adopt it.", "Browse the specs", "Start in two minutes". The footer has no further level 2 heading.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 
@@ -42,8 +42,8 @@ _Each screen is the app just before the agent's action, or what it showed while 
 7. before: scroll to “Start in two minutes”<br>
    <img src="step-07.png" width="320" alt="step 7: before: scroll to “Start in two minutes”">
 
-8. before: press End<br>
-   <img src="step-08.png" width="320" alt="step 8: before: press End">
+8. before: scroll to<br>
+   <img src="step-08.png" width="320" alt="step 8: before: scroll to">
 
 **The screen it ended on**
 

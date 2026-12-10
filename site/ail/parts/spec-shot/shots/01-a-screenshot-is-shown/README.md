@@ -1,6 +1,6 @@
 # SpecShot · a screenshot is shown
 
-✅ **Holds.** The region named "Screenshot board/board-view/shots/01-a-win.png" holds the img named "Screenshot at the end of the check “a win”", and its caption reads "BoardView · the screen at the end of the check “a win”", so it contains "BoardView".
+✅ **Holds.** The page shows the region "Screenshot board/board-view/shots/01-a-win.png". It holds the img "Screenshot at the end of the check “a win”" (the given source, a light-blue image) and the caption "BoardView · the screen at the end of the check “a win”", so it contains "BoardView".
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 

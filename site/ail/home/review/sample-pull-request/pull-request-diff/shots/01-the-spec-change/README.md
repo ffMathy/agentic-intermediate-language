@@ -1,6 +1,6 @@
 # PullRequestDiff · the spec change
 
-✅ **Holds.** The diff's file bar shows "examples/tictactoe/ail/app/demo/demo.ail.md" with the "spec" tag. The diff shows the added line "+    Scenario: watch again" on a green background and the removed line "-    layout   stack(v, gap: space.4, align: center) [ StatusLine, BoardView ]" on a red background.
+✅ **Holds.** The diff's file bar shows "examples/tictactoe/ail/app/demo/demo.ail.md" with the "spec" tag. Among its lines it shows the added line "+    Scenario: watch again" with a green background. It also shows the removed line "-    layout   stack(v, gap: space.4, align: center) [ StatusLine, BoardView ]" with a red background, followed by its added replacement.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 

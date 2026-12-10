@@ -1,6 +1,6 @@
 # WalkTerminal · lines kept exactly
 
-✅ **Holds.** The region "Terminal output" shows exactly two lines: "$ ail build" and "✓ spec     no errors". The wide gap between "spec" and "no errors" is kept on screen, though the accessibility tree collapses it. The "$" prompt is in the thread colour while "ail build" is in the plain text colour, so the prompt is its own part. The header reads "terminal · examples/tictactoe".
+✅ **Holds.** The region "Terminal output" shows exactly two lines, each on its own row: "$ ail build" and "✓ spec     no errors". The run of spaces between "spec" and "no errors" is kept on screen. The "$" is drawn in the thread colour (yellow) and set apart from the white "ail build", so the prompt is a part of its own.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 

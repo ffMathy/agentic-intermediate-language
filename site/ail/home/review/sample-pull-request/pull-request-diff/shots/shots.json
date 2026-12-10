@@ -7,7 +7,7 @@
       "file": "01-the-spec-change/final.png",
       "doc": "01-the-spec-change/README.md",
       "ok": true,
-      "why": "The diff's file bar shows \"examples/tictactoe/ail/app/demo/demo.ail.md\" with the \"spec\" tag. The diff shows the added line \"+    Scenario: watch again\" on a green background and the removed line \"-    layout   stack(v, gap: space.4, align: center) [ StatusLine, BoardView ]\" on a red background.",
+      "why": "The diff's file bar shows \"examples/tictactoe/ail/app/demo/demo.ail.md\" with the \"spec\" tag. Among its lines it shows the added line \"+    Scenario: watch again\" with a green background. It also shows the removed line \"-    layout   stack(v, gap: space.4, align: center) [ StatusLine, BoardView ]\" with a red background, followed by its added replacement.",
       "steps": [
         {
           "action": "click “Three readers”",

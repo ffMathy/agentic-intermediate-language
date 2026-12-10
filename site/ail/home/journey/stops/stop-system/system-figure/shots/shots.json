@@ -7,7 +7,7 @@
       "file": "01-the-picture/final.png",
       "doc": "01-the-picture/README.md",
       "ok": true,
-      "why": "Stop 4 (System) shows an img named \"A tree of possible games: every ending is an O win or a draw, never an X win\". Its text includes \"O wins\", \"draw\" and \"X wins: never\", and the screen shows them in the legend beside the tree.",
+      "why": "In the System stop, an image named \"A tree of possible games: every ending is an O win or a draw, never an X win\" is shown. Its contents include the legend texts \"O wins\", \"draw\" and \"X wins: never\".",
       "steps": [
         {
           "action": "scroll to “A tree of possible games: every ending …”",

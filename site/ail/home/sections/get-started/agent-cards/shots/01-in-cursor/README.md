@@ -1,6 +1,6 @@
 # AgentCards · in Cursor
 
-✅ **Holds.** The card "In Cursor" shows the command "git clone https://github.com/ffMathy/agentic-intermediate-language ~/.cursor/plugins/local/ail" with its own Copy button. Below it, the text reads "Then run Developer: Reload Window. Teams can import the repository as a team marketplace instead." That covers reloading the window afterwards and the team marketplace alternative.
+✅ **Holds.** The card "In Cursor" shows the command "git clone https://github.com/ffMathy/agentic-intermediate-language ~/.cursor/plugins/local/ail" with its own Copy button. Below it, the card says "Then run Developer: Reload Window. Teams can import the repository as a team marketplace instead."
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 

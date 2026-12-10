@@ -1,6 +1,6 @@
 # Readers · picking another reader
 
-✅ **Holds.** After clicking "Engineer", that tab is shown picked (filled in the system level's orange) while "Stakeholder" and "Design" are plain and unpicked. The panel under the tabs reads "SYSTEM LEVEL", followed by "Reads everything down to the contracts and the algorithms…".
+✅ **Holds.** After clicking "Engineer", that tab is filled in its level color (orange). "Stakeholder" and "Design" have the plain surface style, so Stakeholder is not selected. The panel under the tabs shows "SYSTEM LEVEL", followed by the engineer text "Reads everything down to the contracts and the algorithms…".
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 

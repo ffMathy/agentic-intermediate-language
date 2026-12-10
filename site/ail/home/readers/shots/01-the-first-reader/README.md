@@ -1,6 +1,6 @@
 # Readers · the first reader
 
-✅ **Holds.** On page load the "Stakeholder" tab is the selected one: it is filled in the product-level green with light text, while "Design" and "Engineer" are plain. The panel under the tabs shows "PRODUCT LEVEL" and the stakeholder text "Reads the six promises at the top…".
+✅ **Holds.** With the page freshly open, the Readers tabs show "Stakeholder" picked: it has the filled green (product-level colour) background, and "Design" and "Engineer" have the plain style. The panel under the tabs shows "PRODUCT LEVEL" followed by the stakeholder text "Reads the six promises at the top…".
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 

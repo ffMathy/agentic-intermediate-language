@@ -1,6 +1,6 @@
 # StopIdea · the idea
 
-✅ **Holds.** The first stop (the target of the "1 Idea" link, #stop-1) is an article with the level 3 heading "It starts with what the product owner wants." Its region "What the product owner asked for" shows eight lines: the game's two lines ("Tic-Tac-Toe: a quick, familiar game…" and "alone or with a friend on the same device."), then requirements 1 to 6 in order. "4. The computer never loses." is the only line in a mark element, shown with the yellow highlight.
+✅ **Holds.** The first stop's article (the #stop-1 target of the "1 Idea" link) has the level 3 heading "It starts with what the product owner wants." Its region "What the product owner asked for" shows all eight lines: the two game lines, then requirements 1 to 6. "4. The computer never loses." is a highlighted mark, shown with a yellow background on screen.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 

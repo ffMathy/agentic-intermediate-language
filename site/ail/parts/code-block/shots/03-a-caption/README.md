@@ -1,6 +1,6 @@
 # CodeBlock · a caption
 
-✅ **Holds.** The text "examples/tictactoe/tictactoe.ail.md" is shown in small muted monospace directly below the dark "Spec excerpt" block, with nothing between them.
+✅ **Holds.** The text "examples/tictactoe/tictactoe.ail.md" is shown just below the dark code block region "Spec excerpt", outside it, as the caption.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 

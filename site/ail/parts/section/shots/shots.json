@@ -7,7 +7,13 @@
       "file": "01-an-anchored-band/final.png",
       "doc": "01-an-anchored-band/README.md",
       "ok": true,
-      "why": "The part renders a single region (section) element, named \"Journey\", whose content is \"Hello\", matching the band anchored as \"journey\". The id itself isn't exposed in the accessibility tree; the region and its \"Hello\" content are."
+      "why": "The part renders a region (\"region 'Journey'\") containing the text \"Hello\", on the page opened at #journey with the Given's id \"journey\". The accessibility tree doesn't expose ids, so the id itself isn't directly visible; it rests on the parts site's setup and the #journey anchor.",
+      "steps": [
+        {
+          "action": "go to /parts/section/an-anchored-band#journey",
+          "file": "01-an-anchored-band/step-01.png"
+        }
+      ]
     }
   ]
 }

@@ -1,6 +1,6 @@
 # WalkTitleBar · the tabs
 
-✅ **Holds.** The tablist "Walkthroughs" has the tabs "ail build" and "ail adopt" in that order. Only "ail build" is marked selected (it is also highlighted in the bar). The paragraph shows "0:06 / 1:25".
+✅ **Holds.** The tablist "Walkthroughs" has the tabs "ail build" then "ail adopt", with only "ail build" selected. The time reads "0:06 / 1:25".
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 

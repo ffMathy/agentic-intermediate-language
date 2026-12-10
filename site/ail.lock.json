@@ -185,7 +185,7 @@
       "conventions": "55012661139846e278482e9f0c1fba7eb37454f0f54a04ce704bb21ca371f358"
     },
     "HomePage": {
-      "hash": "03734b448f77d42032d4c0f2631ee141fc6903a8cf85b05ab291a7b3ddc8140a",
+      "hash": "6341cf5f1ed856c3de0f0781dfd423c5cd9779d63aa3f995a1aea32911b81e70",
       "files": {
         "src/gen/home/home-page.tsx": "f30c0c2d44dc89e41fcb1cf351513242ccbc6bc1e5581548a604e1235a979430"
       },
@@ -287,7 +287,7 @@
       "conventions": "1dd8de42c9dc19b827577d3786d184273a1882152c95d29703fdd0b4aada4640"
     },
     "ResultFrame": {
-      "hash": "2e15ae128f6967d3ade5455a108e3154aa994a294437bd5754a37c685e6f2caf",
+      "hash": "94f07c2394ddb1d0f036cb18379f2a3731fdf5523a30ccc7e1d72659e9af2cc2",
       "files": {
         "src/gen/home/journey/stops/stop-result/result-frame/result-frame.tsx": "c5881ccf938fee58536a381f18e8bf7656237e3ebba764eee6885444d59e57a3"
       },
@@ -343,7 +343,7 @@
       "conventions": "7058ff687e4f2afe30695b6cacf49e70b267f1c165d5ca2782e1ed63cd744a80"
     },
     "SpecBrowser": {
-      "hash": "af689f520ca54a1d3d52dccf42c72f10116a7263e3aff7684e54911455a5a92c",
+      "hash": "87b0ba1cddbca4e92633b9b75eed2667362ac168ff1ea24e30c5fb0dffc728fb",
       "files": {
         "src/gen/home/sections/spec-browser/spec-browser.tsx": "0ecf6207e25b1cbcf3a0ea854e8f28530c544aca5a913061811da2f63196c993"
       },
@@ -352,9 +352,9 @@
       "conventions": "3241289c9bc537ec9feaba0eaa29825e0f6e459660fb2a0148a89d405aa9157e"
     },
     "SpecEditor": {
-      "hash": "4f2dc846609bdc9a0526c7091a6da8ecba9fd220eda1c79766a73a8106fd5b55",
+      "hash": "490e8f98b8ce01741fdcc6541df1b6156e9a24a79c4d11a63d8c70e187ef6249",
       "files": {
-        "src/gen/parts/spec-editor/spec-editor.tsx": "55722999e58e74921faea83e96f5c29930eff497cbfcb2aefe770c4b4c0881f3",
+        "src/gen/parts/spec-editor/spec-editor.tsx": "08b3991ac1c5afa80cc9a27662fd64a96f8fd708cad07765f22948a519140af1",
         "src/gen/parts/spec-editor/spec-editor.stage.tsx": "1fc4b10e40392b8bcf8e0ae05608353d790449bd4709460a2a6d841085b2cb0d"
       },
       "by": "claude-code",
@@ -437,7 +437,7 @@
       "conventions": "b0022ae8fce88413ba5fbb91245a4fcaa566311dc1a59f746f1c3ce8b17b633c"
     },
     "StopResult": {
-      "hash": "0182e0dde786a541c215152b4a0ed68ad786c7271ace479b19a01b765c416632",
+      "hash": "590e6b76f7a7b37770312b321d39f79b98dd0ee5076f2eaa20306130e3195dd4",
       "files": {
         "src/gen/home/journey/stops/stop-result/stop-result.tsx": "d3bf953f5df3d21858a7da1bf054724753129158f0f420c3d895e265b16f6e64"
       },
@@ -571,8 +571,8 @@
     "WalkTitleBar": {
       "hash": "30e022ed31ccb83626738af2f0ac683f9c4a94d133e919e0b785128dde15e102",
       "files": {
-        "src/gen/home/watch/walkthrough-player/walk-title-bar/walk-title-bar.tsx": "b4d2bb5b3348355577a0c56a9c249d056772a4016e2121f05373fe519d040b1c",
-        "src/gen/home/watch/walkthrough-player/walk-title-bar/walk-title-bar.stage.tsx": "46137fa7e30dd4867a467b784c158c4d9a3df483be08cf6b0b5008c2dbe8cebd"
+        "src/gen/home/watch/walkthrough-player/walk-title-bar/walk-title-bar.tsx": "f898d391483a352b929a097456c44e4e30ff82c61495563a1240fc726c87a061",
+        "src/gen/home/watch/walkthrough-player/walk-title-bar/walk-title-bar.stage.tsx": "8552a35fec394f66ffaac89993fa4a0f04bc8572ff5a0d63edb795e18ef1b2c9"
       },
       "by": "claude-code",
       "intent": "aca701cccaf0a74e87d2c8de16cdd0330703b29d9c3b5d6b99c758aa09524382",
@@ -595,13 +595,13 @@
   },
   "checked": {
     "AdoptFigure": {
-      "key": "3394867330e1411c163ab24be080f89db7fee850abb8ed9409b27e82684b5b9d",
+      "key": "f85e099bd4085dba40261214c927594b99fa27cf19ba3f57d4b6b4dd27c89185",
       "tests": [
         "the picture"
       ]
     },
     "AdoptFirstHalf": {
-      "key": "7fe7ace710774d7eceb94ea71c5e777cf6ee1e6297f6c306ee9422b63da589e3",
+      "key": "a3703c6af08889680bf5b3ed245f58ce0b92f5032df12e2c26280a648ec5184a",
       "tests": [
         "AdoptFirstHalf example 1: ADOPT_FIRST_HALF.length => 5",
         "AdoptFirstHalf example 2: ADOPT_FIRST_HALF[1].id => \"run-legacy\"",
@@ -609,7 +609,7 @@
       ]
     },
     "AdoptSecondHalf": {
-      "key": "85c401512dafa4792dc3103d612a1cfa122139832b6a7a1cde98a3a1f081acc1",
+      "key": "3f5e8b34cb8a41c777acca72d48759456077a450ffa89f1c88c8fb6f029dd4ad",
       "tests": [
         "AdoptSecondHalf example 1: ADOPT_SECOND_HALF.length => 5",
         "AdoptSecondHalf example 2: ADOPT_SECOND_HALF[2].id => \"judge\"",
@@ -617,13 +617,13 @@
       ]
     },
     "AdoptSection": {
-      "key": "8e8f650e2189c147aa791ae95e3196a327de36250e1bddb3180c703162bc3fe1",
+      "key": "6aaf94bf2d4dd2bb2e209122ffaf567a4e7b6ca8c3b4091150388f2ce2f98e10",
       "tests": [
         "adopting is explained"
       ]
     },
     "AdoptWalkthrough": {
-      "key": "56ce2a7949931b8ee4b55d38f529c92add4f4393f104539825089016965b3919",
+      "key": "8ba29de0a0be38b4639788170728881d96f5531150f343f6925a1af21a9a031b",
       "tests": [
         "AdoptWalkthrough example 1: ADOPT.beats.length => 10",
         "AdoptWalkthrough example 2: totalSeconds(ADOPT) => 98",
@@ -639,23 +639,23 @@
       ]
     },
     "AgentCards": {
-      "key": "c1c103ec4289efd616b904c75c96487c856fcb569be98b0aae9e8d8cbb113306",
+      "key": "d522eca55b2d6cb361c4ae6f8ed25f1201adb7ba600fa8956424d89a14b4b0a8",
       "tests": [
         "in Cursor",
         "in GitHub Copilot"
       ]
     },
     "AIL": {
-      "key": "e7980a1ef9e63a7db18bd2d705b028138f9f0f833c7ea53542ab01597d216eb6"
+      "key": "084ea73830c423c432febca5a50e2c1c7067cc4ba1a7e924e88c13212751d8e0"
     },
     "BuildFigure": {
-      "key": "ca33305828ce01812b2525ba55a8980f7a018de5752f8d081dd75af6de221500",
+      "key": "cd570779ddc4e80fc754f78e555b613816f436014b7f9669f1b9d7e2b5e08515",
       "tests": [
         "the picture"
       ]
     },
     "BuildFirstHalf": {
-      "key": "3e16972855dfc00ced860267bcd073d2bd47662b7feb0bdae58636e13bcfcd37",
+      "key": "4efc0a1e2d42e530c1418dddfb60b8950065d9add0f94073e254a567b814ebc2",
       "tests": [
         "BuildFirstHalf example 1: BUILD_FIRST_HALF.length => 5",
         "BuildFirstHalf example 2: BUILD_FIRST_HALF[4].id => \"verify\"",
@@ -663,13 +663,13 @@
       ]
     },
     "BuildLoop": {
-      "key": "2a2f8f05aeb6309c6093c25883e37eeffb2f0b84a09541140615b551040ba4c8",
+      "key": "4196a1cf2bd1e700eb7a1d28cca7598f7ad155e1b8756edb21941eb87f31eb8d",
       "tests": [
         "four steps"
       ]
     },
     "BuildSecondHalf": {
-      "key": "8d0e973a2644d2c4eaa713be6164e8b2de531b6c549476a2ad4018162ed6278a",
+      "key": "54e7e2a0e66bff47209475b7cadcd6c9cad67a97678934a3b22a0e7e0f4a1091",
       "tests": [
         "BuildSecondHalf example 1: BUILD_SECOND_HALF.length => 5",
         "BuildSecondHalf example 2: BUILD_SECOND_HALF[1].id => \"stop\"",
@@ -677,7 +677,7 @@
       ]
     },
     "BuildWalkthrough": {
-      "key": "8333c8620a8cdc0672f007e2602d24ea559773df589472ed75e4788766510582",
+      "key": "e688e430ed6af925c521aa46cb881953f285e58eb5d5b4978e4c76876d7e759d",
       "tests": [
         "BuildWalkthrough example 1: BUILD.beats.length => 10",
         "BuildWalkthrough example 2: totalSeconds(BUILD) => 85",
@@ -697,7 +697,7 @@
       ]
     },
     "CodeBlock": {
-      "key": "c3500db0a7ab9056a82f7e482f673509d8a50f83aa5631e9b60c6fc349adbb9e",
+      "key": "4886d06a653173a13c8f5d0d398d51859e6ac8e171f764eab4a5cdd0ddd1a827",
       "tests": [
         "shown exactly",
         "the thread is marked",
@@ -706,31 +706,31 @@
       ]
     },
     "CopyCommand": {
-      "key": "09d1ca17e87b846829b73269fc3e28e2069c9213ba69f7dbd4946b8abdf26c24",
+      "key": "dcc1b0d1b6ad06e6c3c0e48f7f2d739d6fc5ff605e9105d096cc80ae624da401",
       "tests": [
         "copying"
       ]
     },
     "ExperienceFigure": {
-      "key": "3fd8bdde587b40033cb7e2be2be7d9853dfdfd9b8145d9ac764053831dbbe4c8",
+      "key": "155784ab38dc3ea64e367ba31e7042e5ab760bda498458056676daef2d6e8606",
       "tests": [
         "the picture"
       ]
     },
     "Footer": {
-      "key": "79d2efe0ff7611ca0ddb9ab33764abfb4487315febfc96f437248f99f51933e0",
+      "key": "9cd670574f364154db59025947ed73e65a5b3d8ce51b6bd90deb5e5c7ff914d8",
       "tests": [
         "the links"
       ]
     },
     "GapStrip": {
-      "key": "70c768daf5c10003292115e78503b427498e46fa999a58cf0a15c076ecb17011",
+      "key": "ce3da4d4c04e8b5e413ff8e2b64e11e1220a4b20dc516bc8a988d41435b94023",
       "tests": [
         "three cards"
       ]
     },
     "GetStarted": {
-      "key": "a2198ce305d95231c9107f6401bda3fc9b0d5516fb849303dc864db95c7e8d2e",
+      "key": "cf0560c15157287d01f2f9ccc67bf9bb204376942648c70ab85e6ec32c465419",
       "tests": [
         "in Claude Code",
         "in a terminal",
@@ -738,81 +738,81 @@
       ]
     },
     "Hero": {
-      "key": "1ba0c186bcb2316d11b055ba8c7f4a263f4f1dfd413c551c1dfadb69ac3c33ab",
+      "key": "1e0d4c70136e333fb1b6f6fee89c7252179c70e1e6da3645f75e21610e8150d1",
       "tests": [
         "the links go to the right places"
       ]
     },
     "HeroFigure": {
-      "key": "6984d9cf3177657f5c841b29d6f1651dffae9eb5bff11b517b023c385a4c5649",
+      "key": "467569f4c4f240e61975e1431dcb153acdf0e875363ed6272da549be33b522fe",
       "tests": [
         "the picture is described"
       ]
     },
     "HomePage": {
-      "key": "33a794cc422fc5ea3c44dffff1fc62356b7b22f18c9843ed994197ee33fb6a70",
+      "key": "69da8f23f883c3dc996ba4b11e3d16f7b894882e621851975b0a571f75b4180c",
       "tests": [
         "one story, in order",
         "every top bar link has a place to land"
       ]
     },
     "IdeaFigure": {
-      "key": "5777d789569b2635949c1dcfaa70ec3c70158f1dc6223a4c61687c302d01ddf6",
+      "key": "a0bf517a7bf9904bd62d0232329b78b352415dfbfb39aa90cfb5cdcfde100d1c",
       "tests": [
         "the picture"
       ]
     },
     "Journey": {
-      "key": "f591ca69b94cb14180eb8b7b17f77b927d2029878bc9526c9f7bfe073085a263",
+      "key": "a1777f1e832aaddbf1e71bd9bb3d7f3b1478bf8246c0fa480c21fce7c1d2a45e",
       "tests": [
-        "eight stops in order",
+        "seven stops in order",
         "the thread is explained"
       ]
     },
     "JourneyStop": {
-      "key": "55bbb78c9f9ee8b99fa2ace9b060f50600b057aadbdc5865257710e58e022b3e",
+      "key": "47930941e5a943b5cea62ac71f49038d5ca9fecf4a0d84e9f979084d89e99c30",
       "tests": [
         "a stop",
         "a stop with a file to browse"
       ]
     },
     "JumpGauge": {
-      "key": "2850d222c974e35b986c65e438c5a1057413f00e54ffe6cef5b8173c528b0156",
+      "key": "01a2f412167e07b957f2c0d3863971df1bbfec1ab709547c3bd2ca783167f208",
       "tests": [
         "every pill leads to its stop",
         "the gauge shows which stops are the spec"
       ]
     },
     "MiniBoard": {
-      "key": "65d339414973050044b7f00dedab5e4f76cf09cdbc2c69920eb36fc85565c093",
+      "key": "4f6d52783675384c5cdd6198516d9f987ec930745d04d848305a79da02d74480",
       "tests": [
         "marks",
         "numbers in empty squares"
       ]
     },
     "Parts": {
-      "key": "0f66f12a14b3abf2910e84f84bd9810328b363b091db482f65c54d14657b5efd"
+      "key": "8ac2083aff2e79828301491b6125eda2a7e43a085989b4f4add059ba24158330"
     },
     "ProductFigure": {
-      "key": "c6aff7049ee98f4843d62ae8c1868af2e93ff3cf4fff27767099b6f160ee4b06",
+      "key": "e4dc360647a9333006bb2cfce80f185854d20871d94f64cc446c0a64b5d1d4ef",
       "tests": [
         "the picture"
       ]
     },
     "ProofScreens": {
-      "key": "dec7e6aeefc894fb05d8d67c05d99351b97fc374f658a5e45a95bac17b306370",
+      "key": "9751caca86b9f63b80b6a30a64221a51da1defb4d0ce30e12895e59c1efbe66f",
       "tests": [
         "the screens"
       ]
     },
     "PullRequestDiff": {
-      "key": "bd5902c641383913d89201fe0b30628e36903fe769d7ec22d50cc5b7d72b8829",
+      "key": "a9fc0ab3792589b43a97bdd18b64f8e3016c3d4711ae335eda1f762df6957149",
       "tests": [
         "the spec change"
       ]
     },
     "Readers": {
-      "key": "a8e7faf9098a43c5025aee414b97aaeef7daacf8f28dcd9b755e85d6f3855a05",
+      "key": "725377e88d2abaa4f7f720b259a73a821863b1c7abce5572b69350010bc6fcc5",
       "tests": [
         "the first reader",
         "picking another reader",
@@ -820,52 +820,52 @@
       ]
     },
     "ReadersTree": {
-      "key": "d090af2bbf14443eda125287af412c4ba99c23bfa3b711e48959c3bf6e9c2a4f",
+      "key": "198ac68473d801bc1af3518020aeb69e3fa6c9fbf923f95d8d618da2a7e5576d",
       "tests": [
         "the stakeholder's level"
       ]
     },
     "ResultFrame": {
-      "key": "96000a7c60994dd4e95f82bf36469a796f633bae8c24f3e25ae3f73595f40ee9",
+      "key": "6e1d394627c98d084694df89e92cfec718869ec6fb65a98efaff8cc92f27c9d0",
       "tests": [
         "the game is embedded",
         "the game fits a phone"
       ]
     },
     "ReviewNote": {
-      "key": "53afcfbba50deacf8495a2208997697ad56b0826a4c81a3493d642016c324594",
+      "key": "09bc527be3af31061fde9a52ee985ed99829bf1da348e1216f2a6388a8a31c07",
       "tests": [
         "generated code stays out of review"
       ]
     },
     "ReviewSection": {
-      "key": "df3cc63d4da202ab7a678ee514927b5094241c23d4e09544f0cfc300f2cdf8ce",
+      "key": "5ef8d5e97180e09852171311fb3204756f86781dfffba09e96add97db3ffdc55",
       "tests": [
         "what a reviewer reads"
       ]
     },
     "SamplePullRequest": {
-      "key": "e3769cc4e75e19fa7a9293d9949458ccea20361c29a2c6d0c47b2042621f2efe",
+      "key": "65df32a074c9d47d548faec8da3c58d02b90d1923ee1674f8d686e7d96e0b0ce",
       "tests": [
         "the parts to review are open",
         "what the build wrote is collapsed"
       ]
     },
     "Section": {
-      "key": "cc9d93b5f95127234522fd2deecd9e0ae00220cdde602c0f07a87193d68be82a",
+      "key": "82b3dcd6c603cf1f8e8b24c478a8b253afbe99e066dff4cbf1af11df079a2ac5",
       "tests": [
         "an anchored band"
       ]
     },
     "SectionHeading": {
-      "key": "675241d98f6c4ce5f7956bc83b749c7e924f77bc5fa1725887bfb3e5eb7a89e7",
+      "key": "25fd1ff0ee5b1cc07c574c5d27491feaf2bb985e6707a4ee9a7946f15d4292a6",
       "tests": [
         "a full heading",
         "just a heading"
       ]
     },
     "SpecBrowser": {
-      "key": "7dece64d8672957d7c5da334f39030f71e2fc1ff2f0993c91a98dcb15b1ff7e0",
+      "key": "b29ee78d849b47bd1d14478268da7c9d2f532df75233cd70e0a400cf8c7b2292",
       "tests": [
         "the demo's spec is shown first",
         "picking another file",
@@ -877,122 +877,110 @@
       ]
     },
     "SpecEditor": {
-      "key": "254bba0269d4f419adea0d3199f803cef7acfcbfb22becbb65498a0aa61c39fb",
+      "key": "83a515769afa240e250d4fcc0e35f2d20633e2383ae396ef5378125b11d6a526",
       "tests": [
         "readable before the editor loads"
       ]
     },
-    "SpecialistFigure": {
-      "key": "61239bf5b6420e642d7dfc7e10f5d871c5f3ad76350ec26f3e322c8ef3324f68",
-      "tests": [
-        "the picture"
-      ]
-    },
     "SpecShot": {
-      "key": "56826425111160ffc7c357070eff77524f84c498982f13f2a24fb30f9cf9fc4e",
+      "key": "ee749965e9741629f368b6f98c95dac7fa054b2e7d039aa5036674da37bcfe77",
       "tests": [
         "a screenshot is shown"
       ]
     },
     "SpecTree": {
-      "key": "e6aaf89128b3c11a9e2d35ea88882fdb6d34a228bb99be1d77353f6624a6c303",
+      "key": "a35dbfb895ee372ee94086de4dfe6673c75e5637c8fc0de7af8d193841b80e56",
       "tests": [
         "screenshots beside their spec"
       ]
     },
     "Stack": {
-      "key": "7ffa8b43fb4a032c9cb6b00cb2053712e4841b0bb031413af707cc55d5fa34a9",
+      "key": "a6630f88a04c55f79a5df0beaf6e1bdc4e39501a7a3232b2034e8f3bac738b7d",
       "tests": [
         "children keep their order"
       ]
     },
     "StopBuild": {
-      "key": "dd7f8e5e2aa7eb2f86025ef1f0bed247c4a5dca22ec7f27aea071acf94bfb95c",
+      "key": "7a83c3b51aa291595ab4c392b55bc60715ad2bcf6282d39b54ae5a90a2524b73",
       "tests": [
         "the build"
       ]
     },
     "StopExperience": {
-      "key": "c8da5b1ea1e8e94ba2afa1801fd3e1ca85b443c3532a72321e61748dfa78991f",
+      "key": "f57c2f67e6b62ad93c0840a5abbf8ffad288d4c4e9e39545e73ba8c113306e99",
       "tests": [
         "the experience level"
       ]
     },
     "StopIdea": {
-      "key": "920e583c797c40733e81c369eb68711383d5ba2f9bd90a88f3330a4739e77940",
+      "key": "a81b463f46cb77d343ae49a10fd9270b5eab809f51f6410be587fcf609cd1622",
       "tests": [
         "the idea"
       ]
     },
     "StopProduct": {
-      "key": "904e614f70c2dc0d432d305e7483b1406f346cacbd2d484df98b8527b724962d",
+      "key": "a04c320b595c04d340b2801f11f54af15a6d85db66100a55ab815f45f0342e18",
       "tests": [
         "the product level"
       ]
     },
     "StopProof": {
-      "key": "204d378132f19b6d48a891a8dbc785e100209709292088bffcd03d591957cead",
+      "key": "e4901fd259f7c528f62c73c9a76da5c9f9dab4fc18992b560255e54bf3c179bb",
       "tests": [
         "the proof"
       ]
     },
     "StopResult": {
-      "key": "0dc89db2f1be2eb42a2e4c8e31c993e96cd7f52c5e3b91d0fae63a32a1cb453a",
+      "key": "372fabd76c1fca79032c1ea1c142e5a0194daaf5513d41e9300fa8ab0694bff5",
       "tests": [
         "the result"
       ]
     },
-    "StopSpecialist": {
-      "key": "4ae08eb71c9b65a84795bd147322d3a96f856a9c8b5831762085cc3f82b97e28",
-      "tests": [
-        "the specialist level"
-      ]
-    },
     "StopSystem": {
-      "key": "b616183b3f38f504626dc10c29efa5107bc54be97eff3a0c20ba30a68bcc4bfb",
+      "key": "3c80c850c4bd69d08a43a94d80fc5986834b31afc56dd7d32e6ad60cc6236670",
       "tests": [
         "the system level"
       ]
     },
     "SystemFigure": {
-      "key": "f3e1cca2751be6cc9b67b4e3e27566b5c8be5c9b5d12a967584def978e010ae4",
+      "key": "892b97a79db16f058f83545a732850d0cec610e34b55a4b56b83f69e6286a00d",
       "tests": [
         "the picture"
       ]
     },
     "TopBar": {
-      "key": "085c5d3928d40ed062d2bb36ea4e7af6437652c9a74e03b65105f7eaa189db62",
+      "key": "bec0ff40632624e84c9fde04b08477e829602684832f399d3179d6eb9ee7656a",
       "tests": [
         "the links lead to the right places"
       ]
     },
     "TreeFigure": {
-      "key": "f654aa489d03fac9c4e26ddff11e82d9dd428a71eace121879c867f646c83366",
+      "key": "9000d5c93023c0ff5fc826644195c1336e7b2086f48cf8b4b771a3389469f10b",
       "tests": [
         "the picture"
       ]
     },
     "TreeSection": {
-      "key": "87679b8421aaedfbc15770303ba2022183c1937260d47766e9be02e235122ba1",
+      "key": "237e7792422163809632c24f1696284665821c6c433a59e1384485cca4584821",
       "tests": [
         "the tree is explained"
       ]
     },
     "WalkCaption": {
-      "key": "53b81b67b54f84760240f17cfd7c03e077f4cac4a1a851d48bd6b97d31bceeef",
+      "key": "60887a38ed1a81b113f59a4e95daaf7921bd96a630bfe9ee13ffd4a883dfdd19",
       "tests": [
         "a branch chapter"
       ]
     },
     "WalkControls": {
-      "key": "776957daba7754bfb0cc5e32ef9cbc9480d193c7c324fa5cd04eac036b9df9a8",
+      "key": "579527b52911c56341d9ae754cf9095e8a27f1cd464a1de9fb2211baed6aec2b",
       "tests": [
         "on the first chapter",
         "moving on"
       ]
     },
     "WalkInset": {
-      "key": "702ee82f69db84e233c9856b1dd5445c05d9210e107cc006869b98fec500a0df",
+      "key": "9d8be377735837bf8e12c8b984cde9e8ebdba72996e317c0b83a46a5253f5b2f",
       "tests": [
         "a card",
         "a screenshot",
@@ -1000,14 +988,14 @@
       ]
     },
     "WalkPicture": {
-      "key": "ed4189e49cef8a9895b6b0baed737167837cedd388f851d3a29bcbef8f7e8f70",
+      "key": "d329a970c3dc383962ea7c090d09f1ba6c3af2e3ce199c01e6b41499e9fe8d02",
       "tests": [
         "a stale chapter",
         "nodes with no spec yet"
       ]
     },
     "WalkTerminal": {
-      "key": "24429d45237b21bdea1e2436b3e1a1383e2335c0306d101ba8018d9327b035cd",
+      "key": "07007104cfef0feede7f889d26a3d68bec01b4436a943f130922ef70bf04c7c5",
       "tests": [
         "lines kept exactly",
         "the caret",
@@ -1015,7 +1003,7 @@
       ]
     },
     "Walkthrough": {
-      "key": "56d4cd964f88e1720fc10f414a04c08acb81650af209c5742613e21a029ce183",
+      "key": "65dab41dd64d28c968402da985a06be99f98438d12531c1ca592309376db4c27",
       "tests": [
         "Walkthrough example 1: clock(85) => \"1:25\"",
         "Walkthrough example 2: clock(0) => \"0:00\"",
@@ -1031,7 +1019,7 @@
       ]
     },
     "WalkthroughPlayer": {
-      "key": "1d910268687e551490bfa99cad5cc32f324f1c2a31617ce56497f211fcb91862",
+      "key": "512ff79ba5eecb59e54d43f2864e432cd9ef004f2569204784d84a805886be99",
       "tests": [
         "it opens paused",
         "the other walkthrough",
@@ -1042,21 +1030,21 @@
       ]
     },
     "WalkTimeline": {
-      "key": "a68a31fb09cd9fbcfb6c3789c5a8503159a79949a980a4aef0964e800b027aed",
+      "key": "0d23734bf46e4b0f40d04dbdb73c81290b1590e433f08cd353cf0da454f5204d",
       "tests": [
         "the chapters",
         "picking a chapter"
       ]
     },
     "WalkTitleBar": {
-      "key": "05e347c2159cfdeb5cc04ba0236fa0b3ccdb325a89e846963dab4a6011dd2ddc",
+      "key": "e7a1a9c2014476f29fdc019610e694bf5819eaf577f36a62e481eba81a39d38b",
       "tests": [
         "the tabs",
         "arrow keys"
       ]
     },
     "WatchSection": {
-      "key": "fe5e830c1c48f2a4b9b61d3a26bd63f104cee8251f5596a3e5b58bcff9c4ac45",
+      "key": "c4bd07d34c24a26bf7ffc29f4e82606d930d502d4b7e45997a27ba3d249bbea0",
       "tests": [
         "the section"
       ]

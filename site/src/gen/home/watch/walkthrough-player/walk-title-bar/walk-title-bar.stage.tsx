@@ -1,16 +1,15 @@
 import { useState } from "react";
 import { WalkTitleBar } from "./walk-title-bar";
+import type { WalkTab } from "./walk-title-bar";
 
-type Walk = "build" | "adopt";
-
-function TheTabs() {
-  const [tab, setTab] = useState<Walk>("build");
+function TheTabsStage() {
+  const [tab, setTab] = useState<WalkTab>("build");
   return <WalkTitleBar tab={tab} now="0:06" total="1:25" onPick={setTab} />;
 }
 
-function ArrowKeys() {
-  const [tab, setTab] = useState<Walk>("build");
-  const [asked, setAsked] = useState<Walk[]>([]);
+function ArrowKeysStage() {
+  const [tab, setTab] = useState<WalkTab>("build");
+  const [asked, setAsked] = useState<WalkTab[]>([]);
   return (
     <div>
       <WalkTitleBar
@@ -22,13 +21,13 @@ function ArrowKeys() {
           setAsked((previous) => [...previous, next]);
         }}
       />
-      <p>{`Asked for: ${asked.join(", ")}`}</p>
+      <p>{`Asked for: ${asked.length === 0 ? "nothing" : asked.join(", ")}`}</p>
     </div>
   );
 }
 
-/** WalkTitleBar alone, one page per scenario: the tabs, arrow keys */
-export const stages: Record<string, () => JSX.Element> = {
-  "/home/watch/walkthrough-player/walk-title-bar/the-tabs": TheTabs,
-  "/home/watch/walkthrough-player/walk-title-bar/arrow-keys": ArrowKeys,
+/** "Its stage on the parts site": one page per scenario of WalkTitleBar */
+export const stages: Record<string, () => React.JSX.Element> = {
+  "/home/watch/walkthrough-player/walk-title-bar/the-tabs": TheTabsStage,
+  "/home/watch/walkthrough-player/walk-title-bar/arrow-keys": ArrowKeysStage,
 };

@@ -1,6 +1,6 @@
 # Readers · arrow keys
 
-✅ **Holds.** After pressing ArrowLeft once on the focused "Stakeholder" tab, the "Engineer" tab is the picked one: it has the orange reader colour fill, "Stakeholder" and "Design" are plain, and the panel reads "SYSTEM LEVEL". Engineer also shows the focus ring (an outer outline), so focus moved to it with the selection, wrapping from the first tab to the last.
+✅ **Holds.** After one ArrowLeft press on the focused "Stakeholder" tab, the "Engineer" tab is shown picked: filled in its reader colour with a focus outline around it. "Stakeholder" and "Design" are shown unpicked. The panel now shows "SYSTEM LEVEL", so Engineer is selected and has focus.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 

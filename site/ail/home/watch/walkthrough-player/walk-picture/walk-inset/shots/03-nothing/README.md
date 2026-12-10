@@ -1,6 +1,6 @@
 # WalkInset · nothing
 
-✅ **Holds.** On the parts site page for the 'nothing' scenario, the part renders nothing. After waiting, the screen is only the empty page background and the accessibility tree is empty: no label, lines, caption, verdict or image appear.
+✅ **Holds.** The part's page for an inset of kind none stays blank after a 1 s wait: no label, lines, caption or image in the screenshot, and the accessibility tree is empty. Nothing is shown, as the scenario says.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 

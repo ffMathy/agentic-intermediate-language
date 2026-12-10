@@ -1,6 +1,6 @@
 # WalkTerminal · the caret
 
-✅ **Holds.** The "Terminal output" region shows the single line "· App: deriving checks from its scenarios", and one block caret follows right after its last character. No other caret appears on the screen.
+✅ **Holds.** The "Terminal output" region shows the one line "· App: deriving checks from its scenarios". Exactly one yellow block caret appears on the screen, straight after the end of that line. No other caret is visible.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 

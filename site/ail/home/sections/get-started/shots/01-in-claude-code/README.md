@@ -1,6 +1,6 @@
 # GetStarted · in Claude Code
 
-✅ **Holds.** Under "Start in two minutes", the card "In Claude Code" shows "/plugin marketplace add ffMathy/agentic-intermediate-language" and then "/plugin install ail@agentic-intermediate-language", in that order, each with its own Copy button.
+✅ **Holds.** The card "In Claude Code" shows the command "/plugin marketplace add ffMathy/agentic-intermediate-language" first, then "/plugin install ail@agentic-intermediate-language" below it. Each has its own Copy button.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 

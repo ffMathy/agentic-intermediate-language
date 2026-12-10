@@ -1,6 +1,6 @@
 # WalkPicture · a stale chapter
 
-✅ **Holds.** The image is named "Tic-Tac-Toe spec · 16 nodes: TicTacToe: up to date; App: out of date; PlayAGame: up to date; WatchADemo: out of date; …; ComputerPlayer: up to date". That name lists all 16 nodes in the spec's drawing order. On screen the App and WatchADemo boxes read "stale" and the Rules box reads "✓ fresh".
+✅ **Holds.** The img is named "Tic-Tac-Toe spec · 16 nodes: TicTacToe: up to date; App: out of date; PlayAGame: up to date; WatchADemo: out of date; …; ComputerPlayer: up to date". That is all 16 nodes in the spec's drawing order. The App and WatchADemo boxes read "stale" and the Rules box reads "✓ fresh".
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 

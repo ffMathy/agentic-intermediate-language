@@ -1,6 +1,6 @@
 # JourneyStop · a stop
 
-✅ **Holds.** Going to #stop-4 scrolled this article to the top, so its id is "stop-4". It shows the marker "4" on the rail, the chip "SYSTEM", "Who reads this: engineers" and a level 3 heading "System level". It holds the region "Spec excerpt" and the paragraph "Turns into: Tests."
+✅ **Holds.** The page shows one article. Its rail marker reads "4" (seen in the screenshot; the tree hides it), followed by the chip "SYSTEM", the text "Who reads this: engineers" and a level 3 heading "System level". It holds the region "Spec excerpt" and the paragraph "Turns into: Tests.". Not confirmed: neither the screen nor the tree shows the article's id, so its id "stop-4" could not be checked.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 
@@ -15,14 +15,11 @@ And it holds the region named "Spec excerpt" and the text "Turns into:" followed
 
 **Test data**
 
-- nothing typed or made beyond what the steps below show
+- none: the scenario starts from the app as it opens
 
-**Steps** (1)
+**Steps** (0)
 
-_Each screen is the app just before the agent's action, or what it showed while the agent watched._
-
-1. before: go to /home/journey/journey-stop/a-stop#stop-4<br>
-   <img src="step-01.png" width="320" alt="step 1: before: go to /home/journey/journey-stop/a-stop#stop-4">
+The agent took no action: it judged the screen the app opened on.
 
 **The screen it ended on**
 

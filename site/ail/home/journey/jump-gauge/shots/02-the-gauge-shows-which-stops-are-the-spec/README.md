@@ -1,6 +1,6 @@
 # JumpGauge · the gauge shows which stops are the spec
 
-✅ **Holds.** The navigation "Journey stops" has the text "The spec: three levels" right before the link "2 Product" and the text "What it becomes" right before the link "5 Build". It shows them uppercase as "THE SPEC: THREE LEVELS" above pills 2–4 and "WHAT IT BECOMES" above pills 5–7.
+✅ **Holds.** In the navigation "Journey stops", the accessibility tree lists the link "1 Idea", then the text "The spec: three levels", then the links "2 Product" to "4 System", then the text "What it becomes", then the links "5 Build" to "7 Play". On screen, the label "THE SPEC: THREE LEVELS" (uppercased by CSS) sits above the pills 2 Product, 3 Experience and 4 System. The label "WHAT IT BECOMES" sits above 5 Build, 6 Proof and 7 Play.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 

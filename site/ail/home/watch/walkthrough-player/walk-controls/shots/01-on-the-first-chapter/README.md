@@ -1,6 +1,6 @@
 # WalkControls · on the first chapter
 
-✅ **Holds.** The row shows the buttons "Previous chapter" (text "Previous"), "Play" and "Next chapter" (text "Next"), in that order. "Previous chapter" is marked [disabled] and drawn faded, while "Next chapter" carries no disabled mark.
+✅ **Holds.** The row shows, from left to right, "Previous" (aria-label "Previous chapter"), "Play" and "Next" (aria-label "Next chapter"). In the accessibility tree "Previous chapter" is marked [disabled] and "Next chapter" is not.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 

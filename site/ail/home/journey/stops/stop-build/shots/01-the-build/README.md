@@ -1,6 +1,6 @@
 # StopBuild · the build
 
-✅ **Holds.** Stop 5 (the BUILD stop that the "5 Build" link points to as #stop-5) has the level 3 heading "Build: an agent compiles the node, seeing only its own slice." Its region "Generated code excerpt" shows the seven lines: the doc comment, "export function choose(board: Board, me: Mark = "O"): number {", "let bestIndex = -1;", "let bestScore = -Infinity;", "…", "return bestIndex;" and "}". "export function choose" is a mark, shown with a yellow highlight.
+✅ **Holds.** Stop 5 (the 'BUILD' article that the '5 Build' link #stop-5 points to) has the level 3 heading "Build: an agent compiles the node, seeing only its own slice.". Its region "Generated code excerpt" shows all seven lines: the /** choose(...) */ comment, the export function choose line, let bestIndex = -1;, let bestScore = -Infinity;, …, return bestIndex; and }. "export function choose" is a yellow-highlighted mark.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 

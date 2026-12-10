@@ -1,6 +1,6 @@
 # SpecBrowser · following the same link twice
 
-✅ **Holds.** The page opened with #spec/tictactoe/app/play/play.ail.md and showed play.ail.md as picked. Picking tictactoe.ail.md and then clicking stop 3's link to #spec/tictactoe/app/play/play.ail.md brought the spec browser back into view. There, "play.ail.md" under the app/play/ folder is highlighted as picked again, and the editor shows its source ("# Play area", "node PlayAGame : flow").
+✅ **Holds.** I picked tictactoe.ail.md, then clicked the stop 3 link whose href is "#spec/tictactoe/app/play/play.ail.md", the address the page already ended with. The spec browser now shows "play.ail.md" under app/play/ highlighted as picked, and the editor shows that file's source ("# Play area", "node PlayAGame : flow"). So app/play/play.ail.md is shown as picked again.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 

@@ -1,6 +1,6 @@
 # JourneyStop · a stop with a file to browse
 
-✅ **Holds.** Under the spec excerpt the stop shows a link reading "Open the whole file in the spec browser ↓", and its href is "#spec/tictactoe/ail-file.ail.md", as the scenario states.
+✅ **Holds.** Under the excerpt the stop shows a link reading "Open the whole file in the spec browser ↓", and its target is "#spec/tictactoe/ail-file.ail.md".
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 

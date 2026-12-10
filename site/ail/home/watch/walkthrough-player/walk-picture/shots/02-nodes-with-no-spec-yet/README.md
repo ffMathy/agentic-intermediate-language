@@ -1,6 +1,6 @@
 # WalkPicture · nodes with no spec yet
 
-✅ **Holds.** In the picture the box of "PlayAGame" has a dashed highlighted outline and reads "the slice". The box of "App" has a dotted outline and shows only its name, with no word. The image name says "App: no spec yet". The legend lists "no spec yet", then "the slice being adopted".
+✅ **Holds.** The PlayAGame box shows the word "the slice" under its name. The App box shows only its name, dotted and muted, with no word. The legend lists "no spec yet" and "the slice being adopted". The image's name agrees: "App: no spec yet; PlayAGame: the slice being adopted".
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 

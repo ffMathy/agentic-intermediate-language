@@ -1,6 +1,6 @@
 # SectionHeading · just a heading
 
-✅ **Holds.** The part shows exactly one level 2 heading reading "Start in two minutes". There is no eyebrow above it and no lead below it; the accessibility tree holds only that heading.
+✅ **Holds.** The accessibility tree holds one element, a level 2 heading "Start in two minutes". The screen shows only that heading, with no eyebrow above it and no lead paragraph below it.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 

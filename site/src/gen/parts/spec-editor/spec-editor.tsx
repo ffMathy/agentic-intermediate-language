@@ -87,6 +87,8 @@ export function SpecEditor({
         minWidth: 0,
         height: "100%",
         minHeight: "320px",
+        display: "grid",
+        gridTemplateRows: "minmax(0, 1fr)",
         overflow: "hidden",
         background: "var(--color-code)",
       }}

@@ -1,6 +1,6 @@
 # ReviewSection · what a reviewer reads
 
-✅ **Holds.** Going to /#review jumps to this section, which shows the heading "Review the spec and the screens. That's all." in the same section-heading style as the page's other level 2 headings (e.g. "Between a prompt and the code, there is nothing to review." [level=2]). Role-based scrolls found the region named "Sample pull request"; on screen it is the sample PR card "Let viewers watch the demo again", right below the heading in this section.
+✅ **Holds.** Inside the section with id "review" (opened via /#review), the heading reads "Review the spec and the screens. That's all." in heading style below the eyebrow "REVIEWING A CHANGE". The region named "Sample pull request" sits under it, showing the sample PR "Let viewers watch the demo again". Earlier scrolls to the heading and to the region both matched. The tree shown here is cut short before this section, so the heading's level 2 and the region's name come from those earlier matches, not from this screen.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 
@@ -17,30 +17,27 @@ And it has a region named "Sample pull request"
 
 - nothing typed or made beyond what the steps below show
 
-**Steps** (7)
+**Steps** (6)
 
 _Each screen is the app just before the agent's action, or what it showed while the agent watched._
 
-1. before: scroll to “Review the spec and the screens. That's…”<br>
-   <img src="step-01.png" width="320" alt="step 1: before: scroll to “Review the spec and the screens. That's…”">
+1. before: go to /#review<br>
+   <img src="step-01.png" width="320" alt="step 1: before: go to /#review">
 
-2. before: go to /#review<br>
-   <img src="step-02.png" width="320" alt="step 2: before: go to /#review">
+2. before: scroll to “Review the spec and the screens. That's…”<br>
+   <img src="step-02.png" width="320" alt="step 2: before: scroll to “Review the spec and the screens. That's…”">
 
-3. before: scroll to “Let viewers watch the demo again”<br>
-   <img src="step-03.png" width="320" alt="step 3: before: scroll to “Let viewers watch the demo again”">
+3. before: scroll to “Sample pull request”<br>
+   <img src="step-03.png" width="320" alt="step 3: before: scroll to “Sample pull request”">
 
-4. before: scroll to “Sample pull request”<br>
-   <img src="step-04.png" width="320" alt="step 4: before: scroll to “Sample pull request”">
+4. before: scroll to “Review the spec and the screens. That's…”<br>
+   <img src="step-04.png" width="320" alt="step 4: before: scroll to “Review the spec and the screens. That's…”">
 
-5. before: scroll to “Review the spec and the screens. That's…”<br>
-   <img src="step-05.png" width="320" alt="step 5: before: scroll to “Review the spec and the screens. That's…”">
+5. before: scroll to “Sample pull request”<br>
+   <img src="step-05.png" width="320" alt="step 5: before: scroll to “Sample pull request”">
 
-6. before: scroll to “Sample pull request”<br>
-   <img src="step-06.png" width="320" alt="step 6: before: scroll to “Sample pull request”">
-
-7. before: scroll to “Review the spec and the screens. That's…”<br>
-   <img src="step-07.png" width="320" alt="step 7: before: scroll to “Review the spec and the screens. That's…”">
+6. before: scroll to “Review the spec and the screens. That's…”<br>
+   <img src="step-06.png" width="320" alt="step 6: before: scroll to “Review the spec and the screens. That's…”">
 
 **The screen it ended on**
 

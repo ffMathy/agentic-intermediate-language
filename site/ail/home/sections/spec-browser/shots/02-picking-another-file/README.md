@@ -1,6 +1,6 @@
 # SpecBrowser · picking another file
 
-✅ **Holds.** After picking board/board-view/board-view.ail.md, it is highlighted in the file list. tictactoe.ail.md was not highlighted when I scrolled to it in step 8. The region named "Source of board/board-view/board-view.ail.md" exists (step 7 scrolled to it) and shows "node BoardView : view" on line 4.
+✅ **Holds.** After picking board-view.ail.md in the file list, that entry is highlighted (orange left bar, raised background). tictactoe.ail.md, seen in the list in step 11, is not highlighted. Scrolling to the region "Source of board/board-view/board-view.ail.md" found it, and it shows "# Board view" with line 4 reading "node BoardView : view".
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 

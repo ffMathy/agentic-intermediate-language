@@ -1,6 +1,6 @@
 # Section · an anchored band
 
-✅ **Holds.** The part renders a single region (section) element, named "Journey", whose content is "Hello", matching the band anchored as "journey". The id itself isn't exposed in the accessibility tree; the region and its "Hello" content are.
+✅ **Holds.** The part renders a region ("region 'Journey'") containing the text "Hello", on the page opened at #journey with the Given's id "journey". The accessibility tree doesn't expose ids, so the id itself isn't directly visible; it rests on the parts site's setup and the #journey anchor.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 
@@ -14,11 +14,14 @@ Then a region element with the id "journey" contains "Hello"
 
 **Test data**
 
-- none: the scenario starts from the app as it opens
+- nothing typed or made beyond what the steps below show
 
-**Steps** (0)
+**Steps** (1)
 
-The agent took no action: it judged the screen the app opened on.
+_Each screen is the app just before the agent's action, or what it showed while the agent watched._
+
+1. before: go to /parts/section/an-anchored-band#journey<br>
+   <img src="step-01.png" width="320" alt="step 1: before: go to /parts/section/an-anchored-band#journey">
 
 **The screen it ended on**
 

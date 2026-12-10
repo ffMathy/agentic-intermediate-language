@@ -7,7 +7,7 @@
       "file": "01-shown-exactly/final.png",
       "doc": "01-shown-exactly/README.md",
       "ok": true,
-      "why": "The region named \"Sample\" shows two lines, each on its own line. The first is \"a  b\": the wide gap between a and b keeps both spaces. The second is \"  c\": the c sits two characters in from the left edge, keeping its leading spaces. The accessibility tree collapses whitespace to \"a b c\", but the visible text keeps the spaces."
+      "why": "The region named \"Sample\" shows two lines, each on its own line. The first reads \"a  b\": 'b' sits three character widths after 'a', so both spaces are kept. The second reads \"  c\": 'c' starts two character widths in from 'a', so its two leading spaces are kept. Nothing else is in the region."
     },
     {
       "test": "the thread is marked",
@@ -15,7 +15,7 @@
       "file": "02-the-thread-is-marked/final.png",
       "doc": "02-the-thread-is-marked/README.md",
       "ok": true,
-      "why": "The region \"Spec excerpt\" shows \"4. The computer never loses.\" and \"5. New game\". The tree has exactly one mark element, and its text is \"never loses\"; the screen highlights only that phrase."
+      "why": "The region \"Spec excerpt\" shows \"4. The computer never loses.\" and \"5. New game\" on separate lines. The accessibility tree has exactly one mark element, reading \"never loses\", and the screen shows it highlighted."
     },
     {
       "test": "a caption",
@@ -23,7 +23,7 @@
       "file": "03-a-caption/final.png",
       "doc": "03-a-caption/README.md",
       "ok": true,
-      "why": "The text \"examples/tictactoe/tictactoe.ail.md\" is shown in small muted monospace directly below the dark \"Spec excerpt\" block, with nothing between them."
+      "why": "The text \"examples/tictactoe/tictactoe.ail.md\" is shown just below the dark code block region \"Spec excerpt\", outside it, as the caption."
     },
     {
       "test": "a long line wraps under itself",
@@ -31,7 +31,7 @@
       "file": "04-a-long-line-wraps-under-itself/final.png",
       "doc": "04-a-long-line-wraps-under-itself/README.md",
       "ok": true,
-      "why": "The region \"Spec excerpt\" shows the whole line wrapped into four rows: \"because an instant\" / \"answer feels like\" / \"the player's own\" / \"move did nothing\". No word is cut off and nothing extends past the panel's right edge, so it does not scroll sideways. At about 7px per character, \"because\" starts at x=44, which is 4ch from the 16px text edge, and every wrapped row starts at x=72, which is 8ch from that edge and 4 characters further in than \"because\"."
+      "why": "The region \"Spec excerpt\" shows the whole line wrapped inside the panel: \"because an instant\" / \"answer feels like\" / \"the player's own\" / \"move did nothing\". No word is cut off and every row ends inside the panel, so it does not scroll sideways. Characters are about 7px wide and the text starts at 16px. \"because\" starts at x≈44, which is 4 characters in. The wrapped rows start at x≈72, which is 8 characters from the left edge and 4 further in than \"because\"."
     }
   ]
 }

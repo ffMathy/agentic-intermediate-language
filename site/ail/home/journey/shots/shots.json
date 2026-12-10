@@ -7,7 +7,7 @@
       "file": "01-seven-stops-in-order/final.png",
       "doc": "01-seven-stops-in-order/README.md",
       "ok": true,
-      "why": "The journey section (opened by the #journey link, headed \"Follow one sentence all the way down\") holds a list of seven stops. Each has a level 3 heading, in order: \"It starts with what the product owner wants.\", the Product, Experience, System, Build and Proof headings, then \"The result: try to beat it.\" The map links #stop-1 to #stop-7 each scrolled to the matching stop, so the stops have the ids stop-1 to stop-7 in order. On this screen #stop-6 shows the Proof stop.",
+      "why": "The section linked as #journey holds seven level 3 headings, in order: \"It starts with what the product owner wants.\", the Product, Experience, System, Build and Proof headings, and \"The result: try to beat it.\". Going to /#stop-1 through /#stop-7 landed on the stops in that order: 1 IDEA, 2 PRODUCT, 3 EXPERIENCE, 4 SYSTEM, 5 BUILD, 6 PROOF (the screen now) and 7 RESULT.",
       "steps": [
         {
           "action": "scroll to “Follow one sentence all the way down”",
@@ -18,81 +18,36 @@
           "file": "01-seven-stops-in-order/step-02.png"
         },
         {
-          "action": "click “1 Idea”",
+          "action": "go to /#stop-7",
           "file": "01-seven-stops-in-order/step-03.png"
         },
         {
-          "action": "click “7 Play”",
+          "action": "go to /#stop-1",
           "file": "01-seven-stops-in-order/step-04.png"
         },
         {
-          "action": "wait 1.5 s",
+          "action": "wait 1 s",
           "file": "01-seven-stops-in-order/step-05.png"
         },
         {
-          "action": "click “2 Product”",
+          "action": "go to /#stop-2",
           "file": "01-seven-stops-in-order/step-06.png"
         },
         {
-          "action": "0.5 s after click “2 Product”",
-          "file": "01-seven-stops-in-order/step-07.png",
-          "watched": true
+          "action": "go to /#stop-3",
+          "file": "01-seven-stops-in-order/step-07.png"
         },
         {
-          "action": "1 s after click “2 Product”",
-          "file": "01-seven-stops-in-order/step-08.png",
-          "watched": true
+          "action": "go to /#stop-4",
+          "file": "01-seven-stops-in-order/step-08.png"
         },
         {
-          "action": "click “3 Experience”",
-          "file": "01-seven-stops-in-order/step-09.png",
-          "watched": true
+          "action": "go to /#stop-5",
+          "file": "01-seven-stops-in-order/step-09.png"
         },
         {
-          "action": "wait 1.5 s",
+          "action": "go to /#stop-6",
           "file": "01-seven-stops-in-order/step-10.png"
-        },
-        {
-          "action": "click “4 System”",
-          "file": "01-seven-stops-in-order/step-11.png"
-        },
-        {
-          "action": "wait 1.5 s",
-          "file": "01-seven-stops-in-order/step-12.png"
-        },
-        {
-          "action": "click “5 Build”",
-          "file": "01-seven-stops-in-order/step-13.png"
-        },
-        {
-          "action": "0.5 s after click “5 Build”",
-          "file": "01-seven-stops-in-order/step-14.png",
-          "watched": true
-        },
-        {
-          "action": "1 s after click “5 Build”",
-          "file": "01-seven-stops-in-order/step-15.png",
-          "watched": true
-        },
-        {
-          "action": "click “6 Proof”",
-          "file": "01-seven-stops-in-order/step-16.png",
-          "watched": true
-        },
-        {
-          "action": "0.5 s after click “6 Proof”",
-          "file": "01-seven-stops-in-order/step-17.png",
-          "watched": true
-        },
-        {
-          "action": "1 s after click “6 Proof”",
-          "file": "01-seven-stops-in-order/step-18.png",
-          "watched": true
-        },
-        {
-          "action": "1.5 s after click “6 Proof”",
-          "file": "01-seven-stops-in-order/step-19.png",
-          "watched": true
         }
       ]
     },
@@ -102,7 +57,7 @@
       "file": "02-the-thread-is-explained/final.png",
       "doc": "02-the-thread-is-explained/README.md",
       "ok": true,
-      "why": "In the journey section, the legend next to the yellow swatch below the intro reads \"the thread we are following\", as the scenario requires.",
+      "why": "In the Journey section, the legend under the intro shows a yellow swatch with the text \"the thread we are following\", as the scenario requires.",
       "steps": [
         {
           "action": "scroll to “Follow one sentence all the way down”",

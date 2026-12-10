@@ -3,11 +3,19 @@
   "shots": [
     {
       "test": "a stale chapter",
-      "file": "01-a-stale-chapter.png"
+      "dir": "01-a-stale-chapter",
+      "file": "01-a-stale-chapter/final.png",
+      "doc": "01-a-stale-chapter/README.md",
+      "ok": true,
+      "why": "The img is named \"Tic-Tac-Toe spec · 16 nodes: TicTacToe: up to date; App: out of date; PlayAGame: up to date; WatchADemo: out of date; …; Rules: up to date; GameReducer: up to date; ComputerPlayer: up to date\", listing all 16 nodes in drawing order. The App and WatchADemo boxes read \"stale\" and the Rules box reads \"✓ fresh\"."
     },
     {
       "test": "nodes with no spec yet",
-      "file": "02-nodes-with-no-spec-yet.png"
+      "dir": "02-nodes-with-no-spec-yet",
+      "file": "02-nodes-with-no-spec-yet/final.png",
+      "doc": "02-nodes-with-no-spec-yet/README.md",
+      "ok": true,
+      "why": "The PlayAGame box reads \"the slice\" under its name, while the App box shows only its name (dotted outline, no word). The legend below the tree lists \"no spec yet\" (and \"the slice being adopted\")."
     }
   ]
 }

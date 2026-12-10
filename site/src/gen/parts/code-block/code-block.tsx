@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import { Stack } from "../stack/stack";
 
+/** "lines: list of text, label: text, edge?: token name, highlight?: list of text, caption?: text" */
 export type CodeBlockProps = {
   lines: string[];
   label: string;
@@ -9,7 +10,9 @@ export type CodeBlockProps = {
   caption?: string;
 };
 
-type Range = { start: number; end: number };
+function tokenVar(token: string): string {
+  return `var(--${token.split(".").join("-")})`;
+}
 
 const markStyle: CSSProperties = {
   background: "var(--color-thread-soft)",
@@ -23,66 +26,50 @@ const headStyle: CSSProperties = {
   wordBreak: "break-all",
 };
 
-const captionStyle: CSSProperties = {
-  fontFamily: "var(--font-mono)",
-  fontSize: "var(--font-tiny)",
-  color: "var(--color-text-muted)",
-  overflowWrap: "anywhere",
-};
-
-function tokenVar(token: string): string {
-  return `var(--${token.split(".").join("-")})`;
-}
-
-function lineStyle(n: number): CSSProperties {
+function lineStyle(spaces: number): CSSProperties {
   return {
     display: "block",
-    paddingLeft: `${n + 4}ch`,
-    textIndent: `-${n + 4}ch`,
+    paddingLeft: `${spaces + 4}ch`,
+    textIndent: `-${spaces + 4}ch`,
   };
 }
 
-function findRanges(line: string, phrases: string[]): Range[] {
-  const ranges: Range[] = [];
+function findMarks(line: string, phrases: string[]): Array<[number, number]> {
+  const marks: Array<[number, number]> = [];
   let i = 0;
   while (i < line.length) {
-    let best = 0;
-    for (const phrase of phrases) {
-      if (phrase.length > best && line.startsWith(phrase, i)) {
-        best = phrase.length;
-      }
-    }
-    if (best > 0) {
-      ranges.push({ start: i, end: i + best });
-      i += best;
-    } else {
+    const phrase = phrases.find((p) => p.length > 0 && line.startsWith(p, i));
+    if (phrase === undefined) {
       i += 1;
+    } else {
+      marks.push([i, i + phrase.length]);
+      i += phrase.length;
     }
   }
-  return ranges;
+  return marks;
 }
 
-function renderPieces(
+function renderPiece(
   line: string,
   start: number,
   end: number,
-  ranges: Range[],
+  marks: Array<[number, number]>,
 ): ReactNode[] {
   const nodes: ReactNode[] = [];
   let pos = start;
-  for (const r of ranges) {
-    if (r.start < start || r.end > end) {
+  for (const [s, e] of marks) {
+    if (s < start || e > end) {
       continue;
     }
-    if (r.start > pos) {
-      nodes.push(line.slice(pos, r.start));
+    if (s > pos) {
+      nodes.push(line.slice(pos, s));
     }
     nodes.push(
-      <mark key={r.start} style={markStyle}>
-        {line.slice(r.start, r.end)}
+      <mark key={s} style={markStyle}>
+        {line.slice(s, e)}
       </mark>,
     );
-    pos = r.end;
+    pos = e;
   }
   if (pos < end) {
     nodes.push(line.slice(pos, end));
@@ -98,29 +85,36 @@ function renderLine(line: string, index: number, phrases: string[]): ReactNode {
       </span>
     );
   }
-  let n = 0;
-  while (n < line.length && line[n] === " ") {
-    n += 1;
+  let spaces = 0;
+  while (spaces < line.length && line[spaces] === " ") {
+    spaces += 1;
   }
-  const spaceAfter = line.indexOf(" ", n);
-  let headEnd = spaceAfter === -1 ? line.length : spaceAfter;
-  const ranges = findRanges(line, phrases);
-  for (const r of ranges) {
-    if (r.start < headEnd && r.end > headEnd) {
-      headEnd = r.end;
+  let headEnd = spaces;
+  while (headEnd < line.length && line[headEnd] !== " ") {
+    headEnd += 1;
+  }
+  const marks = findMarks(line, phrases);
+  let changed = true;
+  while (changed) {
+    changed = false;
+    for (const [s, e] of marks) {
+      if (s < headEnd && e > headEnd) {
+        headEnd = e;
+        changed = true;
+      }
     }
   }
   return (
-    <span key={index} style={lineStyle(n)}>
-      <span style={headStyle}>{renderPieces(line, 0, headEnd, ranges)}</span>
-      {renderPieces(line, headEnd, line.length, ranges)}
+    <span key={index} style={lineStyle(spaces)}>
+      <span style={headStyle}>{renderPiece(line, 0, headEnd, marks)}</span>
+      {renderPiece(line, headEnd, line.length, marks)}
     </span>
   );
 }
 
-/** shows the given lines exactly, one per line, keeping every space; an empty line stays an empty line */
+/** "shows the given lines exactly, one per line, keeping every space; an empty line stays an empty line" */
 export function CodeBlock({ lines, label, edge, highlight, caption }: CodeBlockProps) {
-  const phrases = (highlight ?? []).filter((p) => p.length > 0);
+  const phrases = highlight ?? [];
   const preStyle: CSSProperties = {
     background: "var(--color-code)",
     color: "var(--color-code-text)",
@@ -134,10 +128,16 @@ export function CodeBlock({ lines, label, edge, highlight, caption }: CodeBlockP
     overflowWrap: "anywhere",
     ...(edge !== undefined ? { borderLeft: `4px solid ${tokenVar(edge)}` } : {}),
   };
+  const captionStyle: CSSProperties = {
+    fontFamily: "var(--font-mono)",
+    fontSize: "var(--font-tiny)",
+    color: "var(--color-text-muted)",
+    overflowWrap: "anywhere",
+  };
   return (
     <Stack dir="v" gap="space.2" align="stretch">
       <pre role="region" aria-label={label} style={preStyle}>
-        {lines.map((line, i) => renderLine(line, i, phrases))}
+        {lines.map((line, index) => renderLine(line, index, phrases))}
       </pre>
       {caption !== undefined ? <div style={captionStyle}>{caption}</div> : null}
     </Stack>

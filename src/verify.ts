@@ -7,6 +7,9 @@
 //   examples   `expr => expected` lines run as tests, translated mechanically
 //              from AIL notation (ailToJs)
 //   derived    tests derived once from scenarios/verify, pinned by oracle hash
+//   tests      of a node with a look, a flow or the root: no test code; an agent
+//              performs its scenarios in the running app (perform.ts), and its
+//              verdict is passed in
 //   typecheck  tsc over the project, when TypeScript is installed
 //
 // A target in another language names its own checks: `checks.path` says where
@@ -20,8 +23,8 @@ import { oracleHash } from "./hash.ts";
 
 import { fileHash, readLock } from "./lock.ts";
 import type { AilNode } from "./parse.ts";
-import { handBuilt } from "./shots.ts";
-import { AIL_HOME, expandPath, isCompilable, kebab, modulePath, specModulePath, topoByUses, type Project } from "./project.ts";
+import { ownFiles } from "./parts.ts";
+import { agentVerified, AIL_HOME, expandPath, isCompilable, kebab, modulePath, specModulePath, topoByUses, type Project } from "./project.ts";
 
 export interface Check {
   kind: string; ok: boolean; severity: "error" | "warning"; detail: string;
@@ -30,7 +33,7 @@ export interface Check {
 }
 export interface VerifyResult { node: string; ok: boolean; checks: Check[] }
 
-const pass = (kind: string, detail = ""): Check => ({ kind, ok: true, severity: "error", detail });
+export const pass = (kind: string, detail = ""): Check => ({ kind, ok: true, severity: "error", detail });
 const fail = (kind: string, detail: string, severity: "error" | "warning" = "error"): Check => ({ kind, ok: false, severity, detail });
 
 /**
@@ -210,8 +213,9 @@ export function derivedCheckFile(p: Project, n: AilNode): { file: string | null;
   return { file, pinned };
 }
 
-/** Does the node need a derived check? With foreign checks, its examples go in it too. */
+/** Does the node need a derived check? With foreign checks, its examples go in it too. An agent verifies the rest. */
 export function needsDerivedCheck(n: AilNode, p?: Project): boolean {
+  if (agentVerified(n)) return false;
   return n.scenarios.length > 0 || n.sections.some((s) => s.key === "verify") || (!!p && !!foreignChecks(p) && n.examples.length > 0);
 }
 
@@ -224,53 +228,46 @@ export function runForeignCheck(p: Project, n: AilNode, files: string[], env: Re
   return { ok: r.exitCode === 0, output: (r.stdout.toString() + r.stderr.toString()).trim() };
 }
 
-/**
- * A node with a look and scenarios whose code is written by hand (shots.ts, handBuilt): its derived check tests
- * that code, and pictures it. ail derives it and runs it like any other, though it builds nothing for the node.
- */
-export function needsHandCheck(p: Project, n: AilNode): boolean {
-  return n.sections.some((s) => s.key === "look") && needsDerivedCheck(n, p) && handBuilt(p, n);
-}
+/** What an agent found when it performed a node's scenarios, by node: its `tests` check (verify.ts, verifyNode). */
+export type AgentVerdicts = Map<string, Check>;
 
-/** Run the derived check of a node built by hand: it must exist, be derived from the current spec, and pass. */
-function verifyHandNode(p: Project, n: AilNode): VerifyResult {
-  const { file, pinned } = derivedCheckFile(p, n);
-  const want = oracleHash(p, n).slice(0, 16);
-  const rel = checkPath(p, n);
-  if (!file) return { node: n.name, ok: false, checks: [fail("derived", `${rel} does not exist: its code is written by hand, and its derived check pictures it; \`ail build\` derives it`)] };
-  if (pinned !== want) return { node: n.name, ok: false, checks: [fail("derived", `${rel} was derived from an older spec (${pinned} ≠ ${want}); re-derive and review`)] };
-  const checks: Check[] = [pass("exists", "written by hand; its derived check tests it")];
-  if (foreignChecks(p)) {
-    const r = runForeignCheck(p, n, [file]);
-    const tail = r.output.split("\n").slice(-40).join("\n");
-    checks.push(r.ok ? pass("tests", tail.split("\n").filter(Boolean).at(-1) ?? "passed") : fail("tests", tail));
-  } else {
-    const r = runBunTest(p.root, [file]);
-    checks.push(r.ok ? { ...pass("tests", `${r.passes} passed`), tests: r.tests } : { ...fail("tests", r.failures.length ? `${r.failures.map((f) => "✗ " + f).join("\n")}\n${errorExcerpt(r.output)}` : r.output.trim().split("\n").slice(-25).join("\n")), tests: r.tests });
-  }
-  return { node: n.name, ok: checks.every((c) => c.ok), checks };
-}
+/** The check of an agent-verified node that no agent verified in this run. */
+export const unverified = (why = "no agent performed its scenarios in this run: `ail build` has one do so, with a model") => fail("tests", why);
 
-export function verifyNode(p: Project, n: AilNode, opts: { checkDrift?: boolean } = {}): VerifyResult {
-  if (needsHandCheck(p, n)) return verifyHandNode(p, n);
+export function verifyNode(p: Project, n: AilNode, opts: { checkDrift?: boolean; agent?: AgentVerdicts; agentLater?: boolean } = {}): VerifyResult {
   const checks: Check[] = [];
+  // An agent-verified node's scenarios are performed in the running app: its verdict, or that none was reached.
+  // While compiling (`agentLater`), only what can be checked without the app: an agent performs it once it is built.
+  const agent = () => (agentVerified(n) && !opts.agentLater ? [opts.agent?.get(n.name) ?? unverified()] : []);
+  const done = () => ({ node: n.name, ok: checks.every((c) => c.ok || c.severity === "warning"), checks });
   const path = modulePath(p, n);
-  if (!path) return { node: n.name, ok: true, checks: [pass("exists", "not compilable; nothing to verify")] };
+  if (!path) {
+    checks.push(pass("exists", agentVerified(n) ? "written by hand; an agent performs its scenarios in the app" : "not compilable; nothing to verify"), ...agent());
+    return done();
+  }
   const abs = join(p.root, path);
   const adopted = readLock(p).nodes[n.name];
-  if (adopted?.adopted && !existsSync(abs)) return { node: n.name, ok: true, checks: [pass("exists", "built by the existing app (adopted); its end-to-end checks prove it")] };
+  if (adopted?.adopted && !existsSync(abs)) {
+    checks.push(pass("exists", "built by the existing app (adopted); the agent-verified nodes that use it prove it"), ...agent());
+    return done();
+  }
   if (!existsSync(abs)) return { node: n.name, ok: false, checks: [fail("exists", `${path} does not exist; run \`ail build\``)] };
   checks.push(pass("exists", path));
 
   if (opts.checkDrift !== false) {
     const entry = readLock(p).nodes[n.name];
     const actual = fileHash(p, path);
+    // Its stage on the parts site, or the parts site's entry, is generated with it, and drifts the same way.
+    const drifted = ownFiles(p, n).filter((f) => entry?.files[f] !== (f === path ? actual : fileHash(p, f)));
     if (!entry) checks.push(fail("drift", "not recorded in ail.lock.json (compile or submit it through ail)", "warning"));
-    else if (entry.files[path] !== actual) checks.push(fail("drift", `${path} differs from the generated version; change the spec instead and rebuild`));
+    else if (drifted.length) checks.push(fail("drift", `${drifted.join(", ")} ${drifted.length > 1 ? "differ" : "differs"} from the generated version; change the spec instead and rebuild`));
     else checks.push(pass("drift"));
   }
 
   checks.push(checkImports(p, n, readFileSync(abs, "utf8")));
+  // While compiling, the files it wrote (its module, and its stage or the parts site's entry) must type-check: errors
+  // elsewhere in the project are other nodes' and don't hold this one back.
+  if (opts.agentLater) { const tc = typecheckFiles(p, ownFiles(p, n)); if (tc) checks.push(tc); }
 
   const testFiles: string[] = [];
   const foreign = foreignChecks(p);
@@ -297,7 +294,17 @@ export function verifyNode(p: Project, n: AilNode, opts: { checkDrift?: boolean 
     if (r.ok) checks.push({ ...pass("tests", `${r.passes} passed`), tests: r.tests });
     else checks.push({ ...fail("tests", r.failures.length ? `${r.failures.map((f) => "✗ " + f).join("\n")}\n${errorExcerpt(r.output)}` : r.output.trim().split("\n").slice(-25).join("\n")), tests: r.tests });
   }
-  return { node: n.name, ok: checks.every((c) => c.ok || c.severity === "warning"), checks };
+  checks.push(...agent());
+  return done();
+}
+
+/** tsc over the project, failing only on errors in `files` (paths relative to the root); null without TypeScript. */
+export function typecheckFiles(p: Project, files: string[]): Check | null {
+  const tsc = join(p.root, "node_modules", "typescript", "bin", "tsc");
+  if (!files.length || !existsSync(tsc) || !existsSync(join(p.root, "tsconfig.json"))) return null;
+  const r = Bun.spawnSync(["bun", tsc, "--noEmit", "--pretty", "false", "-p", p.root], { cwd: p.root, stdout: "pipe", stderr: "pipe" });
+  const mine = (r.stdout.toString() + r.stderr.toString()).split("\n").filter((l) => files.some((f) => l.startsWith(`${f}(`)));
+  return mine.length ? fail("typecheck", mine.slice(0, 20).join("\n")) : pass("typecheck");
 }
 
 export function typecheck(p: Project): Check | null {
@@ -308,9 +315,9 @@ export function typecheck(p: Project): Check | null {
   return r.exitCode === 0 ? pass("typecheck") : fail("typecheck", out.split("\n").slice(0, 30).join("\n"));
 }
 
-export function verifyProject(p: Project, names?: string[]): { results: VerifyResult[]; typecheck: Check | null; ok: boolean } {
-  const targets = topoByUses(p, p.ordered.filter((n) => (isCompilable(p, n) || needsHandCheck(p, n)) && (!names?.length || names.includes(n.name))));
-  const results = targets.map((n) => verifyNode(p, n));
+export function verifyProject(p: Project, names?: string[], agent?: AgentVerdicts): { results: VerifyResult[]; typecheck: Check | null; ok: boolean } {
+  const targets = topoByUses(p, p.ordered.filter((n) => (isCompilable(p, n) || agentVerified(n)) && (!names?.length || names.includes(n.name))));
+  const results = targets.map((n) => verifyNode(p, n, { agent }));
   const tc = typecheck(p);
   return { results, typecheck: tc, ok: results.every((r) => r.ok) && (tc?.ok ?? true) };
 }

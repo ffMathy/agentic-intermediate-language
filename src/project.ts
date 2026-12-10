@@ -16,35 +16,20 @@ export interface RunSpec {
   cwd?: string;
   /** Ready when this URL answers, or when this shell command exits 0. Polled until `timeout`. */
   ready?: string;
+  /** Where an agent opens the app in a browser to perform scenarios (default: `ready`, when it is a URL). */
+  url?: string;
   /** Seconds to wait for ready (default 120). */
   timeout?: number;
-  /** Passed to the app, its seed and the end-to-end checks: how to reach the app (e.g. AIL_APP_URL, a device id). */
+  /** Passed to the app and its seed (e.g. AIL_APP_URL, where a backend listens). */
   env?: Record<string, string>;
   /** What the app needs running first, started in order and stopped after it: a backend, a database, a
-   * queue. Each is started and awaited the same way; its env is passed on to the app, the seed and the checks. */
+   * queue. Each is started and awaited the same way; its env is passed on to the app and the seed. */
   services?: Record<string, RunSpec>;
-  /** Shell command, from `cwd`, run once the app is ready: creates the data the checks need through the
+  /** Shell command, from `cwd`, run once the app is ready: creates the data every scenario starts from, through the
    * program's official interface (its API, its CLI, its import), never by writing to its database. */
   seed?: string;
   /** Seconds the seed may take (default 120). */
   seedTimeout?: number;
-}
-
-/**
- * How the end-to-end checks are written and run, in the target's language
- * (its derived checks are the target's `checks.path` and `checks.run`). The
- * path and commands may use {dir} (the node's folder), {kebab} and {name};
- * the command also gets {file} (the check, relative to the project), {node}
- * and {report}, where it must write a JUnit or TRX report of the scenarios it
- * ran. Without it, end-to-end checks are bun tests in TypeScript.
- */
-export interface TestsSpec {
-  /** Where a flow's end-to-end check lives, relative to the project (e.g. "checks/e2e/{dir}/{name}Checks.cs"). */
-  e2e?: string;
-  /** Shell command, from the project, that runs one end-to-end check and writes its report to {report}. */
-  command?: string;
-  /** Shell command, from the project, run once before the end-to-end checks run: builds them. */
-  prepare?: string;
 }
 
 export interface Config {
@@ -60,9 +45,7 @@ export interface Config {
    * with a key, a display name and its spec folder (relative to this project). */
   specModule?: string | { path: string; projects: { key: string; name: string; dir: string; shots?: boolean }[] };
   checksDir?: string;
-  /** How the end-to-end checks are written and run, when not as bun tests: see TestsSpec. */
-  tests?: TestsSpec;
-  /** How to run apps for the end-to-end checks, found out by the agent that adopts or builds the project:
+  /** How to run the app an agent performs scenarios in, found out by the agent that adopts or builds the project:
    * "legacy" is the existing app a spec is written from, "app" the one `ail build` makes. */
   run?: Record<string, RunSpec>;
   lockFile?: string;
@@ -199,6 +182,16 @@ export function modulePath(p: Project, n: AilNode): string | null {
   const tpl = p.target?.settings[`path.${n.kind}`];
   if (!tpl || isExisting(n)) return null;
   return expandPath(tpl, n);
+}
+
+/**
+ * Whether an agent verifies a node by performing its scenarios in the running app, rather than by a check written
+ * as code: it has a look (what it looks like is part of the proof), or it is a flow or the root (a person plays it
+ * through the app). Such a node has no test files: whenever it needs verifying again, an agent does it.
+ */
+export function agentVerified(n: AilNode): boolean {
+  const tasks = n.scenarios.length > 0 || n.sections.some((s) => s.key === "verify");
+  return tasks && (n.sections.some((s) => s.key === "look") || n.kind === "flow" || n.kind === "system");
 }
 
 /** Nodes a model compiles: every node whose kind has a path in the target, unless it is `@existing`. */

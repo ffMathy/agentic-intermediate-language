@@ -3,11 +3,33 @@
   "shots": [
     {
       "test": "a card",
-      "file": "01-a-card.png"
+      "dir": "01-a-card",
+      "file": "01-a-card/final.png",
+      "doc": "01-a-card/README.md",
+      "ok": true,
+      "why": "The card shows \"Compile context: WatchADemo\", then \"Target, design tokens, glossary\" and \"Why chain: TicTacToe → App\", each as its own paragraph on its own line, in that order."
     },
     {
       "test": "a screenshot",
-      "file": "02-a-screenshot.png"
+      "dir": "02-a-screenshot",
+      "file": "02-a-screenshot/final.png",
+      "doc": "02-a-screenshot/README.md",
+      "ok": true,
+      "why": "The figure shows the img named \"Screenshot of the app at the end of the check “winning”\" (a tic-tac-toe board with X winning the top row). Above it is the caption \"Your app today · localhost:3000\" followed by the \"MATCHES\" pill."
+    },
+    {
+      "test": "nothing",
+      "dir": "03-nothing",
+      "file": "03-nothing/final.png",
+      "doc": "03-nothing/README.md",
+      "ok": true,
+      "why": "The parts page for an inset of kind none shows nothing: the screen is blank and the accessibility tree is empty, which is what \"Then nothing is shown\" asks for.",
+      "steps": [
+        {
+          "action": "wait 1 s",
+          "file": "03-nothing/step-01.png"
+        }
+      ]
     }
   ]
 }

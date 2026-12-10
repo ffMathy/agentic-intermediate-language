@@ -3,7 +3,11 @@
   "shots": [
     {
       "test": "a screenshot is shown",
-      "file": "01-a-screenshot-is-shown.png"
+      "dir": "01-a-screenshot-is-shown",
+      "file": "01-a-screenshot-is-shown/final.png",
+      "doc": "01-a-screenshot-is-shown/README.md",
+      "ok": true,
+      "why": "The page shows the region \"Screenshot board/board-view/shots/01-a-win.png\". It holds the img \"Screenshot at the end of the check “a win”\" (the given source, a light-blue image) and the caption \"BoardView · the screen at the end of the check “a win”\", so it contains \"BoardView\"."
     }
   ]
 }

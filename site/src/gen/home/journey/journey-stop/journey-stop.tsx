@@ -2,7 +2,6 @@ import type { ReactNode } from "react";
 import { Stack } from "../../../parts/stack/stack";
 import { CodeBlock } from "../../../parts/code-block/code-block";
 
-/** "props number: integer, color: token name, depth: text, chip: text, reader: text, headline: text, explanation: text, lines: list of text, label: text, file: text, highlight: list of text, turnsInto: text, figure: a rendered view (an instance that the stop shows as it is, not the view to render), last?: boolean, browse?: text (the link's target)" */
 export type JourneyStopProps = {
   number: number;
   color: string;
@@ -20,6 +19,9 @@ export type JourneyStopProps = {
   last?: boolean;
   browse?: string;
 };
+
+const railWidth = "clamp(32px, 9vw, 56px)";
+const markerSize = "clamp(28px, 7vw, 36px)";
 
 /** "Every stop has the same anatomy, so the visitor compares levels instead of learning a new layout each time." */
 export function JourneyStop({
@@ -45,7 +47,7 @@ export function JourneyStop({
       id={`stop-${number}`}
       style={{
         display: "grid",
-        gridTemplateColumns: "clamp(32px, 9vw, 56px) minmax(0, 1fr)",
+        gridTemplateColumns: `${railWidth} minmax(0, 1fr)`,
         columnGap: "clamp(12px, 3vw, 16px)",
         padding: "0 0 var(--space-12) 0",
         scrollMarginTop: "var(--space-4)",
@@ -55,22 +57,22 @@ export function JourneyStop({
         <div
           aria-hidden="true"
           style={
-            last
+            last === true
               ? {
                   position: "absolute",
-                  left: "calc(clamp(32px, 9vw, 56px) / 2 - 2px)",
+                  left: `calc(${railWidth} / 2 - 2px)`,
                   top: 0,
                   width: "4px",
-                  height: "36px",
                   background: stopColor,
+                  height: "36px",
                 }
               : {
                   position: "absolute",
-                  left: "calc(clamp(32px, 9vw, 56px) / 2 - 2px)",
+                  left: `calc(${railWidth} / 2 - 2px)`,
                   top: 0,
                   width: "4px",
-                  bottom: 0,
                   background: stopColor,
+                  bottom: "calc(-1 * var(--space-12))",
                 }
           }
         />
@@ -78,9 +80,9 @@ export function JourneyStop({
           aria-hidden="true"
           style={{
             position: "relative",
-            marginLeft: "calc((clamp(32px, 9vw, 56px) - clamp(28px, 7vw, 36px)) / 2)",
-            width: "clamp(28px, 7vw, 36px)",
-            height: "clamp(28px, 7vw, 36px)",
+            marginLeft: `calc((${railWidth} - ${markerSize}) / 2)`,
+            width: markerSize,
+            height: markerSize,
             boxSizing: "border-box",
             borderRadius: "var(--radius-pill)",
             background: stopColor,
@@ -219,7 +221,9 @@ export function JourneyStop({
             margin: 0,
           }}
         >
-          <span style={{ fontWeight: 700, color: "var(--color-accent)" }}>Turns into:</span>{" "}
+          <span style={{ fontWeight: 700, color: "var(--color-accent)" }}>
+            Turns into:
+          </span>{" "}
           {turnsInto}
         </p>
       </Stack>

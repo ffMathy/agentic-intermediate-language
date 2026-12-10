@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
-import type { ChangeEvent, ReactNode } from "react";
+import type { ReactElement } from "react";
 
-type SpecTreeProps = {
+export type SpecTreeProps = {
   files: string[];
   shots: string[];
   picked: string;
@@ -11,27 +11,35 @@ type SpecTreeProps = {
 function compareEntries(a: string, b: string): number {
   const pa = a.split("/");
   const pb = b.split("/");
-  for (let i = 0; i < pa.length && i < pb.length; i++) {
-    const aFile = i === pa.length - 1;
-    const bFile = i === pb.length - 1;
-    if (aFile && !bFile) return -1;
-    if (bFile && !aFile) return 1;
-    if (pa[i] === pb[i]) {
-      if (aFile) return 0;
-      continue;
+  const n = Math.min(pa.length, pb.length);
+  for (let i = 0; i < n; i++) {
+    if (pa[i] !== pb[i]) {
+      const aDirect = i === pa.length - 1;
+      const bDirect = i === pb.length - 1;
+      if (aDirect !== bDirect) {
+        return aDirect ? -1 : 1;
+      }
+      if (!aDirect) {
+        if (pa[i] === "shots") {
+          return -1;
+        }
+        if (pb[i] === "shots") {
+          return 1;
+        }
+      }
+      return pa[i] < pb[i] ? -1 : 1;
     }
-    if (!aFile) {
-      if (pa[i] === "shots") return -1;
-      if (pb[i] === "shots") return 1;
-    }
-    return pa[i] < pb[i] ? -1 : 1;
   }
-  return 0;
+  return pa.length - pb.length;
 }
 
 function folderOf(path: string): string {
   const at = path.lastIndexOf("/");
   return at < 0 ? "" : path.slice(0, at);
+}
+
+function nameOf(path: string): string {
+  return path.slice(path.lastIndexOf("/") + 1);
 }
 
 function slashes(path: string): number {
@@ -42,13 +50,16 @@ function slashes(path: string): number {
 export function SpecTree({ files, shots, picked, onPick }: SpecTreeProps) {
   const navRef = useRef<HTMLElement>(null);
   const pickedRef = useRef<HTMLButtonElement>(null);
+
   const shotSet = new Set(shots);
   const entries = [...files, ...shots].sort(compareEntries);
 
   useEffect(() => {
     const nav = navRef.current;
     const el = pickedRef.current;
-    if (!nav || !el) return;
+    if (!nav || !el) {
+      return;
+    }
     const navRect = nav.getBoundingClientRect();
     const elRect = el.getBoundingClientRect();
     if (elRect.top < navRect.top) {
@@ -58,31 +69,31 @@ export function SpecTree({ files, shots, picked, onPick }: SpecTreeProps) {
     }
   }, [picked]);
 
-  const rows: ReactNode[] = [];
-  let previous = "";
-  for (const path of entries) {
+  const rows: ReactElement[] = [];
+  let previousFolder = "";
+  entries.forEach((path, index) => {
     const folder = folderOf(path);
-    if (folder !== previous && folder !== "") {
+    if (folder !== "" && (index === 0 || folder !== previousFolder)) {
+      const depth = slashes(folder) + 1;
       rows.push(
         <div
-          key={`folder:${folder}`}
+          key={`folder:${index}`}
           style={{
             fontFamily: "var(--font-mono)",
             fontSize: "var(--font-tiny)",
             color: "var(--color-code-muted)",
-            padding: "var(--space-1) var(--space-3)",
-            paddingLeft: `calc(var(--space-3) + ${12 * slashes(folder)}px)`,
+            padding: `var(--space-1) var(--space-3) var(--space-1) calc(var(--space-3) + ${12 * (depth - 1)}px)`,
           }}
         >
           {`${folder}/`}
         </div>,
       );
     }
-    previous = folder;
+    previousFolder = folder;
     const isPicked = path === picked;
     rows.push(
       <button
-        key={`file:${path}`}
+        key={`entry:${path}`}
         type="button"
         ref={isPicked ? pickedRef : undefined}
         aria-label={path}
@@ -103,8 +114,7 @@ export function SpecTree({ files, shots, picked, onPick }: SpecTreeProps) {
           borderLeft: isPicked
             ? "2px solid var(--color-accent)"
             : "2px solid transparent",
-          padding: "var(--space-1) var(--space-3)",
-          paddingLeft: `calc(var(--space-3) + ${12 * slashes(path)}px)`,
+          padding: `var(--space-1) var(--space-3) var(--space-1) calc(var(--space-3) + ${12 * slashes(path)}px)`,
           cursor: "pointer",
         }}
       >
@@ -113,20 +123,20 @@ export function SpecTree({ files, shots, picked, onPick }: SpecTreeProps) {
             {"▣ "}
           </span>
         ) : null}
-        {path.slice(path.lastIndexOf("/") + 1)}
+        {nameOf(path)}
       </button>,
     );
-  }
+  });
 
-  const options: ReactNode[] = [];
+  const options: ReactElement[] = [];
   let group: { folder: string; paths: string[] } | null = null;
   const flush = () => {
     if (group) {
       options.push(
-        <optgroup key={`group:${group.folder}`} label={`${group.folder}/`}>
-          {group.paths.map((p) => (
-            <option key={p} value={p}>
-              {p}
+        <optgroup key={`group:${options.length}`} label={`${group.folder}/`}>
+          {group.paths.map((path) => (
+            <option key={path} value={path}>
+              {path}
             </option>
           ))}
         </optgroup>,
@@ -158,9 +168,7 @@ export function SpecTree({ files, shots, picked, onPick }: SpecTreeProps) {
         className="ail-narrow"
         aria-label="Spec files"
         value={picked}
-        onChange={(e: ChangeEvent<HTMLSelectElement>) =>
-          onPick(e.target.value)
-        }
+        onChange={(event) => onPick(event.target.value)}
         style={{
           width: "100%",
           minHeight: "44px",

@@ -3,7 +3,17 @@
   "shots": [
     {
       "test": "the picture",
-      "file": "01-the-picture.png"
+      "dir": "01-the-picture",
+      "file": "01-the-picture/final.png",
+      "doc": "01-the-picture/README.md",
+      "ok": true,
+      "why": "In the System stop, an image named \"A tree of possible games: every ending is an O win or a draw, never an X win\" is shown. Its contents include the legend texts \"O wins\", \"draw\" and \"X wins: never\".",
+      "steps": [
+        {
+          "action": "scroll to “A tree of possible games: every ending …”",
+          "file": "01-the-picture/step-01.png"
+        }
+      ]
     }
   ]
 }

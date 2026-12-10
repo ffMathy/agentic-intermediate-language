@@ -4,19 +4,16 @@
 import { relative } from "node:path";
 import { staleGlue } from "./compile.ts";
 import { existsSync } from "node:fs";
-import { legacyShotsDir, nodeShotsDir, orphanShots, staleShots } from "./shots.ts";
+import { legacyShotsDir, orphanShots } from "./shots.ts";
 import { lint, type Diagnostic } from "./lint.ts";
-import { unjudged } from "./look.ts";
 import { plan, type PlanEntry } from "./plan.ts";
 import type { Project } from "./project.ts";
-import { formatVerify, verifyProject, type VerifyResult, type Check } from "./verify.ts";
+import { formatVerify, verifyProject, type AgentVerdicts, type VerifyResult, type Check } from "./verify.ts";
 
 export interface CheckReport {
   ok: boolean;
   /** Model-free outputs (token CSS, spec module) that are out of date. */
   glue: string[];
-  /** Built nodes with a look whose screens no model has compared with it yet. */
-  unjudged: string[];
   lint: Diagnostic[];
   plan: PlanEntry[];
   verify: { results: VerifyResult[]; typecheck: Check | null; ok: boolean };
@@ -25,23 +22,23 @@ export interface CheckReport {
 /**
  * `scope`: run the tests of these nodes only (none when empty), say the nodes
  * a change affects. The spec and whether the code is built from it are always
- * checked in full: that is quick, and needs no tests.
+ * checked in full: that is quick, and needs no tests. `agent`: what an agent
+ * found when it performed the scenarios of agent-verified nodes in this run;
+ * one in scope without a verdict has not passed.
  */
-export function runCheck(p: Project, nodes: string[] = [], opts: { scope?: string[] } = {}): CheckReport {
+export function runCheck(p: Project, nodes: string[] = [], opts: { scope?: string[]; agent?: AgentVerdicts } = {}): CheckReport {
   const l = lint(p);
   const pl = plan(p);
   const scope = opts.scope;
-  const v = !scope ? verifyProject(p, nodes) : scope.length ? verifyProject(p, scope) : { results: [], typecheck: null, ok: true };
-  // Model-free outputs: the glue, and the committed proof screenshots.
+  const v = !scope ? verifyProject(p, nodes, opts.agent) : scope.length ? verifyProject(p, scope, opts.agent) : { results: [], typecheck: null, ok: true };
+  // Model-free outputs: the glue, and the committed proof screenshots of nodes that are gone.
   const glue = [
     ...staleGlue(p),
-    ...staleShots(p).filter((n) => !nodes.length || nodes.includes(n.name)).map((n) => relative(p.root, nodeShotsDir(p, n))),
     ...orphanShots(p).map((d) => relative(p.root, d)),
     ...(existsSync(legacyShotsDir(p)) ? [`${relative(p.root, legacyShotsDir(p))} (proof screenshots now live beside the spec, in shots/)`] : []),
   ];
   const ok = !l.some((d) => d.severity === "error") && pl.every((e) => e.status === "fresh") && !glue.length && v.ok;
-  const looks = unjudged(p).filter((n) => (!nodes.length || nodes.includes(n)) && (!scope || scope.includes(n)));
-  return { ok, glue, unjudged: looks, lint: l, plan: pl, verify: v };
+  return { ok, glue, lint: l, plan: pl, verify: v };
 }
 
 export function formatCheck(r: CheckReport): string {
@@ -54,7 +51,7 @@ export function formatCheck(r: CheckReport): string {
   const todo = r.plan.filter((e) => e.status !== "fresh");
   out.push(todo.length || r.glue.length ? `✗ build    ${todo.length + r.glue.length} output(s) not built from the current spec — run \`ail build\`` : `✓ build    ${r.plan.length} node(s) up to date`);
   for (const e of todo) out.push(`    ${e.node} ${e.status}${e.reason ? ` (${e.reason})` : ""}`);
-  for (const g of r.glue) out.push(`    ${g} out of date (written by ail build${g.includes("shots") ? ", which takes the proof screenshots" : " without a model"})`);
+  for (const g of r.glue) out.push(`    ${g} out of date (written by ail build${g.includes("shots") ? ", which removes the screens of nodes no agent verifies" : " without a model"})`);
 
   const failed = r.verify.results.filter((x) => !x.ok);
   const tests = r.verify.results.flatMap((x) => x.checks).filter((c) => c.kind === "tests" && c.ok).reduce((n, c) => n + (Number(/\d+/.exec(c.detail)?.[0]) || 0), 0);
@@ -65,6 +62,5 @@ export function formatCheck(r: CheckReport): string {
   } else out.push(!r.verify.results.length && !tc ? "✓ behavior no checks to run" : `✓ behavior ${tests} test(s) passed${tc ? ", typecheck ok" : ""}`);
   const warn = r.verify.results.flatMap((x) => x.checks.filter((c) => !c.ok && c.severity === "warning").map((c) => `    ! ${x.node} ${c.kind}: ${c.detail}`));
   out.push(...warn);
-  if (r.unjudged.length) out.push(`! look     ${r.unjudged.length} node(s) whose screens were never compared with their look — \`ail build\` compares them: ${r.unjudged.join(", ")}`);
   return out.join("\n");
 }

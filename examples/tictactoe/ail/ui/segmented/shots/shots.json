@@ -3,7 +3,17 @@
   "shots": [
     {
       "test": "picking another option",
-      "file": "01-picking-another-option.png"
+      "dir": "01-picking-another-option",
+      "file": "01-picking-another-option/final.png",
+      "doc": "01-picking-another-option/README.md",
+      "ok": true,
+      "why": "After clicking \"Computer\", the page shows a single \"Asked for: computer\", so the value was asked for once. \"Friend\" still has aria-checked and the picked look (white background, bold), and \"Computer\" stays muted.",
+      "steps": [
+        {
+          "action": "click “Computer”",
+          "file": "01-picking-another-option/step-01.png"
+        }
+      ]
     }
   ]
 }

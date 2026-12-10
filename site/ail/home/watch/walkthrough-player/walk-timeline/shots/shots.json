@@ -3,11 +3,25 @@
   "shots": [
     {
       "test": "the chapters",
-      "file": "01-the-chapters.png"
+      "dir": "01-the-chapters",
+      "file": "01-the-chapters/final.png",
+      "doc": "01-the-chapters/README.md",
+      "ok": true,
+      "why": "The list \"Chapters\" holds the buttons \"Chapter 1: One\", \"Chapter 2: Two\" and \"Chapter 3: Three\", in that order. The bars are sized 6:9:9. Only Chapter 2 is marked as current, but by its look: One's bar is fully filled, Two's is half filled, Three's is empty, and only Two's title has the distinct current-chapter colour. This tree doesn't list aria-current, so the \"current step\" check rests on that styling."
     },
     {
       "test": "picking a chapter",
-      "file": "02-picking-a-chapter.png"
+      "dir": "02-picking-a-chapter",
+      "file": "02-picking-a-chapter/final.png",
+      "doc": "02-picking-a-chapter/README.md",
+      "ok": true,
+      "why": "After one press on \"Chapter 3: Three\" the page shows a single report, \"Asked for: chapter 3\": the timeline asked for the third chapter, and only once.",
+      "steps": [
+        {
+          "action": "click “Chapter 3: Three”",
+          "file": "02-picking-a-chapter/step-01.png"
+        }
+      ]
     }
   ]
 }

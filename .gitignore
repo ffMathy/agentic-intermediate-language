@@ -2,3 +2,4 @@ node_modules/
 .ail/
 *.log
 .vscode-test/
+dist/

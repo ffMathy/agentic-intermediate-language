@@ -7,13 +7,6 @@ import { CopyCommand } from "../../../parts/copy-command/copy-command";
 import { AgentCards } from "./agent-cards/agent-cards";
 import { ReviewNote } from "./review-note/review-note";
 
-const cardsStyle: CSSProperties = {
-  display: "grid",
-  gridTemplateColumns: "repeat(auto-fit, minmax(min(320px, 100%), 1fr))",
-  gap: "var(--space-6)",
-  alignItems: "start",
-};
-
 const cardStyle: CSSProperties = {
   background: "var(--color-surface)",
   border: "1px solid var(--color-border)",
@@ -60,11 +53,7 @@ const cellStyle: CSSProperties = {
 
 const commandCellStyle: CSSProperties = {
   ...cellStyle,
-  fontFamily: "var(--font-mono)",
-  fontSize: "var(--font-code)",
-  fontWeight: 600,
-  color: "var(--color-accent)",
-  whiteSpace: "nowrap",
+  minWidth: "220px",
 };
 
 const listStyle: CSSProperties = {
@@ -78,15 +67,7 @@ const listItemStyle: CSSProperties = {
   borderBottom: "1px solid var(--color-border)",
 };
 
-const listCommandStyle: CSSProperties = {
-  fontFamily: "var(--font-mono)",
-  fontSize: "var(--font-code)",
-  fontWeight: 600,
-  color: "var(--color-accent)",
-  margin: 0,
-};
-
-const listDoesStyle: CSSProperties = {
+const listTextStyle: CSSProperties = {
   fontSize: "var(--font-small)",
   lineHeight: 1.5,
   color: "var(--color-text)",
@@ -98,6 +79,13 @@ const closingStyle: CSSProperties = {
   fontWeight: 600,
   color: "var(--color-text)",
   margin: 0,
+};
+
+const cardsStyle: CSSProperties = {
+  display: "grid",
+  gridTemplateColumns: "repeat(auto-fit, minmax(min(320px, 100%), 1fr))",
+  gap: "var(--space-6)",
+  alignItems: "start",
 };
 
 const linkBaseStyle: CSSProperties = {
@@ -124,7 +112,7 @@ const repoStyle: CSSProperties = {
   color: "var(--color-accent)",
 };
 
-const rows: { command: string; does: string }[] = [
+const cliRows: { command: string; does: string }[] = [
   {
     command: "ail build",
     does: "Compile whatever changed, then check what changed: the spec and the code in full, and the tests and screens of every node that changed since they last passed.",
@@ -139,21 +127,21 @@ const rows: { command: string; does: string }[] = [
   },
 ];
 
-function Card({ title, children }: { title: string; children: ReactNode }) {
+function Card(props: { title: string; children: ReactNode }) {
   const titleId = useId();
   return (
-    <section aria-labelledby={titleId} style={cardStyle}>
+    <div role="region" aria-labelledby={titleId} style={cardStyle}>
       <Stack dir="v" gap="space.3" align="stretch">
         <h3 id={titleId} style={titleStyle}>
-          {title}
+          {props.title}
         </h3>
-        {children}
+        {props.children}
       </Stack>
-    </section>
+    </div>
   );
 }
 
-/** Turn interest into a first try, from wherever the visitor already works: Claude Code, Cursor, GitHub Copilot or a terminal. */
+/** "four cards, "In Claude Code", then the two AgentCards ("In Cursor" and "In GitHub Copilot"), then "In a terminal", in that order, side by side when there is room" */
 export function GetStarted() {
   return (
     <Section id="start" tone="plain">
@@ -183,19 +171,21 @@ export function GetStarted() {
                 </tr>
               </thead>
               <tbody>
-                {rows.map((row) => (
+                {cliRows.map((row) => (
                   <tr key={row.command} style={rowStyle}>
-                    <td style={commandCellStyle}>{row.command}</td>
+                    <td style={commandCellStyle}>
+                      <CopyCommand command={row.command} />
+                    </td>
                     <td style={cellStyle}>{row.does}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
             <ul className="ail-narrow" style={listStyle}>
-              {rows.map((row) => (
+              {cliRows.map((row) => (
                 <li key={row.command} style={listItemStyle}>
-                  <p style={listCommandStyle}>{row.command}</p>
-                  <p style={listDoesStyle}>{row.does}</p>
+                  <CopyCommand command={row.command} />
+                  <p style={listTextStyle}>{row.does}</p>
                 </li>
               ))}
             </ul>

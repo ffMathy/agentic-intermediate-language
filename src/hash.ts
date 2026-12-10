@@ -7,6 +7,7 @@ import { createHash } from "node:crypto";
 import { PROVENANCE, type AilNode, type Section } from "./parse.ts";
 import { checkInputs, compileInputs, type Inputs } from "./inputs.ts";
 import { ancestors, modulePath, specModulePath, type Project } from "./project.ts";
+import { partsEntryPath, siteParts, stagePath } from "./parts.ts";
 
 export const sha256 = (s: string) => createHash("sha256").update(s).digest("hex");
 
@@ -76,6 +77,9 @@ export function compileHash(p: Project, n: AilNode): string {
     terms(i),
     behaviourOf(n),
     `at ${modulePath(p, n) ?? "-"}`,
+    // A part's stage, and the parts site's entry with every page it serves (not in a project without a parts site).
+    ...(stagePath(p, n) ? [`stage at ${stagePath(p, n)}`] : []),
+    ...(partsEntryPath(p, n) ? [`parts at ${partsEntryPath(p, n)}`, ...siteParts(p).map((x) => `${x.node.name} ${x.stage} ${x.pages.map((g) => g.path).join(" ")}`)] : []),
     // The spec module's location is in every context when configured.
     ...(specModulePath(p) ? [`spec module at ${specModulePath(p)}`] : []),
     ...deps(p, n).map((d) => `${contractOf(d)}\nat ${modulePath(p, d) ?? "-"}`).sort(),

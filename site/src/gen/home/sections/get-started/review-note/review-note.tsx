@@ -36,13 +36,15 @@ export function ReviewNote() {
             margin: 0,
           }}
         >
-          Commit what ail build generates, so the app runs straight from the repository and CI can prove it was built from the spec. Then mark it as generated, and GitHub collapses it in every pull request diff: reviewers read the spec, the checks and the proof screenshots instead.
+          Commit what ail build generates, so the app runs straight from the repository and CI can prove it was built from the spec. Then mark it as generated, and GitHub collapses it in every pull request diff: reviewers read the spec and the README.md beside each scenario's screenshots, which tells what the agent did and saw; the screenshots stay one click away.
         </p>
         <CodeBlock
           lines={[
             "# .gitattributes, at the root of the repository",
             "src/gen/** linguist-generated=true",
             "ail.lock.json linguist-generated=true",
+            "**/shots/** linguist-generated=true",
+            "**/shots/**/README.md -linguist-generated",
           ]}
           label=".gitattributes"
         />

@@ -1,21 +1,20 @@
 // The checks of a build, for a pull request's description: one collapsible
-// section per check (a node's tests, a flow's end-to-end check), each test
-// with a check mark or a cross, and under it the screen it ended on when
-// there is one. `ail build --report` writes the build's results as JSON; this
+// section per node, each test with a check mark or a cross, and under it the
+// screen it ended on (with the steps that led there) when an agent performed
+// it in the app. `ail build --report` writes the build's results as JSON; this
 // renders them, and keeps one section per project in a description.
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
-import type { AdoptReport } from "./adopt.ts";
 import type { Affected } from "./affected.ts";
 import type { CheckReport } from "./check.ts";
 import type { CheckedEntry } from "./checked.ts";
 import type { Project } from "./project.ts";
 import { lockPath } from "./lock.ts";
-import { isShotFile, legacyShotsDir, nodeShotsDir, readShotsIndex, type Shot } from "./shots.ts";
+import { isShotFile, legacyShotsDir, nodeShotsDir, readShotsIndex, scenarioBlock, type Shot } from "./shots.ts";
 import type { TestResult } from "./verify.ts";
 
 export interface BuildReport {
-  ok: boolean; check: CheckReport | null; e2e: AdoptReport | null; text: string;
+  ok: boolean; check: CheckReport | null; text: string;
   /** When the build reported only what a change affects (`--since`): what that was. */
   affected?: Affected;
   /** Affected nodes whose checks were not run again, since nothing they test changed since they last passed. */
@@ -50,7 +49,7 @@ const OK = "✅", FAIL = "❌", WARN = "⚠️";
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const attr = (s: string) => esc(s).replace(/"/g, "&quot;");
 
-interface Section { title: string; ok: boolean; tests: TestResult[]; problems: string[]; shots: { test: string; file: string }[]; note?: string }
+interface Section { title: string; ok: boolean; tests: TestResult[]; problems: string[]; shots: Omit<Shot, "node">[]; note?: string }
 
 /**
  * Markdown for every check of a build. Screens are those just taken (`shots`,
@@ -58,7 +57,7 @@ interface Section { title: string; ok: boolean; tests: TestResult[]; problems: s
  * `base` they are copied under `outDir` and linked as `<base>/<path>`, and
  * without them only the tests are listed.
  */
-export function renderChecks(p: Project, r: BuildReport, opts: { shots?: Shot[]; outDir?: string; base?: string; link?: (file: string) => string | null } = {}): string {
+export function renderChecks(p: Project, r: BuildReport, opts: { shots?: Shot[]; outDir?: string; base?: string; link?: (file: string) => string | null; doc?: (file: string) => string | null; readmes?: boolean } = {}): string {
   const link = (file: string): string | null => {
     if (opts.link) return existsSync(file) ? opts.link(file) : null;
     if (!opts.outDir || !opts.base || !existsSync(file)) return null;
@@ -95,18 +94,17 @@ export function renderChecks(p: Project, r: BuildReport, opts: { shots?: Shot[];
     const shots = committed(c.node);
     if (c.tests?.length || shots.length)
       sections.push({ title: c.node, ok: true, tests: (c.tests ?? []).map((name) => ({ name, ok: true })), problems: [], shots, note: shots.length ? before : undefined });
-    if (c.e2e?.length) sections.push({ title: `${c.node} · end to end`, ok: true, tests: c.e2e.map((name) => ({ name, ok: true })), problems: [], shots: [] });
-  }
-  for (const e of r.e2e?.results ?? []) {
-    if (e.status === "missing") continue;
-    const failed = e.status !== "pass";
-    sections.push({
-      title: `${e.node} · end to end`, ok: !failed, tests: e.tests ?? [], shots: [],
-      problems: failed ? [`${e.status === "stale" ? WARN : FAIL} ${e.status}: ${e.detail}`] : [],
-      note: e.file ?? undefined,
-    });
   }
 
+  // Each scenario that has screens is a block of its own: its README.md, with the steps, the test data and the screens.
+  const readme = (shot: Omit<Shot, "node">) => (opts.readmes && opts.doc && shot.doc && existsSync(shot.doc) ? opts.doc(shot.doc) : null);
+  const block = (shot: Omit<Shot, "node">) => {
+    // With `readmes` (a description too long even without the steps' screens), a scenario is one line: a link to its
+    // README.md, which tells it with every step, the test data and every screen.
+    const page = readme(shot);
+    if (page) return `- ${shot.ok === false ? FAIL : OK} [${esc(shot.test)}](${encodeURI(page)})${shot.steps?.length ? ` · ${shot.steps.length} step(s)` : ""}`;
+    return scenarioBlock(shot, (f) => { const u = link(f); return u && encodeURI(u); }, "", { doc: opts.doc && ((f) => { const u = opts.doc!(f); return u && encodeURI(u); }) });
+  };
   const out: string[] = [];
   const all = sections.flatMap((s) => s.tests);
   const passed = all.filter((t) => t.ok).length;
@@ -130,25 +128,19 @@ export function renderChecks(p: Project, r: BuildReport, opts: { shots?: Shot[];
     for (const x of s.problems) out.push("```", x.trim(), "```", "");
     const shown = new Set<string>();
     for (const t of s.tests) {
-      out.push(`- ${t.ok ? OK : FAIL} ${esc(t.name)}`);
       const shot = s.shots.find((x) => x.test === t.name);
-      const url = shot && link(shot.file);
-      if (shot && url) { shown.add(shot.test); out.push("", `  <img src="${encodeURI(url)}" width="480" alt="${attr(t.name)}">`, ""); }
+      if (shot && (link(shot.file) || readme(shot))) { shown.add(shot.test); out.push(block({ ...shot, ok: t.ok }), ""); }
+      else out.push(`- ${t.ok ? OK : FAIL} ${esc(t.name)}`, "");
     }
     // Screens whose test is not in this run's results (say, the tests didn't run): still worth seeing.
-    for (const shot of s.shots.filter((x) => !shown.has(x.test))) {
-      const url = link(shot.file);
-      if (url) out.push(`- 📷 ${esc(shot.test)}`, "", `  <img src="${encodeURI(url)}" width="480" alt="${attr(shot.test)}">`, "");
-    }
+    for (const shot of s.shots.filter((x) => !shown.has(x.test))) if (link(shot.file)) out.push(block(shot), "");
     out.push("", "</details>");
   }
   const rest = sections.filter(plain);
   if (rest.length) out.push("", `${OK} Also passed, with no screens: ${rest.map((s) => `${esc(s.title)}${s.tests.length ? ` ${s.tests.length}/${s.tests.length}` : ""}`).join(" · ")}`);
-  if (r.e2e?.error) out.push("", `${FAIL} end-to-end checks (${esc(r.e2e.app)}): ${esc(r.e2e.error)}`);
   const tc = r.check?.verify.typecheck;
   if (tc) out.push("", `${tc.ok ? OK : FAIL} typecheck`, ...(tc.ok ? [] : ["", "```", tc.detail.trim(), "```"]));
   if (quiet) out.push("", `${OK} ${quiet} other node(s) built from the spec, importing only what they use (no tests of their own)`);
-  if (r.check?.unjudged.length) out.push("", `${WARN} screens never compared with their look: ${r.check.unjudged.join(", ")}`);
   return out.join("\n") + "\n";
 }
 
@@ -177,8 +169,15 @@ export const hasSection = (body: string, project: string, section: string, kind:
 /** A section for a description, cut short to fit GitHub's limit alongside the rest. */
 export function sectionFor(project: string, checks: string, max = 30000): string {
   let text = `### AIL checks · \`${project}\`\n\n${checks.trim()}`;
-  if (text.length > max) text = text.slice(0, max).replace(/<details>(?![\s\S]*<\/details>)[\s\S]*$/, "") + "\n\n_Cut short; every check is in the job summary._";
-  return text;
+  if (text.length <= max) return text;
+  // Cut after the last whole check: a top-level <details> block (a scenario's block nests in its check's) that ends in time.
+  let depth = 0, cut = text.indexOf("<details>");
+  for (const m of text.matchAll(/<\/?details>/g)) {
+    if (m.index! + m[0].length > max) break;
+    depth += m[0] === "<details>" ? 1 : -1;
+    if (depth === 0 && m[0] === "</details>") cut = m.index! + m[0].length;
+  }
+  return text.slice(0, cut < 0 ? max : cut).trimEnd() + "\n\n_Cut short: the rest is in each scenario's README.md, in its node's shots/._";
 }
 
 // --- for agents: the section, from the last build, linked to the pushed commit ---
@@ -256,7 +255,13 @@ export function prSection(p: Project): string {
   else if (r.head && uncommittedOutputs(p)) notes.push("the screenshots the build took are not committed: commit and push them, or their links won't show");
   else if (at && !git(p.root, "branch", "-r", "--contains", at)) notes.push(`commit ${at.slice(0, 12)} is not pushed yet: push it, or its screens won't show`);
   const key = projectKey(p);
-  const body = renderChecks(p, r, { link: link ?? (() => null) });
+  let body = renderChecks(p, r, { link: link ?? (() => null) });
+  // Too long for a description with every step's screen: each scenario lists its steps and links its README for them.
+  const page = at ? githubLink(p, at, false) : null;
+  const fits = (b: string) => sectionFor(key, b) === `### AIL checks · \`${key}\`\n\n${b.trim()}`;
+  if (!fits(body) && page) body = renderChecks(p, r, { link: link ?? (() => null), doc: page });
+  // Still too long: each scenario is a link to its README.md, the proof with its steps and screens.
+  if (!fits(body) && page) body = renderChecks(p, r, { link: link ?? (() => null), doc: page, readmes: true });
   const section = upsertSection("", key, sectionFor(key, body)).trim();
   return (notes.length ? notes.map((n) => `! ${n}`).join("\n") + "\n\n" : "") + section + "\n";
 }

@@ -3,7 +3,17 @@
   "shots": [
     {
       "test": "the screens",
-      "file": "01-the-screens.png"
+      "dir": "01-the-screens",
+      "file": "01-the-screens/final.png",
+      "doc": "01-the-screens/README.md",
+      "ok": true,
+      "why": "Stop 6 shows the img \"Screenshot at the end of the check “winning”\" followed by the img \"Screenshot at the end of the check “the computer answers”\", side by side with captions ✓ “winning” and ✓ “the computer answers”, and below them the line \"Committed beside the spec, in examples/tictactoe/ail/app/play/shots/\".",
+      "steps": [
+        {
+          "action": "scroll to “Screenshot at the end of the check “win…”",
+          "file": "01-the-screens/step-01.png"
+        }
+      ]
     }
   ]
 }

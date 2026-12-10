@@ -3,7 +3,11 @@
   "shots": [
     {
       "test": "a branch chapter",
-      "file": "01-a-branch-chapter.png"
+      "dir": "01-a-branch-chapter",
+      "file": "01-a-branch-chapter/final.png",
+      "doc": "01-a-branch-chapter/README.md",
+      "ok": true,
+      "why": "The part shows \"Chapter 7 of 10 · a branch off the main path\". Below it is the level 3 heading \"Branch: the spec must decide\", and under that the caption \"Suppose only what had changed.\""
     }
   ]
 }

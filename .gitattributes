@@ -3,12 +3,15 @@
 
 # What ail build writes is committed, but collapsed in pull request diffs, so
 # a pull request here is reviewed as AIL: the .ail.md spec, and the proof.
-# Collapsed: the generated code, the lock file and the derived checks (one
-# click away, "Load diff"). Not collapsed: the proof screenshots, so every
-# changed screen shows in the diff, old and new side by side.
+# Collapsed: the generated code, the lock file, the derived checks and
+# everything in each node's shots/, its screenshots and shots.json (one click
+# away, "Load diff"). Not collapsed: the README.md of each scenario an agent
+# performed, which tells its steps, its test data and its verdict; the pull
+# request's description shows it with its screenshots.
 examples/tictactoe/src/gen/** linguist-generated=true
 examples/tictactoe/checks/** linguist-generated=true
 site/src/gen/** linguist-generated=true
 site/checks/** linguist-generated=true
 **/ail.lock.json linguist-generated=true
-**/shots/** -linguist-generated
+**/shots/** linguist-generated=true
+**/shots/**/README.md -linguist-generated

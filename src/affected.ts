@@ -5,24 +5,23 @@
 // uses changed, when one of its own files changed (its generated code, its
 // checks), or when the contract of a node it uses changed. What it uses counts
 // by its contract alone (encapsulation): a change to how a node works reaches
-// no node above it, but for those with an end-to-end check, which runs the
-// whole app: they are affected by any change to what they use, directly or
-// not. A file that belongs to no one node (the config, the package manifest,
+// no node above it, but for those an agent verifies, in the whole running
+// app: they are affected by any change to what they use, directly or not. A file that belongs to no one node (the config, the package manifest,
 // the page) can reach anything, so it affects every node. Code written by hand
 // belongs to the nodes whose `sources` name it, the spec module to the nodes
 // whose code imports it, and a project's documentation (its README, licence,
 // changelog) reaches no node.
 import { basename, dirname, posix, relative } from "node:path";
-import { e2eCheckPath } from "./adopt.ts";
 import { behaviourOf, contractOf } from "./hash.ts";
 import { checkInputs } from "./inputs.ts";
 import { changedNodes } from "./lens.ts";
 import { lockPath } from "./lock.ts";
 import type { AilNode } from "./parse.ts";
-import { dependencies, modulePath, specModulePath, type Project } from "./project.ts";
+import { agentVerified, dependencies, modulePath, specModulePath, type Project } from "./project.ts";
 import { isShotFile, legacyShotsDir } from "./shots.ts";
 import { importSpecifier } from "./context.ts";
 import { derivedCheckFile } from "./verify.ts";
+import { ownFiles } from "./parts.ts";
 import { existsSync, readFileSync } from "node:fs";
 
 export interface Affected {
@@ -83,11 +82,10 @@ export function nodeFiles(p: Project): Map<string, string[]> {
   };
   const sm = specModulePath(p);
   for (const n of p.ordered) {
-    own(modulePath(p, n), n.name);
+    for (const f of ownFiles(p, n)) own(f, n.name);
     // The spec module (glue, written from the spec files) belongs to the nodes whose code imports it.
     if (sm && importsSpecModule(p, modulePath(p, n), sm)) own(sm, n.name);
     own(derivedCheckFile(p, n).file, n.name);
-    own(e2eCheckPath(p, n), n.name);
     for (const f of sourceFiles(n)) own(f, n.name);
   }
   return owners;
@@ -140,8 +138,8 @@ export function affectedNodes(p: Project, since: string): Affected {
   // A changed contract reaches the nodes that use it; nothing above them, since their own contracts stand.
   const contracts = changed.filter((name) => contractOf(before.get(name)!) !== contractOf(p.nodes.get(name)!));
   for (const n of p.ordered) if (n.uses.some((u) => contracts.includes(u))) all.add(n.name);
-  // An end-to-end check runs the whole app: anything it uses, directly or not, reaches it.
-  for (const n of p.ordered) if (existsSync(e2eCheckPath(p, n)) && [...dependencies(p, n.name)].some((d) => all.has(d))) all.add(n.name);
+  // An agent performs a node's scenarios in the whole app: anything it uses, directly or not, reaches it.
+  for (const n of p.ordered) if (agentVerified(n) && [...dependencies(p, n.name)].some((d) => all.has(d))) all.add(n.name);
   return { since, nodes: p.ordered.filter((n) => all.has(n.name)).map((n) => n.name) };
 }
 

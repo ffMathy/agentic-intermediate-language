@@ -6,7 +6,7 @@ import { Segmented } from "../ui/segmented/segmented";
 
 type Area = "play" | "watch";
 
-const modeOptions: { value: Area; label: string }[] = [
+const options: { value: Area; label: string }[] = [
   { value: "play", label: "Play" },
   { value: "watch", label: "Watch" },
 ];
@@ -29,7 +29,7 @@ export function App() {
     >
       <Segmented
         label="Mode"
-        options={modeOptions}
+        options={options}
         value={area}
         onChange={(a: Area) => setArea(a)}
       />

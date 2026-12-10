@@ -3,7 +3,11 @@
   "shots": [
     {
       "test": "readable before the editor loads",
-      "file": "01-readable-before-the-editor-loads.png"
+      "dir": "01-readable-before-the-editor-loads",
+      "file": "01-readable-before-the-editor-loads/final.png",
+      "doc": "01-readable-before-the-editor-loads/README.md",
+      "ok": true,
+      "why": "The page has a region named \"Source of a.ail.md\". It shows line 1 as \"node A : fn   level: 3-system\", in the code editor with AIL colours."
     }
   ]
 }

@@ -3,7 +3,21 @@
   "shots": [
     {
       "test": "the spec change",
-      "file": "01-the-spec-change.png"
+      "dir": "01-the-spec-change",
+      "file": "01-the-spec-change/final.png",
+      "doc": "01-the-spec-change/README.md",
+      "ok": true,
+      "why": "The diff's file bar shows \"examples/tictactoe/ail/app/demo/demo.ail.md\" with the \"spec\" tag. Among its lines it shows the added line \"+    Scenario: watch again\" with a green background. It also shows the removed line \"-    layout   stack(v, gap: space.4, align: center) [ StatusLine, BoardView ]\" with a red background, followed by its added replacement.",
+      "steps": [
+        {
+          "action": "click “Three readers”",
+          "file": "01-the-spec-change/step-01.png"
+        },
+        {
+          "action": "scroll to “examples/tictactoe/ail/app/demo/demo.ai…”",
+          "file": "01-the-spec-change/step-02.png"
+        }
+      ]
     }
   ]
 }

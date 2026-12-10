@@ -3,7 +3,113 @@
   "shots": [
     {
       "test": "the links",
-      "file": "01-the-links.png"
+      "dir": "01-the-links",
+      "file": "01-the-links/final.png",
+      "doc": "01-the-links/README.md",
+      "ok": true,
+      "why": "Each footer link was followed from the running page. \"Shapeshifter\" opened github.com/ffMathy/Shapeshifter and \"Valafind\" opened github.com/ffMathy/valafind. \"GitHub\" opened github.com/ffMathy/agentic-intermediate-language. \"Design proposal\" opened blob/main/docs/proposal.md and \"Language definition\" opened blob/main/docs/language.md. \"Claude Code guide\" opened blob/main/docs/claude-code.md, \"Cursor guide\" opened blob/main/docs/cursor.md and \"Copilot guide\" opened blob/main/docs/copilot.md. \"This site's spec\" opened tree/main/site, which is shown now as the 'site' folder with ail/, checks/ and src/gen. These are the destinations the spec names.",
+      "steps": [
+        {
+          "action": "scroll to “Design proposal”",
+          "file": "01-the-links/step-01.png"
+        },
+        {
+          "action": "click “Shapeshifter”",
+          "file": "01-the-links/step-02.png"
+        },
+        {
+          "action": "go to http://localhost:4175/",
+          "file": "01-the-links/step-03.png"
+        },
+        {
+          "action": "click “Valafind”",
+          "file": "01-the-links/step-04.png"
+        },
+        {
+          "action": "go to http://localhost:4175/",
+          "file": "01-the-links/step-05.png"
+        },
+        {
+          "action": "scroll to “Design proposal”",
+          "file": "01-the-links/step-06.png"
+        },
+        {
+          "action": "click “GitHub”",
+          "file": "01-the-links/step-07.png"
+        },
+        {
+          "action": "go to /",
+          "file": "01-the-links/step-08.png"
+        },
+        {
+          "action": "scroll to “Design proposal”",
+          "file": "01-the-links/step-09.png"
+        },
+        {
+          "action": "click “Design proposal”",
+          "file": "01-the-links/step-10.png"
+        },
+        {
+          "action": "go to /",
+          "file": "01-the-links/step-11.png"
+        },
+        {
+          "action": "scroll to “Language definition”",
+          "file": "01-the-links/step-12.png"
+        },
+        {
+          "action": "click “Language definition”",
+          "file": "01-the-links/step-13.png"
+        },
+        {
+          "action": "go to /",
+          "file": "01-the-links/step-14.png"
+        },
+        {
+          "action": "scroll to “Claude Code guide”",
+          "file": "01-the-links/step-15.png"
+        },
+        {
+          "action": "click “Claude Code guide”",
+          "file": "01-the-links/step-16.png"
+        },
+        {
+          "action": "go to http://localhost:4175/",
+          "file": "01-the-links/step-17.png"
+        },
+        {
+          "action": "scroll to “Cursor guide”",
+          "file": "01-the-links/step-18.png"
+        },
+        {
+          "action": "click “Cursor guide”",
+          "file": "01-the-links/step-19.png"
+        },
+        {
+          "action": "go to http://localhost:4175/",
+          "file": "01-the-links/step-20.png"
+        },
+        {
+          "action": "scroll to “Copilot guide”",
+          "file": "01-the-links/step-21.png"
+        },
+        {
+          "action": "click “Copilot guide”",
+          "file": "01-the-links/step-22.png"
+        },
+        {
+          "action": "go to http://localhost:4175/",
+          "file": "01-the-links/step-23.png"
+        },
+        {
+          "action": "scroll to “This site's spec”",
+          "file": "01-the-links/step-24.png"
+        },
+        {
+          "action": "click “This site's spec”",
+          "file": "01-the-links/step-25.png"
+        }
+      ]
     }
   ]
 }

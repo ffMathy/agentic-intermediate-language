@@ -42,11 +42,15 @@ target
   comments     one JSDoc line per export quoting the clause it implements; no other comments
   formatting   2-space indent, double quotes, semicolons, trailing commas in multi-line literals
   entry        the system node compiles to an entry module that renders its `entry` node into the element with id "root"
+  stage        a part's stage exports `stages`: an object from each of its page paths to a React function component, taking no props, that shows that page; state a page keeps so the part's events take effect lives in that component (useState)
+  parts        the parts site's entry renders into the element with id "root" the component that a stage's `stages` gives for location.pathname (one trailing slash ignored), importing every part's stage module; at any other path, an h1 "Parts" and, under an h2 with each part's name, a list of links to its pages
   path.system  src/gen/main.tsx
   path.data    src/gen/{dir}/{kebab}.ts
   path.fn      src/gen/{dir}/{kebab}.ts
   path.view    src/gen/{dir}/{kebab}.tsx
   path.flow    src/gen/{dir}/{kebab}.tsx
+  path.stage   src/gen/{dir}/{kebab}.stage.tsx
+  path.parts   src/gen/parts.tsx
   tokens-css   src/gen/tokens.css
   generated    src/gen/**
   tests        bun test with @testing-library/react and happy-dom

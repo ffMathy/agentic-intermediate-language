@@ -3,7 +3,17 @@
   "shots": [
     {
       "test": "switching to the computer",
-      "file": "01-switching-to-the-computer.png"
+      "dir": "01-switching-to-the-computer",
+      "file": "01-switching-to-the-computer/final.png",
+      "doc": "01-switching-to-the-computer/README.md",
+      "ok": true,
+      "why": "After choosing \"Computer\" in the \"Opponent\" radiogroup (which began on Friend), the part reported \"Asked for: computer\", so the computer was asked for as the new opponent.",
+      "steps": [
+        {
+          "action": "click “Computer”",
+          "file": "01-switching-to-the-computer/step-01.png"
+        }
+      ]
     }
   ]
 }

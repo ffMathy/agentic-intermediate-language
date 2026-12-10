@@ -11,11 +11,12 @@ node SpecEditor : view   level: 2-experience
     shows the given text in a read-only code editor with AIL colours, line numbers and wrapped lines
     while the editor is loading, or wherever it cannot load, the same text is shown as a plain code block, so the text is always readable
     the text can be selected and copied, never changed
+    the box is a region named by the label, loaded or not, so the text can always be found by it
     Scenario: readable before the editor loads
       Given the text "node A : fn   level: 3-system" and the label "Source of a.ail.md"
       Then the region named "Source of a.ail.md" contains "node A : fn   level: 3-system"
   look
-    box       a div: width 100%, max-width 100%, min-width 0, height 100%, min-height 320px, overflow hidden, background color.code
+    box       a section element with aria-label = label (a region named by it): width 100%, max-width 100%, min-width 0, height 100%, min-height 320px, display grid, grid-template-rows minmax(0, 1fr) (so what fills it is as tall as the box, even where the box's height comes only from its min-height), overflow hidden, background color.code
     editor    the Monaco editor filling the box, theme "ail-dark"
     fallback  CodeBlock with the text's lines and the label, inside a div with height 100% and overflow-y auto
   binds

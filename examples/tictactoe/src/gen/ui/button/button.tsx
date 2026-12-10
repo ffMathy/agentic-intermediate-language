@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 
-type ButtonProps = {
+/** binds props: variant: "primary" | "secondary", onPress(), children */
+export type ButtonProps = {
   variant: "primary" | "secondary";
   onPress: () => void;
   children: ReactNode;

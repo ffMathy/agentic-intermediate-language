@@ -3,11 +3,25 @@
   "shots": [
     {
       "test": "on the first chapter",
-      "file": "01-on-the-first-chapter.png"
+      "dir": "01-on-the-first-chapter",
+      "file": "01-on-the-first-chapter/final.png",
+      "doc": "01-on-the-first-chapter/README.md",
+      "ok": true,
+      "why": "The row shows, from left to right, \"Previous\" (aria-label \"Previous chapter\"), \"Play\" and \"Next\" (aria-label \"Next chapter\"). In the accessibility tree \"Previous chapter\" is marked [disabled] and \"Next chapter\" is not."
     },
     {
       "test": "moving on",
-      "file": "02-moving-on.png"
+      "dir": "02-moving-on",
+      "file": "02-moving-on/final.png",
+      "doc": "02-moving-on/README.md",
+      "ok": true,
+      "why": "With the play button reading \"Pause\" on a middle chapter, pressing \"Next chapter\" once made the page report exactly one request: \"Asked for: next chapter\".",
+      "steps": [
+        {
+          "action": "click “Next chapter”",
+          "file": "02-moving-on/step-01.png"
+        }
+      ]
     }
   ]
 }

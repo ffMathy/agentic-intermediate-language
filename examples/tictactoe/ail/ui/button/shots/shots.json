@@ -3,7 +3,17 @@
   "shots": [
     {
       "test": "pressing",
-      "file": "01-pressing.png"
+      "dir": "01-pressing",
+      "file": "01-pressing/final.png",
+      "doc": "01-pressing/README.md",
+      "ok": true,
+      "why": "After one press of the \"New game\" button the page's status reads \"Action ran: 1\", so its action ran once.",
+      "steps": [
+        {
+          "action": "click “New game”",
+          "file": "01-pressing/step-01.png"
+        }
+      ]
     }
   ]
 }

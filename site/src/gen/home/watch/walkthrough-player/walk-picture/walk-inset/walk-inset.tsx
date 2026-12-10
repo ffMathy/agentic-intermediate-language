@@ -1,10 +1,6 @@
-import type { CSSProperties } from "react";
-import { specProjects } from "../../../../../spec";
+import type { CSSProperties, ReactElement } from "react";
 import type { Inset } from "../../walkthrough/walkthrough";
-
-export type WalkInsetProps = {
-  inset: Inset;
-};
+import { specProjects } from "../../../../../spec";
 
 const cardStyle: CSSProperties = {
   display: "flex",
@@ -89,7 +85,7 @@ const imageStyle: CSSProperties = {
 };
 
 /** Each chapter has one detail worth a closer look: a card of what the tool reads or writes, or a screenshot of the app it checks. */
-export function WalkInset({ inset }: WalkInsetProps) {
+export function WalkInset({ inset }: { inset: Inset }): ReactElement | null {
   if (inset.kind === "card") {
     return (
       <div style={cardStyle}>
@@ -106,23 +102,18 @@ export function WalkInset({ inset }: WalkInsetProps) {
   }
   if (inset.kind === "shot") {
     const project = specProjects.find((p) => p.key === "tictactoe");
-    if (project === undefined) {
+    const matches = project
+      ? project.shots.filter((s) => s.node === inset.node && s.test === inset.test)
+      : [];
+    const shot = matches.length > 0 ? matches[matches.length - 1] : undefined;
+    if (shot === undefined) {
       return null;
     }
-    const matches = project.shots.filter(
-      (s) => s.node === inset.node && s.test === inset.test,
-    );
-    if (matches.length === 0) {
-      return null;
-    }
-    const shot = matches[matches.length - 1];
     return (
       <figure style={shotStyle}>
         <figcaption style={captionStyle}>
           <span style={captionLabelStyle}>{inset.label}</span>
-          {inset.verdict !== undefined ? (
-            <span style={pillStyle}>{inset.verdict}</span>
-          ) : null}
+          {inset.verdict !== undefined ? <span style={pillStyle}>{inset.verdict}</span> : null}
         </figcaption>
         <img
           src={shot.src}

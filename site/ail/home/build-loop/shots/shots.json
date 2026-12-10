@@ -3,7 +3,21 @@
   "shots": [
     {
       "test": "four steps",
-      "file": "01-four-steps.png"
+      "dir": "01-four-steps",
+      "file": "01-four-steps/final.png",
+      "doc": "01-four-steps/README.md",
+      "ok": true,
+      "why": "In the How it builds section (id \"loop\"), the steps read \"Write\", \"Build\", \"Check\" and \"Ask\" from left to right, and the step titles were seen in the same order on the earlier scroll. The STOP box's note reads \"Example question. In the real Tic-Tac-Toe spec the answer is already written down: “New game” keeps the opponent you chose (see the GameReducer node).\", so both \"Example question.\" and \"(see the GameReducer node)\" are shown.",
+      "steps": [
+        {
+          "action": "scroll to “How a spec becomes code you can trust”",
+          "file": "01-four-steps/step-01.png"
+        },
+        {
+          "action": "scroll to “Example question.”",
+          "file": "01-four-steps/step-02.png"
+        }
+      ]
     }
   ]
 }

@@ -3,7 +3,21 @@
   "shots": [
     {
       "test": "the idea",
-      "file": "01-the-idea.png"
+      "dir": "01-the-idea",
+      "file": "01-the-idea/final.png",
+      "doc": "01-the-idea/README.md",
+      "ok": true,
+      "why": "The first stop's article (the #stop-1 target of the \"1 Idea\" link) has the level 3 heading \"It starts with what the product owner wants.\" Its region \"What the product owner asked for\" shows all eight lines: the two game lines, then requirements 1 to 6. \"4. The computer never loses.\" is a highlighted mark, shown with a yellow background on screen.",
+      "steps": [
+        {
+          "action": "scroll to “It starts with what the product owner w…”",
+          "file": "01-the-idea/step-01.png"
+        },
+        {
+          "action": "scroll to “What the product owner asked for”",
+          "file": "01-the-idea/step-02.png"
+        }
+      ]
     }
   ]
 }

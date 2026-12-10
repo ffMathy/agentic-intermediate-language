@@ -3,11 +3,25 @@
   "shots": [
     {
       "test": "the tabs",
-      "file": "01-the-tabs.png"
+      "dir": "01-the-tabs",
+      "file": "01-the-tabs/final.png",
+      "doc": "01-the-tabs/README.md",
+      "ok": true,
+      "why": "The tablist \"Walkthroughs\" has the tabs \"ail build\" then \"ail adopt\", with only \"ail build\" selected. The time reads \"0:06 / 1:25\"."
     },
     {
       "test": "arrow keys",
-      "file": "02-arrow-keys.png"
+      "dir": "02-arrow-keys",
+      "file": "02-arrow-keys/final.png",
+      "doc": "02-arrow-keys/README.md",
+      "ok": true,
+      "why": "After one ArrowRight on the focused \"ail build\" tab, the page shows \"Asked for: adopt\" a single time. The \"ail adopt\" tab has the focus ring in the screenshot, so focus moved to it with the request.",
+      "steps": [
+        {
+          "action": "press ArrowRight on “ail build”",
+          "file": "02-arrow-keys/step-01.png"
+        }
+      ]
     }
   ]
 }

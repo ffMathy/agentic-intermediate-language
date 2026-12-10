@@ -22,7 +22,7 @@ node SpecBrowser : flow   level: 2-experience
       Given the page is open
       Then the project "Tic-Tac-Toe demo" is shown as picked
       And the file "tictactoe.ail.md" is shown as picked
-      And the region named "Source of tictactoe.ail.md" contains "node TicTacToe : system"
+      And the region named "Source of tictactoe.ail.md" starts with the lines "# Tic-Tac-Toe" and "The whole product, specified as an AIL tree."
     Scenario: picking another file
       Given the page is open
       When the visitor picks the file "board/board-view/board-view.ail.md"
@@ -35,7 +35,7 @@ node SpecBrowser : flow   level: 2-experience
       And the size line reads the website's number of nodes and of files
     Scenario: a screenshot beside its spec
       Given the page is open
-      When the visitor picks the file "board/board-view/shots/01-picking-an-empty-square.png"
+      When the visitor picks the file "board/board-view/shots/01-picking-an-empty-square/final.png"
       Then that file is shown as picked
       And the image named "Screenshot at the end of the check “picking an empty square”" is shown
       And the folder "board/board-view/shots/" is listed after the file "board/board-view/board-view.ail.md"

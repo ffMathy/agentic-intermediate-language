@@ -3,19 +3,187 @@
   "shots": [
     {
       "test": "the demo starts on its own",
-      "file": "01-the-demo-starts-on-its-own.png"
+      "dir": "01-the-demo-starts-on-its-own",
+      "file": "01-the-demo-starts-on-its-own/final.png",
+      "doc": "01-the-demo-starts-on-its-own/README.md",
+      "ok": true,
+      "why": "Just after \"Watch\" was picked, the screens at 0.2 s and 0.4 s both show all nine squares empty and the status \"X's turn\". The demo then went on by itself: X was placed in row 1, column 1 and the status became \"O's turn\".",
+      "steps": [
+        {
+          "action": "click “Watch”",
+          "file": "01-the-demo-starts-on-its-own/step-01.png"
+        },
+        {
+          "action": "0.2 s after click “Watch”",
+          "file": "01-the-demo-starts-on-its-own/step-02.png",
+          "watched": true
+        },
+        {
+          "action": "0.4 s after click “Watch”",
+          "file": "01-the-demo-starts-on-its-own/step-03.png",
+          "watched": true
+        }
+      ]
     },
     {
       "test": "the computer plays both sides",
-      "file": "02-the-computer-plays-both-sides.png"
+      "dir": "02-the-computer-plays-both-sides",
+      "file": "02-the-computer-plays-both-sides/final.png",
+      "doc": "02-the-computer-plays-both-sides/README.md",
+      "ok": true,
+      "why": "After pressing Watch the board was empty with \"X's turn\". By 0.8 s one square (row 1, column 1) showed X and the status said \"O's turn\". By 1.3 s one square (row 2, column 2) showed O and the status said \"X's turn\". The computer played both sides about 600 ms apart.",
+      "steps": [
+        {
+          "action": "click “Watch”",
+          "file": "02-the-computer-plays-both-sides/step-01.png"
+        },
+        {
+          "action": "0.3 s after click “Watch”",
+          "file": "02-the-computer-plays-both-sides/step-02.png",
+          "watched": true
+        },
+        {
+          "action": "0.5 s after click “Watch”",
+          "file": "02-the-computer-plays-both-sides/step-03.png",
+          "watched": true
+        },
+        {
+          "action": "0.8 s after click “Watch”",
+          "file": "02-the-computer-plays-both-sides/step-04.png",
+          "watched": true
+        },
+        {
+          "action": "1 s after click “Watch”",
+          "file": "02-the-computer-plays-both-sides/step-05.png",
+          "watched": true
+        },
+        {
+          "action": "1.3 s after click “Watch”",
+          "file": "02-the-computer-plays-both-sides/step-06.png",
+          "watched": true
+        },
+        {
+          "action": "1.5 s after click “Watch”",
+          "file": "02-the-computer-plays-both-sides/step-07.png",
+          "watched": true
+        }
+      ]
     },
     {
       "test": "perfect play ends in a draw",
-      "file": "03-perfect-play-ends-in-a-draw.png"
+      "dir": "03-perfect-play-ends-in-a-draw",
+      "file": "03-perfect-play-ends-in-a-draw/final.png",
+      "doc": "03-perfect-play-ends-in-a-draw/README.md",
+      "ok": true,
+      "why": "After opening Watch, the computer played nine moves alternating X and O from an empty board (X first); the board filled (X X O / O O X / X O X) with no line, the status now says \"It's a draw\" and a \"Watch again\" button is shown.",
+      "steps": [
+        {
+          "action": "click “Watch”",
+          "file": "03-perfect-play-ends-in-a-draw/step-01.png"
+        },
+        {
+          "action": "0.7 s after click “Watch”",
+          "file": "03-perfect-play-ends-in-a-draw/step-02.png",
+          "watched": true
+        },
+        {
+          "action": "1.2 s after click “Watch”",
+          "file": "03-perfect-play-ends-in-a-draw/step-03.png",
+          "watched": true
+        },
+        {
+          "action": "1.8 s after click “Watch”",
+          "file": "03-perfect-play-ends-in-a-draw/step-04.png",
+          "watched": true
+        },
+        {
+          "action": "2.4 s after click “Watch”",
+          "file": "03-perfect-play-ends-in-a-draw/step-05.png",
+          "watched": true
+        },
+        {
+          "action": "3 s after click “Watch”",
+          "file": "03-perfect-play-ends-in-a-draw/step-06.png",
+          "watched": true
+        },
+        {
+          "action": "3.6 s after click “Watch”",
+          "file": "03-perfect-play-ends-in-a-draw/step-07.png",
+          "watched": true
+        },
+        {
+          "action": "4.2 s after click “Watch”",
+          "file": "03-perfect-play-ends-in-a-draw/step-08.png",
+          "watched": true
+        },
+        {
+          "action": "4.8 s after click “Watch”",
+          "file": "03-perfect-play-ends-in-a-draw/step-09.png",
+          "watched": true
+        },
+        {
+          "action": "5.4 s after click “Watch”",
+          "file": "03-perfect-play-ends-in-a-draw/step-10.png",
+          "watched": true
+        },
+        {
+          "action": "6 s after click “Watch”",
+          "file": "03-perfect-play-ends-in-a-draw/step-11.png",
+          "watched": true
+        },
+        {
+          "action": "6.6 s after click “Watch”",
+          "file": "03-perfect-play-ends-in-a-draw/step-12.png",
+          "watched": true
+        }
+      ]
     },
     {
       "test": "watch again",
-      "file": "04-watch-again.png"
+      "dir": "04-watch-again",
+      "file": "04-watch-again/final.png",
+      "doc": "04-watch-again/README.md",
+      "ok": true,
+      "why": "0.2 s and 0.4 s after pressing \"Watch again\", all nine squares are empty, the status says \"X's turn\", and there is no \"Watch again\" button. The demo then plays again by itself: X in the top-left at 0.6 s, then O in the centre.",
+      "steps": [
+        {
+          "action": "click “Watch”",
+          "file": "04-watch-again/step-01.png"
+        },
+        {
+          "action": "wait 6.5 s",
+          "file": "04-watch-again/step-02.png"
+        },
+        {
+          "action": "click “Watch again”",
+          "file": "04-watch-again/step-03.png"
+        },
+        {
+          "action": "0.2 s after click “Watch again”",
+          "file": "04-watch-again/step-04.png",
+          "watched": true
+        },
+        {
+          "action": "0.4 s after click “Watch again”",
+          "file": "04-watch-again/step-05.png",
+          "watched": true
+        },
+        {
+          "action": "0.6 s after click “Watch again”",
+          "file": "04-watch-again/step-06.png",
+          "watched": true
+        },
+        {
+          "action": "0.8 s after click “Watch again”",
+          "file": "04-watch-again/step-07.png",
+          "watched": true
+        },
+        {
+          "action": "1 s after click “Watch again”",
+          "file": "04-watch-again/step-08.png",
+          "watched": true
+        }
+      ]
     }
   ]
 }

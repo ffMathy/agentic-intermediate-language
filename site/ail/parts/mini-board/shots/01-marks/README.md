@@ -1,0 +1,28 @@
+# MiniBoard · marks
+
+✅ **Holds.** The board shows exactly two marks: a blue X in the top-left square and a red O in the centre square. The other seven squares, including the whole bottom row, are empty. The image's accessible name is "X O". This matches "X___O____".
+
+_An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
+
+**The scenario**
+
+```gherkin
+Scenario: marks
+Given the marks "X___O____"
+Then exactly two marks are drawn: an X and an O
+```
+
+**Test data**
+
+- nothing typed or made beyond what the steps below show
+
+**Steps** (1)
+
+_Each screen is the app just before the agent's action, or what it showed while the agent watched._
+
+1. before: make the window 1024 × 1100<br>
+   <img src="step-01.png" width="320" alt="step 1: before: make the window 1024 × 1100">
+
+**The screen it ended on**
+
+<img src="final.png" width="480" alt="marks: the final screen">

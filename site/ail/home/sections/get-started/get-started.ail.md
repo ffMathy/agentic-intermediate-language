@@ -8,7 +8,7 @@ node GetStarted : view   level: 2-experience
   what
     the section has the id "start", so the page can link to it
     four cards, "In Claude Code", then the two AgentCards ("In Cursor" and "In GitHub Copilot"), then "In a terminal", in that order, side by side when there is room
-    every command has its own copy button
+    every command has its own copy button, the three in the terminal card's table included
     the terminal card lists the three commands that make up the whole tool
     the terminal card says the commands run inside a project, meaning a folder with an ail.config.json, and ends with copyable steps to try the tic-tac-toe demo from this page
     under the cards, a note on keeping generated code out of pull request diffs while it stays committed, with the lines to copy
@@ -19,7 +19,7 @@ node GetStarted : view   level: 2-experience
     Scenario: in a terminal
       Given the page is open
       Then the card "In a terminal" shows the command "bun add -g github:ffMathy/agentic-intermediate-language"
-      And a table lists "ail build", "ail show [what]" and "ail adopt", in that order, each with what it does
+      And a table lists "ail build", "ail show [what]" and "ail adopt", in that order, each with what it does and a button that copies it
       And after the table it says the commands run inside a folder with an ail.config.json
       And it shows the commands "git clone https://github.com/ffMathy/agentic-intermediate-language", "cd agentic-intermediate-language && bun install && bun link", "cd examples/tictactoe && bun install && ail build" and "ail show", in that order
     Scenario: what to do next
@@ -37,8 +37,8 @@ node GetStarted : view   level: 2-experience
     commands  one CopyCommand per command
     text      a p: font.body, line-height 1.6, color.text.muted, margin 0
     table     class "ail-wide" (shown only at 600px viewport width or more); width 100%, border-collapse collapse; every row has a 1px solid color.border bottom border; cells pad space.2 space.2 space.2 0, vertical-align top, font.small, text-align left
-    command   the first cell in font.mono at font.code, weight 600, color.accent, white-space nowrap
-    list      a ul with class "ail-narrow" (shown only below 600px viewport width): list-style none, margin 0, pad 0; one li per row of the table, in the same order, with pad space.2 0 and a 1px solid color.border bottom border; in it the command as a p in font.mono at font.code, weight 600, color.accent, margin 0, then its description as a p in font.small, line-height 1.5, color.text, margin space.1 0 0; the header row is not repeated
+    command   the first cell holds CopyCommand with the command, with a min-width of 220px so the command and its button fit side by side
+    list      a ul with class "ail-narrow" (shown only below 600px viewport width): list-style none, margin 0, pad 0; one li per row of the table, in the same order, with pad space.2 0 and a 1px solid color.border bottom border; in it CopyCommand with the command, then its description as a p in font.small, line-height 1.5, color.text, margin space.1 0 0; the header row is not repeated
     closing   a p: font.small, weight 600, color.text, margin 0
     next      stack(h, gap: space.3, align: center, wrap: true) [ example, repo ]
     example   a link: background color.accent, color color.on.accent, a 2px solid color.accent border, radius.md, pad space.3 space.6, weight 700, no underline, flex 1 1 220px, max-width 360px, text-align center, box-sizing border-box

@@ -3,11 +3,19 @@
   "shots": [
     {
       "test": "a stop",
-      "file": "01-a-stop.png"
+      "dir": "01-a-stop",
+      "file": "01-a-stop/final.png",
+      "doc": "01-a-stop/README.md",
+      "ok": true,
+      "why": "The page shows one article. Its rail marker reads \"4\" (seen in the screenshot; the tree hides it), followed by the chip \"SYSTEM\", the text \"Who reads this: engineers\" and a level 3 heading \"System level\". It holds the region \"Spec excerpt\" and the paragraph \"Turns into: Tests.\". Not confirmed: neither the screen nor the tree shows the article's id, so its id \"stop-4\" could not be checked."
     },
     {
       "test": "a stop with a file to browse",
-      "file": "02-a-stop-with-a-file-to-browse.png"
+      "dir": "02-a-stop-with-a-file-to-browse",
+      "file": "02-a-stop-with-a-file-to-browse/final.png",
+      "doc": "02-a-stop-with-a-file-to-browse/README.md",
+      "ok": true,
+      "why": "Under the excerpt the stop shows a link reading \"Open the whole file in the spec browser ↓\", and its target is \"#spec/tictactoe/ail-file.ail.md\"."
     }
   ]
 }

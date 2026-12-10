@@ -1,7 +1,9 @@
 import type { CSSProperties } from "react";
 
+export type WalkMode = "play" | "pause" | "replay";
+
 export type WalkControlsProps = {
-  mode: "play" | "pause" | "replay";
+  mode: WalkMode;
   first: boolean;
   last: boolean;
   onPrevious: () => void;
@@ -16,32 +18,36 @@ const rowStyle: CSSProperties = {
   padding: "var(--space-3) var(--space-4)",
 };
 
-const baseButtonStyle: CSSProperties = {
+const sideButtonStyle: CSSProperties = {
   flex: "1 1 0",
   minWidth: 0,
   maxWidth: "160px",
   height: "44px",
   padding: "0 var(--space-2)",
   borderRadius: "var(--radius-md)",
-  fontFamily: "var(--font-sans)",
-  fontSize: "var(--font-small)",
-  cursor: "pointer",
-};
-
-const sideButtonStyle: CSSProperties = {
-  ...baseButtonStyle,
   border: "1px solid var(--color-code-border)",
   background: "transparent",
   color: "var(--color-code-text)",
+  fontFamily: "var(--font-sans)",
+  fontSize: "var(--font-small)",
   fontWeight: 600,
+  cursor: "pointer",
 };
 
 const playButtonStyle: CSSProperties = {
-  ...baseButtonStyle,
+  flex: "1 1 0",
+  minWidth: 0,
+  maxWidth: "160px",
+  height: "44px",
+  padding: "0 var(--space-2)",
+  borderRadius: "var(--radius-md)",
   border: "1px solid var(--color-thread)",
   background: "var(--color-thread)",
   color: "var(--color-code)",
+  fontFamily: "var(--font-sans)",
+  fontSize: "var(--font-small)",
   fontWeight: 700,
+  cursor: "pointer",
 };
 
 const disabledStyle: CSSProperties = {
@@ -49,13 +55,13 @@ const disabledStyle: CSSProperties = {
   cursor: "default",
 };
 
-const playLabels: Record<WalkControlsProps["mode"], string> = {
+const playLabels: Record<WalkMode, string> = {
   play: "Play",
   pause: "Pause",
   replay: "Replay",
 };
 
-/** three buttons on one row: Previous, the play button and Next, named "Previous chapter" and "Next chapter" */
+/** "three buttons on one row: Previous, the play button and Next, named "Previous chapter" and "Next chapter"" */
 export function WalkControls({
   mode,
   first,

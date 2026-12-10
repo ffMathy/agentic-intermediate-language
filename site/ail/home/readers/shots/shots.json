@@ -3,15 +3,53 @@
   "shots": [
     {
       "test": "the first reader",
-      "file": "01-the-first-reader.png"
+      "dir": "01-the-first-reader",
+      "file": "01-the-first-reader/final.png",
+      "doc": "01-the-first-reader/README.md",
+      "ok": true,
+      "why": "With the page freshly open, the Readers tabs show \"Stakeholder\" picked: it has the filled green (product-level colour) background, and \"Design\" and \"Engineer\" have the plain style. The panel under the tabs shows \"PRODUCT LEVEL\" followed by the stakeholder text \"Reads the six promises at the top…\".",
+      "steps": [
+        {
+          "action": "scroll to “One spec, three readers”",
+          "file": "01-the-first-reader/step-01.png"
+        }
+      ]
     },
     {
       "test": "picking another reader",
-      "file": "02-picking-another-reader.png"
+      "dir": "02-picking-another-reader",
+      "file": "02-picking-another-reader/final.png",
+      "doc": "02-picking-another-reader/README.md",
+      "ok": true,
+      "why": "After clicking \"Engineer\", that tab is filled in its level color (orange). \"Stakeholder\" and \"Design\" have the plain surface style, so Stakeholder is not selected. The panel under the tabs shows \"SYSTEM LEVEL\", followed by the engineer text \"Reads everything down to the contracts and the algorithms…\".",
+      "steps": [
+        {
+          "action": "scroll to “One spec, three readers”",
+          "file": "02-picking-another-reader/step-01.png"
+        },
+        {
+          "action": "click “Engineer”",
+          "file": "02-picking-another-reader/step-02.png"
+        }
+      ]
     },
     {
       "test": "arrow keys",
-      "file": "03-arrow-keys.png"
+      "dir": "03-arrow-keys",
+      "file": "03-arrow-keys/final.png",
+      "doc": "03-arrow-keys/README.md",
+      "ok": true,
+      "why": "After one ArrowLeft press on the focused \"Stakeholder\" tab, the \"Engineer\" tab is shown picked: filled in its reader colour with a focus outline around it. \"Stakeholder\" and \"Design\" are shown unpicked. The panel now shows \"SYSTEM LEVEL\", so Engineer is selected and has focus.",
+      "steps": [
+        {
+          "action": "scroll to “One spec, three readers”",
+          "file": "03-arrow-keys/step-01.png"
+        },
+        {
+          "action": "press ArrowLeft on “Stakeholder”",
+          "file": "03-arrow-keys/step-02.png"
+        }
+      ]
     }
   ]
 }

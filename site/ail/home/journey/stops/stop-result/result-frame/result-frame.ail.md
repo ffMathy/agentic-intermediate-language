@@ -7,13 +7,13 @@ node ResultFrame : view   level: 2-experience
     a hint to pick the computer, the live game in a dark frame, a link to open it on its own, and three lines that trace what is on screen back to the spec
     Scenario: the game is embedded
       Given the stop is shown
-      Then a frame titled "Tic-Tac-Toe, built from its AIL spec" shows "./demo/"
+      Then the dark frame shows the live Tic-Tac-Toe game, the page at "./demo/", with its board and its "Mode" control
       And the link "Open the game full screen ↗" leads to "./demo/"
       And the hint reads "Pick “Computer”, then play as X"
     Scenario: the game fits a phone
       Given the viewport is 375px wide
       When the stop is shown
-      Then the frame titled "Tic-Tac-Toe, built from its AIL spec" is 520px tall
+      Then the dark frame shows the whole game, its board and its status line included, with nothing cut off at its sides
   look
     layout   stack(v, gap: space.3, align: center, style: width 100%) [ hint, device, open, trace ]
     hint     a p: background color.thread, color color.text, font.small, weight 600, radius.pill, pad space.1 space.3, margin 0

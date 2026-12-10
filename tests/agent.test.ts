@@ -1,0 +1,152 @@
+// What a person sees is verified by an agent, never by test code: it performs each scenario in the running app,
+// and its screens are committed beside the spec, a folder per scenario with a README.md that tells the scenario.
+import { afterAll, beforeAll, expect, test } from "bun:test";
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { verdictOf } from "../src/agent.ts";
+import { describe as say, parseAction, performScenario, tasksOf, type Performance } from "../src/perform.ts";
+import { agentVerified } from "../src/project.ts";
+import { getProvider } from "../src/providers/index.ts";
+import { nodeShotsDir, readShotsIndex, saveScreens, scenarioBlock, upgradeShots } from "../src/shots.ts";
+import { needsDerivedCheck } from "../src/verify.ts";
+import { load, mockFile, specFile, tempProject } from "./helpers.ts";
+
+const RECEIPT = "```ail\nnode Receipt : view   level: 2-experience\n  why   People see what they paid.   <- AreaA\n  what\n    Scenario: paying\n      Given a cart with one book\n      When the person pays\n      Then the receipt is shown\n    Scenario: paying twice\n      Then one receipt is shown\n  look\n    layout    a card with the total\n```\n";
+
+function project() {
+  const dir = tempProject("areas");
+  const area = join(dir, "a", "a.ail.md");
+  writeFileSync(area, readFileSync(area, "utf8").replace("  uses  Price", "  uses  Price\n  children  Receipt"));
+  writeFileSync(specFile(dir, "a/receipt/receipt.ail.md"), RECEIPT);
+  const p = load(dir);
+  return { dir, p, n: p.nodes.get("Receipt")! };
+}
+
+// A page to perform on: a name field, a Pay button that shows a receipt after a moment.
+const PAGE = `<!doctype html><html><body style="font:16px sans-serif">
+<label>Name <input aria-label="Name"></label>
+<button onclick="setTimeout(() => { document.getElementById('r').textContent = 'Receipt for ' + document.querySelector('input').value }, 300)">Pay</button>
+<p id="r"></p></body></html>`;
+let server: ReturnType<typeof Bun.serve>;
+let browser: import("playwright").Browser;
+beforeAll(async () => {
+  server = Bun.serve({ port: 0, fetch: () => new Response(PAGE, { headers: { "content-type": "text/html" } }) });
+  browser = await (await import("playwright")).chromium.launch();
+});
+afterAll(async () => { await browser?.close(); server?.stop(true); });
+
+test("a node with a look, a flow or the root is verified by an agent, so it gets no derived check", () => {
+  const { p, n } = project();
+  expect(agentVerified(n)).toBe(true);
+  expect(needsDerivedCheck(n, p)).toBe(false);
+  const price = p.nodes.get("Price")!;
+  expect(agentVerified(price)).toBe(false);
+});
+
+test("each scenario and verify item is a task, and an action is read from the last JSON object of a reply", () => {
+  const { n } = project();
+  expect(tasksOf(n).map((t) => t.title)).toEqual(["paying", "paying twice"]);
+  expect(tasksOf(n)[0]!.text).toContain("Given a cart with one book");
+  expect(parseAction('I will click it.\n{"do": "click", "role": "button", "name": "Pay"}')).toEqual({ do: "click", role: "button", name: "Pay" });
+  expect(parseAction("no action")).toBeNull();
+  expect(say({ do: "fill", role: "textbox", name: "Name", value: "Ada" })).toBe("type “Ada” into “Name”");
+  expect(say({ do: "resize", width: 375, height: 740 })).toBe("make the window 375 × 740");
+});
+
+test("the agent performs a scenario: the screen before each action is a step, what it watched too, and what it typed is test data", async () => {
+  const { dir, p, n } = project();
+  const provider = getProvider(`mock:${mockFile(dir, { "Receipt#perform": [
+    '{"do": "fill", "role": "textbox", "name": "Name", "value": "Ada"}',
+    '{"do": "click", "role": "button", "name": "Pay", "watch": 1000, "every": 500}',
+    '{"do": "done", "pass": true, "why": "The receipt for Ada is shown.", "data": ["a cart with one book"]}',
+  ] })}`);
+  const run = await performScenario(p, n, tasksOf(n)[0]!, { provider, browser, url: `http://localhost:${server.port}/` });
+  expect(run.ok).toBe(true);
+  expect(run.why).toBe("The receipt for Ada is shown.");
+  expect(run.steps.map((s) => s.action)).toEqual(["type “Ada” into “Name”", "click “Pay”", expect.stringMatching(/ s after click “Pay”$/), expect.stringMatching(/ s after click “Pay”$/)]);
+  expect(run.steps.filter((s) => s.watched).length).toBe(2);
+  expect(run.data).toEqual(["typed “Ada” into “Name”", "a cart with one book"]);
+  expect(run.final?.length).toBeGreaterThan(0);
+});
+
+test("a scenario the agent can't set up through the app is a STOP for the spec, and a failed one says why", async () => {
+  const { dir, p, n } = project();
+  const provider = getProvider(`mock:${mockFile(dir, { "Receipt#perform": ['{"do": "stop", "question": "Which screen shows a cart?"}'] })}`);
+  const run = await performScenario(p, n, tasksOf(n)[0]!, { provider, browser, url: `http://localhost:${server.port}/` });
+  expect(run.stop).toBe("Which screen shows a cart?");
+  const perf: Performance = { node: "Receipt", runs: [run], stop: run.stop };
+  expect(verdictOf(perf).ok).toBe(false);
+  expect(verdictOf(perf).detail).toContain("STOP: Which screen shows a cart?");
+  const failed: Performance = { node: "Receipt", runs: [{ title: "paying", ok: false, why: "no receipt", final: null, steps: [] }] };
+  expect(verdictOf(failed).detail).toContain("✗ paying: no receipt");
+});
+
+const png = (s: string) => Buffer.from(s);
+const perf = (): Performance => ({ node: "Receipt", runs: [
+  { title: "paying", text: "Scenario: paying\nThen the receipt is shown", ok: true, why: "It is shown.", final: png("final"), data: ["typed “Ada” into “Name”"],
+    steps: [{ action: "click “Pay”", png: png("s1") }, { action: "0.5 s after click “Pay”", png: png("s2"), watched: true }] },
+  { title: "paying twice", ok: false, why: "Two receipts.", final: png("final2"), steps: [] },
+] });
+
+test("each scenario gets a folder of its own beside the spec: its steps, its final screen and a README.md that tells it", () => {
+  const { p, n } = project();
+  const shots = saveScreens(p, n, perf());
+  const dir = nodeShotsDir(p, n);
+  expect(readdirSync(dir).sort()).toEqual(["01-paying", "02-paying-twice", "shots.json"]);
+  expect(readdirSync(join(dir, "01-paying")).sort()).toEqual(["README.md", "final.png", "step-01.png", "step-02.png"]);
+  const doc = readFileSync(join(dir, "01-paying", "README.md"), "utf8");
+  expect(doc).toStartWith("# Receipt · paying\n");
+  expect(doc).toContain("✅ **Holds.** It is shown.");
+  expect(doc).toContain("Then the receipt is shown");
+  expect(doc).toContain("**Test data**\n\n- typed “Ada” into “Name”");
+  expect(doc).toContain('1. before: click “Pay”<br>\n   <img src="step-01.png"');
+  expect(doc).toContain("2. 👁 watched, 0.5 s after click “Pay”");
+  expect(doc).toContain('<img src="final.png" width="480"');
+  expect(readFileSync(join(dir, "02-paying-twice", "README.md"), "utf8")).toContain("❌ **Does not hold.** Two receipts.");
+
+  const idx = readShotsIndex(dir)!;
+  expect(idx.shots[0]).toMatchObject({ test: "paying", ok: true, data: ["typed “Ada” into “Name”"], dir: join(dir, "01-paying"), file: join(dir, "01-paying", "final.png"), doc: join(dir, "01-paying", "README.md") });
+  expect(idx.shots[0]!.steps?.[1]).toMatchObject({ watched: true });
+  expect(shots.length).toBe(2);
+
+  // Verified again: the old folders go, whatever they held.
+  saveScreens(p, n, { node: "Receipt", runs: [perf().runs[1]!] });
+  expect(readdirSync(dir).sort()).toEqual(["01-paying-twice", "shots.json"]);
+});
+
+test("a pull request shows each scenario's README.md in a block of its own, its images linked where they are pushed", () => {
+  const { p, n } = project();
+  saveScreens(p, n, perf());
+  const shot = readShotsIndex(nodeShotsDir(p, n))!.shots[0]!;
+  const block = scenarioBlock(shot, (f) => `https://example.com/${f.split("/").slice(-2).join("/")}`);
+  expect(block).toStartWith("<details><summary>✅ paying · 2 step(s)</summary>");
+  expect(block).not.toContain("# Receipt · paying");
+  expect(block).toContain("**Test data**");
+  expect(block).toContain('src="https://example.com/01-paying/step-01.png"');
+  expect(block).toContain('src="https://example.com/01-paying/final.png"');
+  expect(block.trimEnd()).toEndWith("</details>");
+  // An image that isn't pushed is left out, not linked to nowhere.
+  expect(scenarioBlock(shot, () => null)).not.toContain("<img");
+});
+
+test("screenshots kept flat by an older build move into a folder per scenario, with a README.md", () => {
+  const { p, n } = project();
+  const dir = nodeShotsDir(p, n);
+  mkdirSync(dir, { recursive: true });
+  for (const f of ["01-paying.png", "01-paying-step-01.png"]) writeFileSync(join(dir, f), "png");
+  writeFileSync(join(dir, "shots.json"), JSON.stringify({ node: "Receipt", shots: [{ test: "paying", file: "01-paying.png", ok: true, why: "It is shown.", steps: [{ action: "type “Ada” into “Name”", file: "01-paying-step-01.png" }] }] }));
+  expect(upgradeShots(p)).toBe(true);
+  expect(readdirSync(dir).sort()).toEqual(["01-paying", "shots.json"]);
+  expect(readdirSync(join(dir, "01-paying")).sort()).toEqual(["README.md", "final.png", "step-01.png"]);
+  const doc = readFileSync(join(dir, "01-paying", "README.md"), "utf8");
+  expect(doc).toContain("Given a cart with one book");
+  expect(doc).toContain("- typed “Ada” into “Name”");
+  expect(upgradeShots(p)).toBe(false);
+  expect(existsSync(join(dir, "01-paying.png"))).toBe(false);
+});
+
+test("compiling a node an agent verifies checks what it can without the app: the agent performs it once it is built", async () => {
+  const { verifyNode } = await import("../src/verify.ts");
+  const { p, n } = project();
+  expect(verifyNode(p, n, { agentLater: true }).checks.some((c) => c.kind === "tests")).toBe(false);
+});

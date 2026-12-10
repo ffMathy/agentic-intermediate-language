@@ -3,11 +3,71 @@
   "shots": [
     {
       "test": "the game is embedded",
-      "file": "01-the-game-is-embedded.png"
+      "dir": "01-the-game-is-embedded",
+      "file": "01-the-game-is-embedded/final.png",
+      "doc": "01-the-game-is-embedded/README.md",
+      "ok": true,
+      "why": "On stop 7 the hint reads \"Pick “Computer”, then play as X\". Below it, the dark frame shows the live Tic-Tac-Toe game with Play/Watch, Friend/Computer, \"X's turn\" and the 3×3 board. Clicking \"Open the game full screen ↗\" led to http://localhost:4175/demo/. That page is the same game, with its radiogroup \"Mode\" and its grid \"Board\".",
+      "steps": [
+        {
+          "action": "click “7 Play”",
+          "file": "01-the-game-is-embedded/step-01.png"
+        },
+        {
+          "action": "scroll to “Pick “Computer”, then play as X”",
+          "file": "01-the-game-is-embedded/step-02.png"
+        },
+        {
+          "action": "scroll to “Open the game full screen ↗”",
+          "file": "01-the-game-is-embedded/step-03.png"
+        },
+        {
+          "action": "scroll to “Pick “Computer”, then play as X”",
+          "file": "01-the-game-is-embedded/step-04.png"
+        },
+        {
+          "action": "click “Open the game full screen ↗”",
+          "file": "01-the-game-is-embedded/step-05.png"
+        }
+      ]
     },
     {
       "test": "the game fits a phone",
-      "file": "02-the-game-fits-a-phone.png"
+      "dir": "02-the-game-fits-a-phone",
+      "file": "02-the-game-fits-a-phone/final.png",
+      "doc": "02-the-game-fits-a-phone/README.md",
+      "ok": true,
+      "why": "At 375px wide, the dark frame shows the whole game with nothing cut off at either side. This screen shows the Play/Watch and Friend/Computer controls, the status line \"X's turn\" and all three board columns inside the frame. Scrolling to the bottom of the frame earlier showed the whole board, with no side clipped.",
+      "steps": [
+        {
+          "action": "make the window 375 × 740",
+          "file": "02-the-game-fits-a-phone/step-01.png"
+        },
+        {
+          "action": "click “7 Play”",
+          "file": "02-the-game-fits-a-phone/step-02.png"
+        },
+        {
+          "action": "scroll to “Pick “Computer”, then play as X”",
+          "file": "02-the-game-fits-a-phone/step-03.png"
+        },
+        {
+          "action": "scroll to “Open the game full screen ↗”",
+          "file": "02-the-game-fits-a-phone/step-04.png"
+        },
+        {
+          "action": "scroll to “Pick “Computer”, then play as X”",
+          "file": "02-the-game-fits-a-phone/step-05.png"
+        },
+        {
+          "action": "scroll to “Open the game full screen ↗”",
+          "file": "02-the-game-fits-a-phone/step-06.png"
+        },
+        {
+          "action": "scroll to “Pick “Computer”, then play as X”",
+          "file": "02-the-game-fits-a-phone/step-07.png"
+        }
+      ]
     }
   ]
 }

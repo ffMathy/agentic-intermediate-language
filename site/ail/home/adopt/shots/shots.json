@@ -3,7 +3,29 @@
   "shots": [
     {
       "test": "adopting is explained",
-      "file": "01-adopting-is-explained.png"
+      "dir": "01-adopting-is-explained",
+      "file": "01-adopting-is-explained/final.png",
+      "doc": "01-adopting-is-explained/README.md",
+      "ok": true,
+      "why": "Going to /#adopt lands inside the section headed by the level 2 heading \"Already have an app? Adopt it.\"; the nav link \"Adopt an app\" also points to #adopt. Its level 3 step headings read, in order, \"Why, from people and tickets\", \"What, from the running app\", \"How, from the code\" and \"Proof, on the old app\". The command cards \"In Claude Code, Cursor or Copilot\" and \"In a terminal\" show the commands \"/ail:adopt\" and \"ail adopt\".",
+      "steps": [
+        {
+          "action": "scroll to “Already have an app? Adopt it.”",
+          "file": "01-adopting-is-explained/step-01.png"
+        },
+        {
+          "action": "scroll to “Proof, on the old app”",
+          "file": "01-adopting-is-explained/step-02.png"
+        },
+        {
+          "action": "scroll to “Starts the app as ail.config.json says,…”",
+          "file": "01-adopting-is-explained/step-03.png"
+        },
+        {
+          "action": "go to /#adopt",
+          "file": "01-adopting-is-explained/step-04.png"
+        }
+      ]
     }
   ]
 }

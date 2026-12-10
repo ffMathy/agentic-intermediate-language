@@ -8,6 +8,10 @@
       "env": {
         "AIL_APP_URL": "http://localhost:4173"
       }
+    },
+    "parts": {
+      "start": "bun --port=4174 ./parts.html",
+      "ready": "http://localhost:4174/"
     }
   }
 }

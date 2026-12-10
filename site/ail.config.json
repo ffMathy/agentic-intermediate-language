@@ -16,5 +16,16 @@
         "shots": true
       }
     ]
+  },
+  "run": {
+    "app": {
+      "start": "bun run bundle && PORT=4175 bun ./serve.ts",
+      "ready": "http://localhost:4175/",
+      "timeout": 300
+    },
+    "parts": {
+      "start": "bun --port=4176 ./parts.html",
+      "ready": "http://localhost:4176/"
+    }
   }
 }

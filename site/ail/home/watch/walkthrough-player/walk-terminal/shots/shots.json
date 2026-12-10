@@ -3,15 +3,27 @@
   "shots": [
     {
       "test": "lines kept exactly",
-      "file": "01-lines-kept-exactly.png"
+      "dir": "01-lines-kept-exactly",
+      "file": "01-lines-kept-exactly/final.png",
+      "doc": "01-lines-kept-exactly/README.md",
+      "ok": true,
+      "why": "The region \"Terminal output\" shows exactly two lines, each on its own row: \"$ ail build\" and \"✓ spec     no errors\". The run of spaces between \"spec\" and \"no errors\" is kept on screen. The \"$\" is drawn in the thread colour (yellow) and set apart from the white \"ail build\", so the prompt is a part of its own."
     },
     {
       "test": "the caret",
-      "file": "02-the-caret.png"
+      "dir": "02-the-caret",
+      "file": "02-the-caret/final.png",
+      "doc": "02-the-caret/README.md",
+      "ok": true,
+      "why": "The \"Terminal output\" region shows the one line \"· App: deriving checks from its scenarios\". Exactly one yellow block caret appears on the screen, straight after the end of that line. No other caret is visible."
     },
     {
       "test": "nothing printed",
-      "file": "03-nothing-printed.png"
+      "dir": "03-nothing-printed",
+      "file": "03-nothing-printed/final.png",
+      "doc": "03-nothing-printed/README.md",
+      "ok": true,
+      "why": "With no lines given, the region \"Terminal output\" shows only the text \"Nothing is printed in this chapter.\" under the header \"terminal · examples/tictactoe\"."
     }
   ]
 }

@@ -3,7 +3,21 @@
   "shots": [
     {
       "test": "the build",
-      "file": "01-the-build.png"
+      "dir": "01-the-build",
+      "file": "01-the-build/final.png",
+      "doc": "01-the-build/README.md",
+      "ok": true,
+      "why": "Stop 5 (the 'BUILD' article that the '5 Build' link #stop-5 points to) has the level 3 heading \"Build: an agent compiles the node, seeing only its own slice.\". Its region \"Generated code excerpt\" shows all seven lines: the /** choose(...) */ comment, the export function choose line, let bestIndex = -1;, let bestScore = -Infinity;, …, return bestIndex; and }. \"export function choose\" is a yellow-highlighted mark.",
+      "steps": [
+        {
+          "action": "scroll to “Build: an agent compiles the node, seei…”",
+          "file": "01-the-build/step-01.png"
+        },
+        {
+          "action": "scroll to “Generated code excerpt”",
+          "file": "01-the-build/step-02.png"
+        }
+      ]
     }
   ]
 }

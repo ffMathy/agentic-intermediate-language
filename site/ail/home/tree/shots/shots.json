@@ -3,7 +3,21 @@
   "shots": [
     {
       "test": "the tree is explained",
-      "file": "01-the-tree-is-explained.png"
+      "dir": "01-the-tree-is-explained",
+      "file": "01-the-tree-is-explained/final.png",
+      "doc": "01-the-tree-is-explained/README.md",
+      "ok": true,
+      "why": "Opening /#tree lands on the \"RECURSIVE BY DESIGN\" section. Its level 2 heading is \"A tree of tasks, the same all the way down\". Its level 3 headings, in order, are \"One shape at every level\", \"Built one node at a time\" and \"Checked node by node\". The link \"Read the paper (arXiv:2512.24601) ↗\" is visible and points to https://arxiv.org/abs/2512.24601.",
+      "steps": [
+        {
+          "action": "go to /#tree",
+          "file": "01-the-tree-is-explained/step-01.png"
+        },
+        {
+          "action": "scroll to “Read the paper (arXiv:2512.24601) ↗”",
+          "file": "01-the-tree-is-explained/step-02.png"
+        }
+      ]
     }
   ]
 }

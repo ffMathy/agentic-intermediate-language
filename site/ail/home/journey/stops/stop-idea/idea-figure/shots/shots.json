@@ -3,7 +3,17 @@
   "shots": [
     {
       "test": "the picture",
-      "file": "01-the-picture.png"
+      "dir": "01-the-picture",
+      "file": "01-the-picture/final.png",
+      "doc": "01-the-picture/README.md",
+      "ok": true,
+      "why": "Stop 1 (Idea) is shown, and the tree has an img named \"A product owner says: Tic-Tac-Toe. The computer never loses.\". On screen it is a speech bubble with \"Tic-Tac-Toe.\" and \"The computer never loses.\" above a person labelled \"product owner\".",
+      "steps": [
+        {
+          "action": "scroll to “A product owner says: Tic-Tac-Toe. The …”",
+          "file": "01-the-picture/step-01.png"
+        }
+      ]
     }
   ]
 }

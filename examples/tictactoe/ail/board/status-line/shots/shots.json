@@ -3,15 +3,27 @@
   "shots": [
     {
       "test": "whose turn",
-      "file": "01-whose-turn.png"
+      "dir": "01-whose-turn",
+      "file": "01-whose-turn/final.png",
+      "doc": "01-whose-turn/README.md",
+      "ok": true,
+      "why": "The parts site, set up with O to move, shows the status \"O's turn\" (the O in red), as the scenario says."
     },
     {
       "test": "a win",
-      "file": "02-a-win.png"
+      "dir": "02-a-win",
+      "file": "02-a-win/final.png",
+      "doc": "02-a-win/README.md",
+      "ok": true,
+      "why": "The part, set up with X as the winner, shows the single status text \"X wins!\" (the accessibility tree reads \"X wins!\"), matching the scenario's Then."
     },
     {
       "test": "a draw",
-      "file": "03-a-draw.png"
+      "dir": "03-a-draw",
+      "file": "03-a-draw/final.png",
+      "doc": "03-a-draw/README.md",
+      "ok": true,
+      "why": "The parts site shows StatusLine set up as a draw, and the status reads \"It's a draw\", as the scenario says."
     }
   ]
 }

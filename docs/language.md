@@ -30,8 +30,10 @@ results that arrive later. How the target spells things is said once, in the
   named after it: `open-picker/open-picker.ail.md` for `OpenPicker`.
 - Folders mirror the tree: a node's folder is in its parent's folder or below
   it `[misplaced-node]`, and generated code mirrors the folders.
-- A node's proof screenshots are kept in its folder's `shots/`. `ail build`
-  writes them. So no spec folder may be called `shots` `[reserved-folder]`.
+- A node's proof screenshots are kept in its folder's `shots/`: the screen
+  each scenario ended on when an agent performed it in the app, and the steps
+  that led there. `ail build` writes them. So no spec folder may be called
+  `shots` `[reserved-folder]`.
 
 ## 2. Statements
 
@@ -39,7 +41,8 @@ There are four statements `[parse]`.
 
 ### `target`
 Settings, one per section: `code`, `libs`, `styling`, `path.<kind>`,
-`generated`, `tokens-css`, `tests` and any convention the project wants
+`path.stage` and `path.parts` with `stage` and `parts` (the parts site, see
+Checks), `generated`, `tokens-css`, `tests` and any convention the project wants
 every compiler to follow (naming, exports, state, effects, comments,
 formatting). This is the only place a programming language, a framework or a
 library is named. A project has one target `[no-target]`.
@@ -69,8 +72,8 @@ uses, so changing one rebuilds only the nodes that use it. `path.*` and
 `generated` settings are not conventions of any node's code: changing them
 moves files, and rebuilds nothing on that account. A node's code reaches
 design tokens by name when there is a `tokens-css`, so a token's new value
-rebuilds nothing; the screenshots of the nodes that name it are taken again,
-and their checks run again.
+rebuilds nothing; the nodes that name it are verified again, by an agent for
+those with a look.
 
 Its examples are then written into that check alongside the scenarios (see
 Checks), since they can't be translated mechanically into its language.
@@ -130,7 +133,7 @@ A node has these sections and no others `[unknown-section]`.
 | `free` | `[ a, b ]`: the only choices left to the compiler | the whitelist |
 | `uses` | nodes whose `what` this node depends on | dependency graph |
 | `children` | nodes that refine this one | review tree |
-| `verify` | properties that need a derived check | yes |
+| `verify` | properties a scenario can't show: a derived check, or an agent in the app for a node with a look, a flow or the root | yes |
 | `entry` | the node a `system` starts with | |
 | `sources` | where the claims came from: tickets, interviews, screens, code | provenance: never compiled or judged; the code files it names by path are the node's own, so a change to one runs only its checks again (and those of the nodes that use it) |
 
@@ -271,26 +274,61 @@ into the platform (`svg`, `hash`, `tablist`) and say what it does in words.
 - An example is compiled into a test for the node. For a target with its own
   `checks.path`, it is written into the node's derived check instead, one
   test per example.
-- Each scenario and each `verify` item becomes a test in `checks/`, derived
-  once and pinned to the spec's hash.
-- A node with a `look` gets screenshots of the final screen of each test of
-  its derived check, judged against the `look` and `copy`. In TypeScript, ail
-  records each screen. A check in another language saves them itself: run
-  with `AIL_SHOTS_DIR` set, it saves each scenario's final screen there, as
-  the scenario's title in lower case with each run of other characters one
-  `-`, plus `.png`.
-- A node with a `look` whose code is written by hand (adopted, `@existing`,
-  or of a kind the target has no path for) gets a derived check too. It tests
-  the app's own code, as the target's `test harness` says, and pictures it.
-- A flow may also have an end-to-end check in `checks/e2e/` that drives the
-  running app. End-to-end checks prove behaviour: they take no screenshots.
-- End-to-end checks are written in the target's language too. For TypeScript
-  they are bun tests. For any other language, `tests` in `ail.config.json`
-  gives where a flow's check lives (`e2e`, with `{dir}`, `{name}` and
-  `{kebab}`), the command that runs one (`command`, with `{file}` and
-  `{report}`: a JUnit or TRX report it writes, from which ail reads each
-  scenario's name and outcome) and, optionally, a command that builds them
-  first (`prepare`). Its pin is written in the language's comment syntax.
+- A node with no `look` that is neither a flow nor the root (a rule, a
+  reducer, a store) has a derived check: each scenario and each `verify`
+  item becomes a test in `checks/`, derived once and pinned to the spec's
+  hash.
+- A node with a `look`, a flow and the root have no test code at all, and no
+  end-to-end files. Whenever one needs verifying again (`ail build` runs the
+  checks of what changed since they last passed), an agent performs its
+  scenarios and `verify` items in the running app, started as `run.app` in
+  `ail.config.json` says (`run.legacy` while adopting): it opens the app in
+  a browser, finds the node where the app shows it, sets up what each Given
+  describes through the app itself (the test data, the state), does what the
+  When says, and decides whether every Then holds. It sees the screen and
+  the page's accessibility tree, and answers with one action at a time.
+  A scenario it can't perform without guessing is a STOP question for the
+  spec, like the compiler's.
+- A part, a node the agent verifies whose `binds` lists `props` (a button,
+  a layout, a code block), is performed on the **parts site** instead of in
+  the app, since only its users set its props. The parts site is a separate
+  app that shows each part alone, one page per scenario (and `verify` item),
+  at `<its URL>/<the part's spec folder>/<the scenario's slug>`, e.g.
+  `/ui/stack/children-keep-their-order`, set up as the scenario's Given
+  says; any other path lists every page. Nothing about it depends on a
+  language or framework:
+  - the compiler writes each part's **stage** with its code, at the target's
+    `path.stage` (e.g. `src/gen/{dir}/{kebab}.stage.tsx`): the part on each of
+    its pages, keeping what its events change as a user of it would, and
+    showing what it reports through them where a Then is about it;
+  - the root writes the parts site's entry with the app's, at the target's
+    `path.parts`, serving every stage's pages;
+  - the target's `stage` and `parts` settings say how, in its own terms,
+    and concern only the parts and the root;
+  - `run.parts` in `ail.config.json` says how to start it and where it
+    answers, like `run.app` (a web target serves one page, such as
+    `parts.html`, at every path).
+  A project with parts and no parts site fails lint (`no-parts-site`).
+- The agent's screens are the proof, committed in the node's `shots/`, a
+  folder per scenario (`<nn>-<scenario>/`): the screen before each action it
+  took (`step-<kk>.png`, and the screens it watched where the app moves by
+  itself), the screen it decided on (`final.png`), and a `README.md` that
+  tells the scenario with them: the scenario, whether it held and why, the
+  test data the agent typed or made in the app, and every step with its
+  screen. `shots.json` lists them. A model compares the final screens of a
+  node with a `look` against its `look` and `copy`. A pull request's
+  description shows each scenario's `README.md` in a block of its own; where
+  that would be too long for the description, it links each scenario's
+  `README.md` instead.
+- A node the agent finds wrong is rebuilt once with what it found, and
+  performed again (`--repairs N` for more rounds).
+- When a node's scenarios all hold (and its screens match its look), the
+  lock records it for what the node is now, with everything it uses. A
+  build without a model (CI) trusts that record: a node it no longer holds
+  for fails the build, since only an agent can verify it again.
+- A node built by hand (adopted, `@existing`, or of a kind the target has no
+  path for) is verified the same way: the agent performs its scenarios in
+  the app that builds it.
 
 ## 8. Editors
 

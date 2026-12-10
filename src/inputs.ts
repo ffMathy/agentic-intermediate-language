@@ -10,6 +10,7 @@
 // its plurals, a token family names every token in it).
 import { PROVENANCE, type AilNode, type Term } from "./parse.ts";
 import type { Project, Target } from "./project.ts";
+import { isPart } from "./parts.ts";
 
 /** What every node of a project shares: the parts of its spec that belong to no one node. */
 export interface Shared { target: Target | null; tokens: Record<string, string>; glossary: Term[] }
@@ -60,6 +61,8 @@ export function compileSettings(s: Shared, n: AilNode, usesTokens: boolean): [st
   if (!t) return [];
   return t.order
     .filter((k) => !k.startsWith("checks.") && !k.startsWith("path.") && k !== "generated" && (usesTokens || k !== "tokens-css"))
+    // How a stage and the parts site are written concerns the parts and the root that write them, and no other node.
+    .filter((k) => (k !== "stage" || isPart(n)) && (k !== "parts" || n.kind === "system"))
     .map((k) => [k, t.settings[k]!]);
 }
 

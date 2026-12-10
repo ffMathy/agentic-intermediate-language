@@ -3,7 +3,11 @@
   "shots": [
     {
       "test": "content is shown",
-      "file": "01-content-is-shown.png"
+      "dir": "01-content-is-shown",
+      "file": "01-content-is-shown/final.png",
+      "doc": "01-content-is-shown/README.md",
+      "ok": true,
+      "why": "The part alone shows exactly the text \"X wins!\" (accessibility tree: text \"X wins!\"), in the bold status style, with nothing added."
     }
   ]
 }

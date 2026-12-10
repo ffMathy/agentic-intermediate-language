@@ -5,20 +5,20 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { loadProject } from "../src/project.ts";
 import { githubLink, hasSection, lastReportPath, prSection, projectKey, renderChecks, sectionFor, upsertSection, writeReport, type BuildReport } from "../src/report.ts";
-import { junitResults } from "../src/shots.ts";
+import { nodeShotsDir, saveScreens } from "../src/shots.ts";
 import { runBunTest } from "../src/verify.ts";
-import { KATA, load, tempProject } from "./helpers.ts";
+import { KATA, load, specFile, tempProject } from "./helpers.ts";
 
 const installed = existsSync(join(KATA, "node_modules", "react"));
 
 const report = (over: Partial<BuildReport> = {}): BuildReport => ({
-  ok: false, text: "", e2e: null,
+  ok: false, text: "",
   check: {
-    ok: false, glue: [], unjudged: [], lint: [], plan: [],
+    ok: false, glue: [], lint: [], plan: [],
     verify: {
       ok: false, typecheck: { kind: "typecheck", ok: true, severity: "error", detail: "" },
       results: [
-        { node: "BoardView", ok: true, checks: [{ kind: "exists", ok: true, severity: "error", detail: "" }, { kind: "tests", ok: true, severity: "error", detail: "2 passed", tests: [{ name: "picking an empty square", ok: true }, { name: "a win <3", ok: true }] }] },
+        { node: "Receipt", ok: true, checks: [{ kind: "exists", ok: true, severity: "error", detail: "" }, { kind: "tests", ok: true, severity: "error", detail: "2 scenario(s) hold", tests: [{ name: "paying", ok: true }, { name: "paying <3", ok: true }] }] },
         { node: "Rules", ok: false, checks: [{ kind: "tests", ok: false, severity: "error", detail: "✗ a draw\nexpected 1", tests: [{ name: "a draw", ok: false }] }] },
         { node: "Colors", ok: true, checks: [{ kind: "exists", ok: true, severity: "error", detail: "" }] },
       ],
@@ -27,24 +27,34 @@ const report = (over: Partial<BuildReport> = {}): BuildReport => ({
   ...over,
 });
 
-test("JUnit results say which tests passed", () => {
-  const xml = `<testcase name="a"/><testcase name="b"><failure message="x"/></testcase><testcase name="c"><skipped/></testcase>`;
-  expect(junitResults(xml)).toEqual([{ name: "a", ok: true }, { name: "b", ok: false }]);
-});
+// A project with Receipt, a view an agent verifies, its screens saved as a build saves them.
+const RECEIPT = "```ail\nnode Receipt : view   level: 2-experience\n  why   People see what they paid.   <- AreaA\n  what\n    Scenario: paying\n      Then the receipt is shown\n    Scenario: paying <3\n      Then one receipt is shown\n  look\n    layout    a card with the total\n```\n";
+function receipt() {
+  const dir = tempProject("areas");
+  const area = join(dir, "a", "a.ail.md");
+  writeFileSync(area, readFileSync(area, "utf8").replace("  uses  Price", "  uses  Price\n  children  Receipt"));
+  writeFileSync(specFile(dir, "a/receipt/receipt.ail.md"), RECEIPT);
+  const p = load(dir);
+  const png = Buffer.from("png");
+  saveScreens(p, p.nodes.get("Receipt")!, { node: "Receipt", runs: [
+    { title: "paying", text: "Scenario: paying\nThen the receipt is shown", ok: true, why: "It is shown.", final: png, steps: [{ action: "click “Pay”", png }] },
+    { title: "paying <3", ok: true, why: "One.", final: png, steps: [] },
+  ] });
+  return { dir, p: load(dir) };
+}
 
 test.skipIf(!installed)("a test run names every test, passed or failed", () => {
-  const r = runBunTest(KATA, ["checks/board/board-view/board-view.test.tsx"]);
-  expect(r.tests).toEqual([
-    { name: "picking an empty square", ok: true }, { name: "a taken square does nothing", ok: true }, { name: "the winning line stands out", ok: true },
-  ]);
+  const r = runBunTest(KATA, ["checks/engine/computer-player/computer-player.test.ts"]);
+  expect(r.tests.length).toBeGreaterThan(0);
+  expect(r.tests.every((t) => t.ok)).toBe(true);
 });
 
 test("a failed check, or one with screens, is a collapsible section; one that passed with nothing to show is named on one line", () => {
   const r = report();
   r.check!.verify.results.push({ node: "GameReducer", ok: true, checks: [{ kind: "tests", ok: true, severity: "error", detail: "2 passed", tests: [{ name: "a", ok: true }, { name: "b", ok: true }] }] });
-  const md = renderChecks(loadProject(KATA), r);
+  const md = renderChecks(receipt().p, r);
   expect(md).toContain("❌ **4 of 5 test(s) passed in 3 check(s)**");
-  expect(md).toContain("<details><summary>✅ <b>BoardView</b> — 2/2 passed · 3 screen(s)</summary>"); // its committed screens
+  expect(md).toContain("<details><summary>✅ <b>Receipt</b> — 2/2 passed · 2 screen(s)</summary>"); // its committed screens
   expect(md).not.toContain("<b>GameReducer</b>");
   expect(md).toContain("✅ Also passed, with no screens: GameReducer 2/2");
   expect(md).toContain("<details><summary>❌ <b>Rules</b> — 0/1 passed</summary>");
@@ -54,18 +64,21 @@ test("a failed check, or one with screens, is a collapsible section; one that pa
   expect(md).toContain("✅ 1 other node(s)"); // Colors: no tests, nothing failed
 });
 
-test("each test's screen sits under it: the one just taken, else the committed one", () => {
-  const p = loadProject(KATA);
+test("each scenario with screens is a block of its own: its README.md, its images linked where they are published", () => {
+  const { dir, p } = receipt();
   const out = mkdtempSync(join(tmpdir(), "ail-report-"));
-  mkdirSync(join(out, "board/board-view"), { recursive: true });
-  writeFileSync(join(out, "board/board-view/02-a-win.png"), "");
-  const md = renderChecks(p, report(), { outDir: out, base: "https://x.test/s/", shots: [{ node: "BoardView", test: "a win <3", file: join(out, "board/board-view/02-a-win.png") }] });
-  expect(md).toContain("<details><summary>✅ <b>BoardView</b> — 2/2 passed · ");
-  expect(md).toContain(`- ✅ a win &lt;3\n\n  <img src="https://x.test/s/board/board-view/02-a-win.png"`);
-  // No fresh screen for this one: the build's committed screenshot, copied next to the fresh ones.
-  expect(existsSync(join(KATA, "ail/board/board-view/shots/shots.json"))).toBe(true);
-  expect(md).toContain(`- ✅ picking an empty square\n\n  <img src="https://x.test/s/ail/board/board-view/shots/01-picking-an-empty-square.png"`);
-  expect(existsSync(join(out, "ail/board/board-view/shots/01-picking-an-empty-square.png"))).toBe(true);
+  const md = renderChecks(p, report(), { outDir: out, base: "https://x.test/s/" });
+  expect(md).toContain("<details><summary>✅ <b>Receipt</b> — 2/2 passed · 2 screen(s)</summary>");
+  expect(md).toContain("<details><summary>✅ paying · 1 step(s)</summary>");
+  expect(md).toContain("<details><summary>✅ paying &lt;3</summary>");
+  expect(md).toContain("**Steps** (1)");
+  expect(md).toContain("1. before: click “Pay”<br>");
+  // The committed screenshots, copied where they are published.
+  expect(md).toContain(`<img src="https://x.test/s/a/receipt/shots/01-paying/step-01.png"`);
+  expect(md).toContain(`<img src="https://x.test/s/a/receipt/shots/01-paying/final.png"`);
+  expect(existsSync(join(out, "a/receipt/shots/01-paying/final.png"))).toBe(true);
+  expect(existsSync(join(nodeShotsDir(p, p.nodes.get("Receipt")!), "01-paying", "README.md"))).toBe(true);
+  expect(dir).toBeTruthy();
 });
 
 test("without a place to publish them, only the tests are listed", () => {
@@ -76,17 +89,6 @@ test("a spec with errors says nothing was checked, and why", () => {
   const md = renderChecks(loadProject(KATA), report({ check: null, text: "✗ x.ail.md:3 bad" }));
   expect(md).toContain("the spec has errors, so nothing was checked");
   expect(md).toContain("✗ x.ail.md:3 bad");
-});
-
-test("end-to-end checks are sections too, with their screens", () => {
-  const md = renderChecks(loadProject(KATA), report({
-    e2e: { ok: true, app: "run.app", results: [
-      { node: "PlayAGame", file: "checks/e2e/app/play/play-a-game.e2e.ts", status: "pass", detail: "", tests: [{ name: "X always starts", ok: true }] },
-      { node: "App", file: null, status: "missing", detail: "" },
-    ] },
-  }));
-  expect(md).toContain("<details><summary>✅ <b>PlayAGame · end to end</b> — 1/1 passed</summary>");
-  expect(md).not.toContain("App · end to end");
 });
 
 test("a project's section in the description is added once, then replaced, leaving the rest alone", () => {
@@ -113,7 +115,7 @@ test("screens link to the committed screenshot on GitHub, at the commit the buil
   const p = loadProject(KATA);
   const link = githubLink(p, "abc123");
   if (!link) return; // a checkout without a GitHub origin
-  expect(link(join(KATA, "ail/ui/shots/text/01-content-is-shown.png"))).toMatch(/^https:\/\/github\.com\/[^/]+\/[^/]+\/blob\/abc123\/examples\/tictactoe\/ail\/ui\/shots\/text\/01-content-is-shown\.png\?raw=true$/);
+  expect(link(join(KATA, "ail/ui/text/shots/01-content-is-shown/final.png"))).toMatch(/^https:\/\/github\.com\/[^/]+\/[^/]+\/blob\/abc123\/examples\/tictactoe\/ail\/ui\/text\/shots\/01-content-is-shown\/final\.png\?raw=true$/);
   expect(projectKey(p)).toBe("examples/tictactoe");
 });
 
@@ -142,14 +144,17 @@ test("a build that ran only what a change affects says so", () => {
 });
 
 test("an affected node whose checks did not run again shows its last passing results, with its committed screens", () => {
-  const p = loadProject(KATA);
-  const out = renderChecks(p, report({
-    affected: { since: "origin/main", nodes: ["BoardView", "Rules"] },
-    carried: [{ node: "BoardView", key: "k", tests: ["a full board"] }, { node: "PlayAGame", key: "k", e2e: ["X wins"] }],
-  }), { link: (f) => `https://x/${f.split("/").pop()}` });
+  const { p } = receipt();
+  const r = report({
+    affected: { since: "origin/main", nodes: ["Receipt", "Rules"] },
+    carried: [{ node: "Receipt", key: "k", tests: ["paying", "paying <3"] }, { node: "Price", key: "k", tests: ["a sum"] }],
+  });
+  r.check!.verify.results = r.check!.verify.results.filter((x) => x.node !== "Receipt");
+  const out = renderChecks(p, r, { link: (f) => `https://x/${f.split("/").slice(-2).join("/")}` });
   expect(out).toContain("2 of them did not run again: nothing they test changed since their checks last passed");
-  expect(out).toContain("✅ a full board");
-  expect(out).toContain("PlayAGame · end to end 1/1");
+  expect(out).toContain("passed when last run; nothing it tests changed since, so it did not run again");
+  expect(out).toContain('<img src="https://x/01-paying/final.png"');
+  expect(out).toContain("Price 1/1");
 });
 
 test("screens link to the commit that holds the build's own screenshots, and only that one", async () => {
@@ -174,4 +179,29 @@ test("screens link to the commit that holds the build's own screenshots, and onl
   writeFileSync(join(dir, "a", "a.ail.md"), readFileSync(join(dir, "a", "a.ail.md"), "utf8") + "\n");
   sh("-c", "user.email=a@b", "-c", "user.name=a", "commit", "-qam", "spec change");
   expect(screensCommit(p, ran.head!)).toBe(ran.head!);
+});
+
+test("a long section is cut after a whole check, though scenarios nest in checks", () => {
+  const check = (i: number) => `<details><summary>${i}</summary>\n\n<details><summary>s</summary>\n\n${"x".repeat(100)}\n\n</details>\n\n</details>`;
+  const s = sectionFor("site", Array.from({ length: 20 }, (_, i) => check(i)).join("\n"), 1000);
+  expect(s.length).toBeLessThan(1100);
+  expect(s.match(/<details>/g)!.length).toBe(s.match(/<\/details>/g)!.length);
+  expect(s).toContain("Cut short");
+});
+
+test("too long with every step's screen, a scenario lists its steps and links its README for them", () => {
+  const { p } = receipt();
+  const md = renderChecks(p, report(), { link: (f) => `https://x/raw/${f.split("/").slice(-2).join("/")}`, doc: (f) => `https://x/blob/${f.split("/").slice(-2).join("/")}` });
+  expect(md).toContain("[Every step with its screen](https://x/blob/01-paying/README.md)");
+  expect(md).toContain("1. before: click “Pay”\n");
+  expect(md).not.toContain("step-01.png");
+  expect(md).toContain('<img src="https://x/raw/01-paying/final.png"');
+});
+
+test("too long even so, each scenario is one line that links its README, the proof with every step and screen", () => {
+  const { p } = receipt();
+  const md = renderChecks(p, report(), { link: (f) => `https://x/raw/${f.split("/").slice(-2).join("/")}`, doc: (f) => `https://x/blob/${f.split("/").slice(-2).join("/")}`, readmes: true });
+  expect(md).toContain("[paying](https://x/blob/01-paying/README.md) · 1 step(s)");
+  expect(md).not.toContain("<img");
+  expect(md).not.toContain("<details><summary>✅ paying");
 });

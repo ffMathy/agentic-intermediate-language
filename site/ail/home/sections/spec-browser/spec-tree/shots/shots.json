@@ -3,7 +3,11 @@
   "shots": [
     {
       "test": "screenshots beside their spec",
-      "file": "01-screenshots-beside-their-spec.png"
+      "dir": "01-screenshots-beside-their-spec",
+      "file": "01-screenshots-beside-their-spec/final.png",
+      "doc": "01-screenshots-beside-their-spec/README.md",
+      "ok": true,
+      "why": "The explorer reads, in order: \"app/\", \"app.ail.md\", \"app/shots/\", \"▣ 01-a.png\", \"app/play/\", \"play.ail.md\", \"board/\", \"board.ail.md\", \"board/board-view/\", \"board-view.ail.md\", \"board/board-view/shots/\", \"▣ 01-b.png\". That is the scenario's order. The button \"board/board.ail.md\" is the only one with aria-pressed, and it is drawn with the highlighted background and the accent left border."
     }
   ]
 }

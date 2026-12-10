@@ -3,7 +3,25 @@
   "shots": [
     {
       "test": "the section",
-      "file": "01-the-section.png"
+      "dir": "01-the-section",
+      "file": "01-the-section/final.png",
+      "doc": "01-the-section/README.md",
+      "ok": true,
+      "why": "At http://localhost:4175/#watch (reached through the 'Watch it work' link to #watch) the section shows the heading \"Watch AIL build, and adopt\" with the eyebrow \"SEE IT RUN\" directly above it. The heading matches the page's other level-2 section headings in style; the accessibility tree was cut off before this section, so its exact level was not read there.",
+      "steps": [
+        {
+          "action": "scroll to “Watch AIL build, and adopt”",
+          "file": "01-the-section/step-01.png"
+        },
+        {
+          "action": "click “Watch it work”",
+          "file": "01-the-section/step-02.png"
+        },
+        {
+          "action": "scroll to “Watch AIL build, and adopt”",
+          "file": "01-the-section/step-03.png"
+        }
+      ]
     }
   ]
 }

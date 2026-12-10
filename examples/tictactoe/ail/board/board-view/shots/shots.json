@@ -3,15 +3,39 @@
   "shots": [
     {
       "test": "picking an empty square",
-      "file": "01-picking-an-empty-square.png"
+      "dir": "01-picking-an-empty-square",
+      "file": "01-picking-an-empty-square/final.png",
+      "doc": "01-picking-an-empty-square/README.md",
+      "ok": true,
+      "why": "After pressing \"Row 2, column 2, empty\" once, the page reports \"Asked for: square 4\", so the board asked to place a mark on square 4.",
+      "steps": [
+        {
+          "action": "click “Row 2, column 2, empty”",
+          "file": "01-picking-an-empty-square/step-01.png"
+        }
+      ]
     },
     {
       "test": "a taken square does nothing",
-      "file": "02-a-taken-square-does-nothing.png"
+      "dir": "02-a-taken-square-does-nothing",
+      "file": "02-a-taken-square-does-nothing/final.png",
+      "doc": "02-a-taken-square-does-nothing/README.md",
+      "ok": true,
+      "why": "The centre square \"Row 2, column 2, X\" shows X and is a disabled native button, as the spec's binding says (\"disabled when it can't be picked\"). Pressing it was refused: the click timed out waiting for the button to be enabled. The page still reports \"Asked for: nothing\", so nothing was asked.",
+      "steps": [
+        {
+          "action": "click “Row 2, column 2, X”",
+          "file": "02-a-taken-square-does-nothing/step-01.png"
+        }
+      ]
     },
     {
       "test": "the winning line stands out",
-      "file": "03-the-winning-line-stands-out.png"
+      "dir": "03-the-winning-line-stands-out",
+      "file": "03-the-winning-line-stands-out/final.png",
+      "doc": "03-the-winning-line-stands-out/README.md",
+      "ok": true,
+      "why": "Only the three top-row X squares have the yellow highlight background; the O squares and empty squares in rows 2 and 3 keep the plain grey. All nine square buttons are disabled in the accessibility tree, so none can be picked, and the page shows \"Asked for: nothing\"."
     }
   ]
 }

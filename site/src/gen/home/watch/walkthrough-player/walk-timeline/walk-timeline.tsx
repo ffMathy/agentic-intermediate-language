@@ -22,9 +22,8 @@ export function WalkTimeline({ beats, chapter, played, onPick }: WalkTimelinePro
       }}
     >
       {beats.map((beat, index) => {
-        const isCurrent = index === chapter;
-        const fillWidth =
-          index < chapter ? "100%" : isCurrent ? `${played * 100}%` : "0%";
+        const current = index === chapter;
+        const fillWidth = index < chapter ? "100%" : current ? `${played * 100}%` : "0%";
         return (
           <li
             key={beat.id}
@@ -38,7 +37,7 @@ export function WalkTimeline({ beats, chapter, played, onPick }: WalkTimelinePro
             <button
               type="button"
               aria-label={`Chapter ${index + 1}: ${beat.title}`}
-              aria-current={isCurrent ? "step" : undefined}
+              aria-current={current ? "step" : undefined}
               onClick={() => onPick(index)}
               style={{
                 display: "flex",
@@ -62,9 +61,7 @@ export function WalkTimeline({ beats, chapter, played, onPick }: WalkTimelinePro
                   boxSizing: "border-box",
                   borderRadius: "var(--radius-pill)",
                   overflow: "hidden",
-                  background: beat.branch
-                    ? "transparent"
-                    : "var(--color-code-pick)",
+                  background: beat.branch ? "transparent" : "var(--color-code-pick)",
                   border: beat.branch
                     ? "1.5px dashed var(--color-code-muted)"
                     : "1px solid var(--color-code-muted)",
@@ -74,9 +71,9 @@ export function WalkTimeline({ beats, chapter, played, onPick }: WalkTimelinePro
                   style={{
                     display: "block",
                     height: "100%",
+                    width: fillWidth,
                     borderRadius: "var(--radius-pill)",
                     background: "var(--color-thread)",
-                    width: fillWidth,
                   }}
                 />
               </span>
@@ -87,10 +84,8 @@ export function WalkTimeline({ beats, chapter, played, onPick }: WalkTimelinePro
                   fontFamily: "var(--font-sans)",
                   fontSize: "var(--font-tiny)",
                   lineHeight: 1.3,
-                  color: isCurrent
-                    ? "var(--color-code-text)"
-                    : "var(--color-code-muted)",
-                  fontWeight: isCurrent ? 700 : undefined,
+                  color: current ? "var(--color-code-text)" : "var(--color-code-muted)",
+                  fontWeight: current ? 700 : undefined,
                   overflowWrap: "anywhere",
                 }}
               >

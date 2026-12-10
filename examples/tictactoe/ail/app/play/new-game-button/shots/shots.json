@@ -3,7 +3,17 @@
   "shots": [
     {
       "test": "pressing it",
-      "file": "01-pressing-it.png"
+      "dir": "01-pressing-it",
+      "file": "01-pressing-it/final.png",
+      "doc": "01-pressing-it/README.md",
+      "ok": true,
+      "why": "After one press of \"New game\" the page shows \"Asked for: new game × 1\": a new game was asked for, once.",
+      "steps": [
+        {
+          "action": "click “New game”",
+          "file": "01-pressing-it/step-01.png"
+        }
+      ]
     }
   ]
 }

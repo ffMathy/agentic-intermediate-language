@@ -6,17 +6,18 @@ import { WalkInset } from "./walk-inset/walk-inset";
 type StateLook = {
   stroke: string;
   width: number;
-  dash?: string;
+  dash: string | null;
   fill: string;
-  word?: string;
-  wordColor?: string;
+  word: string | null;
+  wordColor: string;
   meaning: string;
 };
 
-const STATES: Record<NodeState, StateLook> = {
+const LOOKS: Record<NodeState, StateLook> = {
   fresh: {
     stroke: "var(--color-dot-green)",
     width: 1.5,
+    dash: null,
     fill: "var(--color-code)",
     word: "✓ fresh",
     wordColor: "var(--color-dot-green)",
@@ -25,6 +26,7 @@ const STATES: Record<NodeState, StateLook> = {
   stale: {
     stroke: "var(--color-dot-amber)",
     width: 1.5,
+    dash: null,
     fill: "var(--color-code)",
     word: "stale",
     wordColor: "var(--color-dot-amber)",
@@ -33,6 +35,7 @@ const STATES: Record<NodeState, StateLook> = {
   writing: {
     stroke: "var(--color-thread)",
     width: 1.5,
+    dash: null,
     fill: "var(--color-code)",
     word: "writing",
     wordColor: "var(--color-thread)",
@@ -41,6 +44,7 @@ const STATES: Record<NodeState, StateLook> = {
   compiling: {
     stroke: "var(--color-thread)",
     width: 3,
+    dash: null,
     fill: "var(--color-code)",
     word: "building",
     wordColor: "var(--color-thread)",
@@ -67,6 +71,7 @@ const STATES: Record<NodeState, StateLook> = {
   rejected: {
     stroke: "var(--color-dot-red)",
     width: 1.5,
+    dash: null,
     fill: "var(--color-code)",
     word: "rejected",
     wordColor: "var(--color-dot-red)",
@@ -75,6 +80,7 @@ const STATES: Record<NodeState, StateLook> = {
   stopped: {
     stroke: "var(--color-dot-red)",
     width: 3,
+    dash: null,
     fill: "var(--color-code)",
     word: "STOP",
     wordColor: "var(--color-dot-red)",
@@ -94,6 +100,8 @@ const STATES: Record<NodeState, StateLook> = {
     width: 1.5,
     dash: "2 3",
     fill: "none",
+    word: null,
+    wordColor: "var(--color-code-muted)",
     meaning: "no spec yet",
   },
   slice: {
@@ -108,6 +116,7 @@ const STATES: Record<NodeState, StateLook> = {
   written: {
     stroke: "var(--color-code-text)",
     width: 1.5,
+    dash: null,
     fill: "var(--color-code)",
     word: "written",
     wordColor: "var(--color-code-text)",
@@ -125,6 +134,7 @@ const STATES: Record<NodeState, StateLook> = {
   proven: {
     stroke: "var(--color-pass)",
     width: 3,
+    dash: null,
     fill: "var(--color-code)",
     word: "✓ proven",
     wordColor: "var(--color-dot-green)",
@@ -165,93 +175,114 @@ const BANDS: [number, string][] = [
   [368, "Engine · library"],
 ];
 
-function borderStyle(dash: string | undefined): string {
-  if (dash === undefined) {
+const borderStyle = (dash: string | null): string => {
+  if (dash === null) {
     return "solid";
   }
   if (dash === "1 2" || dash === "2 3") {
     return "dotted";
   }
   return "dashed";
-}
+};
 
-function shapeStyle(look: StateLook): CSSProperties {
-  return {
-    stroke: look.stroke,
-    strokeWidth: look.width,
-    strokeDasharray: look.dash,
-    fill: look.fill,
-  };
-}
+const rootStyle: CSSProperties = {
+  display: "flex",
+  flexDirection: "column",
+  gap: "var(--space-3)",
+  padding: "var(--space-4)",
+  height: "100%",
+  boxSizing: "border-box",
+  background: "var(--color-code-side)",
+};
 
-/** "the walkthrough's picture title, then the 16 compiled Tic-Tac-Toe nodes as boxes: the app and its screens as a tree on top, then the three libraries as bands with their nodes inside" */
-export function WalkPicture({
-  walkthrough,
-  chapter,
-}: {
+const titleStyle: CSSProperties = {
+  margin: 0,
+  fontFamily: "var(--font-sans)",
+  fontSize: "var(--font-tiny)",
+  fontWeight: 700,
+  letterSpacing: "0.08em",
+  textTransform: "uppercase",
+  color: "var(--color-code-muted)",
+};
+
+const rowStyle: CSSProperties = {
+  display: "flex",
+  flexDirection: "column",
+  gap: "var(--space-4)",
+  alignItems: "stretch",
+};
+
+const svgStyle: CSSProperties = {
+  width: "100%",
+  maxWidth: "480px",
+  height: "auto",
+  display: "block",
+  margin: "0 auto",
+};
+
+const chipListStyle: CSSProperties = {
+  listStyle: "none",
+  margin: 0,
+  padding: 0,
+  display: "flex",
+  flexWrap: "wrap",
+  gap: "var(--space-2)",
+};
+
+const restStyle: CSSProperties = {
+  margin: "var(--space-2) 0 0",
+  fontFamily: "var(--font-sans)",
+  fontSize: "var(--font-small)",
+  color: "var(--color-code-muted)",
+};
+
+const legendStyle: CSSProperties = {
+  listStyle: "none",
+  margin: 0,
+  padding: 0,
+  display: "flex",
+  flexWrap: "wrap",
+  gap: "var(--space-1) var(--space-4)",
+  fontFamily: "var(--font-sans)",
+  fontSize: "var(--font-tiny)",
+  color: "var(--color-code-muted)",
+};
+
+const legendItemStyle: CSSProperties = {
+  display: "flex",
+  alignItems: "center",
+  gap: "var(--space-2)",
+};
+
+/** Props of WalkPicture: "props walkthrough: Walkthrough, chapter: integer". */
+export type WalkPictureProps = {
   walkthrough: Walkthrough;
   chapter: number;
-}) {
+};
+
+/** "the walkthrough's picture title, then the 16 compiled Tic-Tac-Toe nodes as boxes". */
+export function WalkPicture({ walkthrough, chapter }: WalkPictureProps) {
   const states = NODES.map((name) => ({
     name,
     state: stateOf(walkthrough, chapter, name),
   }));
   const label = `${walkthrough.picture}: ${states
-    .map(({ name, state }) => `${name}: ${STATES[state].meaning}`)
+    .map(({ name, state }) => `${name}: ${LOOKS[state].meaning}`)
     .join("; ")}`;
   const differing = states.filter(({ state }) => state !== walkthrough.rest);
-  const left = NODES.length - differing.length;
-  const restMeaning = STATES[walkthrough.rest].meaning;
+  const leftOut = NODES.length - differing.length;
+  const restMeaning = LOOKS[walkthrough.rest].meaning;
   const restText =
     differing.length === 0
       ? `all ${16} nodes: ${restMeaning}`
-      : `the other ${left} nodes: ${restMeaning}`;
+      : `the other ${leftOut} nodes: ${restMeaning}`;
+
   return (
-    <div
-      style={{
-        display: "flex",
-        flexDirection: "column",
-        gap: "var(--space-3)",
-        padding: "var(--space-4)",
-        height: "100%",
-        boxSizing: "border-box",
-        background: "var(--color-code-side)",
-      }}
-    >
-      <p
-        style={{
-          margin: 0,
-          fontFamily: "var(--font-sans)",
-          fontSize: "var(--font-tiny)",
-          fontWeight: 700,
-          letterSpacing: "0.08em",
-          textTransform: "uppercase",
-          color: "var(--color-code-muted)",
-        }}
-      >
-        {walkthrough.picture}
-      </p>
-      <div
-        style={{
-          display: "flex",
-          flexDirection: "column",
-          gap: "var(--space-4)",
-          alignItems: "stretch",
-        }}
-      >
+    <div style={rootStyle}>
+      <p style={titleStyle}>{walkthrough.picture}</p>
+      <div style={rowStyle}>
         <div className="ail-wide" style={{ minWidth: 0 }}>
-          <svg
-            viewBox="0 0 480 436"
-            role="img"
-            aria-label={label}
-            style={{
-              width: "100%",
-              maxWidth: "480px",
-              height: "auto",
-              display: "block",
-              margin: "0 auto",
-            }}
-          >
+          <svg viewBox="0 0 480 436" role="img" aria-label={label} style={svgStyle}>
             <g aria-hidden="true">
               {EDGES.map(([x1, y1, x2, y2]) => (
                 <line
@@ -260,31 +291,28 @@ export function WalkPicture({
                   y1={y1}
                   x2={x2}
                   y2={y2}
-                  style={{ stroke: "var(--color-code-muted)", strokeWidth: 1.5 }}
+                  stroke="var(--color-code-muted)"
+                  strokeWidth={1.5}
                 />
               ))}
               {BANDS.map(([y, text]) => (
-                <g key={text}>
+                <g key={y}>
                   <rect
                     x={0}
                     y={y}
                     width={480}
                     height={64}
                     rx={8}
-                    style={{
-                      fill: "var(--color-code-bar)",
-                      stroke: "var(--color-code-border)",
-                      strokeWidth: 1,
-                    }}
+                    fill="var(--color-code-bar)"
+                    stroke="var(--color-code-border)"
+                    strokeWidth={1}
                   />
                   <text
                     x={10}
                     y={y + 15}
                     fontSize={10}
-                    style={{
-                      fontFamily: "var(--font-mono)",
-                      fill: "var(--color-code-muted)",
-                    }}
+                    fill="var(--color-code-muted)"
+                    fontFamily="var(--font-mono)"
                   >
                     {text}
                   </text>
@@ -293,7 +321,7 @@ export function WalkPicture({
             </g>
             {states.map(({ name, state }) => {
               const box = BOXES[name];
-              const look = STATES[state];
+              const look = LOOKS[state];
               const cx = box.x + box.w / 2;
               return (
                 <g key={name} data-node={name} data-state={state}>
@@ -303,35 +331,35 @@ export function WalkPicture({
                     width={box.w}
                     height={36}
                     rx={6}
-                    style={shapeStyle(look)}
+                    fill={look.fill}
+                    stroke={look.stroke}
+                    strokeWidth={look.width}
+                    strokeDasharray={look.dash ?? undefined}
                   />
                   <text
                     x={cx}
-                    y={look.word === undefined ? box.y + 22 : box.y + 15}
+                    y={look.word === null ? box.y + 22 : box.y + 15}
                     textAnchor="middle"
                     fontSize={12}
                     fontWeight={600}
-                    style={{
-                      fontFamily: "var(--font-sans)",
-                      fill:
-                        look.word === undefined
-                          ? "var(--color-code-muted)"
-                          : "var(--color-code-text)",
-                    }}
+                    fontFamily="var(--font-sans)"
+                    fill={
+                      look.word === null
+                        ? "var(--color-code-muted)"
+                        : "var(--color-code-text)"
+                    }
                   >
                     {name}
                   </text>
-                  {look.word === undefined ? null : (
+                  {look.word !== null && (
                     <text
                       x={cx}
                       y={box.y + 29}
                       textAnchor="middle"
                       fontSize={10}
                       fontWeight={700}
-                      style={{
-                        fontFamily: "var(--font-sans)",
-                        fill: look.wordColor,
-                      }}
+                      fontFamily="var(--font-sans)"
+                      fill={look.wordColor}
                     >
                       {look.word}
                     </text>
@@ -342,19 +370,9 @@ export function WalkPicture({
           </svg>
         </div>
         <div className="ail-narrow">
-          <ul
-            aria-label="Nodes this chapter touches"
-            style={{
-              listStyle: "none",
-              margin: 0,
-              padding: 0,
-              display: "flex",
-              flexWrap: "wrap",
-              gap: "var(--space-2)",
-            }}
-          >
+          <ul aria-label="Nodes this chapter touches" style={chipListStyle}>
             {differing.map(({ name, state }) => {
-              const look = STATES[state];
+              const look = LOOKS[state];
               return (
                 <li
                   key={name}
@@ -364,7 +382,7 @@ export function WalkPicture({
                     gap: "var(--space-1)",
                     padding: "var(--space-1) var(--space-2)",
                     borderRadius: "var(--radius-md)",
-                    background: look.fill,
+                    background: state === "unwritten" ? "none" : "var(--color-code)",
                     border: `${look.width}px ${borderStyle(look.dash)} ${look.stroke}`,
                     fontFamily: "var(--font-sans)",
                     fontSize: "var(--font-small)",
@@ -372,13 +390,8 @@ export function WalkPicture({
                     color: "var(--color-code-text)",
                   }}
                 >
-                  {look.word === undefined ? (
-                    <span
-                      style={{
-                        fontWeight: 600,
-                        color: "var(--color-code-muted)",
-                      }}
-                    >
+                  {look.word === null ? (
+                    <span style={{ fontWeight: 600, color: "var(--color-code-muted)" }}>
                       {name}
                     </span>
                   ) : (
@@ -394,53 +407,21 @@ export function WalkPicture({
               );
             })}
           </ul>
-          {left === 0 ? null : (
-            <p
-              style={{
-                margin: "var(--space-2) 0 0",
-                fontFamily: "var(--font-sans)",
-                fontSize: "var(--font-small)",
-                color: "var(--color-code-muted)",
-              }}
-            >
-              {restText}
-            </p>
-          )}
+          {leftOut > 0 && <p style={restStyle}>{restText}</p>}
         </div>
         <div style={{ minWidth: 0 }}>
           <WalkInset inset={walkthrough.beats[chapter].inset} />
         </div>
       </div>
-      <ul
-        className="ail-wide"
-        style={{
-          listStyle: "none",
-          margin: 0,
-          padding: 0,
-          display: "flex",
-          flexWrap: "wrap",
-          gap: "var(--space-1) var(--space-4)",
-          fontFamily: "var(--font-sans)",
-          fontSize: "var(--font-tiny)",
-          color: "var(--color-code-muted)",
-        }}
-      >
+      <ul className="ail-wide" style={legendStyle}>
         {statesIn(walkthrough).map((state) => {
-          const look = STATES[state];
+          const look = LOOKS[state];
           return (
-            <li
-              key={state}
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: "var(--space-2)",
-              }}
-            >
+            <li key={state} style={legendItemStyle}>
               <svg
                 aria-hidden="true"
                 viewBox="0 0 16 12"
-                width="16px"
-                height="12px"
+                style={{ width: "16px", height: "12px" }}
               >
                 <rect
                   x={1}
@@ -448,12 +429,10 @@ export function WalkPicture({
                   width={14}
                   height={10}
                   rx={2}
-                  style={{
-                    stroke: look.stroke,
-                    strokeDasharray: look.dash,
-                    fill: look.fill,
-                    strokeWidth: 1.5,
-                  }}
+                  fill={look.fill}
+                  stroke={look.stroke}
+                  strokeWidth={1.5}
+                  strokeDasharray={look.dash ?? undefined}
                 />
               </svg>
               {look.meaning}

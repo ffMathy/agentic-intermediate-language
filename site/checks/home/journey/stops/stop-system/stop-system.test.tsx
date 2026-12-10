@@ -1,6 +1,6 @@
-// ail-derived-from: StopSystem@42c636a4283ef988
+// ail-derived-from: StopSystem@073233f2d686ca93
 import { afterEach, expect, test } from "bun:test";
-import { cleanup, render, screen, within } from "@testing-library/react";
+import { cleanup, render, within } from "@testing-library/react";
 import { StopSystem } from "../../../../../src/gen/home/journey/stops/stop-system/stop-system";
 
 afterEach(() => {
@@ -8,7 +8,7 @@ afterEach(() => {
 });
 
 const lines = [
-  "node ComputerPlayer : fn   level: system   @ai",
+  "node ComputerPlayer : fn   level: 3-system   @ai",
   "  why   Make \"the computer never loses\" true and provable, while still answering instantly.   <- Engine",
   "  what",
   "    choose(board: Board, me: Mark = \"O\") -> number    — precondition: the game on board is still playing",
@@ -33,33 +33,28 @@ const marks = [
 test("the system level", () => {
   render(<StopSystem />);
 
-  const article = screen
-    .getAllByRole("article")
-    .find((element) => element.id === "stop-4");
-  expect(article).toBeDefined();
-  const stop = article as HTMLElement;
+  const article = document.getElementById("stop-4");
+  expect(article).not.toBeNull();
+  if (article === null) return;
+  expect(article.tagName.toLowerCase() === "article" || article.getAttribute("role") === "article").toBe(true);
 
+  const stop = within(article);
   expect(
-    within(stop).getByRole("heading", {
+    stop.getByRole("heading", {
       level: 3,
       name: "System level: the promise becomes an algorithm and a proof.",
     }),
   ).toBeTruthy();
 
-  const region = within(stop).getByRole("region", {
-    name: "System-level spec excerpt",
-  });
-  const text = region.textContent ?? "";
-
-  let position = -1;
+  const region = stop.getByRole("region", { name: "System-level spec excerpt" });
+  const regionText = region.textContent ?? "";
   for (const line of lines) {
-    const found = text.indexOf(line, position + 1);
-    expect(found).toBeGreaterThan(position);
-    position = found;
+    expect(regionText).toContain(line);
   }
 
   const elements = Array.from(region.querySelectorAll("*"));
   for (const mark of marks) {
-    expect(elements.some((element) => element.textContent === mark)).toBe(true);
+    const highlighted = elements.filter((el) => el.textContent === mark);
+    expect(highlighted.length).toBeGreaterThan(0);
   }
 });

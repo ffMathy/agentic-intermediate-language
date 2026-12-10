@@ -8,7 +8,7 @@ code, the check and the running game. Each stop has its own file in
 More nodes, each in a folder of its own: [`JumpGauge`](jump-gauge/jump-gauge.ail.md), [`JourneyStop`](journey-stop/journey-stop.ail.md).
 
 ```ail
-node Journey : view   level: experience
+node Journey : view   level: 2-experience
   why   Show what the levels of a spec are for by following one real sentence through all of them, down to the result.   <- HomePage
   what
     a heading, an introduction, a legend for the yellow thread, a map of the stops, then seven stops in order

@@ -1,4 +1,4 @@
-// ail-derived-from: StopProduct@33246c92786c2d83
+// ail-derived-from: StopProduct@659421dc204471e5
 import { afterEach, expect, test } from "bun:test";
 import { cleanup, render, screen, within } from "@testing-library/react";
 import { StopProduct } from "../../../../../src/gen/home/journey/stops/stop-product/stop-product";
@@ -7,8 +7,8 @@ afterEach(() => {
   cleanup();
 });
 
-const lines: string[] = [
-  "node TicTacToe : system   level: product",
+const lines = [
+  "node TicTacToe : system   level: 1-product",
   "  …",
   "  what",
   "    1. Two players take turns placing their mark on a 3 × 3 board.          refined-by: PlayAGame",
@@ -28,7 +28,9 @@ test("the product level", () => {
     .getAllByRole("article")
     .find((element) => element.id === "stop-2");
   expect(article).toBeDefined();
-  if (!article) return;
+  if (!article) {
+    return;
+  }
 
   const heading = within(article).getByRole("heading", {
     level: 3,
@@ -36,21 +38,17 @@ test("the product level", () => {
   });
   expect(heading).toBeTruthy();
 
-  const region = screen.getByRole("region", {
+  const region = within(article).getByRole("region", {
     name: "Product-level spec excerpt",
   });
-  const regionText = region.textContent ?? "";
+  const text = region.textContent ?? "";
+  let position = -1;
   for (const line of lines) {
-    expect(regionText).toContain(line);
+    const found = text.indexOf(line, position + 1);
+    expect(found).toBeGreaterThan(position);
+    position = found;
   }
 
-  const elements = Array.from(region.querySelectorAll("*"));
-  const claim = elements.filter(
-    (element) => element.textContent === "4. The computer never loses.",
-  );
-  const owner = elements.filter(
-    (element) => element.textContent === "refined-by: ComputerPlayer",
-  );
-  expect(claim.length).toBeGreaterThan(0);
-  expect(owner.length).toBeGreaterThan(0);
+  expect(within(region).getByText("4. The computer never loses.")).toBeTruthy();
+  expect(within(region).getByText("refined-by: ComputerPlayer")).toBeTruthy();
 });

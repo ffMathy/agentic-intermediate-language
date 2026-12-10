@@ -4,7 +4,7 @@ The whole site is one page, read top to bottom. Its centre is the journey:
 one sentence followed down every level of the real Tic-Tac-Toe spec.
 
 ```ail
-node HomePage : view   level: experience
+node HomePage : view   level: 2-experience
   why   One page that says what AIL is, shows it working on a real spec from the first sentence to the running game, and shows how to start.   <- AIL
   what
     the parts appear in this order: TopBar, Hero, GapStrip, TreeSection, Journey, WatchSection, Readers, BuildLoop, ReviewSection, AdoptSection, SpecBrowser, GetStarted, Footer

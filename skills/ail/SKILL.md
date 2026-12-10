@@ -15,7 +15,7 @@ command calls it: `/ail:build` in Claude Code); `ail_adopt` checks a running app
 
 ## Node shape
 ```ail
-node Name : kind   level: product|experience|system   @tag
+node Name : kind   level: 1-product|2-experience|3-system   @tag
   why       rationale   <- AncestorName
   what      the observable contract: claims, types, signatures, constants, Scenario: …, examples, probes
   how       decide X
@@ -65,9 +65,9 @@ A node's sections are only those above, and `what`'s only labels are
 ## Levels: who reads what
 | level | reader | language |
 |---|---|---|
-| product | anyone | plain sentences; a claim ends `refined-by: Node` once a node makes it true |
-| experience | design, QA, product | glossary words, Given/When/Then, look and copy |
-| system | engineers | types, contracts, `expr => expected` examples, decisions, invariants and algorithms |
+| 1-product | anyone | plain sentences; a claim ends `refined-by: Node` once a node makes it true |
+| 2-experience | design, QA, product | glossary words, Given/When/Then, look and copy |
+| 3-system | engineers | types, contracts, `expr => expected` examples, decisions, invariants and algorithms |
 
 A product claim without `refined-by` is open work: someone wants it and no
 node makes it true yet. It is a warning (`open-claim`), not an error, so a
@@ -75,7 +75,8 @@ product owner can add one without knowing the tree. To build it, write the
 nodes that make it true, then add `refined-by`. Never remove an open claim to
 silence the warning.
 
-A child is never less detailed than its parent. Jargon and code notation are
+A level is written with its depth first (`level: 2-experience`). A child is
+never less detailed than its parent: its number is never smaller. Jargon and code notation are
 lint errors in product and experience prose. Put notation in `look`, `copy`
 or `binds`, or move it one level down. Define domain words once in the
 `glossary`.

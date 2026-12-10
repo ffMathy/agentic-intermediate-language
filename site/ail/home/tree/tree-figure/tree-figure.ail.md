@@ -1,7 +1,7 @@
 # Tree figure
 
 ```ail
-node TreeFigure : view   level: experience
+node TreeFigure : view   level: 2-experience
   why   Show the tree itself: every node of the Tic-Tac-Toe spec, and the path the page follows down to the computer player.   <- TreeSection
   what
     every node of the spec as a box colored by its level: the root on top, its four children in a row under it, and under each of those its own children stacked in a column; the two children of PlayAGame sit one step further in, under PlayAGame

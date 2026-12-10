@@ -3,7 +3,7 @@
 The day-to-day loop: write, build, check, and answer the compiler's questions.
 
 ```ail
-node BuildLoop : view   level: experience
+node BuildLoop : view   level: 2-experience
   why   Show that AIL is a way of working, not only a format: changes go into the spec, and the tools do the rest.   <- HomePage
   what
     a dark band, like the code panels, with a heading, four numbered steps side by side when there is room, and an example of a question the compiler asks instead of guessing

@@ -1,7 +1,7 @@
 // `ail show`'s views of the spec: the tree, one node, and a review of what
 // changed since a git ref.
 import { canonicalNode } from "./hash.ts";
-import { parseFile, type AilNode, LEVELS } from "./parse.ts";
+import { parseFile, type AilNode, levelLabel, LEVELS } from "./parse.ts";
 import { ancestors, dependants, type Project } from "./project.ts";
 import { contractOf } from "./hash.ts";
 import type { Shared } from "./inputs.ts";
@@ -69,7 +69,7 @@ export function renderReview(p: Project, ref: string): string {
   for (const level of LEVELS) {
     const here = touched.map((t) => p.nodes.get(t)!).filter((n) => (n.level ?? "system") === level);
     if (!here.length) continue;
-    out.push(`\n## ${level} — reviewers: ${AUDIENCE[level]}`);
+    out.push(`\n## ${levelLabel(level)} — reviewers: ${AUDIENCE[level]}`);
     for (const n of here) {
       out.push(`\n### ${added.includes(n.name) ? "＋" : "✎"} ${n.name}`);
       const chain = ancestors(p, n.name);
@@ -77,7 +77,7 @@ export function renderReview(p: Project, ref: string): string {
       const old = before.get(n.name);
       if (old && contractOf(old) !== contractOf(n)) {
         const reach = dependants(p, n.name);
-        if (reach.length) out.push(`**Contract changed** — this reaches ${reach.map((d) => `${d.name} (${d.level}, ${where(d)})`).join(", ")}; their reviewers should look too.`);
+        if (reach.length) out.push(`**Contract changed** — this reaches ${reach.map((d) => `${d.name} (${levelLabel(d.level)}, ${where(d)})`).join(", ")}; their reviewers should look too.`);
       }
       out.push(block(n, "all"));
     }
@@ -91,7 +91,7 @@ export function renderTree(p: Project, status: Map<string, string>): string {
   return p.ordered.map((n) => {
     const users = p.ordered.filter((u) => u.uses.includes(n.name)).length;
     const st = status.get(n.name);
-    return `${"  ".repeat(ancestors(p, n.name).length)}${n.name} : ${n.kind} · ${n.level} · ${n.dir || "."}${st ? ` [${st}]` : ""}${users > 1 ? ` (used by ${users})` : ""}`;
+    return `${"  ".repeat(ancestors(p, n.name).length)}${n.name} : ${n.kind} · ${levelLabel(n.level)} · ${n.dir || "."}${st ? ` [${st}]` : ""}${users > 1 ? ` (used by ${users})` : ""}`;
   }).join("\n") + "\n";
 }
 
@@ -100,7 +100,7 @@ export function renderNode(p: Project, n: AilNode, status?: string): string {
   const users = p.ordered.filter((u) => u.uses.includes(n.name));
   const reach = dependants(p, n.name);
   const lines = [
-    `${n.name} : ${n.kind} · ${n.level} — ${n.file}:${n.line}${status ? ` [${status}]` : ""}`,
+    `${n.name} : ${n.kind} · ${levelLabel(n.level)} — ${n.file}:${n.line}${status ? ` [${status}]` : ""}`,
     ...(ancestors(p, n.name).length ? [`path:     ${[...ancestors(p, n.name).map((a) => a.name), n.name].join(" › ")}`] : []),
     ...(n.uses.length ? [`uses:     ${n.uses.join(", ")}`] : []),
     ...(users.length ? [`used by:  ${users.map((u) => `${u.name} (${where(u)})`).join(", ")}`] : []),

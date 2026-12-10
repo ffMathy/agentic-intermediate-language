@@ -1,17 +1,15 @@
-// ail-derived-from: PullRequestDiff@33eb42d689cb7e7a
+// ail-derived-from: PullRequestDiff@0af00ad7452eb493
 import { afterEach, expect, test } from "bun:test";
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, render } from "@testing-library/react";
 import { PullRequestDiff } from "../../../../../src/gen/home/review/sample-pull-request/pull-request-diff/pull-request-diff";
 
 afterEach(() => {
   cleanup();
 });
 
-function diffLines(container: HTMLElement): string[] {
-  const pre = container.querySelector("pre");
-  expect(pre).not.toBeNull();
-  return Array.from((pre as HTMLElement).querySelectorAll("div")).map(
-    (line) => line.textContent ?? "",
+function hasElementWithText(root: HTMLElement, text: string): boolean {
+  return Array.from(root.querySelectorAll("*")).some(
+    (element) => element.textContent === text,
   );
 }
 
@@ -19,12 +17,13 @@ test("the spec change", () => {
   const { container } = render(<PullRequestDiff />);
 
   expect(
-    screen.getByText("examples/tictactoe/ail/app/demo/demo.ail.md"),
-  ).toBeTruthy();
-
-  const lines = diffLines(container);
-  expect(lines).toContain("+    Scenario: watch again");
-  expect(lines).toContain(
-    "-    layout   stack(v, gap: space.4, align: center) [ StatusLine, BoardView ]",
-  );
+    hasElementWithText(container, "examples/tictactoe/ail/app/demo/demo.ail.md"),
+  ).toBe(true);
+  expect(hasElementWithText(container, "+    Scenario: watch again")).toBe(true);
+  expect(
+    hasElementWithText(
+      container,
+      "-    layout   stack(v, gap: space.4, align: center) [ StatusLine, BoardView ]",
+    ),
+  ).toBe(true);
 });

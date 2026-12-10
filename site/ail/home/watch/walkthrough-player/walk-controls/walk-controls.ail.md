@@ -1,7 +1,7 @@
 # Walk controls
 
 ```ail
-node WalkControls : view   level: experience
+node WalkControls : view   level: 2-experience
   why   Moving through a walkthrough takes one press: back a chapter, play or pause, or on a chapter.   <- WalkthroughPlayer
   what
     three buttons on one row: Previous, the play button and Next, named "Previous chapter" and "Next chapter"

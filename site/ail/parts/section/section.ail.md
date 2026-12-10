@@ -1,7 +1,7 @@
 # Section
 
 ```ail
-node Section : view   level: experience
+node Section : view   level: 2-experience
   why   Every band of the page has the same width, gutters and breathing room.   <- Parts
   what
     a full-width band with a centered content column; anchor links can land on it by its id

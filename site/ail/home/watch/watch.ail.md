@@ -9,7 +9,7 @@ pieces of the player are in [`stage.ail.md`](walkthrough-player/walk-title-bar/w
 More nodes, each in a folder of its own: [`WalkthroughPlayer`](walkthrough-player/walkthrough-player.ail.md).
 
 ```ail
-node WatchSection : view   level: experience
+node WatchSection : view   level: 2-experience
   why   Reading about a build is not the same as seeing one: show ail build and ail adopt at work on the real demo, at the visitor's own pace.   <- HomePage
   what
     the section has the id "watch", so the page can link to it

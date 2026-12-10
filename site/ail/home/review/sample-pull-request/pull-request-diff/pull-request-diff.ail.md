@@ -1,7 +1,7 @@
 # Pull request diff
 
 ```ail
-node PullRequestDiff : view   level: experience
+node PullRequestDiff : view   level: 2-experience
   why   The spec is the first thing a reviewer reads: show the change to it as a diff, the way a pull request shows any file.   <- SamplePullRequest
   what
     the demo's spec file, with the lines the change added, removed and kept around them, each kind marked
@@ -21,7 +21,7 @@ node PullRequestDiff : view   level: experience
   copy
     pr.spec.path    "examples/tictactoe/ail/app/demo/demo.ail.md"
     pr.spec.tag     "spec"
-    pr.diff.1       "@@ node WatchADemo : flow   level: experience"
+    pr.diff.1       "@@ node WatchADemo : flow   level: 2-experience"
     pr.diff.2       "     the board can't be picked during the demo"
     pr.diff.3       "+    "Watch again" appears once the demo has ended"
     pr.diff.4       "@@ Scenario: perfect play ends in a draw"

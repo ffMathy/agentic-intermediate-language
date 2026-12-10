@@ -1,7 +1,7 @@
 # Add
 
 ```ail
-node Add : fn   level: system
+node Add : fn   level: 3-system
   why   Addition.   <- Calc
   what
     add(a: number, b: number) -> number

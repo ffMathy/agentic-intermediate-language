@@ -61,7 +61,7 @@ test("product nodes may not carry how/look/binds", () => {
 
 test("there is no specialist level", () => {
   const dir = tempProject();
-  edit(dir, "node Add : fn   level: system", "node Add : fn   level: specialist");
+  edit(dir, "node Add : fn   level: 3-system", "node Add : fn   level: 4-specialist");
   const bad = lint(load(dir)).filter((d) => d.code === "bad-level");
   expect(bad.map((d) => d.severity)).toEqual(["error"]);
   expect(bad[0]!.message).toContain("algorithms, invariants and proofs are system-level");
@@ -69,11 +69,21 @@ test("there is no specialist level", () => {
 
 test("levels may only deepen", () => {
   const dir = tempProject();
-  edit(dir, "node Add : fn   level: system", "node Add : fn   level: product");
+  edit(dir, "node Add : fn   level: 3-system", "node Add : fn   level: 1-product");
   edit(dir, "  children  Add, Pick", "  children  Pick");
-  edit(dir, "  children  Pick", "  children  Pick\n```\n\n```ail\nnode Holder : fn   level: system\n  why  holds.  <- Calc\n  children  Add");
+  edit(dir, "  children  Pick", "  children  Pick\n```\n\n```ail\nnode Holder : fn   level: 3-system\n  why  holds.  <- Calc\n  children  Add");
   edit(dir, "  children  Pick\n", "  children  Pick, Holder\n");
   expect(codes(dir)).toContain("level-order");
+});
+
+test("a level is written with its depth first", () => {
+  const dir = tempProject();
+  edit(dir, "node Add : fn   level: 3-system", "node Add : fn   level: system");
+  expect(codes(dir)).toContain("level-depth");
+  edit(dir, "node Add : fn   level: system", "node Add : fn   level: 2-system");
+  expect(codes(dir)).toContain("level-depth");
+  edit(dir, "node Add : fn   level: 2-system", "node Add : fn   level: 3-system");
+  expect(codes(dir)).not.toContain("level-depth");
 });
 
 test("unknown tokens and components are caught, and components must be used", () => {

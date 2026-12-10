@@ -1,7 +1,7 @@
 # Build figure
 
 ```ail
-node BuildFigure : view   level: experience
+node BuildFigure : view   level: 2-experience
   why   Show the compile step as a pipeline, and compare what a reviewer reads with and without the spec.   <- StopBuild
   what
     the node and the contracts it uses go into a compiler agent that sees one slice, and come out as a code file and its test

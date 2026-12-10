@@ -1,7 +1,7 @@
 # Walk caption
 
 ```ail
-node WalkCaption : view   level: experience
+node WalkCaption : view   level: 2-experience
   why   Every chapter says where it is in the walkthrough, what it is called and what it shows, in plain words.   <- WalkthroughPlayer
   what
     the chapter's number out of all of them, its title as a level 3 heading, then its caption; a branch chapter says that it is a branch off the main path

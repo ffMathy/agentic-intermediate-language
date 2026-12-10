@@ -2,7 +2,7 @@ import { expect, test } from "bun:test";
 import { extractBlocks, parseFile, stripComment } from "../src/parse.ts";
 
 test("only ail fences carry meaning", () => {
-  const md = "# Title\n```ts\nnode Nope : fn\n```\n```ail\nnode Yes : fn   level: system\n```\n";
+  const md = "# Title\n```ts\nnode Nope : fn\n```\n```ail\nnode Yes : fn   level: 3-system\n```\n";
   expect(extractBlocks(md)).toHaveLength(1);
   expect(parseFile("x.ail.md", md).nodes.map((n) => n.name)).toEqual(["Yes"]);
 });
@@ -15,7 +15,7 @@ test("comments are stripped outside quotes only", () => {
 test("node header, sections and derived fields", () => {
   const md = [
     "```ail",
-    "node Thing : fn   level: system   @ai @perf",
+    "node Thing : fn   level: 3-system   @ai @perf",
     "  why   Because.   <- Parent",
     "  what",
     "    f(x) -> number",

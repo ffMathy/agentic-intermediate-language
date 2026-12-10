@@ -104,7 +104,7 @@ catalog
 ## 🟢 Product
 
 ```ail
-node AIL : system   level: product
+node AIL : system   level: 1-product
   why   Someone who has never heard of AIL should understand what it does, see it work on a real example, and know how to start, in a few minutes of scrolling.
   what
     1. A visitor learns what AIL is in one sentence, before scrolling.                       refined-by: Hero

@@ -5,7 +5,7 @@
 // node it `uses`. Excluded: everything else, in particular any other node's
 // `how` or code. Encapsulation is enforced by construction.
 import { dirname, relative } from "node:path";
-import { specText, type AilNode } from "./parse.ts";
+import { levelLabel, specText, type AilNode } from "./parse.ts";
 import { ancestors, isExisting, modulePath, specModulePath, type Project } from "./project.ts";
 import { checkHeader, checkPath, derivedCheckFile, foreignChecks, loadPrompt, needsDerivedCheck } from "./verify.ts";
 import { oracleHash } from "./hash.ts";
@@ -35,7 +35,7 @@ export function buildContext(p: Project, n: AilNode): string {
   const out: string[] = [];
   const path = modulePath(p, n);
   out.push(`# AIL compile context: ${n.name}`);
-  out.push(`kind: ${n.kind} · level: ${n.level ?? "?"}${n.tags.length ? " · tags: " + n.tags.map((t) => "@" + t).join(" ") : ""}`);
+  out.push(`kind: ${n.kind} · level: ${levelLabel(n.level)}${n.tags.length ? " · tags: " + n.tags.map((t) => "@" + t).join(" ") : ""}`);
   out.push(`output file: ${path ?? "(none — this node's kind has no path in the target)"}`);
 
   // Of what the project shares, only what this node uses: so a change to anything else does not rebuild it.

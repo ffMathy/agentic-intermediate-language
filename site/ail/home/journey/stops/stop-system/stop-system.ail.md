@@ -3,7 +3,7 @@
 More nodes, each in a folder of its own: [`SystemFigure`](system-figure/system-figure.ail.md).
 
 ```ail
-node StopSystem : view   level: experience
+node StopSystem : view   level: 2-experience
   why   Show the system level, where the promise is finally made true: an algorithm, an invariant and a stated way to prove it.   <- Journey
   what
     the fourth stop, in the system color
@@ -21,7 +21,7 @@ node StopSystem : view   level: experience
     system.body      "This is where “never loses” is made true. Prose gives way to types, examples and decisions: the node fixes the algorithm, the exact scoring, the tie-break and an invariant, and says how the promise will be checked. Rejected alternatives stay in the spec, so nobody argues them again."
     system.label     "System-level spec excerpt"
     system.file      "examples/tictactoe/ail/engine/computer-player/computer-player.ail.md"
-    system.line.1    "node ComputerPlayer : fn   level: system   @ai"
+    system.line.1    "node ComputerPlayer : fn   level: 3-system   @ai"
     system.line.2    "  why   Make "the computer never loses" true and provable, while still answering instantly.   <- Engine"
     system.line.3    "  what"
     system.line.4    "    choose(board: Board, me: Mark = "O") -> number    — precondition: the game on board is still playing"

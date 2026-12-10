@@ -1,7 +1,7 @@
 # Idea figure
 
 ```ail
-node IdeaFigure : view   level: experience
+node IdeaFigure : view   level: 2-experience
   why   Show that the starting point is a person saying something, not a document.   <- StopIdea
   what
     a speech bubble saying "Tic-Tac-Toe." and then "The computer never loses." over a simple person labelled "product owner", with "never loses." highlighted

@@ -1,7 +1,7 @@
 # Board view
 
 ```ail
-node BoardView : view   level: experience
+node BoardView : view   level: 2-experience
   why   The board is the whole game; it must be obvious what can be picked.   <- BoardKit
   what
     shows      9 squares in 3 rows of 3; each square is empty, X or O

@@ -1,7 +1,7 @@
 # Readers tree
 
 ```ail
-node ReadersTree : view   level: experience
+node ReadersTree : view   level: 2-experience
   why   Show which level of the real tree is written for each reader, so "levels" is a picture and not just a word.   <- Readers
   what
     a simplified Tic-Tac-Toe tree with thirteen of its nineteen nodes, and a note under it saying which parts are left out; the nodes written at the given reader's level are filled with their level's color, and the rest fade back

@@ -1,7 +1,7 @@
 # Segmented
 
 ```ail
-node Segmented : view   level: experience
+node Segmented : view   level: 2-experience
   why   Picking one of a few options takes one tap and always shows what is picked.   <- UiKit
   what
     a group of options with exactly one picked, named with its label

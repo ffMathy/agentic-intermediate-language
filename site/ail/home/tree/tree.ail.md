@@ -7,7 +7,7 @@ Recursive Language Models (Zhang, Kraska and Khattab, MIT CSAIL).
 More nodes, each in a folder of its own: [`TreeFigure`](tree-figure/tree-figure.ail.md).
 
 ```ail
-node TreeSection : view   level: experience
+node TreeSection : view   level: 2-experience
   why   Make plain that a spec is one recursive shape: a tree of tasks that are all alike, built one node at a time.   <- HomePage
   what
     the section has the id "tree", so the page can link to it

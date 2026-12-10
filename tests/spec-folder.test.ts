@@ -29,7 +29,7 @@ test("moving the spec into its own folder changes no output path and no compile 
 test("files outside the spec root are not part of the spec", () => {
   const dir = tempProject("areas");
   moveSpecInto(dir, "ail");
-  writeFileSync(join(dir, "notes.ail.md"), "```ail\nnode Stray : fn   level: system\n```\n");
+  writeFileSync(join(dir, "notes.ail.md"), "```ail\nnode Stray : fn   level: 3-system\n```\n");
   expect(load(dir).nodes.has("Stray")).toBe(false);
 });
 
@@ -37,7 +37,7 @@ test("the spec module carries every spec file of each listed project, and check 
   const dir = tempProject("areas");
   moveSpecInto(dir, "ail");
   mkdirSync(join(dir, "other"));
-  writeFileSync(join(dir, "other/x.ail.md"), "```ail\nnode X : fn   level: system\n```\n");
+  writeFileSync(join(dir, "other/x.ail.md"), "```ail\nnode X : fn   level: 3-system\n```\n");
   writeFileSync(join(dir, "ail.config.json"), JSON.stringify({
     specRoot: "ail",
     specModule: { path: "src/gen/spec.ts", projects: [{ key: "shop", name: "Shop", dir: "ail" }, { key: "other", name: "Other", dir: "other" }] },
@@ -51,7 +51,7 @@ test("the spec module carries every spec file of each listed project, and check 
   expect(mod).toContain('"key": "other"');
   expect(runCheck(load(dir)).glue).toEqual([]);
   // editing any listed project's spec makes the module stale until the next build
-  writeFileSync(join(dir, "other/x.ail.md"), "```ail\nnode X : fn   level: system\nnode Y : fn   level: system\n```\n");
+  writeFileSync(join(dir, "other/x.ail.md"), "```ail\nnode X : fn   level: 3-system\nnode Y : fn   level: 3-system\n```\n");
   expect(runCheck(load(dir)).glue).toEqual(["src/gen/spec.ts"]);
 });
 

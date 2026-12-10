@@ -1,7 +1,7 @@
 // `ail lint`: structural, traceability and readability rules.
 import { posix } from "node:path";
 import { specFilesIn, specModuleProjects } from "./compile.ts";
-import { itemsOf, LEVELS, NODE_SECTIONS, sectionLines, stripComment, type AilNode, type Level } from "./parse.ts";
+import { itemsOf, levelLabel, LEVELS, NODE_SECTIONS, sectionLines, stripComment, type AilNode, type Level } from "./parse.ts";
 import { ancestors, dependencies, descendants, isCompilable, isExisting, kebab, modulePath, PATH_PLACEHOLDERS, SHOTS, type Project } from "./project.ts";
 
 export type Severity = "error" | "warning";
@@ -129,8 +129,11 @@ export function lint(p: Project): Diagnostic[] {
     const anc = ancestors(p, n.name);
     const isRoot = !p.parent.has(n.name);
 
-    if (!n.level) push("error", "missing-level", n, `node ${n.name} has no level (one of ${LEVELS.join(", ")})`);
-    else if (!LEVELS.includes(n.level)) push("error", "bad-level", n, `unknown level "${n.level}"; the levels are ${LEVELS.join(", ")}${(n.level as string) === "specialist" ? ' (there is no specialist level: algorithms, invariants and proofs are system-level)' : ""}`);
+    if (!n.level) push("error", "missing-level", n, `node ${n.name} has no level (one of ${LEVELS.map(levelLabel).join(", ")})`);
+    else if (!LEVELS.includes(n.level)) push("error", "bad-level", n, `unknown level "${n.levelAs ?? n.level}" (one of ${LEVELS.map(levelLabel).join(", ")})${(n.level as string) === "specialist" ? "; there is no specialist level: algorithms, invariants and proofs are system-level" : ""}`);
+    // The depth is written with the name, so nobody has to remember the order of the levels.
+    else if (n.levelAs !== undefined && n.levelAs !== levelLabel(n.level))
+      push("error", "level-depth", n, `write the level as "level: ${levelLabel(n.level)}", its depth first, not "level: ${n.levelAs}"`);
 
     for (const s of n.sections) if (!NODE_SECTIONS.has(s.key)) push("error", "unknown-section", n, `unknown section "${s.key}"; a node's sections are ${[...NODE_SECTIONS].join(", ")} (docs/language.md)`, s.line);
 
@@ -155,7 +158,7 @@ export function lint(p: Project): Diagnostic[] {
     const par = p.parent.get(n.name);
     if (par) {
       const pn = p.nodes.get(par)!;
-      if (lvl < levelIdx(pn.level)) push("error", "level-order", n, `${n.name} (${n.level}) is less detailed than its parent ${pn.name} (${pn.level}); levels may only deepen`);
+      if (lvl < levelIdx(pn.level)) push("error", "level-order", n, `${n.name} (${levelLabel(n.level)}) is less detailed than its parent ${pn.name} (${levelLabel(pn.level)}); levels may only deepen`);
       if (pn.dir && n.dir !== pn.dir && !n.dir.startsWith(pn.dir + "/"))
         push("warning", "misplaced-node", n, `${n.name} lives in "${n.dir || "."}" but its parent ${pn.name} lives in "${pn.dir}"; keep children in their parent's folder or below so the folders mirror the tree`);
     }
@@ -202,7 +205,7 @@ export function lint(p: Project): Diagnostic[] {
           const line = plainText(raw);
           for (const [re, what] of CODE_PATTERNS) {
             const m = re.exec(line);
-            if (m) { push("error", "code-in-plain-level", n, `${what} "${m[0]}" in ${s.key} at the ${n.level} level; keep notation in look/binds or a deeper node`, s.line + i); break; }
+            if (m) { push("error", "code-in-plain-level", n, `${what} "${m[0]}" in ${s.key} at the ${levelLabel(n.level)} level; keep notation in look/binds or a deeper node`, s.line + i); break; }
           }
         });
       }

@@ -11,7 +11,7 @@ import { handBuilt, nodeShotsDir, refreshNodeShots, staleShots } from "../src/sh
 import { checkPath, needsHandCheck, stampCheck, verifyNode, verifyProject } from "../src/verify.ts";
 import { load, specFile, tempProject } from "./helpers.ts";
 
-const RECEIPT = "```ail\nnode Receipt : view   level: experience\n  why   People see what they paid.   <- AreaA\n  what\n    Scenario: paying\n      Then the receipt is shown\n    Scenario: paying twice\n      Then one receipt is shown\n  look\n    layout    a card with the total\n```\n";
+const RECEIPT = "```ail\nnode Receipt : view   level: 2-experience\n  why   People see what they paid.   <- AreaA\n  what\n    Scenario: paying\n      Then the receipt is shown\n    Scenario: paying twice\n      Then one receipt is shown\n  look\n    layout    a card with the total\n```\n";
 
 // The check, as a shell script: each "test" passes and, given AIL_SHOTS_DIR, saves its screen.
 const CHECK = `[ -n "$AIL_SHOTS_DIR" ] && printf png > "$AIL_SHOTS_DIR/paying.png" && printf png > "$AIL_SHOTS_DIR/paying-twice.png"

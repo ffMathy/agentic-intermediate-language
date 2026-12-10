@@ -1,7 +1,7 @@
 # System figure
 
 ```ail
-node SystemFigure : view   level: experience
+node SystemFigure : view   level: 2-experience
   why   Show what "looking at every game" means: a tree of possible games in which X never wins.   <- StopSystem
   what
     a board at the top branching into three boards, each branching into three outcomes; every outcome is an O win or a draw, and the legend says X wins never

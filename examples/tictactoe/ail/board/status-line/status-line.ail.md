@@ -1,7 +1,7 @@
 # Status line
 
 ```ail
-node StatusLine : view   level: experience
+node StatusLine : view   level: 2-experience
   why   Always tell the players what is going on.   <- BoardKit
   what
     shows exactly one message: whose turn it is, who won, or that it's a draw

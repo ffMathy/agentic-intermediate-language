@@ -1,7 +1,7 @@
 # Top bar
 
 ```ail
-node TopBar : view   level: experience
+node TopBar : view   level: 2-experience
   why   Visitors should always know where they are and reach the main parts of the page in one click.   <- HomePage
   what
     the name of the project on the left, and eight links on the right

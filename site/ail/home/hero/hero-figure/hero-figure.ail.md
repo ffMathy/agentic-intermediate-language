@@ -1,7 +1,7 @@
 # Hero figure
 
 ```ail
-node HeroFigure : view   level: experience
+node HeroFigure : view   level: 2-experience
   why   One picture that tells the whole story: a sentence goes down through three levels and comes out as code and a game.   <- Hero
   what
     a picture of a speech bubble saying "Tic-Tac-Toe." and then "The computer never loses.", three colored layers named Product, Experience and System, a block of code and a small game board, joined by one yellow line

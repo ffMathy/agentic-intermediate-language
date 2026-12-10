@@ -5,7 +5,7 @@ Two people, or one person and the computer, play a game.
 More nodes, each in a folder of its own: [`NewGameButton`](new-game-button/new-game-button.ail.md), [`ChooseOpponent`](choose-opponent/choose-opponent.ail.md).
 
 ```ail
-node PlayAGame : flow   level: experience
+node PlayAGame : flow   level: 2-experience
   why   Make the game understandable without instructions.   <- App
   what
     Scenario: X always starts

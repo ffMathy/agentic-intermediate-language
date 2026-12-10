@@ -7,7 +7,7 @@ import { adopt, e2eCheckPath } from "../src/adopt.ts";
 import { pinOf, reportTests, withPin } from "../src/tests.ts";
 import { load, tempProject, specFile } from "./helpers.ts";
 
-const CHECKOUT = "```ail\nnode Checkout : flow   level: experience\n  why   People pay.   <- AreaA\n  what\n    Scenario: paying\n      Then the receipt is shown\n    Scenario: paying twice\n      Then one receipt is shown\n```\n";
+const CHECKOUT = "```ail\nnode Checkout : flow   level: 2-experience\n  why   People pay.   <- AreaA\n  what\n    Scenario: paying\n      Then the receipt is shown\n    Scenario: paying twice\n      Then one receipt is shown\n```\n";
 
 // A stand-in for any language's test runner: runs the "check" (a shell script) and writes a JUnit report.
 const RUNNER = `#!/bin/sh

@@ -3,7 +3,7 @@
 Why an intermediate language exists, in three cards.
 
 ```ail
-node GapStrip : view   level: experience
+node GapStrip : view   level: 2-experience
   why   Before showing how AIL works, say what is missing without it.   <- HomePage
   what
     an eyebrow, a heading and three cards: a request is too vague, code is too detailed, and AIL is the layer in between

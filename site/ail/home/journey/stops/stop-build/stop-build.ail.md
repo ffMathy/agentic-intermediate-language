@@ -3,7 +3,7 @@
 More nodes, each in a folder of its own: [`BuildFigure`](build-figure/build-figure.ail.md).
 
 ```ail
-node StopBuild : view   level: experience
+node StopBuild : view   level: 2-experience
   why   Show what the build produces from the ComputerPlayer node, and how little of it a person has to read.   <- Journey
   what
     the fifth stop, in the build color, showing the start and end of the generated file

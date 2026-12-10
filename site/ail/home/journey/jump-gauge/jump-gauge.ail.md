@@ -1,7 +1,7 @@
 # Jump gauge
 
 ```ail
-node JumpGauge : view   level: experience
+node JumpGauge : view   level: 2-experience
   why   A visitor who wants one level should reach it in one click.   <- Journey
   what
     seven pills, one per stop, each in its stop's color, with no lines between them, in three groups: pill 1 on its own, pills 2 to 4 under the label "The spec: three levels", and pills 5 to 7 under the label "What it becomes"

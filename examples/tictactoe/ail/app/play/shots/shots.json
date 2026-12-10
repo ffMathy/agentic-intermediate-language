@@ -3,141 +3,217 @@
   "shots": [
     {
       "test": "X always starts",
-      "file": "01-x-always-starts.png"
+      "dir": "01-x-always-starts",
+      "file": "01-x-always-starts/final.png",
+      "doc": "01-x-always-starts/README.md",
+      "ok": true,
+      "why": "After pressing \"New game\" every square is listed as empty and the status line reads \"X's turn\".",
+      "steps": [
+        {
+          "action": "click “New game”",
+          "file": "01-x-always-starts/step-01.png"
+        }
+      ]
     },
     {
       "test": "taking turns",
-      "file": "02-taking-turns.png",
+      "dir": "02-taking-turns",
+      "file": "02-taking-turns/final.png",
+      "doc": "02-taking-turns/README.md",
+      "ok": true,
+      "why": "After X picked the center square, that square shows \"X\" (\"Row 2, column 2, X\") and the status says \"O's turn\". Every other square is still empty.",
       "steps": [
         {
           "action": "click “Row 2, column 2, empty”",
-          "file": "02-taking-turns-step-01.png"
+          "file": "02-taking-turns/step-01.png"
         }
       ]
     },
     {
       "test": "a taken square can't be picked",
-      "file": "03-a-taken-square-can-t-be-picked.png",
+      "dir": "03-a-taken-square-can-t-be-picked",
+      "file": "03-a-taken-square-can-t-be-picked/final.png",
+      "doc": "03-a-taken-square-can-t-be-picked/README.md",
+      "ok": true,
+      "why": "After X took the centre, O's click on \"Row 2, column 2, X\" was refused because the button is [disabled]. The board is unchanged: X in the centre, all eight other squares empty. The status still says \"O's turn\".",
+      "data": [
+        "a Friend game where X took the centre square"
+      ],
       "steps": [
         {
           "action": "click “Row 2, column 2, empty”",
-          "file": "03-a-taken-square-can-t-be-picked-step-01.png"
+          "file": "03-a-taken-square-can-t-be-picked/step-01.png"
+        },
+        {
+          "action": "click “Row 2, column 2, X”",
+          "file": "03-a-taken-square-can-t-be-picked/step-02.png"
         }
       ]
     },
     {
       "test": "winning",
-      "file": "04-winning.png",
+      "dir": "04-winning",
+      "file": "04-winning/final.png",
+      "doc": "04-winning/README.md",
+      "ok": true,
+      "why": "After X picked the top-right square the status says \"X wins!\", the three top-row squares (X, X, X) are highlighted in yellow while the others stay grey, and every square button on the board is disabled, so no more squares can be picked.",
+      "data": [
+        "a Friend game: X top-left, O center, X top-middle, O bottom-left, then X top-right"
+      ],
       "steps": [
         {
           "action": "click “Row 1, column 1, empty”",
-          "file": "04-winning-step-01.png"
+          "file": "04-winning/step-01.png"
         },
         {
           "action": "click “Row 2, column 2, empty”",
-          "file": "04-winning-step-02.png"
+          "file": "04-winning/step-02.png"
         },
         {
           "action": "click “Row 1, column 2, empty”",
-          "file": "04-winning-step-03.png"
+          "file": "04-winning/step-03.png"
         },
         {
           "action": "click “Row 3, column 1, empty”",
-          "file": "04-winning-step-04.png"
+          "file": "04-winning/step-04.png"
         },
         {
           "action": "click “Row 1, column 3, empty”",
-          "file": "04-winning-step-05.png"
+          "file": "04-winning/step-05.png"
         }
       ]
     },
     {
       "test": "draw",
-      "file": "05-draw.png",
+      "dir": "05-draw",
+      "file": "05-draw/final.png",
+      "doc": "05-draw/README.md",
+      "ok": true,
+      "why": "After the last square (row 3, column 3) was picked, all nine squares are filled with no line of three (X O X / X O O / O X X), and the status says \"It's a draw\".",
+      "data": [
+        "a Friend game: X r1c1, O r1c2, X r1c3, O r2c2, X r2c1, O r3c1, X r3c2, O r2c3, then X r3c3 as the last square, filling the board with no line"
+      ],
       "steps": [
         {
           "action": "click “Row 1, column 1, empty”",
-          "file": "05-draw-step-01.png"
+          "file": "05-draw/step-01.png"
         },
         {
           "action": "click “Row 1, column 2, empty”",
-          "file": "05-draw-step-02.png"
+          "file": "05-draw/step-02.png"
         },
         {
           "action": "click “Row 1, column 3, empty”",
-          "file": "05-draw-step-03.png"
+          "file": "05-draw/step-03.png"
         },
         {
           "action": "click “Row 2, column 2, empty”",
-          "file": "05-draw-step-04.png"
+          "file": "05-draw/step-04.png"
         },
         {
           "action": "click “Row 2, column 1, empty”",
-          "file": "05-draw-step-05.png"
-        },
-        {
-          "action": "click “Row 2, column 3, empty”",
-          "file": "05-draw-step-06.png"
-        },
-        {
-          "action": "click “Row 3, column 2, empty”",
-          "file": "05-draw-step-07.png"
+          "file": "05-draw/step-05.png"
         },
         {
           "action": "click “Row 3, column 1, empty”",
-          "file": "05-draw-step-08.png"
+          "file": "05-draw/step-06.png"
+        },
+        {
+          "action": "click “Row 3, column 2, empty”",
+          "file": "05-draw/step-07.png"
+        },
+        {
+          "action": "click “Row 2, column 3, empty”",
+          "file": "05-draw/step-08.png"
         },
         {
           "action": "click “Row 3, column 3, empty”",
-          "file": "05-draw-step-09.png"
+          "file": "05-draw/step-09.png"
         }
       ]
     },
     {
       "test": "new game",
-      "file": "06-new-game.png",
+      "dir": "06-new-game",
+      "file": "06-new-game/final.png",
+      "doc": "06-new-game/README.md",
+      "ok": true,
+      "why": "After pressing \"New game\" on the finished game, all nine squares read \"empty\" in the board grid and none shows a mark. The status line reads \"X's turn\".",
+      "data": [
+        "a game X won with the top row: X r1c1, O r2c1, X r1c2, O r2c2, X r1c3"
+      ],
       "steps": [
         {
           "action": "click “Row 1, column 1, empty”",
-          "file": "06-new-game-step-01.png"
+          "file": "06-new-game/step-01.png"
         },
         {
           "action": "click “Row 2, column 1, empty”",
-          "file": "06-new-game-step-02.png"
+          "file": "06-new-game/step-02.png"
         },
         {
           "action": "click “Row 1, column 2, empty”",
-          "file": "06-new-game-step-03.png"
+          "file": "06-new-game/step-03.png"
         },
         {
           "action": "click “Row 2, column 2, empty”",
-          "file": "06-new-game-step-04.png"
+          "file": "06-new-game/step-04.png"
         },
         {
           "action": "click “Row 1, column 3, empty”",
-          "file": "06-new-game-step-05.png"
+          "file": "06-new-game/step-05.png"
         },
         {
           "action": "click “New game”",
-          "file": "06-new-game-step-06.png"
+          "file": "06-new-game/step-06.png"
         }
       ]
     },
     {
       "test": "the computer answers",
-      "file": "07-the-computer-answers.png",
+      "dir": "07-the-computer-answers",
+      "file": "07-the-computer-answers/final.png",
+      "doc": "07-the-computer-answers/README.md",
+      "ok": true,
+      "why": "With the opponent set to Computer, X picked the center square. At 0.3 s the status read \"O's turn\" with only X on the board. By 0.5 s the computer had placed an O in row 1, column 1. The status now says \"X's turn\" again, as the tree and the final screen show.",
       "steps": [
         {
           "action": "click “Computer”",
-          "file": "07-the-computer-answers-step-01.png"
+          "file": "07-the-computer-answers/step-01.png"
         },
         {
           "action": "click “Row 2, column 2, empty”",
-          "file": "07-the-computer-answers-step-02.png"
+          "file": "07-the-computer-answers/step-02.png"
         },
         {
-          "action": "time passes",
-          "file": "07-the-computer-answers-step-03.png"
+          "action": "0.3 s after click “Row 2, column 2, empty”",
+          "file": "07-the-computer-answers/step-03.png",
+          "watched": true
+        },
+        {
+          "action": "0.5 s after click “Row 2, column 2, empty”",
+          "file": "07-the-computer-answers/step-04.png",
+          "watched": true
+        },
+        {
+          "action": "0.8 s after click “Row 2, column 2, empty”",
+          "file": "07-the-computer-answers/step-05.png",
+          "watched": true
+        },
+        {
+          "action": "1 s after click “Row 2, column 2, empty”",
+          "file": "07-the-computer-answers/step-06.png",
+          "watched": true
+        },
+        {
+          "action": "1.3 s after click “Row 2, column 2, empty”",
+          "file": "07-the-computer-answers/step-07.png",
+          "watched": true
+        },
+        {
+          "action": "1.5 s after click “Row 2, column 2, empty”",
+          "file": "07-the-computer-answers/step-08.png",
+          "watched": true
         }
       ]
     }

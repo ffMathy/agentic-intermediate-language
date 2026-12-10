@@ -20,10 +20,12 @@ Follow the `ail` skill for how nodes are written. On top of it:
    - `start`: the shell command
    - `cwd`: where to run it, relative to the AIL project
    - `ready`: a URL that answers, or a shell command that exits 0 once the app
-     is up, such as a simulator's boot status
+     is up
+   - `url`: where the agent opens the app in a browser to perform scenarios
+     (when `ready` is not that URL). The agent drives web pages: an app it
+     can't open in a browser can't be verified yet, so say so
    - `timeout`: how long to wait, in seconds
-   - `env`: what the checks need to reach the app, such as `AIL_APP_URL`, a
-     device id or a binary's path
+   - `env`: what the app and its seed need, such as where its backend listens
 
    Also start what it depends on: a backend, a database, a queue, another
    service. Find each in its README, compose files, scripts and config, and
@@ -37,11 +39,9 @@ Follow the `ail` skill for how nodes are written. On top of it:
    Test data belongs to the use case, and the scenario already says what it
    is: its Given. When the outcome depends on the values, write them into the
    Given ("Given a basket with a 199 kr lamp and a 499 kr rug, Then the total
-   reads 698 kr"). When it doesn't, leave them out and let the test choose.
-   Each end-to-end test creates its own scenario's data at its start, through
-   the program's official interface: its HTTP API, its CLI or its import
-   feature. Use shared helpers in the checks folder (for example
-   `checks/e2e/data.ts`). Never write to the
+   reads 698 kr"). When it doesn't, leave them out and let the agent choose.
+   No test code is written for it: the agent that performs a scenario creates
+   its data at its start, through the app's own screens. Never write to the
    database directly: data made the way users make it is valid, passes the
    app's own rules, and keeps working when the storage changes. Only what every
    scenario needs, such as a user to log in as, goes in `run.legacy.seed`, a
@@ -84,52 +84,25 @@ Follow the `ail` skill for how nodes are written. On top of it:
    both files in `src/Core/`): a change to a file a node names runs only that
    node's checks again, and those of the nodes that use it, while a change to
    code no node names runs every check again.
-5. **Prove it on the old app.** For each flow, write an end-to-end check in
-   the target's language, with the test framework its `tests` setting names
-   (xUnit for C#, pytest for Python, `bun:test` for TypeScript):
-   - one test per scenario, named exactly as the scenario (in xUnit, its
-     `DisplayName`)
-   - it drives the app with the same tool as step 2, and reaches it through
-     the `env` in `run`
-   - it uses only what a user can see and do, never the old app's code or
-     markup, so that it also works against the rebuilt app
-   - it lives at `checks/e2e/<the node's folder>/<node in kebab-case>.e2e.ts`
-     for a TypeScript target. For any other language, say where in
-     `ail.config.json` under `tests`, and how to run one:
-
-     ```json
-     "tests": {
-       "e2e": "checks/e2e/{dir}/{name}Checks.cs",
-       "prepare": "dotnet build checks/e2e -c Release",
-       "command": "dotnet checks/e2e/bin/Release/net10.0/Checks.dll -class '*.{name}Checks' -result-junit {report}"
-     }
-     ```
-
-     `{dir}`, `{name}` and `{kebab}` are the node's folder and name; the
-     command also gets `{file}` (the check) and `{report}`, where it writes a
-     JUnit or TRX report, from which ail reads each test's name and outcome.
-     `prepare` builds the checks once before they run. (The derived checks
-     `ail build` writes follow the target's `checks.path` and `checks.run`.)
-
-   - it takes no screenshots: it proves behaviour only. What the app looks
-     like is pictured by the derived checks (below).
-
-   Add any driver it needs to the checks' own dependencies. Call `ail_adopt`:
-   it starts the app's services and the app as `run.legacy` says, runs its
-   baseline seed, runs the checks, and stops the app. A failing check means
-   the spec or the check is wrong about the app: fix that, never the app.
-   Then `/ail:build` pictures every node with a `look`: its code is the
-   app's own, so ail builds nothing for it, but derives a check that renders
-   that code and saves each scenario's final screen beside the node's spec,
-   in `shots/`, with the steps that led to it, and a model compares them with the `look`. Say in the
-   target's `test harness` how a check renders a view without a display and
-   saves a PNG (a headless browser for the web, the UI toolkit's headless
-   mode for a desktop app). When everything
-   passes, the spec describes the app, and `ail_adopt` records every node in
-   the lock file as built by the existing app, and records `run.app` as a copy
-   of `run.legacy`: the existing app is what `ail build` makes until the target
-   changes. A later `/ail:build` then only builds what changes, and runs every
-   end-to-end check against the app.
+5. **Prove it on the old app.** Write no test files. Call `ail_adopt`: it
+   starts the app's services and the app as `run.legacy` says (give the URL
+   it answers at as `ready`, or `url`), runs its baseline seed, and has an
+   agent perform the scenarios of every node with a `look`, every flow and
+   the root in it, in a browser: it finds each node where the app shows it,
+   sets up each Given through the app, does the When, and judges each Then,
+   saving a screenshot of every step beside the node's spec, in `shots/`.
+   Then it stops the app. A scenario that fails means the spec is wrong about
+   the app: fix the spec, never the app. A STOP question means the agent
+   could not perform a scenario without guessing (the app never shows that
+   state, say): answer it in the spec. Nodes with no look that are neither
+   flows nor the root (rules, reducers) are proven by the scenarios of the
+   nodes that use them. When everything holds, the spec describes the app,
+   and `ail_adopt` records every node in the lock file as built by the
+   existing app, and records `run.app` as a copy of `run.legacy`: the
+   existing app is what `ail build` makes until the target changes. A later
+   `/ail:build` only builds what changes, and has the agent perform the
+   scenarios of whatever a change reaches in the app again, with a model
+   comparing the screens with each node's `look`.
 6. **Report.** Report the nodes written, what `ail_adopt` says, and every
    open question, each with who could answer it. If `ail_adopt` suggests
    `.gitattributes` lines, ask the user whether to add them. They keep the
@@ -141,5 +114,5 @@ To move to another technology afterwards:
 1. Change the root's `target` and run `/ail:build`.
 2. Find out how the new app starts, and point `run.app` at it (until then it
    starts the existing app).
-3. From then on, every build runs the same checks against the new app, which
-   proves it behaves like the old one.
+3. From then on, every build has the agent perform the same scenarios in the
+   new app, which proves it behaves like the old one.

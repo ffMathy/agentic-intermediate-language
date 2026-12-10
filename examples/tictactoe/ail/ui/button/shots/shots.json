@@ -3,7 +3,28 @@
   "shots": [
     {
       "test": "pressing",
-      "file": "01-pressing.png"
+      "dir": "01-pressing",
+      "file": "01-pressing/final.png",
+      "doc": "01-pressing/README.md",
+      "ok": true,
+      "why": "Before the press the board had X at row 1 column 1 and O at row 2 column 2. After one press of \"New game\" all nine cells read \"empty\" and the status says \"X's turn\", so the new-game action ran. A duplicate run would leave the same screen, so this shows it ran but cannot fully confirm it ran only once.",
+      "data": [
+        "a game in Play mode against a Friend with X at row 1 column 1 and O at row 2 column 2, before pressing New game"
+      ],
+      "steps": [
+        {
+          "action": "click “Row 1, column 1, empty”",
+          "file": "01-pressing/step-01.png"
+        },
+        {
+          "action": "click “Row 2, column 2, empty”",
+          "file": "01-pressing/step-02.png"
+        },
+        {
+          "action": "click “New game”",
+          "file": "01-pressing/step-03.png"
+        }
+      ]
     }
   ]
 }

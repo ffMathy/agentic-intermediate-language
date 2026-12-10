@@ -3,29 +3,55 @@
   "shots": [
     {
       "test": "switching to the demo",
-      "file": "01-switching-to-the-demo.png",
+      "dir": "01-switching-to-the-demo",
+      "file": "01-switching-to-the-demo/final.png",
+      "doc": "01-switching-to-the-demo/README.md",
+      "ok": true,
+      "why": "After picking \"Watch\" from the play area, the Watch radio is checked and the demo plays moves by itself: X top-left, then O in the centre. Half a second after the pick the board was empty and the status said \"X's turn\". Every square button is disabled, so nothing can be picked.",
       "steps": [
         {
           "action": "click “Watch”",
-          "file": "01-switching-to-the-demo-step-01.png"
+          "file": "01-switching-to-the-demo/step-01.png"
+        },
+        {
+          "action": "0.5 s after click “Watch”",
+          "file": "01-switching-to-the-demo/step-02.png",
+          "watched": true
+        },
+        {
+          "action": "1 s after click “Watch”",
+          "file": "01-switching-to-the-demo/step-03.png",
+          "watched": true
+        },
+        {
+          "action": "1.5 s after click “Watch”",
+          "file": "01-switching-to-the-demo/step-04.png",
+          "watched": true
         }
       ]
     },
     {
       "test": "switching back starts a new game",
-      "file": "02-switching-back-starts-a-new-game.png",
+      "dir": "02-switching-back-starts-a-new-game",
+      "file": "02-switching-back-starts-a-new-game/final.png",
+      "doc": "02-switching-back-starts-a-new-game/README.md",
+      "ok": true,
+      "why": "After picking Watch and then Play, all nine squares are listed as empty in the Board grid and the status says \"X's turn\". The Mode control shows Play checked.",
+      "data": [
+        "a game in progress where X had taken the centre square (row 2, column 2)"
+      ],
       "steps": [
         {
           "action": "click “Row 2, column 2, empty”",
-          "file": "02-switching-back-starts-a-new-game-step-01.png"
+          "file": "02-switching-back-starts-a-new-game/step-01.png"
         },
         {
           "action": "click “Watch”",
-          "file": "02-switching-back-starts-a-new-game-step-02.png"
+          "file": "02-switching-back-starts-a-new-game/step-02.png"
         },
         {
           "action": "click “Play”",
-          "file": "02-switching-back-starts-a-new-game-step-03.png"
+          "file": "02-switching-back-starts-a-new-game/step-03.png"
         }
       ]
     }

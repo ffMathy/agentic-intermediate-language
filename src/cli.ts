@@ -5,7 +5,7 @@ import { build } from "./build.ts";
 import { AGENTS, agentOf, postHook, preHook, respond, type Agent } from "./hooks.ts";
 import { changedNodes } from "./lens.ts";
 import { loadProject, type Project } from "./project.ts";
-import { changedScreens, renderShots, takeShots, type Shot } from "./shots.ts";
+import { changedScreens, renderShots, copyShots, type Shot } from "./shots.ts";
 import { readReport, renderChecks, writeReport } from "./report.ts";
 import { writeFileSync } from "node:fs";
 import { defaultBase, show } from "./show.ts";
@@ -16,9 +16,10 @@ const HELP = `ail — write the spec, let agents build the code.
                         code is built from it (always, in full), and for every node
                         whose spec, code or checks changed since its checks last passed
                         (or a node it uses, the code its sources names, or a file no
-                        one node owns), its tests pass, a model has compared its
-                        screens with its look, and the app,
-                        started as run.app says, behaves as its spec says end to end.
+                        one node owns), its tests pass. A node with a look, a flow or
+                        the root has no test code: an agent performs its scenarios in
+                        the app run.app starts, screenshots every step, and a model
+                        compares the screens with its look.
                         Each pass is recorded in the lock: nothing unchanged runs again.
                         A check that can't run fails the build. Without ANTHROPIC_API_KEY it uses the
                         login of Claude Code, the Cursor CLI or the Copilot CLI, whichever is
@@ -28,8 +29,8 @@ const HELP = `ail — write the spec, let agents build the code.
                         --force       rebuild even if nothing changed, and run every check
                         --jobs N      nodes compiled at once (default 4)
                         --no-look     don't have a model compare screens with their look
-                        --shots DIR   also screenshot the final screen of every scenario of
-                                      nodes with a look (needs Playwright)
+                        --repairs N   rebuild a node an agent found wrong, with what it
+                                      found, and perform it again, up to N times (default 1)
                         --samples N   also compile N times per model and compare behaviour
                         --since REF   report the checks of the nodes that what changed
                                       since REF affects (and what uses them), say for a
@@ -38,8 +39,10 @@ const HELP = `ail — write the spec, let agents build the code.
                         --report FILE write every check's results, test by test, as JSON
   ail adopt [Node…]     Does the app behave as the spec says? Starts it as ail.config.json's
                         run says (run.legacy while you write the spec of an existing app,
-                        else run.app), runs each flow's end-to-end check, and stops it.
+                        else run.app), has an agent perform the scenarios of every node
+                        with a look, flow and the root in it, and stops it.
                         --app NAME    another entry of run
+                        --model M     the model the agent runs on
   ail show [what]       The tree (default), a <Node>, changes [--since <ref>], map, or checks.
                         map [--since <ref>] [--at <sha>]: the nodes that changed, where each
                         sits in the tree, what it uses and who uses it, as a graph and a
@@ -47,8 +50,8 @@ const HELP = `ail — write the spec, let agents build the code.
                         request's description. checks:
                         the last build's checks as a section for a pull request's
                         description, each test with ✅ or ❌ and its screen
-                        --shots DIR   add screenshots of the node shown, or for changes,
-                                      of the changed nodes and the nodes that use them
+                        --shots DIR   add the committed screens of the node shown, or for
+                                      changes, of the changed nodes and the nodes that use them
                         --report FILE --checks OUT   also write the checks of a build's
                                       --report to OUT as Markdown, one collapsible section
                                       per check, with each test's screen
@@ -110,17 +113,18 @@ async function main(argv: string[]): Promise<number> {
         names: nodesOrDie(p, rest), models: a.flags.model, force: flag(a, "force") === "true",
         jobs: Number(flag(a, "jobs") ?? 4), look: flag(a, "no-look") !== "true",
         temperature: flag(a, "temperature") ? Number(flag(a, "temperature")) : undefined,
-        samples: Number(flag(a, "samples") ?? 0), shots: flag(a, "shots"), since: flag(a, "since"), log,
+        samples: Number(flag(a, "samples") ?? 0), since: flag(a, "since"), log,
+        repairs: flag(a, "repairs") ? Number(flag(a, "repairs")) : undefined,
       });
       const report = flag(a, "report");
       // The same report `ail show checks` reads: with what the change affects, and the results of unchanged nodes.
-      if (report) writeReport(report, r.report ?? { ok: r.ok, check: r.check, e2e: r.e2e ?? null, text: r.text });
+      if (report) writeReport(report, r.report ?? { ok: r.ok, check: r.check, text: r.text });
       print(r.text, { outcomes: r.outcomes, check: r.check });
       return r.ok ? 0 : 1;
     }
 
     case "adopt": {
-      const r = await adopt(p, { app: flag(a, "app"), names: nodesOrDie(p, rest), log, suggestReview: true, record: true });
+      const r = await adopt(p, { app: flag(a, "app"), names: nodesOrDie(p, rest), log, suggestReview: true, record: true, models: a.flags.model });
       print(formatAdopt(r), r);
       return r.ok ? 0 : 1;
     }
@@ -134,7 +138,7 @@ async function main(argv: string[]): Promise<number> {
       if (dir) {
         const names = target === "changes" ? (() => { const c = changedNodes(p, since); return changedScreens(p, [...c.changed, ...c.added]); })()
           : p.nodes.has(target) ? [target] : undefined;
-        if (!names || names.length) text += renderShots(shots = await takeShots(p, dir, names, (m) => console.error(m)), dir, flag(a, "shots-url"));
+        if (!names || names.length) text += renderShots(shots = copyShots(p, dir, names), dir, flag(a, "shots-url"));
       }
       // The build's checks, one section each, with the screens just taken (else the committed ones).
       const report = flag(a, "report"), checksOut = flag(a, "checks");

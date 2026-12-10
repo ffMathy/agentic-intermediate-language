@@ -7,7 +7,8 @@ means every node that changed). It can take minutes. Then report, briefly:
 - which nodes were compiled, and which failed and why
 - any `STOP:` question: the spec must answer it. Propose the spec change, and
   never answer it in code
-- the result of the check
+- the result of the check, and for each node an agent verified, whether its
+  scenarios held (a failed one says what the agent saw)
 
 If this work is for a pull request, or will be (one is open for the branch,
 or you are about to open one), follow the `pull-request` skill: build with
@@ -30,14 +31,15 @@ failed build, never a warning to weigh against how long the checks take or what
 they need (a model, a display, a device). Never report such a build as passing,
 and never propose skipping them; never run checks nothing changed for either.
 
-If the result says the end-to-end checks could not run because there is no
+If the result says no agent could perform the scenarios because there is no
 `run.app`, find out how the app this project builds is started, along with what it
 depends on (a backend, a database). Look at the target, its package scripts
 and its build files. Then record it in `ail.config.json` under `run.app`:
 `start`, `cwd`, `ready`, `env`, its `services`, and a `seed` for the baseline
 data every scenario needs, created through the app's own API, never directly
-in its database, as `/ail:adopt` describes. Data for a single scenario comes
-from its Given, and its test creates it. If it can't run locally yet, make it possible. Then
+in its database, as `/ail:adopt` describes, and the URL the agent opens it at
+(`ready`, or `url`). Data for a single scenario comes from its Given, and the
+agent creates it through the app. If it can't run locally yet, make it possible. Then
 build again. For an adopted app that ail
 hasn't rebuilt yet, `run.app` is the same as `run.legacy` (`ail_adopt` records
 it). If starting it needs something this machine lacks, such as a simulator or

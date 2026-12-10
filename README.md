@@ -34,13 +34,13 @@ node PlayAGame : flow   level: experience
 
 [`shots/04-winning.png`](examples/tictactoe/ail/app/play/shots/04-winning.png)
 
-<img src="examples/tictactoe/ail/app/play/shots/04-winning.png" alt="The screen at the end of the check 'winning': X wins, top row highlighted" width="320">
+<img src="examples/tictactoe/ail/app/play/shots/04-winning/final.png" alt="The screen at the end of the check 'winning': X wins, top row highlighted" width="320">
 
 </td>
 </tr>
 </table>
 
-Each scenario becomes a test, and the screen the test ends on is committed beside the spec, with the steps that got it there: the screen before each click, typing or wait of the test (`04-winning-step-01.png` …). A model checks the final screen against the node's `look`.
+Nobody writes a test for it. When the node needs verifying again, an agent performs each scenario in the running app, the way a careful person would: it sets up the Given through the app, does the When and judges the Then. Each scenario gets a folder beside the spec, with the screen before each of the agent's actions, the screen it ended on, and a `README.md` with the steps, the test data and the verdict ([`04-winning/`](examples/tictactoe/ail/app/play/shots/04-winning)). A model checks the final screen against the node's `look`.
 
 ## A spec is a tree of small tasks
 
@@ -51,7 +51,7 @@ Every node has a folder of its own, with its screens in `shots/`. Folders mirror
 ```
 ail/app/play/
 ├── play.ail.md                    PlayAGame
-├── shots/                         its screens: 01-x-always-starts.png, 04-winning-step-01.png …
+├── shots/                         a folder per scenario: 04-winning/README.md, step-01.png …, final.png
 ├── new-game-button/
 │   ├── new-game-button.ail.md     NewGameButton
 │   └── shots/
@@ -106,10 +106,9 @@ Then ask for features in plain words. The agent changes the spec, never the code
 | **why** | tickets (Asana, Jira, Linear) and the people who own the app |
 | **what** | driving the running app: every screen and error path |
 | **how** | its code: data shapes, rules, real values as examples |
-| **proof** | an end-to-end check per flow, run against the old app |
-| **screens** | a derived check per node with a `look`, rendering the app's own code |
+| **proof** | an agent performs every scenario in the old app, screenshotting each step |
 
-Then change the `target` and run `ail build`. The same checks prove the new app behaves like the old one. Example: [`examples/tictactoe/checks/e2e/`](examples/tictactoe/checks/e2e).
+Then change the `target` and run `ail build`. The same scenarios, performed by an agent in the new app, prove it behaves like the old one.
 
 ## In pull requests
 

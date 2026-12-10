@@ -1,21 +1,20 @@
 // The checks of a build, for a pull request's description: one collapsible
-// section per check (a node's tests, a flow's end-to-end check), each test
-// with a check mark or a cross, and under it the screen it ended on when
-// there is one. `ail build --report` writes the build's results as JSON; this
+// section per node, each test with a check mark or a cross, and under it the
+// screen it ended on (with the steps that led there) when an agent performed
+// it in the app. `ail build --report` writes the build's results as JSON; this
 // renders them, and keeps one section per project in a description.
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
-import type { AdoptReport } from "./adopt.ts";
 import type { Affected } from "./affected.ts";
 import type { CheckReport } from "./check.ts";
 import type { CheckedEntry } from "./checked.ts";
 import type { Project } from "./project.ts";
 import { lockPath } from "./lock.ts";
-import { isShotFile, legacyShotsDir, nodeShotsDir, readShotsIndex, stepsBlock, type Shot, type Step } from "./shots.ts";
+import { isShotFile, legacyShotsDir, nodeShotsDir, readShotsIndex, scenarioBlock, type Shot } from "./shots.ts";
 import type { TestResult } from "./verify.ts";
 
 export interface BuildReport {
-  ok: boolean; check: CheckReport | null; e2e: AdoptReport | null; text: string;
+  ok: boolean; check: CheckReport | null; text: string;
   /** When the build reported only what a change affects (`--since`): what that was. */
   affected?: Affected;
   /** Affected nodes whose checks were not run again, since nothing they test changed since they last passed. */
@@ -50,7 +49,7 @@ const OK = "✅", FAIL = "❌", WARN = "⚠️";
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const attr = (s: string) => esc(s).replace(/"/g, "&quot;");
 
-interface Section { title: string; ok: boolean; tests: TestResult[]; problems: string[]; shots: { test: string; file: string; steps?: Step[] }[]; note?: string }
+interface Section { title: string; ok: boolean; tests: TestResult[]; problems: string[]; shots: Omit<Shot, "node">[]; note?: string }
 
 /**
  * Markdown for every check of a build. Screens are those just taken (`shots`,
@@ -95,23 +94,10 @@ export function renderChecks(p: Project, r: BuildReport, opts: { shots?: Shot[];
     const shots = committed(c.node);
     if (c.tests?.length || shots.length)
       sections.push({ title: c.node, ok: true, tests: (c.tests ?? []).map((name) => ({ name, ok: true })), problems: [], shots, note: shots.length ? before : undefined });
-    if (c.e2e?.length) sections.push({ title: `${c.node} · end to end`, ok: true, tests: c.e2e.map((name) => ({ name, ok: true })), problems: [], shots: [] });
-  }
-  for (const e of r.e2e?.results ?? []) {
-    if (e.status === "missing") continue;
-    const failed = e.status !== "pass";
-    sections.push({
-      title: `${e.node} · end to end`, ok: !failed, tests: e.tests ?? [], shots: [],
-      problems: failed ? [`${e.status === "stale" ? WARN : FAIL} ${e.status}: ${e.detail}`] : [],
-      note: e.file ?? undefined,
-    });
   }
 
-  // The screens on the way to a final one, collapsed under it.
-  const steps = (shot: { steps?: Step[] }): string[] => {
-    const block = shot.steps?.length ? stepsBlock(shot.steps, (f) => { const u = link(f); return u && encodeURI(u); }, "  ") : "";
-    return block ? [block, ""] : [];
-  };
+  // Each scenario that has screens is a block of its own: its README.md, with the steps, the test data and the screens.
+  const block = (shot: Omit<Shot, "node">) => scenarioBlock(shot, (f) => { const u = link(f); return u && encodeURI(u); });
   const out: string[] = [];
   const all = sections.flatMap((s) => s.tests);
   const passed = all.filter((t) => t.ok).length;
@@ -135,25 +121,19 @@ export function renderChecks(p: Project, r: BuildReport, opts: { shots?: Shot[];
     for (const x of s.problems) out.push("```", x.trim(), "```", "");
     const shown = new Set<string>();
     for (const t of s.tests) {
-      out.push(`- ${t.ok ? OK : FAIL} ${esc(t.name)}`);
       const shot = s.shots.find((x) => x.test === t.name);
-      const url = shot && link(shot.file);
-      if (shot && url) { shown.add(shot.test); out.push("", `  <img src="${encodeURI(url)}" width="480" alt="${attr(t.name)}">`, "", ...steps(shot)); }
+      if (shot && link(shot.file)) { shown.add(shot.test); out.push(block({ ...shot, ok: t.ok }), ""); }
+      else out.push(`- ${t.ok ? OK : FAIL} ${esc(t.name)}`, "");
     }
     // Screens whose test is not in this run's results (say, the tests didn't run): still worth seeing.
-    for (const shot of s.shots.filter((x) => !shown.has(x.test))) {
-      const url = link(shot.file);
-      if (url) out.push(`- 📷 ${esc(shot.test)}`, "", `  <img src="${encodeURI(url)}" width="480" alt="${attr(shot.test)}">`, "", ...steps(shot));
-    }
+    for (const shot of s.shots.filter((x) => !shown.has(x.test))) if (link(shot.file)) out.push(block(shot), "");
     out.push("", "</details>");
   }
   const rest = sections.filter(plain);
   if (rest.length) out.push("", `${OK} Also passed, with no screens: ${rest.map((s) => `${esc(s.title)}${s.tests.length ? ` ${s.tests.length}/${s.tests.length}` : ""}`).join(" · ")}`);
-  if (r.e2e?.error) out.push("", `${FAIL} end-to-end checks (${esc(r.e2e.app)}): ${esc(r.e2e.error)}`);
   const tc = r.check?.verify.typecheck;
   if (tc) out.push("", `${tc.ok ? OK : FAIL} typecheck`, ...(tc.ok ? [] : ["", "```", tc.detail.trim(), "```"]));
   if (quiet) out.push("", `${OK} ${quiet} other node(s) built from the spec, importing only what they use (no tests of their own)`);
-  if (r.check?.unjudged.length) out.push("", `${WARN} screens never compared with their look: ${r.check.unjudged.join(", ")}`);
   return out.join("\n") + "\n";
 }
 

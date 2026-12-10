@@ -3,7 +3,21 @@
   "shots": [
     {
       "test": "picking another option",
-      "file": "01-picking-another-option.png"
+      "dir": "01-picking-another-option",
+      "file": "01-picking-another-option/final.png",
+      "doc": "01-picking-another-option/README.md",
+      "ok": true,
+      "why": "After one click on \"Computer\", the gallery's log reads \"Asked for: computer\" with exactly one entry, so that option's value was asked for once. The radiogroup \"Opponent\" still has \"Friend\" checked (aria-checked, white picked background) and \"Computer\" unchecked, because the gallery keeps passing \"Friend\" as the value.",
+      "steps": [
+        {
+          "action": "go to /#kit",
+          "file": "01-picking-another-option/step-01.png"
+        },
+        {
+          "action": "click “Computer”",
+          "file": "01-picking-another-option/step-02.png"
+        }
+      ]
     }
   ]
 }

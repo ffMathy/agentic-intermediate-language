@@ -3,15 +3,71 @@
   "shots": [
     {
       "test": "picking an empty square",
-      "file": "01-picking-an-empty-square.png"
+      "dir": "01-picking-an-empty-square",
+      "file": "01-picking-an-empty-square/final.png",
+      "doc": "01-picking-an-empty-square/README.md",
+      "ok": true,
+      "why": "In Play mode against a Friend, on a board where every other square is still empty, pressing \"Row 2, column 2, empty\" placed the mark there. That square is now \"Row 2, column 2, X\" and disabled, and the status reads \"O's turn\". So the board asked to place the current mark on square 4 and the game accepted it.",
+      "steps": [
+        {
+          "action": "click “Row 2, column 2, empty”",
+          "file": "01-picking-an-empty-square/step-01.png"
+        }
+      ]
     },
     {
       "test": "a taken square does nothing",
-      "file": "02-a-taken-square-does-nothing.png"
+      "dir": "02-a-taken-square-does-nothing",
+      "file": "02-a-taken-square-does-nothing/final.png",
+      "doc": "02-a-taken-square-does-nothing/README.md",
+      "ok": true,
+      "why": "The center square shows X and its button \"Row 2, column 2, X\" is disabled, so the click on it timed out and did nothing. Afterwards the status still says \"O's turn\", the center still shows one X and the other eight squares are still empty. No mark was placed and nothing was asked.",
+      "data": [
+        "a Friend game where X took the center square (row 2, column 2)"
+      ],
+      "steps": [
+        {
+          "action": "click “Row 2, column 2, empty”",
+          "file": "02-a-taken-square-does-nothing/step-01.png"
+        },
+        {
+          "action": "click “Row 2, column 2, X”",
+          "file": "02-a-taken-square-does-nothing/step-02.png"
+        }
+      ]
     },
     {
       "test": "the winning line stands out",
-      "file": "03-the-winning-line-stands-out.png"
+      "dir": "03-the-winning-line-stands-out",
+      "file": "03-the-winning-line-stands-out/final.png",
+      "doc": "03-the-winning-line-stands-out/README.md",
+      "ok": true,
+      "why": "Status reads \"X wins!\"; only the three top-row squares (all X) have the yellow highlight background while the rest stay grey, and every square button, including the empty ones, is disabled.",
+      "data": [
+        "a Play/Friend game: X r1c1, O r2c1, X r1c2, O r2c2, X r1c3 — X wins with the top row"
+      ],
+      "steps": [
+        {
+          "action": "click “Row 1, column 1, empty”",
+          "file": "03-the-winning-line-stands-out/step-01.png"
+        },
+        {
+          "action": "click “Row 2, column 1, empty”",
+          "file": "03-the-winning-line-stands-out/step-02.png"
+        },
+        {
+          "action": "click “Row 1, column 2, empty”",
+          "file": "03-the-winning-line-stands-out/step-03.png"
+        },
+        {
+          "action": "click “Row 2, column 2, empty”",
+          "file": "03-the-winning-line-stands-out/step-04.png"
+        },
+        {
+          "action": "click “Row 1, column 3, empty”",
+          "file": "03-the-winning-line-stands-out/step-05.png"
+        }
+      ]
     }
   ]
 }

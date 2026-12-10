@@ -8,11 +8,9 @@ import { compile } from "../src/compile.ts";
 import { compileHash, legacyCompileHash } from "../src/hash.ts";
 import { termsIn, tokensIn } from "../src/inputs.ts";
 import { readLock, writeLock } from "../src/lock.ts";
-import { unjudged } from "../src/look.ts";
 import { intentChanged, plan, upgradeLock } from "../src/plan.ts";
 import { loadProject, type Project } from "../src/project.ts";
 import type { CompletionRequest, Provider } from "../src/providers/index.ts";
-import { staleShots } from "../src/shots.ts";
 import { KATA, load, reply, tempProject } from "./helpers.ts";
 
 const ADD = "src/gen/add/add.ts";
@@ -113,7 +111,7 @@ test("settings that aren't conventions of a node's code rebuild nothing; a conve
   expect(rebuilt(before, hashes(load(dir)))).toEqual(["Add", "Calc", "Pick"]);
 });
 
-test("a lock from an earlier ail stands: its builds stay fresh, and their entries, screenshots and look verdicts take the new keys", () => {
+test("a lock from an earlier ail stands: its builds stay fresh, their entries take the new keys, and its old screenshot and look keys go", () => {
   const dir = kata();
   // The kata's lock is in step with its spec; make it one an earlier ail wrote.
   const p = loadProject(dir);
@@ -121,8 +119,7 @@ test("a lock from an earlier ail stands: its builds stay fresh, and their entrie
   for (const [name, e] of Object.entries(lock.nodes)) {
     const n = p.nodes.get(name)!;
     const old = legacyCompileHash(p, n);
-    if (e.shots === e.hash) e.shots = old;
-    if (e.look === e.hash) e.look = old;
+    Object.assign(e, { shots: old, look: old }); // what builds recorded when they took screenshots themselves
     e.hash = old;
     delete e.intent; delete e.conventions;
   }
@@ -132,8 +129,7 @@ test("a lock from an earlier ail stands: its builds stay fresh, and their entrie
   expect(upgraded.length).toBe(Object.keys(lock.nodes).length);
   const q = loadProject(dir);
   expect(plan(q).filter((e) => e.reason)).toEqual([]);
-  expect(staleShots(q)).toEqual([]);
-  expect(unjudged(q)).toEqual([]);
+  for (const e of Object.values(readLock(q).nodes)) expect("shots" in e || "look" in e).toBe(false);
   for (const e of Object.values(readLock(q).nodes)) expect(e.intent && e.conventions).toBeTruthy();
   expect(upgradeLock(q)).toEqual([]);
 });

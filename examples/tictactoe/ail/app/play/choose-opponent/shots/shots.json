@@ -3,7 +3,17 @@
   "shots": [
     {
       "test": "switching to the computer",
-      "file": "01-switching-to-the-computer.png"
+      "dir": "01-switching-to-the-computer",
+      "file": "01-switching-to-the-computer/final.png",
+      "doc": "01-switching-to-the-computer/README.md",
+      "ok": true,
+      "why": "Given Friend checked in the \"Opponent\" group; after clicking \"Computer\" the group shows radio \"Computer\" [checked] and \"Friend\" unchecked, with the Computer segment highlighted on screen, so the computer is now the requested opponent.",
+      "steps": [
+        {
+          "action": "click “Computer”",
+          "file": "01-switching-to-the-computer/step-01.png"
+        }
+      ]
     }
   ]
 }

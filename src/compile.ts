@@ -8,14 +8,11 @@ import { dirname, join, relative, resolve } from "node:path";
 import { buildContext, checkImports } from "./context.ts";
 import { compileHash, conventionsHash, intentHash, oracleHash, sha256 } from "./hash.ts";
 import { fileHash, readLock, writeLock } from "./lock.ts";
-import { hasLook, lookCheck, recordLook, type LookResult } from "./look.ts";
 import { parseFile, type AilNode } from "./parse.ts";
 import { adoptedFresh, plan, upgradeLock } from "./plan.ts";
 import { AIL_HOME, isCompilable, kebab, modulePath, SHOTS, specModulePath, topoByUses, type Project } from "./project.ts";
 import type { Provider } from "./providers/index.ts";
-import { e2eCheckPath } from "./tests.ts";
-import { checkHeader, checkPath, checksDir, DERIVED_HEADER, derivedCheckFile, foreignCheckPaths, foreignChecks, loadPrompt, needsDerivedCheck, needsHandCheck, stampCheck, verifyNode, type VerifyResult } from "./verify.ts";
-import { handBuilt, lookKey, recordedFor, shotFileName } from "./shots.ts";
+import { checkHeader, checkPath, checksDir, DERIVED_HEADER, derivedCheckFile, foreignCheckPaths, foreignChecks, loadPrompt, needsDerivedCheck, stampCheck, verifyNode, type VerifyResult } from "./verify.ts";
 export { checkPath, loadPrompt } from "./verify.ts";
 
 export interface ParsedReply { stop: string | null; files: Record<string, string> }
@@ -191,7 +188,7 @@ export function submit(p: Project, n: AilNode, files: Record<string, string>, by
   if (check && files[check] !== undefined) writes.unshift([check, stampCheck(p, n, files[check]!)]);
   const backups = writes.map(([rel]) => [rel, existsSync(join(p.root, rel)) ? readFileSync(join(p.root, rel), "utf8") : null] as const);
   for (const [rel, body] of writes) { mkdirSync(dirname(join(p.root, rel)), { recursive: true }); writeFileSync(join(p.root, rel), body); }
-  const verify = verifyNode(p, n, { checkDrift: false });
+  const verify = verifyNode(p, n, { checkDrift: false, agentLater: true });
   if (!verify.ok) {
     for (const [rel, old] of backups) { if (old === null) rmSync(join(p.root, rel)); else writeFileSync(join(p.root, rel), old); }
     return { ok: false, node: n.name, verify, error: "verification failed; previous version restored" };
@@ -225,14 +222,21 @@ export function prune(p: Project): { removed: string[]; kept: string[] } {
     delete lock.nodes[name];
   }
   writeLock(p, lock);
-  // Derived checks of nodes that are gone, or that moved to another folder. End-to-end checks stay.
+  // Derived checks of nodes that are gone, that moved to another folder, or that an agent verifies now.
   for (const abs of derivedCheckFiles(p)) {
     const name = DERIVED_HEADER.exec(readFileSync(abs, "utf8"))?.[1];
     if (!name) continue;
     const n = p.nodes.get(name);
-    if (n && e2eCheckPath(p, n) === abs) continue;
     const file = relative(p.root, abs);
     if (!n || !needsDerivedCheck(n, p) || checkPath(p, n) !== file) { rmSync(abs); removed.push(file); }
+  }
+  // End-to-end checks written for ail (pinned to a node): an agent performs those scenarios in the app now.
+  const e2e = join(checksDir(p), "e2e");
+  if (existsSync(e2e)) for (const f of new Bun.Glob("**/*").scanSync({ cwd: e2e })) {
+    const abs = join(e2e, f);
+    if (/(^|\/)(node_modules|bin|obj|\.[^/]+)\//.test(f) || !/ail-derived-from:\s*\w+@[0-9a-f]+/.test(readFileSync(abs, "utf8").slice(0, 400))) continue;
+    rmSync(abs);
+    removed.push(relative(p.root, abs));
   }
   return { removed, kept };
 }
@@ -258,8 +262,8 @@ export interface CompileOptions {
   force?: boolean;
   maxAttempts?: number;
   temperature?: number;
-  /** Compare each built node's screens with its look (default true; skipped without Playwright). */
-  look?: boolean;
+  /** Nodes to rebuild, fresh or not, with what an agent found wrong when it performed their scenarios. */
+  feedback?: Map<string, string>;
   log?: (msg: string) => void;
   /**
    * Derive each node's check just before compiling it, instead of all up front (the default for a target that
@@ -358,8 +362,7 @@ export async function compile(p: Project, names: string[], opts: CompileOptions)
   const upgraded = upgradeLock(p);
   if (upgraded.length) log(`lock: ${upgraded.length} node(s) built by an earlier ail stand as built; their entries are brought up to date`);
   const statuses = new Map(plan(p).map((e) => [e.node, e.status]));
-  // A node built by hand with a look is never compiled here: its screens not matching its look is reported, not rebuilt.
-  const targets = topoByUses(p, p.ordered.filter((n) => isCompilable(p, n) && !needsHandCheck(p, n) && (!names.length || names.includes(n.name))));
+  const targets = topoByUses(p, p.ordered.filter((n) => isCompilable(p, n) && (!names.length || names.includes(n.name))));
   const limit = semaphore(opts.jobs ?? 4);
   const results = new Map<string, Promise<CompileOutcome>>();
   const built = (o: { status: string }) => o.status === "fresh" || o.status === "compiled";
@@ -369,24 +372,10 @@ export async function compile(p: Project, names: string[], opts: CompileOptions)
     const depOutcomes = await Promise.all(deps.map((d) => results.get(d.name) ?? Promise.resolve({ status: statuses.get(d.name) ?? "missing" })));
     const waiting = deps.filter((_, i) => !built(depOutcomes[i]!)).map((d) => d.name);
     if (waiting.length) return { node: n.name, status: "skipped", attempts: 0, detail: `waiting for ${waiting.join(", ")}` };
-    const judgeLook = opts.look !== false && hasLook(n);
-    /** null when the screens match (or can't be compared); otherwise what is wrong, as retry feedback. */
-    const looks = async (): Promise<string | null> => {
-      if (!judgeLook) return null;
-      let r: LookResult;
-      try { r = await lookCheck(p, n, opts.provider, log); }
-      catch (e) { log(`${n.name}: screens not compared: ${(e as Error).message}`); return null; }
-      if (r.skipped) { log(`${n.name}: screens not compared: ${r.skipped}`); return null; }
-      if (r.ok) { recordLook(p, n.name); log(`${n.name}: ${r.shots.length} screen(s) match its look`); return null; }
-      return r.problems.map((x) => `- look: ${x}`).join("\n");
-    };
-    let feedback: string | null = null;
-    if (!opts.force && statuses.get(n.name) === "fresh") {
-      if (!judgeLook || recordedFor(p, n, "look") === lookKey(p, n)) return { node: n.name, status: "fresh", attempts: 0, detail: "cache hit" };
-      feedback = await limit(looks);
-      if (!feedback) return { node: n.name, status: "fresh", attempts: 0, detail: "cache hit" };
-      log(`${n.name}: its screens don't match its look; rebuilding\n${feedback}`);
-    }
+    // What an agent found wrong when it performed the node's scenarios in the app: a rebuild, with that to fix.
+    const feedback = opts.feedback?.get(n.name) ?? null;
+    if (!opts.force && !feedback && statuses.get(n.name) === "fresh") return { node: n.name, status: "fresh", attempts: 0, detail: "cache hit" };
+    if (feedback) log(`${n.name}: an agent found it doesn't do what its spec says; rebuilding`);
     const rel = checkPath(p, n), abs = join(p.root, rel);
     let derived = false, before: string | null = null;
     const attempts = async (): Promise<CompileOutcome> => {
@@ -403,9 +392,8 @@ export async function compile(p: Project, names: string[], opts: CompileOptions)
       const current = editable(p, n, opts, statuses.get(n.name));
       if (current != null) log(`${n.name}: editing its current code`);
       const task = () => compileTask(p, n, current);
-      let prompt = feedback ? `${task()}\n\n## The current build was rejected\n${feedback}\n\nScreenshots of its tests were compared with the look and copy above.` : task();
+      let prompt = feedback ? `${task()}\n\n## The current build was rejected\nAn agent performed its scenarios in the running app, and a model compared the screens with the look and copy above:\n${feedback}` : task();
       const max = opts.maxAttempts ?? 3;
-      let lastLook: string | null = null;
       for (let attempt = 1; attempt <= max; attempt++) {
         log(`${n.name}: attempt ${attempt} with ${opts.provider.id}`);
         let raw: string;
@@ -417,10 +405,8 @@ export async function compile(p: Project, names: string[], opts: CompileOptions)
         const reply = parseReply(raw);
         if (reply.stop) return { node: n.name, status: "stopped" as const, attempts: attempt, detail: reply.stop };
         const res = submit(p, n, reply.files, opts.provider.id);
-        const mismatch = res.ok ? await looks() : null;
-        if (res.ok && !mismatch) return { node: n.name, status: "compiled" as const, attempts: attempt, detail: res.verify?.checks.map((c) => c.kind).join(", ") ?? "" };
-        lastLook = mismatch;
-        const failures = mismatch ?? (res.verify ? res.verify.checks.filter((c) => !c.ok).map((c) => `- ${c.kind}: ${c.detail}`).join("\n") : `- ${res.error}`);
+        if (res.ok) return { node: n.name, status: "compiled" as const, attempts: attempt, detail: res.verify?.checks.map((c) => c.kind).join(", ") ?? "" };
+        const failures = res.verify ? res.verify.checks.filter((c) => !c.ok).map((c) => `- ${c.kind}: ${c.detail}`).join("\n") : `- ${res.error}`;
         log(`${n.name}: attempt ${attempt} rejected\n${failures}`);
         // A check derived in this build that doesn't itself build is derived again, with its build errors.
         if (derived && attempt < max && checkBuildErrors(failures, rel, abs)) {
@@ -430,7 +416,6 @@ export async function compile(p: Project, names: string[], opts: CompileOptions)
         }
         prompt = `${task()}\n\n## Your previous attempt was rejected\n${failures}\n\nPrevious attempt:\n${raw}`;
       }
-      if (lastLook) return { node: n.name, status: "failed" as const, attempts: max, detail: `it passes its checks, but its screens still don't match its look (the last attempt is kept; see .ail/look/). Either the look is ambiguous, or the judge is wrong:\n${lastLook}` };
       const check = needsDerivedCheck(n, p) ? derivedCheckFile(p, n).file : null;
       return { node: n.name, status: "failed" as const, attempts: max, detail: `no attempt passed verification: the node may be under-specified or infeasible${check ? `, or its derived check ${relative(p.root, check)} may itself be wrong (it was generated, so review it)` : ""}` };
     };
@@ -472,10 +457,7 @@ export async function derive(p: Project, n: AilNode, provider: Provider, retry?:
       buildContext(p, n),
       "## Task",
       `Write the derived check file ${rel} for ${n.name}: one test per scenario (named exactly as the scenario) and one per verify item${foreignChecks(p) ? ", and one per example (named \"example <n>: <the example>\")" : ""}.`,
-      handBuilt(p, n)
-        ? `${n.name} is not generated by ail: its code is written by hand (${modulePath(p, n) ? "the existing app still builds it" : "the target has no path for it"}). Test that code, the app's own, as the target's \`tests\` and \`test harness\` settings say. ${checkImports(p, n, rel)} The first line must be:`
-        : `The module under test is ${modulePath(p, n)}. ${checkImports(p, n, rel)} The first line must be:`,
-      ...shotInstructions(p, n),
+      `The module under test is ${modulePath(p, n)}. ${checkImports(p, n, rel)} The first line must be:`,
       header,
       "Reply with exactly one block:",
       `=== FILE: ${rel} ===`, "<complete file contents>", "=== END ===",
@@ -495,31 +477,13 @@ export async function derive(p: Project, n: AilNode, provider: Provider, retry?:
   return { file: rel };
 }
 
-/**
- * What a derived check in another language must do to picture a node with a look: save each scenario's final
- * screen where AIL_SHOTS_DIR says, under a name ail gives. (In TypeScript, ail records the screens itself.)
- */
-export function shotInstructions(p: Project, n: AilNode): string[] {
-  if (!foreignChecks(p) || !hasLook(n) || !n.scenarios.length) return [];
-  return [
-    "",
-    "## Screenshots",
-    `${n.name} has a look, so its check also pictures it. When the environment variable AIL_SHOTS_DIR is set, each scenario's test ends by saving the screen the scenario ends on, as a PNG in that folder, named exactly:`,
-    ...n.scenarios.map((sc) => `- "${sc.title}" → ${shotFileName(sc.title)}`),
-    `Show how each scenario gets there too: just before each step that changes what is shown (the test data a Given sets up, each action of a When, time a test waits for), save the screen as it is then, in the same folder, named as the scenario's file with \`.step-<nn>-<what the test does next>\` before \`.png\`, numbered from 01, the words in lower case joined by "-" (for "${n.scenarios[0]!.title}": ${shotFileName(n.scenarios[0]!.title).replace(/\.png$/, "")}.step-01-click-save.png). Leave out a step whose screen is the same as the one before.`,
-    `Picture ${n.name} as a user sees it, rendered by the app's own code (its window, or the view in a window of its own), sized to fit it, as the target's \`test harness\` says. When AIL_SHOTS_DIR is not set, save nothing. A failed save fails the test.`,
-  ];
-}
-
 /** Nodes whose derived check is missing or was derived from an older spec. */
 export function checksToDerive(p: Project, nodes: AilNode[]): AilNode[] {
   const lock = readLock(p);
   return nodes.filter((n) => {
     if (!needsDerivedCheck(n, p)) return false;
-    // An adopted node has no generated module to test: its end-to-end checks prove it. With a look, its derived
-    // check tests the existing code instead, and pictures it.
-    const e = lock.nodes[n.name];
-    if (adoptedFresh(p, n, e) && !needsHandCheck(p, n)) return false;
+    // An adopted node has no generated module to test: the agent-verified nodes that use it prove it.
+    if (adoptedFresh(p, n, lock.nodes[n.name])) return false;
     const { file, pinned } = derivedCheckFile(p, n);
     return !file || pinned !== oracleHash(p, n).slice(0, 16);
   });

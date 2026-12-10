@@ -1,6 +1,5 @@
 // `ail plan`: which nodes are fresh, stale, missing or drifted.
-import { compileHash, conventionsHash, intentHash, legacyCompileHash, legacySpecHash, sha256, specHash } from "./hash.ts";
-import { tokenValues } from "./inputs.ts";
+import { compileHash, conventionsHash, intentHash, legacyCompileHash, legacySpecHash, specHash } from "./hash.ts";
 import { fileHash, readLock, writeLock, type LockEntry } from "./lock.ts";
 import type { AilNode } from "./parse.ts";
 import { isCompilable, modulePath, topoByUses, type Project } from "./project.ts";
@@ -19,20 +18,10 @@ export const adoptedFresh = (p: Project, n: AilNode, e: LockEntry | undefined): 
 export const builtFrom = (p: Project, n: AilNode, hash: string): boolean => hash === compileHash(p, n) || hash === legacyCompileHash(p, n);
 
 /**
- * What an ail-built node's screenshots and look verdict are keyed to: its build, and the values of the tokens it uses.
- * Its code reaches tokens by name, so a token's new value rebuilds nothing; but its screens change, so they are
- * taken (and compared with its look) again.
- */
-export const renderKey = (p: Project, n: AilNode, hash: string): string => {
-  const values = tokenValues(p, n);
-  return values.length ? sha256(JSON.stringify([hash, values])) : hash;
-};
-
-/**
  * Bring the lock written by an earlier ail up to date: a node recorded with its earlier compile hash was built from
- * its spec as it is now, so its entry takes its new hash (and its screenshots and look verdict, recorded for that
- * build, their new keys) instead of the node being compiled again. Each node built without a record of its intent
- * gets one. Returns the nodes brought up to date.
+ * its spec as it is now, so its entry takes its new hash instead of the node being compiled again. Each node built
+ * without a record of its intent gets one. Records of screenshots and look verdicts by build, from before an agent
+ * verified nodes (their `checked` entry says when they last held), are dropped. Returns the nodes brought up to date.
  */
 export function upgradeLock(p: Project): string[] {
   const lock = readLock(p);
@@ -44,9 +33,6 @@ export function upgradeLock(p: Project): string[] {
     const hash = compileHash(p, n), legacy = legacyCompileHash(p, n);
     if (e.hash !== hash && e.hash === legacy) {
       e.hash = hash;
-      // Recorded for the earlier hash, which covered every token's value: they are those of the build as it is now.
-      if (e.shots === legacy) e.shots = renderKey(p, n, hash);
-      if (e.look === legacy) e.look = renderKey(p, n, hash);
       upgraded.push(name);
       wrote = true;
     }
@@ -54,6 +40,10 @@ export function upgradeLock(p: Project): string[] {
     if (!e.intent && e.hash === hash) { e.intent = intentHash(p, n); wrote = true; }
     if (!e.adopted && !e.conventions && e.hash === hash) { e.conventions = conventionsHash(p, n); wrote = true; }
   }
+  for (const e of Object.values(lock.nodes) as (LockEntry & { shots?: string; look?: string })[]) {
+    if ("shots" in e || "look" in e) { delete e.shots; delete e.look; wrote = true; }
+  }
+  if ("hand" in lock) { delete (lock as { hand?: unknown }).hand; wrote = true; }
   if (wrote) writeLock(p, lock);
   return upgraded;
 }

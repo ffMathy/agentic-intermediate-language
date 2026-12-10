@@ -64,7 +64,7 @@ function evaluate(p: Project, n: AilNode, reply: ParsedReply): Omit<Sample, "mod
   try {
     mkdirSync(dirname(abs), { recursive: true });
     writeFileSync(abs, body);
-    const v = verifyNode(p, n, { checkDrift: false });
+    const v = verifyNode(p, n, { checkDrift: false, agentLater: true });
     return {
       verified: v.ok,
       failures: v.checks.filter((c) => !c.ok && c.severity === "error").map((c) => `${c.kind}: ${c.detail.split("\n")[0]}`),

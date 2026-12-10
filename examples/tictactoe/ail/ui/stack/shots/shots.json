@@ -3,7 +3,17 @@
   "shots": [
     {
       "test": "children keep their order",
-      "file": "01-children-keep-their-order.png"
+      "dir": "01-children-keep-their-order",
+      "file": "01-children-keep-their-order/final.png",
+      "doc": "01-children-keep-their-order/README.md",
+      "ok": true,
+      "why": "In the Stack section on the #kit page, the three texts appear top to bottom as \"a\", \"b\", \"c\". That is the order they were given in, and the accessibility tree reads \"a b c\".",
+      "steps": [
+        {
+          "action": "go to /#kit",
+          "file": "01-children-keep-their-order/step-01.png"
+        }
+      ]
     }
   ]
 }

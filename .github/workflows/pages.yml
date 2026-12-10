@@ -32,7 +32,7 @@ jobs:
         run: |
           (cd site && bun install --frozen-lockfile)
           (cd examples/tictactoe && bun install --frozen-lockfile)
-      - name: Install Chromium (the demo's end-to-end checks and screenshots)
+      - name: Install Chromium (for a build that has an agent perform scenarios)
         run: bunx playwright install --with-deps chromium
       - name: The site is built from its spec and passes its checks
         working-directory: site

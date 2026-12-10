@@ -13,8 +13,11 @@
   spec change. Never guess in code.
 - Before finishing, `ail build` (or `/ail:build`) must pass: it compiles what
   changed, checks the spec and the build in full, and runs the checks of what
-  changed since they last passed, the end-to-end checks included. Commit
-  `ail.lock.json`, which records each pass. A build in which a check that had
+  changed since they last passed. For a node with a look, a flow or the
+  root, that is an agent performing its scenarios in the running app
+  (`run.app`), screenshotting every step: nobody writes test code for them.
+  Commit `ail.lock.json`, which records each pass, and the screenshots and
+  README.md of each scenario in the spec folders' `shots/`. A build in which a check that had
   to run didn't has failed: install what it needs, or say what is missing.
   Never present skipping checks as an option, and never run checks that
   nothing changed for: no CI job or test task runs them all.
@@ -37,8 +40,8 @@
 - Use Bun for everything. Run `bun install && bun link` once, then
   `bun test` and `bun run typecheck`. Example projects depend on the linked
   `ail`.
-- `bun test` includes end-to-end checks of `examples/tictactoe`, which needs
-  `bun install` in that folder first.
+- `bun test` includes checks of `examples/tictactoe` and has a browser
+  perform on test pages, which needs `bun install` in that folder first.
 - `site/` is the website, and it is an AIL project. Change its pages through
   its spec in `site/ail/` and `ail build`, never by editing `site/src/gen`.
   Its spec browser (a read-only Monaco editor) shows `site/src/gen/spec.ts`,

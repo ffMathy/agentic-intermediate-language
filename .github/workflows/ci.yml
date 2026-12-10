@@ -37,7 +37,7 @@ jobs:
       - name: Install the project
         working-directory: ${{ matrix.project }}
         run: if [ -f package.json ]; then bun install --frozen-lockfile; fi
-      - run: bunx playwright install --with-deps chromium   # end-to-end checks and screens
+      - run: bunx playwright install --with-deps chromium   # for a build that has an agent perform scenarios
       - name: ail build
         working-directory: ${{ matrix.project }}
         run: |

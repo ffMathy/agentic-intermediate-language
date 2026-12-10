@@ -112,14 +112,14 @@ named after it (`new-game-button/new-game-button.ail.md` for
 run `/ail:build`, which ends by checking what changed.
 
 **A build checks what changed.** `ail build` always checks the spec and that
-the code is built from it, in full. A node's own checks (its tests, its screens,
-its end-to-end check) run only when something they test changed since they last
-passed: its spec, its code, its checks, a node it uses, or a file no one node
+the code is built from it, in full. A node's own checks (its tests, or an
+agent performing its scenarios in the app) run only when something they test
+changed since they last passed: its spec, its code, its checks, a node it uses, or a file no one node
 owns (the app's own code, the config). Each pass is recorded in `ail.lock.json`,
 so commit the lock: then a teammate and CI run nothing that was already checked.
 `--force` runs every check. A build passes only when every check that had to run
-ran and passed, the end-to-end checks included. One that could not run (no
-`run.app`, a missing tool, a model or a display it needs) fails the build:
+ran and passed, the agent's included. One that could not run (no `run.app`, a
+missing tool, or no model for the agent) fails the build:
 install what it needs or say exactly what is missing. Never call such a build
 passing, and never offer to skip checks because they are slow or need setup.
 Never run checks that nothing changed for, in CI or anywhere: a CI job of its
@@ -137,14 +137,23 @@ change reaches. For each node, ask:
 - Did `free` grow?
 - Is every product claim still refined?
 
-Screens are compared too: every build has a model check the final screen of
-each scenario of a node's derived check against the node's `look` and `copy`.
-The screenshots are beside the spec, in `shots/`, each final screen with the
-steps that led to it (`<nn>-<test>-step-<kk>.png`: the screen before each
-click, typing or wait of the test), so a reviewer sees how the test got the
-app there. End-to-end checks take none:
-they prove behaviour. A screen that is wrong while every check passes means
-the `look` is missing something. On pull requests, you put the screenshots in
+**Nobody writes tests for what a person sees.** A node with a `look`, a flow
+and the root have no test code and no end-to-end files: whenever one needs
+verifying again, `ail build` has an agent perform its scenarios in the running
+app (`run.app`). It sets up each Given through the app (the test data, the
+state), does the When, and judges every Then, screenshotting every step. The
+screens are beside the spec, in `shots/`, a folder per scenario: the screen
+before each click, typing or wait (`step-<kk>.png`), the screen it ended on
+(`final.png`), and a `README.md` with the steps, the test data the agent made
+and its verdict, so a reviewer sees how the agent got the app there. A model compares the final screens with the node's `look` and `copy`. A
+scenario the agent can't perform without guessing comes back as a STOP
+question: answer it in the spec. Never write a test file for such a node.
+A part whose scenarios set what a person can't (a UI-kit component given its
+props) is shown on a gallery page: a node of its kit, at an address of its own,
+that shows each part in the states its scenarios name, and on screen what it
+asks for (the tutorial's `KitGallery`, at `#kit`).
+Rules, reducers and other nodes with no look keep derived checks. A screen
+that is wrong while every check passes means the `look` is missing something. On pull requests, you put the screenshots in
 the description yourself (the `pull-request` skill).
 
 **Open or update a pull request.** Whenever you open a pull request for a
@@ -167,12 +176,8 @@ from driving the running app, the how from its code, each node with
 write `because "unknown, confirm with the owner"`; never invent one. Find out
 yourself how the app starts, whatever its platform, along with the services it
 needs, and record it in `ail.config.json` under `run.legacy`, with a `seed` that
-creates test data through the app's own API, never its database. Each flow gets an end-to-end check in
-`checks/e2e/` that drives the app with what suits it (a browser, a simulator,
-a process), written in the target's language and test framework; for a
-language other than TypeScript, `tests` in `ail.config.json` says where the
-checks live and the command that runs one and writes a JUnit report, and `ail_adopt` proves the spec describes the app. Then it records `run.app` (a copy of
-`run.legacy`, until the target changes), so every build runs the same checks against the app.
-End-to-end checks take no screenshots: every node with a `look` is pictured by
-its derived check, which renders the app's own code (as the target's
-`test harness` says) when ail doesn't build it.
+creates the baseline data through the app's own API, never its database. Write
+no test files: `ail_adopt` has an agent perform the scenarios of every node
+with a look, every flow and the root in the running app, and proves the spec
+describes it. Then it records `run.app` (a copy of `run.legacy`, until the
+target changes), so every build has the agent perform them in the app again.

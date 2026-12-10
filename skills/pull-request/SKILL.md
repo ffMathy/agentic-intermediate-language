@@ -28,7 +28,7 @@ description links them at the pushed commit and GitHub shows them.
    terminal. It runs only the checks of the nodes the change affects (changed
    in the spec, in their code or checks, or in a target setting, token or term
    they use; the nodes that use a changed contract; and every node whose
-   end-to-end check reaches a change). A change no one node owns (the config,
+   agent performs its scenarios in an app a change reaches). A change no one node owns (the config,
    the package manifest, code no node's `sources` names) runs everything; the
    project's documentation (README, licence, changelog) runs nothing. A build
    can take long: if the tool returns before it ends, the build goes on, and
@@ -41,11 +41,12 @@ description links them at the pushed commit and GitHub shows them.
    ancestors, what they use and what uses them, and a table with one row per
    changed node, each linked to its file at the pushed commit.
 4. Call `ail_show` with `checks` (`ail show checks`). It returns one
-   collapsible block per check with screens or a failure, each test with ✅ or
-   ❌ and, under it, the screen it ended on (an `<img>` linked at the pushed
-   commit) and, collapsed below that, the steps that led there (the screen
-   before each action the test took), and one line for the checks that
-   passed without screens.
+   collapsible block per check with screens or a failure and, inside it, a
+   collapsible block per scenario, ✅ or ❌: that scenario's `README.md` from
+   its folder in `shots/` (the scenario, the verdict, the test data the agent
+   made, each step it took in the app with its screen, and the screen it
+   ended on), its images linked at the pushed commit. Then one line for the
+   checks that passed without screens.
 5. Lines either returns that start with `!` say something is off (the commit
    is not pushed, the screenshots are not committed). Fix that and call it
    again. Never put those lines in the description.
@@ -61,7 +62,7 @@ description links them at the pushed commit and GitHub shows them.
    is there.
 
 Copy both sections whole: every line, the map's graph and links, and every
-`<img>` tag, the steps' included. Never shorten, summarize, redraw or rewrite them, and never
+`<img>` tag, each scenario's steps and test data included. Never shorten, summarize, redraw or rewrite them, and never
 replace the images with a count: the screens are the proof a reviewer looks
 at. Leave the rest of the description as it is, the other projects' sections
 included.

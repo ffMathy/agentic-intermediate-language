@@ -72,9 +72,9 @@ test("screenshots in older layouts beside the spec move to their node's folder",
   shotsIn(join(dir, "lib", "shots", "lib", "e2e"), "Lib", ["b.png"]);
   shotsIn(join(dir, "lib", "shots", "price"), "Price", ["01-c.png"]);
   expect(relocateShots(p)).toBe(true);
-  // The end-to-end ones are not moved: a build drops them with the other orphans.
-  expect(orphanShots(p)).toContain(join(dir, "lib", "shots", "lib", "e2e"));
-  clearShots(join(dir, "lib", "shots", "lib", "e2e"));
+  // The end-to-end ones are not moved: they go.
+  expect(existsSync(join(dir, "lib", "shots", "e2e"))).toBe(false);
+  expect(orphanShots(p).some((d) => d.includes("e2e"))).toBe(false);
   expect(readdirSync(nodeShotsDir(p, lib)).sort()).toEqual(["01-a.png", "shots.json"]);
   expect(readdirSync(nodeShotsDir(p, price)).sort()).toEqual(["01-c.png", "shots.json"]);
   expect(existsSync(join(dir, "lib", "shots", "lib"))).toBe(false);
@@ -117,8 +117,8 @@ test("the spec module gives each screenshot its path, beside its spec, so a page
   const site = load(join(KATA, "..", "..", "site"));
   const mod = specModule(site);
   expect(mod).toContain("export type SpecShot = { node: string; test: string; path: string; src: string };");
-  expect(mod).toContain(`"path": "board/board-view/shots/01-picking-an-empty-square.png"`);
-  expect(mod).toContain(`"path": "home/review/sample-pull-request/shots/01-the-parts-to-review-are-open.png"`);
+  expect(mod).toContain(`"path": "board/board-view/shots/01-picking-an-empty-square/final.png"`);
+  expect(mod).toContain(`"path": "home/review/sample-pull-request/shots/01-the-parts-to-review-are-open/final.png"`);
 });
 
 test("screenshots are written by ail build only: the hook refuses edits to them", () => {

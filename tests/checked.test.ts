@@ -1,13 +1,13 @@
 // A node's checks run only when something they test changed since they last passed.
 import { expect, test } from "bun:test";
-import { appendFileSync, cpSync, mkdtempSync, readFileSync, symlinkSync } from "node:fs";
+import { appendFileSync, cpSync, mkdirSync, mkdtempSync, readFileSync, symlinkSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { build } from "../src/build.ts";
 import { changedSinceChecked, checkKeys } from "../src/checked.ts";
 import { readLock, writeLock } from "../src/lock.ts";
-import { loadProject, type Project } from "../src/project.ts";
-import { KATA, withLegacyRules } from "./helpers.ts";
+import { agentVerified, loadProject, type Project } from "../src/project.ts";
+import { KATA, mockFile, withLegacyRules } from "./helpers.ts";
 
 /** The kata in a fresh git repository, at one commit, with its dependencies linked. */
 function repo(setup?: (dir: string) => void): string {
@@ -17,7 +17,8 @@ function repo(setup?: (dir: string) => void): string {
   symlinkSync(join(KATA, "node_modules"), join(dir, "node_modules"));
   const git = (...a: string[]) => Bun.spawnSync(["git", ...a], { cwd: dir, stdout: "pipe", stderr: "pipe" });
   git("init", "-q");
-  Bun.write(join(dir, ".gitignore"), "node_modules\n.ail/\n");
+  // Ignored for git, without a file in the project: a new file no node owns would change every node's key.
+  Bun.write(join(dir, ".git", "info", "exclude"), "node_modules\n.ail/\n");
   git("add", "-A");
   git("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "base");
   return dir;
@@ -34,6 +35,9 @@ function allChecked(p: Project) {
 
 test("every node needs its checks run until they have passed once", () => {
   const p = loadProject(repo());
+  const lock = readLock(p);
+  delete lock.checked;
+  writeLock(p, lock);
   const keys = checkKeys(p)!;
   expect(changedSinceChecked(keys, readLock(p)).length).toBe(p.ordered.length);
 });
@@ -47,22 +51,25 @@ test("nothing changed since the checks passed: nothing runs, the lock and the sc
   expect(changedSinceChecked(checkKeys(loadProject(dir))!, readLock(p))).toEqual([]);
 });
 
-test("a node's check changed: that node runs again, and the end-to-end checks that reach it; not the nodes that use it", () => {
+test("a node's check changed: that node runs again, and the nodes an agent performs in the app that reach it", () => {
   const dir = repo();
   allChecked(loadProject(dir));
-  appendFileSync(join(dir, "checks/ui/text/text.test.tsx"), "\n// a new case\n");
+  appendFileSync(join(dir, "checks/engine/computer-player/computer-player.test.ts"), "\n// a new case\n");
   const p = loadProject(dir);
   const run = changedSinceChecked(checkKeys(p)!, readLock(p));
-  // PlayAGame has an end-to-end check, which runs the whole app; StatusLine, BoardView and TicTacToe use Text by its contract.
-  expect(run.sort()).toEqual(["PlayAGame", "Text"]);
+  // An agent performs PlayAGame in the whole app, which plays against ComputerPlayer; Rules is below it, and Text beside it.
+  expect(run).toContain("ComputerPlayer");
+  expect(run).toContain("PlayAGame");
+  expect(run).not.toContain("Rules");
+  expect(run).not.toContain("Text");
 });
 
-test("a node's code changed: the nodes that use it see only its contract, so they don't run again", () => {
+test("a node's code changed: the nodes that use it see only its contract, so they don't run again; those an agent performs in the app do", () => {
   const dir = repo();
   allChecked(loadProject(dir));
   appendFileSync(join(dir, "src/gen/engine/rules/rules.ts"), "\n");
   const p = loadProject(dir);
-  expect(changedSinceChecked(checkKeys(p)!, readLock(p)).sort()).toEqual(["PlayAGame", "Rules"]);
+  expect(changedSinceChecked(checkKeys(p)!, readLock(p)).sort()).toEqual(["App", "PlayAGame", "Rules", "WatchADemo"]);
 });
 
 test("a node's contract changed: the nodes that use it run again, not those above them", () => {
@@ -71,7 +78,7 @@ test("a node's contract changed: the nodes that use it run again, not those abov
   const spec = join(dir, "ail/engine/rules/rules.ail.md");
   Bun.write(spec, readFileSync(spec, "utf8").replace("otherwise → playing", "otherwise → playing, always"));
   const p = loadProject(dir);
-  expect(changedSinceChecked(checkKeys(p)!, readLock(p)).sort()).toEqual(["ComputerPlayer", "GameReducer", "PlayAGame", "Rules"]);
+  expect(changedSinceChecked(checkKeys(p)!, readLock(p)).sort()).toEqual(["App", "ComputerPlayer", "GameReducer", "PlayAGame", "Rules", "WatchADemo"]);
 });
 
 test("a why changed: it is intent, and nothing runs again", () => {
@@ -91,7 +98,7 @@ test("a token's value changed: only the nodes that use it run again", () => {
   expect(text).toMatch(/color\.player\.x=#[0-9a-fA-F]+/);
   Bun.write(root, text.replace(/color\.player\.x=#[0-9a-fA-F]+/, "color.player.x=#000001"));
   const p = loadProject(dir);
-  expect(changedSinceChecked(checkKeys(p)!, readLock(p)).sort()).toEqual(["BoardView", "PlayAGame", "StatusLine"]);
+  expect(changedSinceChecked(checkKeys(p)!, readLock(p)).sort()).toEqual(["App", "BoardView", "PlayAGame", "StatusLine", "WatchADemo"]);
 });
 
 test("how checks are run changed: every node's checks run again", () => {
@@ -155,28 +162,36 @@ test("outside a git repository there is no telling what changed: every check run
   expect(checkKeys(loadProject(dir))).toBeNull();
 });
 
+/** An agent, as the mock plays it, for whom every scenario of the nodes it performs holds. */
+function agent(dir: string): string {
+  const p = loadProject(dir);
+  mkdirSync(join(dir, ".ail"), { recursive: true });
+  return `mock:${mockFile(join(dir, ".ail"), Object.fromEntries(p.ordered.filter(agentVerified).map((n) => [`${n.name}#perform`, ['{"do": "done", "pass": true, "why": "it holds"}']])))}`;
+}
+
 test("a build records what passed, and the next build runs nothing until something changes", async () => {
   const dir = repo();
-  const first = await build(loadProject(dir), { look: false, models: ["command:false"] });
+  const first = await build(loadProject(dir), { models: [agent(dir)] });
   expect(first.ok).toBe(true);
   const p = loadProject(dir);
   expect(Object.keys(readLock(p).checked ?? {}).length).toBe(p.ordered.length);
   expect(readLock(p).checked?.Rules?.tests?.length).toBeGreaterThan(0);
 
-  const second = await build(loadProject(dir), { look: false, models: ["command:false"] });
+  const second = await build(loadProject(dir), { models: [agent(dir)] });
   expect(second.ok).toBe(true);
   expect(second.text).toContain("none ran: nothing changed since they last passed");
   expect(second.check?.verify.results).toEqual([]);
-  expect(second.e2e).toBeUndefined();
 
   appendFileSync(join(dir, "checks/engine/computer-player/computer-player.test.ts"), "\n// a new case\n");
-  const third = await build(loadProject(dir), { look: false, models: ["command:false"] });
+  const third = await build(loadProject(dir), { models: [agent(dir)] });
   expect(third.ok).toBe(true);
   const ran = third.check?.verify.results.map((r) => r.node);
   expect(ran).toContain("ComputerPlayer");
   expect(ran).not.toContain("Rules");
   expect(ran).not.toContain("Button");
   expect(third.text).toContain("unchanged, not run again");
+  // The nodes an agent performs in the app that plays with it ran again too: no model but the agent's was needed.
+  expect(ran).toContain("PlayAGame");
 }, 300_000);
 
 test("--report, as the Action reads it, carries what a change affects and the last passing results of unchanged nodes", async () => {
@@ -186,7 +201,10 @@ test("--report, as the Action reads it, carries what a change affects and the la
   const git = (...a: string[]) => Bun.spawnSync(["git", ...a], { cwd: dir, stdout: "pipe", stderr: "pipe" });
   git("add", "-A");
   git("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "change");
-  expect((await build(loadProject(dir), { look: false, models: ["command:false"] })).ok).toBe(true);
+  // Checked again since, as a build with a model records it.
+  const lock = readLock(loadProject(dir));
+  for (const [node, key] of checkKeys(loadProject(dir))!) lock.checked![node] = { ...lock.checked![node], key };
+  writeLock(loadProject(dir), lock);
 
   // The pull request's run: everything is affected since the base, and nothing changed since it passed.
   const { main } = await import("../src/cli.ts");
@@ -194,7 +212,7 @@ test("--report, as the Action reads it, carries what a change affects and the la
   const file = join(dir, ".ail", "pr-report.json");
   const log = console.log;
   console.log = () => {};
-  try { expect(await main(["build", "--root", dir, "--no-look", "--since", "HEAD~1", "--report", file])).toBe(0); } finally { console.log = log; }
+  try { expect(await main(["build", "--root", dir, "--since", "HEAD~1", "--report", file])).toBe(0); } finally { console.log = log; }
   const r = readReport(file);
   expect(r.affected?.everything).toEqual(["index.html"]);
   expect(r.check?.verify.results).toEqual([]);
@@ -204,7 +222,7 @@ test("--report, as the Action reads it, carries what a change affects and the la
   expect(out).not.toContain("0 of 0 test(s)");
 }, 300_000);
 
-test("a node whose screenshots could not be taken is not recorded as checked, though its tests passed", async () => {
+test("a node whose screens were not judged against its look is not recorded as checked, though its scenarios held", async () => {
   const { recordChecked } = await import("../src/build.ts");
   const dir = repo();
   const p = loadProject(dir);
@@ -214,8 +232,8 @@ test("a node whose screenshots could not be taken is not recorded as checked, th
   writeLock(p, lock);
   const keys = checkKeys(p)!;
   const passed = (node: string) => ({ node, ok: true, checks: [{ kind: "tests", ok: true, severity: "error" as const, detail: "", tests: [{ name: "a case", ok: true }] }] });
-  const report = { ok: true, glue: [], unjudged: [], lint: [], plan: [], verify: { results: [passed("Rules"), passed("Button")], typecheck: null, ok: true } };
-  recordChecked(p, keys, ["Rules", "Button"], report, undefined, [], new Set(["Button"]));
+  const report = { ok: true, glue: [], lint: [], plan: [], verify: { results: [passed("Rules"), passed("Button")], typecheck: null, ok: true } };
+  recordChecked(p, keys, ["Rules", "Button"], report, [], new Set(["Button"]));
   const checked = readLock(loadProject(dir)).checked ?? {};
   expect(checked.Rules?.key).toBe(keys.get("Rules")!);
   expect(checked.Button).toBeUndefined();

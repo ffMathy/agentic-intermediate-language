@@ -35,7 +35,7 @@ test("a reason nobody could confirm stays visible as a warning", () => {
 
 // A flow an agent performs: it has no test code, only its scenarios.
 const CHECKOUT = (scenario = "paying", then = "the receipt is shown") =>
-  `\`\`\`ail\nnode Checkout : flow   level: system\n  why   People pay.   <- AreaA\n  what\n    Scenario: ${scenario}\n      Then ${then}\n\`\`\`\n`;
+  `\`\`\`ail\nnode Checkout : flow   level: 3-system\n  why   People pay.   <- AreaA\n  what\n    Scenario: ${scenario}\n      Then ${then}\n\`\`\`\n`;
 const html = (body: string) => `new Response(${JSON.stringify(`<!doctype html><html><body>${body}</body></html>`)}, { headers: { "content-type": "text/html" } })`;
 /** The agent, as the mock plays it: Checkout's scenario holds. */
 const agent = (dir: string, why = "The receipt is shown.") =>

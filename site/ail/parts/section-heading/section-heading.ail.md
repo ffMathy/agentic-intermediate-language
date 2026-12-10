@@ -1,7 +1,7 @@
 # Section heading
 
 ```ail
-node SectionHeading : view   level: experience
+node SectionHeading : view   level: 2-experience
   why   Every section opens the same way: an optional eyebrow, a heading, and one lead paragraph.   <- Parts
   what
     shows the eyebrow when given, the text as a level 2 heading, and the lead when given, in that order

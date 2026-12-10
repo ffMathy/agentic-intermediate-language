@@ -81,7 +81,7 @@ export const ADOPT_FIRST_HALF: Beat[] = [
     caption:
       "The agent plays the app with Playwright. What it sees becomes scenarios with the exact on-screen text, quirks included. Text a part owns, like a button's label, goes in its node.",
     lines: [
-      "node PlayAGame : flow   level: experience",
+      "node PlayAGame : flow   level: 2-experience",
       "  what",
       "    Scenario: winning",
       "      Given X has the top-left and top-middle squares, O has the center and bottom-left squares, and it is X's turn",

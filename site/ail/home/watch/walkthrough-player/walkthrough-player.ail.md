@@ -1,7 +1,7 @@
 # Walkthrough player
 
 ```ail
-node WalkthroughPlayer : flow   level: experience
+node WalkthroughPlayer : flow   level: 2-experience
   why   Show each step of a real build and a real adoption in the order the tools take them, in a player the visitor controls.   <- WatchSection
   what
     a dark player window with two walkthroughs as tabs, "ail build" and "ail adopt"; "ail build" is shown first

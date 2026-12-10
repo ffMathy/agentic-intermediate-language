@@ -38,12 +38,12 @@
       "conventions": "9d2a123133e53d6550d14c6bd59eb52e98ad669c323babdccf577fda6f42dae0"
     },
     "ComputerPlayer": {
-      "hash": "b3798a64850400f1d550aab49969ca29614cf19c0ed2dcd1d40d1710afa1ad3d",
+      "hash": "ad969f209d2022014970acf62a9e0b9918c75f353ebd9cc09215b1075596392f",
       "files": {
         "src/gen/engine/computer-player/computer-player.ts": "910fbd907a02d7a44f4f7777b2cc78fe2cf6554456d819b6617faf89d7d51d2a"
       },
       "by": "claude-code",
-      "intent": "b10ed3b71ec0f7e29d420aea309e3d8dd7ab203148c707da57528f92ad1fb302",
+      "intent": "2b2932e3206bcd6f8bbe395f5d11da076e62c18d3b220658ca39ee13ff08a9bb",
       "conventions": "9d2a123133e53d6550d14c6bd59eb52e98ad669c323babdccf577fda6f42dae0"
     },
     "GameReducer": {
@@ -83,13 +83,15 @@
       "conventions": "9d2a123133e53d6550d14c6bd59eb52e98ad669c323babdccf577fda6f42dae0"
     },
     "PlayAGame": {
-      "hash": "f549a55b1828c670aeb10c6b23a22a40206ec3b930916b93ecc0bda5d273fa53",
+      "hash": "66d196cce8c8bb26abeff8e01a6fc253ab490e057022b240db8a776542869493",
       "files": {
         "src/gen/app/play/play-a-game.tsx": "c6c70a0bc82d6191084df1b640d7555b3a033bba7953bba3742e6cf879228ee6"
       },
       "by": "claude-code",
       "intent": "241cae56890f99364c404ab8fdd892d127de8ee2beb8a2a1544698b62d928bc4",
-      "conventions": "39f8775e5778cd83b31296bc1334e24a82372d4e50f86d8d20dceeb77ed77936"
+      "conventions": "39f8775e5778cd83b31296bc1334e24a82372d4e50f86d8d20dceeb77ed77936",
+      "shots": "680332f082463cd2034b86313a33127b23b11e6fdd51613642556701c62908d0",
+      "look": "680332f082463cd2034b86313a33127b23b11e6fdd51613642556701c62908d0"
     },
     "Rules": {
       "hash": "e7eb12c6d4f6351248cb2dbecb1367ead9bdc0e1d7f39e80a39322bfc1524c7d",
@@ -146,13 +148,15 @@
       "conventions": "9d2a123133e53d6550d14c6bd59eb52e98ad669c323babdccf577fda6f42dae0"
     },
     "WatchADemo": {
-      "hash": "50c2b89c3f6637fc256c79b3142e15f7d19fe83049443a569c86ec4e3a13916c",
+      "hash": "3d6ccd93b5ea47be087d6f4c64d8866f230566342c83db1c9eea93bab4cd6fa3",
       "files": {
         "src/gen/app/demo/watch-a-demo.tsx": "63378422ef1e75dccf7fc9c3d3b57e0eee7fb9f9046b70c9d1db96f93cc545e9"
       },
       "by": "claude-code",
       "intent": "7ae5b49d8027e6e7cb063f127268f50419fe6a1c871f2af02dc05e5b5bfd703e",
-      "conventions": "39f8775e5778cd83b31296bc1334e24a82372d4e50f86d8d20dceeb77ed77936"
+      "conventions": "39f8775e5778cd83b31296bc1334e24a82372d4e50f86d8d20dceeb77ed77936",
+      "shots": "d2d4160ccfc2eedcaf82dec70b9d88bddcabede772cf142b967946c2665e5f66",
+      "look": "d2d4160ccfc2eedcaf82dec70b9d88bddcabede772cf142b967946c2665e5f66"
     }
   },
   "glue": {

@@ -1,7 +1,7 @@
 # Stack
 
 ```ail
-node Stack : view   level: experience
+node Stack : view   level: 2-experience
   why   Most of the page is a column or a row of parts with even spacing.   <- Parts
   what
     lays out its children in a column or a row, in the order given, with an even gap between them

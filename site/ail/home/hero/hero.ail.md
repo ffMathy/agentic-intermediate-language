@@ -6,7 +6,7 @@ the page follows.
 More nodes, each in a folder of its own: [`HeroFigure`](hero-figure/hero-figure.ail.md).
 
 ```ail
-node Hero : view   level: experience
+node Hero : view   level: 2-experience
   why   Say what AIL is before anything else, and set up the single sentence the page follows.   <- HomePage
   what
     an eyebrow, the page's only level 1 heading, a short explanation, three links and a note, beside a picture of the sentence sinking through the levels
@@ -14,7 +14,7 @@ node Hero : view   level: experience
     Scenario: the links go to the right places
       Given the page is open
       Then "Follow the sentence ↓" leads to "#journey"
-      And "Try to beat the computer ↓" leads to "#stop-8"
+      And "Try to beat the computer ↓" leads to "#stop-7"
       And "View on GitHub ↗" leads to the repository
   look
     band      Section, tone plain
@@ -39,7 +39,7 @@ node Hero : view   level: experience
     hero.note      "This website is itself written in AIL and compiled by the same tool."
   binds
     follow   a link to "#journey"
-    play     a link to "#stop-8"
+    play     a link to "#stop-7"
     github   a link to "https://github.com/ffMathy/agentic-intermediate-language"
   uses      Section, Stack, HeroFigure
   children  HeroFigure

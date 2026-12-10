@@ -1,7 +1,7 @@
 # Walk timeline
 
 ```ail
-node WalkTimeline : view   level: experience
+node WalkTimeline : view   level: 2-experience
   why   A visitor should see how long each chapter is and where they are, and reach any chapter in one press.   <- WalkthroughPlayer
   what
     one button per chapter in a row, each as wide as its share of the walkthrough's time

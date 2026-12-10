@@ -1,7 +1,7 @@
 # Game reducer
 
 ```ail
-node GameReducer : fn   level: system
+node GameReducer : fn   level: 3-system
   why   Keep every rule of play in one place that can be tested without a screen.   <- Engine
   what
     reduce(game: Game, action: Action) -> Game        — never mutates its input

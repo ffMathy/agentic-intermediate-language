@@ -87,7 +87,7 @@ per line. A plain-language level uses these words instead of jargon.
 
 ### `node`
 ```ail
-node Name : kind   level: product|experience|system|specialist   @tag …
+node Name : kind   level: 1-product|2-experience|3-system   @tag …
 ```
 - `Name` is a word in UpperCamelCase, unique in the project.
 - `kind` is one of:
@@ -97,8 +97,10 @@ node Name : kind   level: product|experience|system|specialist   @tag …
   - `data`: types and the functions that make them
   - `fn`: logic
   - `library`: groups shared nodes and is never compiled
-- `level` says who reads the node `[missing-level]`. A child is never less
-  detailed than its parent `[level-order]`.
+- `level` says who reads the node `[missing-level]`. It is written with its
+  depth first, from `1-product` down to `3-system`, so nobody has to
+  remember the order `[level-depth]`. A child is never less detailed than its
+  parent `[level-order]`.
 - The tag `@existing` marks a node that describes code written by hand, not
   by ail: a framework's types, platform code, the parts of an adopted app that
   stay as they are. It is never compiled. The nodes that `use` it see its
@@ -107,10 +109,9 @@ node Name : kind   level: product|experience|system|specialist   @tag …
 
 | level | reader | language |
 |---|---|---|
-| product | anyone | plain sentences; each claim ends `refined-by: Node` |
-| experience | design, QA, product | glossary words, Given/When/Then, look and copy |
-| system | engineers | AIL notation: types, signatures, examples, decisions |
-| specialist | experts | invariants and algorithms |
+| 1-product | anyone | plain sentences; a claim ends `refined-by: Node` once a node makes it true |
+| 2-experience | design, QA, product | glossary words, Given/When/Then, look and copy |
+| 3-system | engineers | AIL notation: types, signatures, examples, decisions, invariants and algorithms |
 
 Product and experience prose has no code notation at all
 `[code-in-plain-level]`. Notation goes in `look`, `copy` or `binds`, or one
@@ -142,8 +143,12 @@ A node sees only the `what` of the nodes it `uses`, never their `how`.
 `what` is a list of items. An item is a line at the section's indent plus
 the lines indented under it. Each item is one of these:
 
-- **A claim**: a sentence. At the product level it ends `refined-by: Node, …`
-  `[missing-refinement]`.
+- **A claim**: a sentence. At the product level it ends `refined-by: Node, …`,
+  naming the nodes that make it true. A product claim without one is open
+  work: wanted, not yet designed. Writing it needs no node names, so whoever
+  owns the product can add it; whoever breaks it down adds the `refined-by`.
+  It checks nothing and fails no build, and every build lists it until it is
+  refined `[open-claim]` (a warning).
 - **A type**: `type Name = <type>` (section 5). It is exported.
 - **A signature**: `name(param: Type, other: Type = default) -> Type`,
   optionally followed by `— what it does`, or by indented lines that say

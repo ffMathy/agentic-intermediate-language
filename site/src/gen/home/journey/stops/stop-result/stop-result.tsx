@@ -5,7 +5,7 @@ import { ResultFrame } from "./result-frame/result-frame";
 export function StopResult() {
   return (
     <JourneyStop
-      number={8}
+      number={7}
       color="color.accent"
       depth="result"
       chip="RESULT"

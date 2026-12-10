@@ -6,7 +6,7 @@ shown exactly and stay legible on a phone.
 More nodes, each in a folder of its own: [`CopyCommand`](../copy-command/copy-command.ail.md).
 
 ```ail
-node CodeBlock : view   level: experience
+node CodeBlock : view   level: 2-experience
   why   Spec excerpts and code must be shown exactly, with the followed promise easy to spot.   <- Parts
   what
     shows the given lines exactly, one per line, keeping every space; an empty line stays an empty line

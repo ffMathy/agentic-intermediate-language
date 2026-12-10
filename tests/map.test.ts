@@ -22,7 +22,7 @@ test("a contract change is called out with every node it reaches, each linked", 
   const m = renderMap(load(dir), "HEAD", { link: link(dir) });
   expect(m).toContain("> **Price's contract changed.** It reaches [AreaA](https://example.test/a/a.ail.md), [AreaB](https://example.test/b/b.ail.md)");
   // The table: its path in the tree and both its users, linked.
-  expect(m).toContain("| ✎ | [Price](https://example.test/lib/price/price.ail.md) | system | [Lib](https://example.test/lib/lib.ail.md) | – | [AreaA](https://example.test/a/a.ail.md), [AreaB](https://example.test/b/b.ail.md) |");
+  expect(m).toContain("| ✎ | [Lib](https://example.test/lib/lib.ail.md) → [Price](https://example.test/lib/price/price.ail.md) | 3-system | – | [AreaA](https://example.test/a/a.ail.md), [AreaB](https://example.test/b/b.ail.md) |");
 });
 
 test("the graph shows a changed node's ancestors, what it uses and who uses it", () => {
@@ -34,14 +34,14 @@ test("the graph shows a changed node's ancestors, what it uses and who uses it",
   expect(graph).toContain("n_AreaA -.-> n_Price");
   expect(graph).toContain("class n_AreaA changed");
   expect(graph).not.toContain("n_AreaB"); // unrelated to the change
-  expect(m).toContain("| ✎ | `AreaA` | system | `Shop` | `Price` | – |");
+  expect(m).toContain("| ✎ | `Shop` → `AreaA` | 3-system | `Price` | – |");
 });
 
 test("an edit that only changes the how is not a contract change", () => {
   const { dir } = committed();
   edit(dir, "lib/price/price.ail.md", "      price(1999) => 19", "      price(1999) => 19\n  how\n    decide integer division   because it rounds down");
   const m = renderMap(load(dir), "HEAD", { link: null });
-  expect(m).toContain("| ✎ | `Price` |");
+  expect(m).toContain("| ✎ | `Lib` → `Price` |");
   expect(m).not.toContain("contract changed");
 });
 
@@ -49,14 +49,14 @@ test("added, moved and removed nodes are told apart", () => {
   const { dir } = committed();
   // Added: a new child of Lib.
   mkdirSync(join(dir, "lib/tax"), { recursive: true });
-  writeFileSync(join(dir, "lib/tax/tax.ail.md"), "```ail\nnode Tax : fn   level: system\n  why   One VAT rule.   <- Lib\n  what\n    tax(minor: number) -> number   — a quarter of it\n    examples\n      tax(100) => 25\n```\n");
+  writeFileSync(join(dir, "lib/tax/tax.ail.md"), "```ail\nnode Tax : fn   level: 3-system\n  why   One VAT rule.   <- Lib\n  what\n    tax(minor: number) -> number   — a quarter of it\n    examples\n      tax(100) => 25\n```\n");
   edit(dir, "lib/lib.ail.md", "children  Price", "children  Price, Tax");
   // Moved and changed: AreaB into a folder of its own below b/.
   mkdirSync(join(dir, "b/receipt"), { recursive: true });
   renameSync(join(dir, "b/b.ail.md"), join(dir, "b/receipt/receipt.ail.md"));
   edit(dir, "b/receipt/receipt.ail.md", "receiptLine(1999) => \"19 kr\"", "receiptLine(1999) => \"19 kr\"\n      receiptLine(0) => \"0 kr\"");
   const m = renderMap(load(dir), "HEAD", { link: null });
-  expect(m).toContain("| ＋ | `Tax` | system | `Lib` |");
+  expect(m).toContain("| ＋ | `Lib` → `Tax` | 3-system |");
   expect(m).toContain("class n_Tax added");
   expect(m).toContain("moved from `b/b.ail.md`");
   // Removed: AreaA, still named by Shop.
@@ -71,7 +71,7 @@ test("the graph draws every node, however many the change touches", () => {
   const names = Array.from({ length: 90 }, (_, i) => `Part${i}`);
   for (const n of names) {
     mkdirSync(join(dir, `lib/${n.toLowerCase()}`), { recursive: true });
-    writeFileSync(join(dir, `lib/${n.toLowerCase()}/${n.toLowerCase()}.ail.md`), `\`\`\`ail\nnode ${n} : fn   level: system\n  why   One part.   <- Lib\n  what\n    part(x: number) -> number   — the same number\n    examples\n      part(1) => 1\n\`\`\`\n`);
+    writeFileSync(join(dir, `lib/${n.toLowerCase()}/${n.toLowerCase()}.ail.md`), `\`\`\`ail\nnode ${n} : fn   level: 3-system\n  why   One part.   <- Lib\n  what\n    part(x: number) -> number   — the same number\n    examples\n      part(1) => 1\n\`\`\`\n`);
   }
   edit(dir, "lib/lib.ail.md", "children  Price", `children  Price, ${names.join(", ")}`);
   const m = renderMap(load(dir), "HEAD", { link: null });
@@ -82,7 +82,7 @@ test("the graph draws every node, however many the change touches", () => {
 
 test("cutting a long map short keeps the whole graph and cuts only the table", () => {
   const graph = ["```mermaid", "flowchart TD", ...Array.from({ length: 400 }, (_, i) => `  n_Node${i}["Node${i}"]`), "```"].join("\n");
-  const table = Array.from({ length: 2000 }, (_, i) => `| ✎ | Node${i} | system | – | – | – |`).join("\n");
+  const table = Array.from({ length: 2000 }, (_, i) => `| ✎ | Node${i} | 3-system | – | – |`).join("\n");
   const s = mapSectionFor("site", `${graph}\n\n${table}`, 5000);
   expect(s).toContain(graph);
   expect(s).toEndWith("_Cut short; `ail show map` has all of it._");
@@ -105,7 +105,7 @@ test("the section sits between its markers, before the project's checks", () => 
 });
 
 test("a map too long for a description is cut short, and says so", () => {
-  const long = Array.from({ length: 2000 }, (_, i) => `| ✎ | Node${i} | system | – | – | – |`).join("\n");
+  const long = Array.from({ length: 2000 }, (_, i) => `| ✎ | Node${i} | 3-system | – | – |`).join("\n");
   const s = mapSectionFor("site", long, 5000);
   expect(s.length).toBeLessThan(5100);
   expect(s).toEndWith("_Cut short; `ail show map` has all of it._");

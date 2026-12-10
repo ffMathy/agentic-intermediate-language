@@ -5,7 +5,7 @@ scenarios name, so an agent can try each one in the running app, the way a
 person would, rather than through test code. Nothing in the game links to it.
 
 ```ail
-node KitGallery : flow   level: experience
+node KitGallery : flow   level: 2-experience
   why   Each part of the kit can be seen and tried on its own, in the states its scenarios name, so what it does is shown on a screen.   <- UiKit
   what
     opened at the page's address with "#kit" at the end; the game is not shown there

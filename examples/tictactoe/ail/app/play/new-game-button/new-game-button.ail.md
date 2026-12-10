@@ -1,7 +1,7 @@
 # New game button
 
 ```ail
-node NewGameButton : view   level: experience
+node NewGameButton : view   level: 2-experience
   why   Starting over must always be one press away.   <- PlayAGame
   what
     Scenario: pressing it

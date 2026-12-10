@@ -7,6 +7,10 @@ import { SpecShot } from "../../../parts/spec-shot/spec-shot";
 import { Stack } from "../../../parts/stack/stack";
 import { SpecTree } from "./spec-tree/spec-tree";
 
+const projects = ["tictactoe", "site"].flatMap((key) =>
+  specProjects.filter((entry) => entry.key === key),
+);
+
 /** Reading real specs is the fastest way to learn AIL, so both example specs can be browsed the way developers read code. */
 export function SpecBrowser() {
   const [project, setProject] = useState<string>("tictactoe");
@@ -114,14 +118,14 @@ export function SpecBrowser() {
                     display: "block",
                     width: "10px",
                     height: "10px",
-                    borderRadius: "var(--radius-pill)",
+                    borderRadius: "50%",
                     background: color,
                   }}
                 />
               ))}
             </div>
             <div role="group" aria-label="Projects" style={{ display: "flex", gap: "var(--space-1)" }}>
-              {specProjects.map((entry) => {
+              {projects.map((entry) => {
                 const isShown = entry.key === project;
                 return (
                   <button

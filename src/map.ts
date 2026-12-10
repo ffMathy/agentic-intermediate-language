@@ -6,7 +6,7 @@
 import { join } from "node:path";
 import { contractOf } from "./hash.ts";
 import { changedNodes } from "./lens.ts";
-import type { AilNode } from "./parse.ts";
+import { levelLabel, type AilNode } from "./parse.ts";
 import { ancestors, dependants, type Project } from "./project.ts";
 import { git, githubLink, projectKey, upsertSection } from "./report.ts";
 
@@ -56,7 +56,7 @@ export function renderMap(p: Project, ref: string, opts: MapOptions = {}): strin
   }
   const ordered = p.ordered.filter((n) => shown.has(n.name));
   const lines = ["```mermaid", "flowchart TD"];
-  for (const n of ordered) lines.push(`  ${id(n.name)}["${[mark(n.name), n.name].filter(Boolean).join(" ")}<br/>${n.kind} · ${n.level ?? "system"}"]`);
+  for (const n of ordered) lines.push(`  ${id(n.name)}["${[mark(n.name), n.name].filter(Boolean).join(" ")}<br/>${n.kind} · ${levelLabel(n.level ?? "system")}"]`);
   for (const n of ordered) {
     const parent = p.parent.get(n.name);
     if (parent && shown.has(parent)) lines.push(`  ${id(parent)} --> ${id(n.name)}`);
@@ -76,14 +76,14 @@ export function renderMap(p: Project, ref: string, opts: MapOptions = {}): strin
   lines.push("```");
   out.push(...lines, "", `${MARK.added} added · ${MARK.changed} changed · solid line: part of · dotted line: uses`, "");
 
-  // The table: where each node is, and what it connects to, every name a link.
-  out.push("| | Node | Level | Part of | Uses | Used by |", "|---|---|---|---|---|---|");
+  // The table: where each node is (its path from the root, itself last), and what it connects to, every name a link.
+  out.push("| | Node | Level | Uses | Used by |", "|---|---|---|---|---|");
   for (const n of nodes) {
     const old = before.get(n.name);
     const moved = old && old.file !== n.file ? `<br/><small>moved from \`${old.file}\`</small>` : "";
     const path = ancestors(p, n.name);
     const uses = n.uses.map((u) => p.nodes.get(u)).filter((u): u is AilNode => !!u);
-    out.push(`| ${mark(n.name)} | ${name(n)}${moved} | ${n.level ?? "system"} | ${path.length ? path.map(name).join(" › ") : "–"} | ${names(uses)} | ${names(users(n.name))} |`);
+    out.push(`| ${mark(n.name)} | ${[...path, n].map(name).join(" → ")}${moved} | ${levelLabel(n.level ?? "system")} | ${names(uses)} | ${names(users(n.name))} |`);
   }
   if (removed.length) {
     out.push("", `**Removed:** ${removed.map((r) => {

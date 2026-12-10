@@ -1,7 +1,7 @@
 # Sample pull request
 
 ```ail
-node SamplePullRequest : view   level: experience
+node SamplePullRequest : view   level: 2-experience
   why   Make the claim concrete: one pull request, where the parts to review are open and everything the build wrote is folded away.   <- ReviewSection
   what
     a pull request for one spec change to the demo, in the shape GitHub shows it: a title, a summary of the files, then the files

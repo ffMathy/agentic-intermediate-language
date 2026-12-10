@@ -156,7 +156,7 @@ catalog
 ```
 
 ```ail
-node MyApp : system   level: product
+node MyApp : system   level: 1-product
   why   …
   what
     1. …   refined-by: Home

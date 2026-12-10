@@ -15,7 +15,7 @@ app/                      🟡 App: switches between the two areas
 ui/                       🟡 UiKit (library), with stack/, text/, button/, segmented/, kit-gallery/
 board/                    🟡 BoardKit (library), with board-view/ and status-line/
 engine/                   🟠 Engine (library), with game-state/, rules/, game-reducer/
-  computer-player/        🔴 ComputerPlayer
+  computer-player/        🟠 ComputerPlayer
 ```
 
 Both areas, play and watch, reuse the same board, status line, rules and
@@ -83,7 +83,7 @@ catalog
 ## 🟢 Product
 
 ```ail
-node TicTacToe : system   level: product
+node TicTacToe : system   level: 1-product
   why   A quick, familiar game people can finish in under a minute,
         alone or with a friend on the same device.
   what

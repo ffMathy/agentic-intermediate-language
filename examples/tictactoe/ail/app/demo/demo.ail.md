@@ -4,7 +4,7 @@ The computer plays both sides. It reuses the board, the status line, the
 rules and the computer player from the play area's shared libraries.
 
 ```ail
-node WatchADemo : flow   level: experience
+node WatchADemo : flow   level: 2-experience
   why   Show how a game goes without having to play one.   <- App
   what
     the computer plays both marks, one move every 600 ms, starting with X

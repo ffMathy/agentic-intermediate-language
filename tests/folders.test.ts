@@ -94,7 +94,7 @@ test("review shows every area a shared contract change reaches", () => {
   writeFileSync(join(dir, "lib/price/price.ail.md"), readFileSync(join(dir, "lib/price/price.ail.md"), "utf8").replace("price(1999) => 19", "price(1999) => 19\n      price(0) => 0"));
   const r = renderReview(load(dir), "HEAD");
   expect(r).toContain("✎ Price");
-  expect(r).toContain("**Contract changed** — this reaches AreaA (system, a/), AreaB (system, b/)");
+  expect(r).toContain("**Contract changed** — this reaches AreaA (3-system, a/), AreaB (3-system, b/)");
 });
 
 test("prune also removes the derived checks of removed and moved nodes", () => {

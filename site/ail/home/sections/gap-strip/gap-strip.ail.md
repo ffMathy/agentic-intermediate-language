@@ -3,7 +3,7 @@
 Why an intermediate language exists, in three cards.
 
 ```ail
-node GapStrip : view   level: experience
+node GapStrip : view   level: 2-experience
   why   Before showing how AIL works, say what is missing without it.   <- HomePage
   what
     an eyebrow, a heading and three cards: a request is too vague, code is too detailed, and AIL is the layer in between
@@ -25,7 +25,7 @@ node GapStrip : view   level: experience
     icon      an aria-hidden svg, viewBox 0 0 40 40, width 40px, height 40px
     icon.1    a cloud: path "M12 30 H30 A7 7 0 0 0 30 16 A10 10 0 0 0 11 14 A8 8 0 0 0 12 30 Z", fill none, stroke color.text.muted, stroke-width 2
     icon.2    rect x 2 y 6 width 36 height 28 rx 4 fill color.code; three lines stroke color.code.text, stroke-width 2, stroke-linecap round: 8,14 to 28,14; 8,20 to 22,20; 8,26 to 32,26
-    icon.3    four rects x 4 width 32 height 6 rx 3 at y 6, 14, 22 and 30, filled color.level.product, color.level.experience, color.level.system and color.level.specialist
+    icon.3    three rects x 4 width 32 height 6 rx 3 at y 9, 17 and 25, filled color.level.product, color.level.experience and color.level.system
   copy
     gap.eyebrow   "THE PROBLEM"
     gap.heading   "Between a prompt and the code, there is nothing to review."

@@ -1,7 +1,7 @@
 # Adopt second half
 
 ```ail
-node AdoptSecondHalf : data   level: system
+node AdoptSecondHalf : data   level: 3-system
   why   The last five chapters of the adopt walkthrough: from the end-to-end check to the new stack.   <- AdoptWalkthrough
   what
     ADOPT_SECOND_HALF: list of Beat = [

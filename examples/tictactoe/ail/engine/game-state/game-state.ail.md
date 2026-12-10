@@ -1,7 +1,7 @@
 # Game state
 
 ```ail
-node GameState : data   level: system
+node GameState : data   level: 3-system
   why   One shape for a game, so every part agrees on it.   <- Engine
   what
     type Mark     = "X" | "O"

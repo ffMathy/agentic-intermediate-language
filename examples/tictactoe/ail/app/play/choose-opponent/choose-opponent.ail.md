@@ -1,7 +1,7 @@
 # Choose opponent
 
 ```ail
-node ChooseOpponent : view   level: experience
+node ChooseOpponent : view   level: 2-experience
   why   Let someone playing alone still have fun.   <- PlayAGame
   what
     two options, "Friend" and "Computer", named together as "Opponent"

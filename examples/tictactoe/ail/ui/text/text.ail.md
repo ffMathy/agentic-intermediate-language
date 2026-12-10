@@ -1,7 +1,7 @@
 # Text
 
 ```ail
-node Text : view   level: experience
+node Text : view   level: 2-experience
   why   Text that plays the same role looks the same everywhere.   <- UiKit
   what
     shows its content as a block, in the status, mark or body style

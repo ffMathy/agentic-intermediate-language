@@ -1,7 +1,7 @@
 # Build second half
 
 ```ail
-node BuildSecondHalf : data   level: system
+node BuildSecondHalf : data   level: 3-system
   why   The last five chapters of the build walkthrough: from the screens judged to the final report.   <- BuildWalkthrough
   what
     BUILD_SECOND_HALF: list of Beat = [

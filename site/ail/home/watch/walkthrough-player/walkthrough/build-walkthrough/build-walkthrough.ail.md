@@ -9,7 +9,7 @@ are illustrative.
 More nodes, each in a folder of its own: [`BuildFirstHalf`](build-first-half/build-first-half.ail.md), [`BuildSecondHalf`](build-second-half/build-second-half.ail.md).
 
 ```ail
-node BuildWalkthrough : data   level: system
+node BuildWalkthrough : data   level: 3-system
   why   Show what one ail build does with a small spec change, chapter by chapter, from the edit to the checked result.   <- WalkthroughPlayer
   what
     BUILD: Walkthrough = { command: "ail build", place: "terminal · examples/tictactoe", picture: "Tic-Tac-Toe spec · 16 nodes", rest: "fresh", beats: the five beats of BUILD_FIRST_HALF, then the five of BUILD_SECOND_HALF, in their order }

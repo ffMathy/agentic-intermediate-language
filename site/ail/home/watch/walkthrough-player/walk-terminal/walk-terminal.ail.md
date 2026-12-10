@@ -1,7 +1,7 @@
 # Walk terminal
 
 ```ail
-node WalkTerminal : view   level: experience
+node WalkTerminal : view   level: 2-experience
   why   The terminal is where a person meets the tools, so each chapter shows exactly what they print.   <- WalkthroughPlayer
   what
     a header naming where the commands run, then the given lines exactly, one per line, keeping every space; long lines wrap and are never cut off

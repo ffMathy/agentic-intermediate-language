@@ -28,7 +28,7 @@ const report = (over: Partial<BuildReport> = {}): BuildReport => ({
 });
 
 // A project with Receipt, a view an agent verifies, its screens saved as a build saves them.
-const RECEIPT = "```ail\nnode Receipt : view   level: experience\n  why   People see what they paid.   <- AreaA\n  what\n    Scenario: paying\n      Then the receipt is shown\n    Scenario: paying <3\n      Then one receipt is shown\n  look\n    layout    a card with the total\n```\n";
+const RECEIPT = "```ail\nnode Receipt : view   level: 2-experience\n  why   People see what they paid.   <- AreaA\n  what\n    Scenario: paying\n      Then the receipt is shown\n    Scenario: paying <3\n      Then one receipt is shown\n  look\n    layout    a card with the total\n```\n";
 function receipt() {
   const dir = tempProject("areas");
   const area = join(dir, "a", "a.ail.md");

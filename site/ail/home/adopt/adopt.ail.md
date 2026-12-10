@@ -7,7 +7,7 @@ on the same stack or a new one.
 More nodes, each in a folder of its own: [`AdoptFigure`](adopt-figure/adopt-figure.ail.md).
 
 ```ail
-node AdoptSection : view   level: experience
+node AdoptSection : view   level: 2-experience
   why   Most software already exists: show that AIL can take over an existing app, and carry it to a new technology without changing what it does.   <- HomePage
   what
     the section has the id "adopt", so the page can link to it

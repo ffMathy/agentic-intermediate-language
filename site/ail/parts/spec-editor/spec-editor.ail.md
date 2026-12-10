@@ -5,15 +5,15 @@ Monaco loads from a CDN at runtime; until then, and wherever it cannot load,
 the same text is shown as a plain code block.
 
 ```ail
-node SpecEditor : view   level: experience
+node SpecEditor : view   level: 2-experience
   why   Specs are read like code, so they are shown in the editor developers already know, and never changed there.   <- Parts
   what
     shows the given text in a read-only code editor with AIL colours, line numbers and wrapped lines
     while the editor is loading, or wherever it cannot load, the same text is shown as a plain code block, so the text is always readable
     the text can be selected and copied, never changed
     Scenario: readable before the editor loads
-      Given the text "node A : fn   level: system" and the label "Source of a.ail.md"
-      Then the region named "Source of a.ail.md" contains "node A : fn   level: system"
+      Given the text "node A : fn   level: 3-system" and the label "Source of a.ail.md"
+      Then the region named "Source of a.ail.md" contains "node A : fn   level: 3-system"
   look
     box       a div: width 100%, max-width 100%, min-width 0, height 100%, min-height 320px, overflow hidden, background color.code
     editor    the Monaco editor filling the box, theme "ail-dark"
@@ -35,7 +35,7 @@ node SpecEditor : view   level: experience
                 /^\s+(why|what|how|look|copy|binds|free|uses|children|verify|entry|tokens|term|decide|because|rejected|examples|probes)\b/ → "keyword"
                 /Scenario:/ → "tag"
                 /\b(Given|When|Then|And)\b/ → "tag"
-                /\blevel:\s*\w+/ → "attribute.name"
+                /\blevel:\s*[\w-]+/ → "attribute.name"
                 /@\w+/ → "attribute.name"
                 /=>/ → "operator"
               there is no rule for other capitalised words, so prose keeps the default colour

@@ -13,7 +13,7 @@ target
 More nodes, each in a folder of its own: [`Add`](add/add.ail.md), [`Pick`](pick/pick.ail.md).
 
 ```ail
-node Calc : system   level: product
+node Calc : system   level: 1-product
   why   People need to work with numbers.
   what
     1. You can add two numbers.         refined-by: Add

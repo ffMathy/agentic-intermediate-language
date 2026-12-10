@@ -1,4 +1,6 @@
-const promises = [
+import type { CSSProperties, ReactElement } from "react";
+
+const promises: string[] = [
   "1 take turns",
   "2 win or draw",
   "3 friend or computer",
@@ -7,7 +9,7 @@ const promises = [
   "6 watch a demo",
 ];
 
-const owners = [
+const owners: string[] = [
   "PlayAGame",
   "Rules",
   "ChooseOpponent",
@@ -16,24 +18,27 @@ const owners = [
   "WatchADemo",
 ];
 
-/** six promises on the left, each joined to the node that keeps it on the right; promise 4 and its owner stand out, and their joining line moves */
-export function ProductFigure() {
+const svgStyle: CSSProperties = {
+  width: "100%",
+  maxWidth: "360px",
+  height: "auto",
+  display: "block",
+};
+
+/** "six promises on the left, each joined to the node that keeps it on the right; promise 4 and its owner stand out, and their joining line moves" */
+export function ProductFigure(): ReactElement {
   return (
     <svg
       viewBox="0 0 360 256"
+      style={svgStyle}
       role="img"
       aria-label="Each of the six promises is joined to the node that keeps it; promise 4 goes to ComputerPlayer"
-      style={{
-        width: "100%",
-        maxWidth: "360px",
-        height: "auto",
-        display: "block",
-      }}
     >
       {promises.map((promise, i) => {
         const y = 8 + 38 * i;
-        const four = i === 3;
-        const keeper = owners[i] === "ComputerPlayer";
+        const isFour = i === 3;
+        const owner = owners[i];
+        const isKeeper = owner === "ComputerPlayer";
         return (
           <g key={promise}>
             <line
@@ -41,18 +46,15 @@ export function ProductFigure() {
               y1={y + 14}
               x2={222}
               y2={y + 14}
+              strokeWidth={isFour ? 4 : 1}
+              strokeDasharray={isFour ? "6 4" : undefined}
               style={
-                four
+                isFour
                   ? {
                       stroke: "var(--color-thread-strong)",
-                      strokeWidth: 4,
-                      strokeDasharray: "6 4",
                       animation: "ail-dash 1s linear infinite",
                     }
-                  : {
-                      stroke: "var(--color-border)",
-                      strokeWidth: 1,
-                    }
+                  : { stroke: "var(--color-border)" }
               }
             />
             <rect
@@ -61,17 +63,16 @@ export function ProductFigure() {
               width={150}
               height={28}
               rx={14}
+              strokeWidth={isFour ? 2 : 1}
               style={
-                four
+                isFour
                   ? {
                       fill: "var(--color-thread)",
                       stroke: "var(--color-thread-strong)",
-                      strokeWidth: 2,
                     }
                   : {
                       fill: "var(--color-surface)",
                       stroke: "var(--color-border)",
-                      strokeWidth: 1,
                     }
               }
             />
@@ -79,10 +80,10 @@ export function ProductFigure() {
               x={22}
               y={y + 18}
               fontSize={12}
+              fontWeight={isFour ? 700 : undefined}
               style={{
                 fill: "var(--color-text)",
                 fontFamily: "var(--font-sans)",
-                ...(four ? { fontWeight: 700 } : {}),
               }}
             >
               {promise}
@@ -93,16 +94,16 @@ export function ProductFigure() {
               width={130}
               height={28}
               rx={6}
+              strokeWidth={isKeeper ? undefined : 1}
               style={
-                keeper
+                isKeeper
                   ? {
-                      fill: "var(--color-level-specialist)",
+                      fill: "var(--color-level-system)",
                       stroke: "none",
                     }
                   : {
                       fill: "var(--color-surface)",
                       stroke: "var(--color-border)",
-                      strokeWidth: 1,
                     }
               }
             />
@@ -110,13 +111,13 @@ export function ProductFigure() {
               x={232}
               y={y + 18}
               fontSize={11}
+              fontWeight={isKeeper ? 700 : undefined}
               style={{
-                fill: keeper ? "var(--color-on-accent)" : "var(--color-text)",
+                fill: isKeeper ? "var(--color-on-accent)" : "var(--color-text)",
                 fontFamily: "var(--font-mono)",
-                ...(keeper ? { fontWeight: 700 } : {}),
               }}
             >
-              {owners[i]}
+              {owner}
             </text>
           </g>
         );

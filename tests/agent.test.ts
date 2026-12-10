@@ -11,7 +11,7 @@ import { nodeShotsDir, readShotsIndex, saveScreens, scenarioBlock, upgradeShots 
 import { needsDerivedCheck } from "../src/verify.ts";
 import { load, mockFile, specFile, tempProject } from "./helpers.ts";
 
-const RECEIPT = "```ail\nnode Receipt : view   level: experience\n  why   People see what they paid.   <- AreaA\n  what\n    Scenario: paying\n      Given a cart with one book\n      When the person pays\n      Then the receipt is shown\n    Scenario: paying twice\n      Then one receipt is shown\n  look\n    layout    a card with the total\n```\n";
+const RECEIPT = "```ail\nnode Receipt : view   level: 2-experience\n  why   People see what they paid.   <- AreaA\n  what\n    Scenario: paying\n      Given a cart with one book\n      When the person pays\n      Then the receipt is shown\n    Scenario: paying twice\n      Then one receipt is shown\n  look\n    layout    a card with the total\n```\n";
 
 function project() {
   const dir = tempProject("areas");

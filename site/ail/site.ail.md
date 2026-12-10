@@ -14,7 +14,7 @@ site.ail.md               🟢 AIL (this file)
 home/                     🟡 HomePage: the one page, top to bottom
   sections/               🟡 TopBar, GapStrip, SpecBrowser, GetStarted, Footer, each in its folder
   hero/                   🟡 Hero, with hero-figure/
-  journey/                🟡 Journey, with jump-gauge/, journey-stop/ and stops/: the eight stops
+  journey/                🟡 Journey, with jump-gauge/, journey-stop/ and stops/: the seven stops
   watch/                  🟡 WatchSection, with walkthrough-player/ and its parts
   readers/                🟡 Readers, with readers-tree/
   build-loop/             🟡 BuildLoop
@@ -62,7 +62,7 @@ target
 glossary
   term spec      plain "the description people write and review"                    formal the *.ail.md files
   term node      plain "one part of the spec, with its why, what and how"           formal an AIL node
-  term level     plain "how detailed a part of the spec is, and who it is for"      formal product, experience, system or specialist
+  term level     plain "how detailed a part of the spec is, and who it is for"      formal product, experience or system
   term reader    plain "the kind of person a level is written for"                  formal a level of the spec
   term build     plain "turning the spec into working code"                         formal ail build
   term check     plain "proving the code still does what the spec says"             formal the check that ends every ail build
@@ -94,7 +94,7 @@ catalog
     color.code.bar=#140c06  color.code.side=#20150c  color.code.pick=#3a2716  color.dot.red=#ef4444  color.dot.amber=#f59e0b  color.dot.green=#22c55e
     color.code=#1b120a  color.code.text=#f6ead6  color.code.muted=#b8a084  color.code.border=#4a3422
     color.thread=#fde68a  color.thread.soft=rgba(253,230,138,0.22)  color.thread.strong=#d97706
-    color.level.product=#4d7c0f  color.level.experience=#ca8a04  color.level.system=#c2410c  color.level.specialist=#9f1239  color.level.build=#57534e
+    color.level.product=#4d7c0f  color.level.experience=#ca8a04  color.level.system=#c2410c  color.level.build=#57534e
     color.step.check=#0f766e  color.pass=#15803d  color.stop.soft=#fff7e6  color.stop.text=#9a3412
     color.player.x=#2563eb  color.player.o=#dc2626
 ```
@@ -104,7 +104,7 @@ catalog
 ## 🟢 Product
 
 ```ail
-node AIL : system   level: product
+node AIL : system   level: 1-product
   why   Someone who has never heard of AIL should understand what it does, see it work on a real example, and know how to start, in a few minutes of scrolling.
   what
     1. A visitor learns what AIL is in one sentence, before scrolling.                       refined-by: Hero

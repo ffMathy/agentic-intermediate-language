@@ -3,7 +3,7 @@
 The shell around the two areas, play and watch.
 
 ```ail
-node App : flow   level: experience
+node App : flow   level: 2-experience
   why   There are two things to do here, play or watch, and switching takes one tap.   <- TicTacToe
   what
     two areas, "Play" and "Watch", picked with one control named "Mode"; "Play" is shown first

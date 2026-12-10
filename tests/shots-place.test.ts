@@ -32,7 +32,7 @@ test("a node keeps its screenshots in its own folder's shots/", () => {
 
 test("a spec file holds one node", () => {
   const dir = tempProject("areas");
-  writeFileSync(join(dir, "lib", "lib.ail.md"), "```ail\nnode Lib : library   level: system\n  why   Shared.   <- Shop\n  children  Price, Tax\n```\n\n```ail\nnode Tax : fn   level: system\n  why   Tax.   <- Lib\n```\n");
+  writeFileSync(join(dir, "lib", "lib.ail.md"), "```ail\nnode Lib : library   level: 3-system\n  why   Shared.   <- Shop\n  children  Price, Tax\n```\n\n```ail\nnode Tax : fn   level: 3-system\n  why   Tax.   <- Lib\n```\n");
   const d = lint(load(dir)).filter((x) => x.code === "one-node-per-file");
   expect(d.map((x) => [x.node, x.file])).toEqual([["Tax", "lib/lib.ail.md"]]);
   expect(d[0]!.message).toContain("lib/tax.ail.md");
@@ -40,7 +40,7 @@ test("a spec file holds one node", () => {
 
 test("a folder holds one spec file", () => {
   const dir = tempProject("areas");
-  writeFileSync(join(dir, "lib", "tax.ail.md"), "```ail\nnode Tax : fn   level: system\n  why   Tax.   <- Lib\n```\n");
+  writeFileSync(join(dir, "lib", "tax.ail.md"), "```ail\nnode Tax : fn   level: 3-system\n  why   Tax.   <- Lib\n```\n");
   writeFileSync(join(dir, "lib", "lib.ail.md"), readFileSync(join(dir, "lib", "lib.ail.md"), "utf8").replace("children  Price", "children  Price, Tax"));
   const d = lint(load(dir)).filter((x) => x.code === "one-file-per-folder");
   expect(d.map((x) => [x.node, x.file])).toEqual([["Tax", "lib/tax.ail.md"]]);
@@ -134,7 +134,7 @@ test("screenshots are written by ail build only: the hook refuses edits to them"
 test("no spec folder may be called shots", () => {
   const dir = tempProject("areas");
   mkdirSync(join(dir, "a", "shots"), { recursive: true });
-  writeFileSync(join(dir, "a", "shots", "shots.ail.md"), "```ail\nnode Snap : fn   level: system\n  why   A snap.   <- AreaA\n```\n");
+  writeFileSync(join(dir, "a", "shots", "shots.ail.md"), "```ail\nnode Snap : fn   level: 3-system\n  why   A snap.   <- AreaA\n```\n");
   const d = lint(load(dir));
   expect(d.filter((x) => x.code === "reserved-folder").map((x) => x.file)).toEqual(["a/shots/shots.ail.md"]);
 });

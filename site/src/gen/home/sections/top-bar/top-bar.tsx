@@ -55,7 +55,7 @@ const linkStyle: CSSProperties = {
 const links: { href: string; text: string }[] = [
   { href: "#journey", text: "The journey" },
   { href: "#watch", text: "Watch it work" },
-  { href: "#readers", text: "Four readers" },
+  { href: "#readers", text: "Three readers" },
   { href: "#loop", text: "How it builds" },
   { href: "#adopt", text: "Adopt an app" },
   { href: "#specs", text: "Browse the specs" },

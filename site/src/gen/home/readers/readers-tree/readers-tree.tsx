@@ -1,8 +1,36 @@
 import { Stack } from "../../../parts/stack/stack";
 
-type Reader = "stakeholder" | "design" | "engineer" | "specialist";
+type Reader = "stakeholder" | "design" | "engineer";
 
-const WIDE_NODES: { name: string; x: number; y: number }[] = [
+type TreeNode = {
+  name: string;
+  x: number;
+  y: number;
+};
+
+const NODE_READER: Record<string, Reader> = {
+  TicTacToe: "stakeholder",
+  App: "design",
+  BoardKit: "design",
+  UiKit: "design",
+  PlayAGame: "design",
+  WatchADemo: "design",
+  NewGameButton: "design",
+  ChooseOpponent: "design",
+  Engine: "engineer",
+  GameState: "engineer",
+  Rules: "engineer",
+  GameReducer: "engineer",
+  ComputerPlayer: "engineer",
+};
+
+const READER_COLOR: Record<Reader, string> = {
+  stakeholder: "var(--color-level-product)",
+  design: "var(--color-level-experience)",
+  engineer: "var(--color-level-system)",
+};
+
+const WIDE_NODES: TreeNode[] = [
   { name: "TicTacToe", x: 272, y: 8 },
   { name: "App", x: 60, y: 56 },
   { name: "BoardKit", x: 172, y: 56 },
@@ -33,52 +61,35 @@ const EDGES: [string, string][] = [
   ["PlayAGame", "ChooseOpponent"],
 ];
 
-const OUTLINE_ROWS: { name: string; x: number }[] = [
-  { name: "TicTacToe", x: 4 },
-  { name: "App", x: 28 },
-  { name: "PlayAGame", x: 52 },
-  { name: "NewGameButton", x: 76 },
-  { name: "ChooseOpponent", x: 76 },
-  { name: "WatchADemo", x: 52 },
-  { name: "BoardKit", x: 28 },
-  { name: "Engine", x: 28 },
-  { name: "GameState", x: 52 },
-  { name: "Rules", x: 52 },
-  { name: "GameReducer", x: 52 },
-  { name: "ComputerPlayer", x: 52 },
-  { name: "UiKit", x: 28 },
+const OUTLINE_ROWS: [string, number][] = [
+  ["TicTacToe", 4],
+  ["App", 28],
+  ["PlayAGame", 52],
+  ["NewGameButton", 76],
+  ["ChooseOpponent", 76],
+  ["WatchADemo", 52],
+  ["BoardKit", 28],
+  ["Engine", 28],
+  ["GameState", 52],
+  ["Rules", 52],
+  ["GameReducer", 52],
+  ["ComputerPlayer", 52],
+  ["UiKit", 28],
 ];
 
-const READERS: Record<Reader, { color: string; lit: string[] }> = {
-  stakeholder: {
-    color: "var(--color-level-product)",
-    lit: ["TicTacToe"],
-  },
-  design: {
-    color: "var(--color-level-experience)",
-    lit: [
-      "App",
-      "BoardKit",
-      "UiKit",
-      "PlayAGame",
-      "WatchADemo",
-      "NewGameButton",
-      "ChooseOpponent",
-    ],
-  },
-  engineer: {
-    color: "var(--color-level-system)",
-    lit: ["Engine", "GameState", "Rules", "GameReducer"],
-  },
-  specialist: {
-    color: "var(--color-level-specialist)",
-    lit: ["ComputerPlayer"],
-  },
-};
+const OUTLINE_NODES: TreeNode[] = OUTLINE_ROWS.map(([name, x], i) => ({
+  name,
+  x,
+  y: 4 + 28 * i,
+}));
 
-function rectProps(lit: boolean, color: string) {
+function findNode(nodes: TreeNode[], name: string): TreeNode {
+  return nodes.find((n) => n.name === name) as TreeNode;
+}
+
+function rectProps(lit: boolean, reader: Reader) {
   return lit
-    ? { fill: color }
+    ? { fill: READER_COLOR[reader] }
     : {
         fill: "var(--color-surface-raised)",
         stroke: "var(--color-border)",
@@ -93,29 +104,26 @@ function textProps(lit: boolean) {
     : { fill: "var(--color-text-muted)", fontWeight: 400 };
 }
 
-/** "a simplified Tic-Tac-Toe tree with thirteen of its nineteen nodes, and a note under it saying which parts are left out; the nodes written at the given reader's level are filled with their level's color, and the rest fade back" */
+/** "the nodes written at the given reader's level are filled with their level's color, and the rest fade back" */
 export function ReadersTree({ reader }: { reader: Reader }) {
-  const { color, lit } = READERS[reader];
   const label = `The Tic-Tac-Toe spec tree, with the level written for the ${reader} highlighted`;
-  const wideByName = new Map(WIDE_NODES.map((n) => [n.name, n]));
-  const rowIndex = new Map(OUTLINE_ROWS.map((r, i) => [r.name, i]));
-  const rowY = (i: number) => 4 + 28 * i;
+  const isLit = (name: string) => NODE_READER[name] === reader;
 
   return (
     <Stack dir="v" gap="space.2" align="stretch">
       <svg
         className="ail-wide"
-        viewBox="0 0 640 200"
         role="img"
         aria-label={label}
+        viewBox="0 0 640 200"
         style={{ width: "100%", height: "auto" }}
       >
-        {EDGES.map(([parent, child]) => {
-          const p = wideByName.get(parent)!;
-          const c = wideByName.get(child)!;
+        {EDGES.map(([from, to]) => {
+          const p = findNode(WIDE_NODES, from);
+          const c = findNode(WIDE_NODES, to);
           return (
             <line
-              key={`${parent}-${child}`}
+              key={`${from}-${to}`}
               x1={p.x + 48}
               y1={p.y + 24}
               x2={c.x + 48}
@@ -126,16 +134,16 @@ export function ReadersTree({ reader }: { reader: Reader }) {
           );
         })}
         {WIDE_NODES.map((n) => {
-          const isLit = lit.includes(n.name);
+          const lit = isLit(n.name);
           return (
-            <g key={n.name} data-lit={isLit ? "true" : "false"}>
+            <g key={n.name} data-lit={lit ? "true" : "false"}>
               <rect
                 x={n.x}
                 y={n.y}
                 width={96}
                 height={24}
                 rx={6}
-                {...rectProps(isLit, color)}
+                {...rectProps(lit, reader)}
               />
               <text
                 x={n.x + 48}
@@ -144,7 +152,7 @@ export function ReadersTree({ reader }: { reader: Reader }) {
                 dominantBaseline="central"
                 fontFamily="var(--font-mono)"
                 fontSize={11}
-                {...textProps(isLit)}
+                {...textProps(lit)}
               >
                 {n.name}
               </text>
@@ -154,30 +162,30 @@ export function ReadersTree({ reader }: { reader: Reader }) {
       </svg>
       <svg
         className="ail-narrow"
-        viewBox="0 0 300 372"
         role="img"
         aria-label={label}
+        viewBox="0 0 300 372"
         style={{ width: "100%", maxWidth: "320px", height: "auto" }}
       >
-        {EDGES.map(([parent, child]) => {
-          const pi = rowIndex.get(parent)!;
-          const ci = rowIndex.get(child)!;
-          const px = OUTLINE_ROWS[pi].x + 10;
-          const cy = rowY(ci) + 11;
+        {EDGES.map(([from, to]) => {
+          const p = findNode(OUTLINE_NODES, from);
+          const c = findNode(OUTLINE_NODES, to);
+          const cx = p.x + 10;
+          const cy = c.y + 11;
           return (
-            <g key={`${parent}-${child}`}>
+            <g key={`${from}-${to}`}>
               <line
-                x1={px}
-                y1={rowY(pi) + 22}
-                x2={px}
+                x1={cx}
+                y1={p.y + 22}
+                x2={cx}
                 y2={cy}
                 stroke="var(--color-border)"
                 strokeWidth={1}
               />
               <line
-                x1={px}
+                x1={cx}
                 y1={cy}
-                x2={OUTLINE_ROWS[ci].x}
+                x2={c.x}
                 y2={cy}
                 stroke="var(--color-border)"
                 strokeWidth={1}
@@ -185,29 +193,28 @@ export function ReadersTree({ reader }: { reader: Reader }) {
             </g>
           );
         })}
-        {OUTLINE_ROWS.map((r, i) => {
-          const isLit = lit.includes(r.name);
-          const y = rowY(i);
+        {OUTLINE_NODES.map((n) => {
+          const lit = isLit(n.name);
           return (
-            <g key={r.name} data-lit={isLit ? "true" : "false"}>
+            <g key={n.name} data-lit={lit ? "true" : "false"}>
               <rect
-                x={r.x}
-                y={y}
+                x={n.x}
+                y={n.y}
                 width={180}
                 height={22}
                 rx={6}
-                {...rectProps(isLit, color)}
+                {...rectProps(lit, reader)}
               />
               <text
-                x={r.x + 10}
-                y={y + 11}
+                x={n.x + 10}
+                y={n.y + 11}
                 textAnchor="start"
                 dominantBaseline="central"
                 fontFamily="var(--font-mono)"
                 fontSize={13}
-                {...textProps(isLit)}
+                {...textProps(lit)}
               >
-                {r.name}
+                {n.name}
               </text>
             </g>
           );

@@ -1,7 +1,7 @@
 # Review note
 
 ```ail
-node ReviewNote : view   level: experience
+node ReviewNote : view   level: 2-experience
   why   Generated code is committed but not reviewed: show how to keep it out of pull request diffs.   <- GetStarted
   what
     a heading, why generated code is committed but collapsed in review, and the .gitattributes lines that do it

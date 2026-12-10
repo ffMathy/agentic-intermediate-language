@@ -68,11 +68,13 @@ ail/app/play/
 
 ![A sample pull request: the spec diff and the screens are open, the generated code, checks and lock are collapsed](site/ail/home/review/sample-pull-request/shots/01-the-parts-to-review-are-open/final.png)
 
-The spec and the screens. Generated code is committed but collapsed: mark it in `.gitattributes`.
+The spec and the proof: each scenario's README.md tells what the agent did and saw. Generated code, the lock and the screenshots are committed but collapsed: mark them in `.gitattributes` (`ail adopt` suggests the lines).
 
 ```gitattributes
 src/gen/** linguist-generated=true
 ail.lock.json linguist-generated=true
+**/shots/** linguist-generated=true
+**/shots/**/README.md -linguist-generated
 ```
 
 Every pull request's description carries the build's checks: each test with ✅ or ❌, and the screen it ended on.

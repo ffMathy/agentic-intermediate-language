@@ -89,8 +89,11 @@ test("adopting suggests the .gitattributes lines that keep generated code and sc
   const dir = tempProject("areas");
   Bun.spawnSync(["git", "init", "-q"], { cwd: dir });
   const p = load(dir);
-  expect(reviewAttributes(p).missing).toEqual(["src/gen/** linguist-generated=true", "ail.lock.json linguist-generated=true", "**/shots/**/*.png linguist-generated=true"]);
-  writeFileSync(join(dir, ".gitattributes"), "src/gen/** linguist-generated=true\nail.lock.json   linguist-generated=true\n**/shots/**/*.png linguist-generated=true\n");
+  // Not the README.md of each scenario: it isn't marked yet, so that line is in place already.
+  expect(reviewAttributes(p).missing).toEqual(["src/gen/** linguist-generated=true", "ail.lock.json linguist-generated=true", "**/shots/** linguist-generated=true"]);
+  writeFileSync(join(dir, ".gitattributes"), "src/gen/** linguist-generated=true\nail.lock.json   linguist-generated=true\n**/shots/** linguist-generated=true\n");
+  expect(reviewAttributes(load(dir)).missing).toEqual(["**/shots/**/README.md -linguist-generated"]);
+  writeFileSync(join(dir, ".gitattributes"), "src/gen/** linguist-generated=true\nail.lock.json   linguist-generated=true\n**/shots/** linguist-generated=true\n**/shots/**/README.md -linguist-generated\n");
   expect(reviewAttributes(load(dir)).missing).toEqual([]);
   const r = await adopt(load(dir), { suggestReview: true });
   expect(r.review?.missing).toEqual([]);

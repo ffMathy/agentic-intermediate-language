@@ -110,16 +110,22 @@ export function reviewAttributes(p: Project): { file: string; missing: string[] 
   const prefix = relative(root, p.root).split("\\").join("/");
   const at = (rel: string) => (prefix ? `${prefix}/${rel}` : rel);
   const globs = (p.target?.settings["generated"] ?? "").split(/[\s,]+/).filter(Boolean);
-  // The proof screenshots too: each scenario's README.md beside them stays in the diff, and tells what they show.
+  // Everything a build writes in each node's shots/ too (the screenshots, shots.json), but the README.md of each scenario:
+  // that stays in the diff beside the spec, and tells what the screens show.
   const spec = relative(p.root, p.specRoot).split("\\").join("/");
-  const shots = `${spec ? `${spec}/` : ""}**/${SHOTS}/**/*.png`;
-  const wanted = [...globs, relative(p.root, lockPath(p)).split("\\").join("/"), shots].map((g) => `${at(g)} linguist-generated=true`);
+  const shots = `${spec ? `${spec}/` : ""}**/${SHOTS}/**`;
+  const wanted = [
+    ...[...globs, relative(p.root, lockPath(p)).split("\\").join("/"), shots].map((g) => `${at(g)} linguist-generated=true`),
+    `${at(`${shots}/README.md`)} -linguist-generated`,
+  ];
   const file = join(root, ".gitattributes");
-  // Ask git whether a path each pattern covers is marked already: any pattern that covers it counts.
+  // Ask git whether a path each pattern covers is marked as the line marks it already: any pattern that does counts.
   const marked = (line: string) => {
-    const sample = line.split(" ")[0]!.replace(/\*\*/g, "a/b").replace(/\*/g, "x");
+    const [pattern, attr] = line.split(" ") as [string, string];
+    const sample = pattern.replace(/\*\*$/, "a/x.png").replace(/\*\*/g, "a/b").replace(/\*/g, "x");
     const r = Bun.spawnSync(["git", "check-attr", "linguist-generated", "--", sample], { cwd: root, stdout: "pipe", stderr: "pipe" });
-    return r.exitCode === 0 && /: linguist-generated: (true|set)\s*$/.test(r.stdout.toString());
+    const value = /: linguist-generated: (\S+)\s*$/.exec(r.stdout.toString())?.[1];
+    return r.exitCode === 0 && (attr.startsWith("-") ? value === "unset" || value === "false" || value === "unspecified" : value === "true" || value === "set");
   };
   return { file, missing: wanted.filter((w) => !marked(w)) };
 }

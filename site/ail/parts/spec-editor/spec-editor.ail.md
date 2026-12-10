@@ -16,7 +16,7 @@ node SpecEditor : view   level: 2-experience
       Given the text "node A : fn   level: 3-system" and the label "Source of a.ail.md"
       Then the region named "Source of a.ail.md" contains "node A : fn   level: 3-system"
   look
-    box       a section element with aria-label = label (a region named by it): width 100%, max-width 100%, min-width 0, height 100%, min-height 320px, overflow hidden, background color.code
+    box       a section element with aria-label = label (a region named by it): width 100%, max-width 100%, min-width 0, height 100%, min-height 320px, display grid, grid-template-rows minmax(0, 1fr) (so what fills it is as tall as the box, even where the box's height comes only from its min-height), overflow hidden, background color.code
     editor    the Monaco editor filling the box, theme "ail-dark"
     fallback  CodeBlock with the text's lines and the label, inside a div with height 100% and overflow-y auto
   binds

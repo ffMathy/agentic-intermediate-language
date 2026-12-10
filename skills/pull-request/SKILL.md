@@ -46,7 +46,11 @@ description links them at the pushed commit and GitHub shows them.
    its folder in `shots/` (the scenario, the verdict, the test data the agent
    made, each step it took in the app with its screen, and the screen it
    ended on), its images linked at the pushed commit. Then one line for the
-   checks that passed without screens.
+   checks that passed without screens. When that would make the description
+   too long for GitHub, it shrinks by itself: first each scenario lists its
+   steps without their screens and links its `README.md` for them, then each
+   scenario is one line linking its `README.md`, which holds the whole proof.
+   Paste it as it comes either way.
 5. Lines either returns that start with `!` say something is off (the commit
    is not pushed, the screenshots are not committed). Fix that and call it
    again. Never put those lines in the description.

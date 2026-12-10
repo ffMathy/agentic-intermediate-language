@@ -57,7 +57,7 @@ interface Section { title: string; ok: boolean; tests: TestResult[]; problems: s
  * `base` they are copied under `outDir` and linked as `<base>/<path>`, and
  * without them only the tests are listed.
  */
-export function renderChecks(p: Project, r: BuildReport, opts: { shots?: Shot[]; outDir?: string; base?: string; link?: (file: string) => string | null; doc?: (file: string) => string | null } = {}): string {
+export function renderChecks(p: Project, r: BuildReport, opts: { shots?: Shot[]; outDir?: string; base?: string; link?: (file: string) => string | null; doc?: (file: string) => string | null; readmes?: boolean } = {}): string {
   const link = (file: string): string | null => {
     if (opts.link) return existsSync(file) ? opts.link(file) : null;
     if (!opts.outDir || !opts.base || !existsSync(file)) return null;
@@ -97,7 +97,14 @@ export function renderChecks(p: Project, r: BuildReport, opts: { shots?: Shot[];
   }
 
   // Each scenario that has screens is a block of its own: its README.md, with the steps, the test data and the screens.
-  const block = (shot: Omit<Shot, "node">) => scenarioBlock(shot, (f) => { const u = link(f); return u && encodeURI(u); }, "", { doc: opts.doc && ((f) => { const u = opts.doc!(f); return u && encodeURI(u); }) });
+  const readme = (shot: Omit<Shot, "node">) => (opts.readmes && opts.doc && shot.doc && existsSync(shot.doc) ? opts.doc(shot.doc) : null);
+  const block = (shot: Omit<Shot, "node">) => {
+    // With `readmes` (a description too long even without the steps' screens), a scenario is one line: a link to its
+    // README.md, which tells it with every step, the test data and every screen.
+    const page = readme(shot);
+    if (page) return `- ${shot.ok === false ? FAIL : OK} [${esc(shot.test)}](${encodeURI(page)})${shot.steps?.length ? ` · ${shot.steps.length} step(s)` : ""}`;
+    return scenarioBlock(shot, (f) => { const u = link(f); return u && encodeURI(u); }, "", { doc: opts.doc && ((f) => { const u = opts.doc!(f); return u && encodeURI(u); }) });
+  };
   const out: string[] = [];
   const all = sections.flatMap((s) => s.tests);
   const passed = all.filter((t) => t.ok).length;
@@ -122,7 +129,7 @@ export function renderChecks(p: Project, r: BuildReport, opts: { shots?: Shot[];
     const shown = new Set<string>();
     for (const t of s.tests) {
       const shot = s.shots.find((x) => x.test === t.name);
-      if (shot && link(shot.file)) { shown.add(shot.test); out.push(block({ ...shot, ok: t.ok }), ""); }
+      if (shot && (link(shot.file) || readme(shot))) { shown.add(shot.test); out.push(block({ ...shot, ok: t.ok }), ""); }
       else out.push(`- ${t.ok ? OK : FAIL} ${esc(t.name)}`, "");
     }
     // Screens whose test is not in this run's results (say, the tests didn't run): still worth seeing.
@@ -251,7 +258,10 @@ export function prSection(p: Project): string {
   let body = renderChecks(p, r, { link: link ?? (() => null) });
   // Too long for a description with every step's screen: each scenario lists its steps and links its README for them.
   const page = at ? githubLink(p, at, false) : null;
-  if (sectionFor(key, body) !== `### AIL checks · \`${key}\`\n\n${body.trim()}` && page) body = renderChecks(p, r, { link: link ?? (() => null), doc: page });
+  const fits = (b: string) => sectionFor(key, b) === `### AIL checks · \`${key}\`\n\n${b.trim()}`;
+  if (!fits(body) && page) body = renderChecks(p, r, { link: link ?? (() => null), doc: page });
+  // Still too long: each scenario is a link to its README.md, the proof with its steps and screens.
+  if (!fits(body) && page) body = renderChecks(p, r, { link: link ?? (() => null), doc: page, readmes: true });
   const section = upsertSection("", key, sectionFor(key, body)).trim();
   return (notes.length ? notes.map((n) => `! ${n}`).join("\n") + "\n\n" : "") + section + "\n";
 }

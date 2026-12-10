@@ -197,3 +197,11 @@ test("too long with every step's screen, a scenario lists its steps and links it
   expect(md).not.toContain("step-01.png");
   expect(md).toContain('<img src="https://x/raw/01-paying/final.png"');
 });
+
+test("too long even so, each scenario is one line that links its README, the proof with every step and screen", () => {
+  const { p } = receipt();
+  const md = renderChecks(p, report(), { link: (f) => `https://x/raw/${f.split("/").slice(-2).join("/")}`, doc: (f) => `https://x/blob/${f.split("/").slice(-2).join("/")}`, readmes: true });
+  expect(md).toContain("[paying](https://x/blob/01-paying/README.md) · 1 step(s)");
+  expect(md).not.toContain("<img");
+  expect(md).not.toContain("<details><summary>✅ paying");
+});

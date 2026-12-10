@@ -317,7 +317,9 @@ into the platform (`svg`, `hash`, `tablist`) and say what it does in words.
   test data the agent typed or made in the app, and every step with its
   screen. `shots.json` lists them. A model compares the final screens of a
   node with a `look` against its `look` and `copy`. A pull request's
-  description shows each scenario's `README.md` in a block of its own.
+  description shows each scenario's `README.md` in a block of its own; where
+  that would be too long for the description, it links each scenario's
+  `README.md` instead.
 - A node the agent finds wrong is rebuilt once with what it found, and
   performed again (`--repairs N` for more rounds).
 - When a node's scenarios all hold (and its screens match its look), the

@@ -7,14 +7,14 @@
       "file": "01-the-experience-level/final.png",
       "doc": "01-the-experience-level/README.md",
       "ok": true,
-      "why": "The third journey article (the one the \"3 Experience\" link #stop-3 points to) has the level 3 heading \"Experience level: what the player sees, as scenarios anyone can test.\" Below it, the region \"Experience-level spec excerpt\" shows eleven lines on screen. They run from \"node PlayAGame : flow   level: experience\" through \"…\", the scenario, \"how\" and \"decide the computer answers after 300 ms\" to \"rejected a random pause because it makes behaviour unpredictable and tests slow\". \"the computer places an O\" is a highlighted mark in that region.",
+      "why": "The third stop's article has the level 3 heading \"Experience level: what the player sees, as scenarios anyone can test.\" The \"3 Experience\" link in the journey map points to #stop-3, which is where I took the id from. The region \"Experience-level spec excerpt\" shows all eleven lines, from \"node PlayAGame : flow   level: 2-experience\" to \"rejected a random pause because it makes behaviour unpredictable and tests slow\". Only \"the computer places an O\" is marked and highlighted in yellow.",
       "steps": [
         {
           "action": "scroll to “Experience level: what the player sees,…”",
           "file": "01-the-experience-level/step-01.png"
         },
         {
-          "action": "scroll to “the computer places an O”",
+          "action": "scroll to “Experience-level spec excerpt”",
           "file": "01-the-experience-level/step-02.png"
         }
       ]

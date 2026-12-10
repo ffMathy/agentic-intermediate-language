@@ -1,6 +1,6 @@
 # SectionHeading · a full heading
 
-✅ **Holds.** it held when it was last performed
+✅ **Holds.** A level 2 heading reads "Follow one sentence all the way down". The paragraph "THE JOURNEY" is shown above it and the paragraph "Read on." below it, in both the tree and the screenshot.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 

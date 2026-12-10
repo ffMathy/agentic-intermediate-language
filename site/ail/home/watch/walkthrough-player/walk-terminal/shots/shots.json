@@ -7,7 +7,7 @@
       "file": "01-lines-kept-exactly/final.png",
       "doc": "01-lines-kept-exactly/README.md",
       "ok": true,
-      "why": "it held when it was last performed"
+      "why": "The region \"Terminal output\" shows exactly two lines: \"$ ail build\" and \"✓ spec     no errors\". The wide gap between \"spec\" and \"no errors\" is kept on screen, though the accessibility tree collapses it. The \"$\" prompt is in the thread colour while \"ail build\" is in the plain text colour, so the prompt is its own part. The header reads \"terminal · examples/tictactoe\"."
     },
     {
       "test": "the caret",
@@ -15,7 +15,7 @@
       "file": "02-the-caret/final.png",
       "doc": "02-the-caret/README.md",
       "ok": true,
-      "why": "it held when it was last performed"
+      "why": "The \"Terminal output\" region shows the single line \"· App: deriving checks from its scenarios\", and one block caret follows right after its last character. No other caret appears on the screen."
     },
     {
       "test": "nothing printed",
@@ -23,7 +23,7 @@
       "file": "03-nothing-printed/final.png",
       "doc": "03-nothing-printed/README.md",
       "ok": true,
-      "why": "it held when it was last performed"
+      "why": "With no lines given, the \"Terminal output\" region shows only the paragraph \"Nothing is printed in this chapter.\" under the header \"terminal · examples/tictactoe\"."
     }
   ]
 }

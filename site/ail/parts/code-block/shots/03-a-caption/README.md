@@ -1,6 +1,6 @@
 # CodeBlock · a caption
 
-✅ **Holds.** it held when it was last performed
+✅ **Holds.** The text "examples/tictactoe/tictactoe.ail.md" is shown in small muted monospace directly below the dark "Spec excerpt" block, with nothing between them.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 

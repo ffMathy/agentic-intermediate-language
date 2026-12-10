@@ -1,6 +1,6 @@
 # CodeBlock · a long line wraps under itself
 
-✅ **Holds.** it held when it was last performed
+✅ **Holds.** The region "Spec excerpt" shows the whole line wrapped into four rows: "because an instant" / "answer feels like" / "the player's own" / "move did nothing". No word is cut off and nothing extends past the panel's right edge, so it does not scroll sideways. At about 7px per character, "because" starts at x=44, which is 4ch from the 16px text edge, and every wrapped row starts at x=72, which is 8ch from that edge and 4 characters further in than "because".
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 

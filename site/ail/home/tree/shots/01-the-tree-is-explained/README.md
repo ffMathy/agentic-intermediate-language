@@ -1,6 +1,6 @@
 # TreeSection · the tree is explained
 
-✅ **Holds.** Going to /#tree scrolled the page to the 'RECURSIVE BY DESIGN' section, so it has the id "tree". Its level-2 heading reads "A tree of tasks, the same all the way down". After the tree figure come the level-3 headings "One shape at every level", "Built one node at a time" and "Checked node by node", in that order. The link "Read the paper (arXiv:2512.24601) ↗" has the URL https://arxiv.org/abs/2512.24601.
+✅ **Holds.** The page opened at /#tree shows the section's level 2 heading "A tree of tasks, the same all the way down". After it come the level 3 headings "One shape at every level", "Built one node at a time" and "Checked node by node", in that order. The link "Read the paper (arXiv:2512.24601) ↗" on screen has the URL https://arxiv.org/abs/2512.24601.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 
@@ -18,12 +18,18 @@ And the link "Read the paper (arXiv:2512.24601) ↗" leads to "https://arxiv.org
 
 - nothing typed or made beyond what the steps below show
 
-**Steps** (1)
+**Steps** (3)
 
 _Each screen is the app just before the agent's action, or what it showed while the agent watched._
 
 1. before: go to /#tree<br>
    <img src="step-01.png" width="320" alt="step 1: before: go to /#tree">
+
+2. before: wait 1 s<br>
+   <img src="step-02.png" width="320" alt="step 2: before: wait 1 s">
+
+3. before: scroll to “Read the paper (arXiv:2512.24601) ↗”<br>
+   <img src="step-03.png" width="320" alt="step 3: before: scroll to “Read the paper (arXiv:2512.24601) ↗”">
 
 **The screen it ended on**
 

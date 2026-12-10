@@ -7,15 +7,11 @@
       "file": "01-the-picture/final.png",
       "doc": "01-the-picture/README.md",
       "ok": true,
-      "why": "The section shows an img named \"The Tic-Tac-Toe spec as a tree: every node, with the path from TicTacToe through Engine down to ComputerPlayer highlighted\". Its text is \"TicTacToe App BoardKit Engine UiKit PlayAGame NewGameButton ChooseOpponent WatchADemo BoardView StatusLine GameState Rules GameReducer ComputerPlayer Stack Text Button Segmented\", which covers all 19 names, and every box is visible on screen.",
+      "why": "The image named \"The Tic-Tac-Toe spec as a tree: every node, with the path from TicTacToe through Engine down to ComputerPlayer highlighted\" is visible in the tree section. It shows TicTacToe, App, PlayAGame, NewGameButton, ChooseOpponent, WatchADemo, BoardKit, BoardView, StatusLine, Engine, GameState, Rules, GameReducer, ComputerPlayer, UiKit, Stack, Text, Button and Segmented.",
       "steps": [
         {
-          "action": "scroll to “A tree of tasks, the same all the way d…”",
-          "file": "01-the-picture/step-01.png"
-        },
-        {
           "action": "scroll to “The Tic-Tac-Toe spec as a tree: every n…”",
-          "file": "01-the-picture/step-02.png"
+          "file": "01-the-picture/step-01.png"
         }
       ]
     }

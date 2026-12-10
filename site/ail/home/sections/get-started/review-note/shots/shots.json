@@ -7,7 +7,7 @@
       "file": "01-generated-code-stays-out-of-review/final.png",
       "doc": "01-generated-code-stays-out-of-review/README.md",
       "ok": true,
-      "why": "The note headed \"Review the spec, not the generated code\" is shown, and its code block lists \"src/gen/** linguist-generated=true\" and \"ail.lock.json\" linguist-generated=true\" under \"# .gitattributes, at the root of the repository\". This is judged from the screen; the tree was cut off before this section, so the region's name was not checked there.",
+      "why": "The region headed \"Review the spec, not the generated code\" shows the code block lines \"src/gen/** linguist-generated=true\" and \"ail.lock.json linguist-generated=true\", after \"# .gitattributes, at the root of the repository\".",
       "steps": [
         {
           "action": "scroll to “Review the spec, not the generated code”",

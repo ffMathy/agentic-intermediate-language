@@ -7,21 +7,7 @@
       "file": "01-the-stakeholder-s-level/final.png",
       "doc": "01-the-stakeholder-s-level/README.md",
       "ok": true,
-      "why": "With the \"Stakeholder\" tab picked, the image named \"The Tic-Tac-Toe spec tree, with the level written for the stakeholder highlighted\" is shown (the scroll to it by that name matched). In the wide tree only \"TicTacToe\" is drawn lit, in solid green with bold light text; all other twelve nodes are dashed and muted. Under the tree it says \"Simplified: the six parts inside BoardKit and UiKit are not drawn.\"",
-      "steps": [
-        {
-          "action": "click “Four readers”",
-          "file": "01-the-stakeholder-s-level/step-01.png"
-        },
-        {
-          "action": "scroll to “The Tic-Tac-Toe spec tree, with the lev…”",
-          "file": "01-the-stakeholder-s-level/step-02.png"
-        },
-        {
-          "action": "scroll to “The Tic-Tac-Toe spec tree, with the lev…”",
-          "file": "01-the-stakeholder-s-level/step-03.png"
-        }
-      ]
+      "why": "The img is named \"The Tic-Tac-Toe spec tree, with the level written for the stakeholder highlighted\". In the wide tree only TicTacToe is drawn filled (green, bold white text), and the other twelve nodes are dashed and unlit. The paragraph \"Simplified: the six parts inside BoardKit and UiKit are not drawn.\" is shown."
     }
   ]
 }

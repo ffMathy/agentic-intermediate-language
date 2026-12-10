@@ -7,15 +7,19 @@
       "file": "01-the-product-level/final.png",
       "doc": "01-the-product-level/README.md",
       "ok": true,
-      "why": "The second stop (the one the \"#stop-2\" nav link points to) has the level 3 heading \"Product level: each requirement becomes a promise with an owner.\" The region \"Product-level spec excerpt\" shows all eleven lines, from \"node TicTacToe : system   level: product\" to \"children  App, BoardKit, Engine, UiKit\". Only \"4. The computer never loses.\" and \"refined-by: ComputerPlayer\" are marked; both are highlighted in yellow on screen.",
+      "why": "The \"2 Product\" link (#stop-2) jumps to the article whose level 3 heading is \"Product level: each requirement becomes a promise with an owner.\". The region \"Product-level spec excerpt\" shows all eleven lines: \"node TicTacToe : system level: 1-product\", \"…\", \"what\", claims 1 to 6 each with its refined-by, \"entry App\" and \"children App, BoardKit, Engine, UiKit\". The only two marks are \"4. The computer never loses.\" and \"refined-by: ComputerPlayer\", and both are highlighted on screen.",
       "steps": [
         {
           "action": "scroll to “Product level: each requirement becomes…”",
           "file": "01-the-product-level/step-01.png"
         },
         {
-          "action": "scroll to “Product-level spec excerpt”",
+          "action": "click “2 Product”",
           "file": "01-the-product-level/step-02.png"
+        },
+        {
+          "action": "scroll to “Product-level spec excerpt”",
+          "file": "01-the-product-level/step-03.png"
         }
       ]
     }

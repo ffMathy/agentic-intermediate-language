@@ -1,6 +1,6 @@
 # SamplePullRequest · what the build wrote is collapsed
 
-✅ **Holds.** Inside the sample pull request, below the two screens ("perfect play ends in a draw", "watch again"), are three collapsed rows: "examples/tictactoe/src/gen/app/demo/watch-a-demo.tsx", "examples/tictactoe/checks/app/demo/watch-a-demo.test.tsx" and "examples/tictactoe/ail.lock.json". Each row shows only its path, "Generated files are not rendered by default." and "Load diff". No file contents appear below any of them; the pull request box ends right after the third row.
+✅ **Holds.** Inside the Sample pull request window, after the screens, three collapsed rows show "examples/tictactoe/src/gen/app/demo/watch-a-demo.tsx", "examples/tictactoe/checks/app/demo/watch-a-demo.test.tsx" and "examples/tictactoe/ail.lock.json". Each row shows only its path, "Generated files are not rendered by default." and "Load diff". No file contents appear below any of them; the window ends right after the third row.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 

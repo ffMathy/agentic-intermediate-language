@@ -7,36 +7,7 @@
       "file": "01-screenshots-beside-their-spec/final.png",
       "doc": "01-screenshots-beside-their-spec/README.md",
       "ok": true,
-      "why": "In the 'Spec files' explorer for the Tic-Tac-Toe demo the Given's spec files appear in the order the scenario states. The folder 'app/' lists app.ail.md, then the folder 'app/shots/' with its .png entries marked ▣. The folder 'app/play/' then lists play.ail.md; the current screen shows it after the app/demo/shots entries. Next come the folder 'board/' with board.ail.md, the folder 'board/board-view/' with board-view.ail.md, and the folder 'board/board-view/shots/' with its .png entries. The app/demo/ folders in between are extra repository entries, placed by the sort rule, and the screenshots have the repository's own names rather than 01-a.png and 01-b.png. After clicking 'board/board.ail.md' it is shown as picked (highlighted in the list), and the editor shows its contents, '# Board kit'.",
-      "data": [
-        "picked board/board.ail.md in the Tic-Tac-Toe demo's spec tree; the repository's real files and screenshots stand in for the Given's example paths"
-      ],
-      "steps": [
-        {
-          "action": "click “Browse the specs”",
-          "file": "01-screenshots-beside-their-spec/step-01.png"
-        },
-        {
-          "action": "wait 1.5 s",
-          "file": "01-screenshots-beside-their-spec/step-02.png"
-        },
-        {
-          "action": "click “board/board.ail.md”",
-          "file": "01-screenshots-beside-their-spec/step-03.png"
-        },
-        {
-          "action": "scroll to “app/app.ail.md”",
-          "file": "01-screenshots-beside-their-spec/step-04.png"
-        },
-        {
-          "action": "scroll to “board/board.ail.md”",
-          "file": "01-screenshots-beside-their-spec/step-05.png"
-        },
-        {
-          "action": "scroll to “app/play/play.ail.md”",
-          "file": "01-screenshots-beside-their-spec/step-06.png"
-        }
-      ]
+      "why": "The \"Spec files\" nav reads, in order: app/, app.ail.md, app/shots/, ▣ 01-a.png, app/play/, play.ail.md, board/, board.ail.md, board/board-view/, board-view.ail.md, board/board-view/shots/, ▣ 01-b.png. That is the stated order, with each shots folder before the other subfolders. The button \"board/board.ail.md\" is aria-pressed and drawn with the highlighted background and accent left border."
     }
   ]
 }

@@ -1,6 +1,6 @@
 # WalkTimeline · picking a chapter
 
-✅ **Holds.** it held when it was last performed
+✅ **Holds.** After one press of "Chapter 3: Three", the page shows a single report, "Asked for: chapter 3". The timeline asked for the third chapter exactly once.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 
@@ -15,11 +15,14 @@ Then the timeline asks for the third chapter, once
 
 **Test data**
 
-- none: the scenario starts from the app as it opens
+- nothing typed or made beyond what the steps below show
 
-**Steps** (0)
+**Steps** (1)
 
-The agent took no action: it judged the screen the app opened on.
+_Each screen is the app just before the agent's action, or what it showed while the agent watched._
+
+1. before: click “Chapter 3: Three”<br>
+   <img src="step-01.png" width="320" alt="step 1: before: click “Chapter 3: Three”">
 
 **The screen it ended on**
 

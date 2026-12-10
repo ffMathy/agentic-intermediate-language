@@ -265,6 +265,9 @@ export function verifyNode(p: Project, n: AilNode, opts: { checkDrift?: boolean;
   }
 
   checks.push(checkImports(p, n, readFileSync(abs, "utf8")));
+  // While compiling, the files it wrote (its module, and its stage or the parts site's entry) must type-check: errors
+  // elsewhere in the project are other nodes' and don't hold this one back.
+  if (opts.agentLater) { const tc = typecheckFiles(p, ownFiles(p, n)); if (tc) checks.push(tc); }
 
   const testFiles: string[] = [];
   const foreign = foreignChecks(p);
@@ -293,6 +296,15 @@ export function verifyNode(p: Project, n: AilNode, opts: { checkDrift?: boolean;
   }
   checks.push(...agent());
   return done();
+}
+
+/** tsc over the project, failing only on errors in `files` (paths relative to the root); null without TypeScript. */
+export function typecheckFiles(p: Project, files: string[]): Check | null {
+  const tsc = join(p.root, "node_modules", "typescript", "bin", "tsc");
+  if (!files.length || !existsSync(tsc) || !existsSync(join(p.root, "tsconfig.json"))) return null;
+  const r = Bun.spawnSync(["bun", tsc, "--noEmit", "--pretty", "false", "-p", p.root], { cwd: p.root, stdout: "pipe", stderr: "pipe" });
+  const mine = (r.stdout.toString() + r.stderr.toString()).split("\n").filter((l) => files.some((f) => l.startsWith(`${f}(`)));
+  return mine.length ? fail("typecheck", mine.slice(0, 20).join("\n")) : pass("typecheck");
 }
 
 export function typecheck(p: Project): Check | null {

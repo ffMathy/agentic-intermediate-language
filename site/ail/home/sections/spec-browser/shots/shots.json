@@ -6,8 +6,130 @@
       "dir": "01-the-demo-s-spec-is-shown-first",
       "file": "01-the-demo-s-spec-is-shown-first/final.png",
       "doc": "01-the-demo-s-spec-is-shown-first/README.md",
-      "ok": true,
-      "why": "it held when it was last performed"
+      "ok": false,
+      "why": "not decided after 30 actions",
+      "steps": [
+        {
+          "action": "scroll to “Browse the specs”",
+          "file": "01-the-demo-s-spec-is-shown-first/step-01.png"
+        },
+        {
+          "action": "scroll to “Source of tictactoe.ail.md”",
+          "file": "01-the-demo-s-spec-is-shown-first/step-02.png"
+        },
+        {
+          "action": "scroll to “node TicTacToe : system”",
+          "file": "01-the-demo-s-spec-is-shown-first/step-03.png"
+        },
+        {
+          "action": "click “Browse the specs”",
+          "file": "01-the-demo-s-spec-is-shown-first/step-04.png"
+        },
+        {
+          "action": "scroll to “Tic-Tac-Toe demo”",
+          "file": "01-the-demo-s-spec-is-shown-first/step-05.png"
+        },
+        {
+          "action": "scroll to “node TicTacToe : system”",
+          "file": "01-the-demo-s-spec-is-shown-first/step-06.png"
+        },
+        {
+          "action": "scroll to “Projects”",
+          "file": "01-the-demo-s-spec-is-shown-first/step-07.png"
+        },
+        {
+          "action": "scroll to “node TicTacToe : system”",
+          "file": "01-the-demo-s-spec-is-shown-first/step-08.png"
+        },
+        {
+          "action": "scroll to “This website”",
+          "file": "01-the-demo-s-spec-is-shown-first/step-09.png"
+        },
+        {
+          "action": "press PageDown on “Source of tictactoe.ail.md”",
+          "file": "01-the-demo-s-spec-is-shown-first/step-10.png"
+        },
+        {
+          "action": "go to /#specs",
+          "file": "01-the-demo-s-spec-is-shown-first/step-11.png"
+        },
+        {
+          "action": "press PageDown on “Source of tictactoe.ail.md”",
+          "file": "01-the-demo-s-spec-is-shown-first/step-12.png"
+        },
+        {
+          "action": "scroll to “Projects”",
+          "file": "01-the-demo-s-spec-is-shown-first/step-13.png"
+        },
+        {
+          "action": "click “computer-player/”",
+          "file": "01-the-demo-s-spec-is-shown-first/step-14.png"
+        },
+        {
+          "action": "go to /#specs",
+          "file": "01-the-demo-s-spec-is-shown-first/step-15.png"
+        },
+        {
+          "action": "click “Browse the specs”",
+          "file": "01-the-demo-s-spec-is-shown-first/step-16.png"
+        },
+        {
+          "action": "scroll to “Projects”",
+          "file": "01-the-demo-s-spec-is-shown-first/step-17.png"
+        },
+        {
+          "action": "press PageDown on “Source of tictactoe.ail.md”",
+          "file": "01-the-demo-s-spec-is-shown-first/step-18.png"
+        },
+        {
+          "action": "press PageDown on “Source of tictactoe.ail.md”",
+          "file": "01-the-demo-s-spec-is-shown-first/step-19.png"
+        },
+        {
+          "action": "scroll to “Projects”",
+          "file": "01-the-demo-s-spec-is-shown-first/step-20.png"
+        },
+        {
+          "action": "click “The whole product, specified as an AIL …”",
+          "file": "01-the-demo-s-spec-is-shown-first/step-21.png"
+        },
+        {
+          "action": "press PageDown on “Source of tictactoe.ail.md”",
+          "file": "01-the-demo-s-spec-is-shown-first/step-22.png"
+        },
+        {
+          "action": "scroll to “node TicTacToe : system”",
+          "file": "01-the-demo-s-spec-is-shown-first/step-23.png"
+        },
+        {
+          "action": "scroll to “Projects”",
+          "file": "01-the-demo-s-spec-is-shown-first/step-24.png"
+        },
+        {
+          "action": "press PageDown on “Source of tictactoe.ail.md”",
+          "file": "01-the-demo-s-spec-is-shown-first/step-25.png"
+        },
+        {
+          "action": "press Control+Home on “Source of tictactoe.ail.md”",
+          "file": "01-the-demo-s-spec-is-shown-first/step-26.png"
+        },
+        {
+          "action": "scroll to “node TicTacToe : system”",
+          "file": "01-the-demo-s-spec-is-shown-first/step-27.png"
+        },
+        {
+          "action": "scroll to “Source of tictactoe.ail.md”",
+          "file": "01-the-demo-s-spec-is-shown-first/step-28.png"
+        },
+        {
+          "action": "press PageDown on “## Target”",
+          "file": "01-the-demo-s-spec-is-shown-first/step-29.png"
+        },
+        {
+          "action": "press PageDown on “Source of tictactoe.ail.md”",
+          "file": "01-the-demo-s-spec-is-shown-first/step-30.png"
+        }
+      ]
     },
     {
       "test": "picking another file",
@@ -15,11 +137,27 @@
       "file": "02-picking-another-file/final.png",
       "doc": "02-picking-another-file/README.md",
       "ok": true,
-      "why": "it held when it was last performed",
+      "why": "After picking board/board-view/board-view.ail.md, it is highlighted in the file list. tictactoe.ail.md was not highlighted when I scrolled to it in step 8. The region named \"Source of board/board-view/board-view.ail.md\" exists (step 7 scrolled to it) and shows \"node BoardView : view\" on line 4.",
       "steps": [
         {
-          "action": "click “board/board-view/board-view.ail.md”",
+          "action": "scroll to “Browse the specs”",
           "file": "02-picking-another-file/step-01.png"
+        },
+        {
+          "action": "scroll to “Source of tictactoe.ail.md”",
+          "file": "02-picking-another-file/step-02.png"
+        },
+        {
+          "action": "click “board-view.ail.md”",
+          "file": "02-picking-another-file/step-03.png"
+        },
+        {
+          "action": "scroll to “tictactoe.ail.md”",
+          "file": "02-picking-another-file/step-04.png"
+        },
+        {
+          "action": "scroll to “Source of board/board-view/board-view.a…”",
+          "file": "02-picking-another-file/step-05.png"
         }
       ]
     },
@@ -29,11 +167,15 @@
       "file": "03-showing-this-website-s-spec/final.png",
       "doc": "03-showing-this-website-s-spec/README.md",
       "ok": true,
-      "why": "it held when it was last performed",
+      "why": "After picking \"This website\", that button shows the picked style (raised background, bright text) and \"Tic-Tac-Toe demo\" does not. The first file in its list, \"site.ail.md\", is highlighted as picked, and the editor shows its source (\"# The AIL website …\"). The size line reads \"64 nodes in 64 files, 88 screenshots\", which is the website's node and file count.",
       "steps": [
         {
-          "action": "click “This website”",
+          "action": "scroll to “Browse the specs”",
           "file": "03-showing-this-website-s-spec/step-01.png"
+        },
+        {
+          "action": "click “This website”",
+          "file": "03-showing-this-website-s-spec/step-02.png"
         }
       ]
     },
@@ -43,11 +185,35 @@
       "file": "04-a-screenshot-beside-its-spec/final.png",
       "doc": "04-a-screenshot-beside-its-spec/README.md",
       "ok": true,
-      "why": "it held when it was last performed",
+      "why": "After clicking board/board-view/shots/01-picking-an-empty-square/final.png, that entry is highlighted as picked in the file list. The editor area shows the screenshot image, named \"Screenshot at the end of the check “picking an empty square”\" (the scroll to it by that name succeeded), with the caption \"BoardView · the screen at the end of the check “picking an empty square”\". In the list, the folder \"board/board-view/shots/01-picking-an-empty-square/\" comes right after the file \"board-view.ail.md\" under board/board-view/.",
       "steps": [
         {
-          "action": "click “board/board-view/shots/01-picking-an-em…”",
+          "action": "scroll to “Browse the specs”",
           "file": "04-a-screenshot-beside-its-spec/step-01.png"
+        },
+        {
+          "action": "scroll to “the language definition”",
+          "file": "04-a-screenshot-beside-its-spec/step-02.png"
+        },
+        {
+          "action": "scroll to “Browse the specs”",
+          "file": "04-a-screenshot-beside-its-spec/step-03.png"
+        },
+        {
+          "action": "scroll to “the language definition”",
+          "file": "04-a-screenshot-beside-its-spec/step-04.png"
+        },
+        {
+          "action": "scroll to “Browse the specs”",
+          "file": "04-a-screenshot-beside-its-spec/step-05.png"
+        },
+        {
+          "action": "click “board/board-view/shots/01-picking-an-em…”",
+          "file": "04-a-screenshot-beside-its-spec/step-06.png"
+        },
+        {
+          "action": "scroll to “Screenshot at the end of the check “pic…”",
+          "file": "04-a-screenshot-beside-its-spec/step-07.png"
         }
       ]
     },
@@ -57,7 +223,17 @@
       "file": "05-opened-from-a-link/final.png",
       "doc": "05-opened-from-a-link/README.md",
       "ok": true,
-      "why": "it held when it was last performed"
+      "why": "Opened at #spec/tictactoe/app/play/play.ail.md, the spec browser shows the \"Tic-Tac-Toe demo\" project button styled as picked. In the file list, app/play/ › play.ail.md is highlighted as picked. The editor shows that file (\"# Play area\", \"node PlayAGame : flow level: 2-experience\").",
+      "steps": [
+        {
+          "action": "go to /#spec/tictactoe/app/play/play.ail.md",
+          "file": "05-opened-from-a-link/step-01.png"
+        },
+        {
+          "action": "scroll to “Browse the specs”",
+          "file": "05-opened-from-a-link/step-02.png"
+        }
+      ]
     },
     {
       "test": "the language is defined",
@@ -65,7 +241,17 @@
       "file": "06-the-language-is-defined/final.png",
       "doc": "06-the-language-is-defined/README.md",
       "ok": true,
-      "why": "it held when it was last performed"
+      "why": "Under the spec browser in the \"Browse the specs\" section (id \"specs\"), the link \"the language definition\" led to https://github.com/ffMathy/agentic-intermediate-language/blob/main/docs/language.md. That page is the language definition: its heading reads \"The AIL language\" and the spec names this address for the link.",
+      "steps": [
+        {
+          "action": "scroll to “the language definition”",
+          "file": "06-the-language-is-defined/step-01.png"
+        },
+        {
+          "action": "click “the language definition”",
+          "file": "06-the-language-is-defined/step-02.png"
+        }
+      ]
     },
     {
       "test": "following the same link twice",
@@ -73,15 +259,27 @@
       "file": "07-following-the-same-link-twice/final.png",
       "doc": "07-following-the-same-link-twice/README.md",
       "ok": true,
-      "why": "it held when it was last performed",
+      "why": "The page opened with #spec/tictactoe/app/play/play.ail.md and showed play.ail.md as picked. Picking tictactoe.ail.md and then clicking stop 3's link to #spec/tictactoe/app/play/play.ail.md brought the spec browser back into view. There, \"play.ail.md\" under the app/play/ folder is highlighted as picked again, and the editor shows its source (\"# Play area\", \"node PlayAGame : flow\").",
       "steps": [
         {
-          "action": "click “tictactoe.ail.md”",
+          "action": "go to /#spec/tictactoe/app/play/play.ail.md",
           "file": "07-following-the-same-link-twice/step-01.png"
         },
         {
-          "action": "click “Open play”",
+          "action": "scroll to “Browse the specs”",
           "file": "07-following-the-same-link-twice/step-02.png"
+        },
+        {
+          "action": "click “tictactoe.ail.md”",
+          "file": "07-following-the-same-link-twice/step-03.png"
+        },
+        {
+          "action": "click “Open the whole file in the spec browser…”",
+          "file": "07-following-the-same-link-twice/step-04.png"
+        },
+        {
+          "action": "scroll to “Browse the specs”",
+          "file": "07-following-the-same-link-twice/step-05.png"
         }
       ]
     }

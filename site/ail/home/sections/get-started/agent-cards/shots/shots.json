@@ -7,7 +7,7 @@
       "file": "01-in-cursor/final.png",
       "doc": "01-in-cursor/README.md",
       "ok": true,
-      "why": "The card \"In Cursor\" shows the command \"git clone https://github.com/ffMathy/agentic-intermediate-language ~/.cursor/plugins/local/ail\" with its own Copy button. Below it the card says \"Then run Developer: Reload Window. Teams can import the repository as a team marketplace instead.\"",
+      "why": "The card \"In Cursor\" shows the command \"git clone https://github.com/ffMathy/agentic-intermediate-language ~/.cursor/plugins/local/ail\" with its own Copy button. Below it, the text reads \"Then run Developer: Reload Window. Teams can import the repository as a team marketplace instead.\" That covers reloading the window afterwards and the team marketplace alternative.",
       "steps": [
         {
           "action": "scroll to “In Cursor”",
@@ -21,7 +21,7 @@
       "file": "02-in-github-copilot/final.png",
       "doc": "02-in-github-copilot/README.md",
       "ok": true,
-      "why": "The card \"In GitHub Copilot\" shows \"copilot plugin marketplace add ffMathy/agentic-intermediate-language\" and then \"copilot plugin install ail@agentic-intermediate-language\", each with its own Copy button. Its text reads \"That's the Copilot CLI. In VS Code, add the same repository under chat.plugins.marketplaces and install ail from Agent Customizations.\" That says VS Code installs it from the same marketplace.",
+      "why": "The card \"In GitHub Copilot\" shows \"copilot plugin marketplace add ffMathy/agentic-intermediate-language\" and then \"copilot plugin install ail@agentic-intermediate-language\", each with its own Copy button. Below them it says \"That's the Copilot CLI. In VS Code, add the same repository under chat.plugins.marketplaces and install ail from Agent Customizations.\"",
       "steps": [
         {
           "action": "scroll to “In GitHub Copilot”",

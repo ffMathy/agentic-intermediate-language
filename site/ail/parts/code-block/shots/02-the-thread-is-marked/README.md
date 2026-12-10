@@ -1,6 +1,6 @@
 # CodeBlock · the thread is marked
 
-✅ **Holds.** it held when it was last performed
+✅ **Holds.** The region "Spec excerpt" shows "4. The computer never loses." and "5. New game". The tree has exactly one mark element, and its text is "never loses"; the screen highlights only that phrase.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 

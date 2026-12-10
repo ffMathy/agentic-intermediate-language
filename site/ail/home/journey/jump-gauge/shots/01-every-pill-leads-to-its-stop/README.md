@@ -1,6 +1,6 @@
 # JumpGauge · every pill leads to its stop
 
-✅ **Holds.** The navigation "Journey stops" holds the links "1 Idea", "2 Product", "3 Experience", "4 System", "5 Specialist", "6 Build", "7 Proof" and "8 Play", in that order. Their hrefs are "#stop-1" through "#stop-8", also in order. All eight pills are visible on screen.
+✅ **Holds.** The navigation "Journey stops" holds the links "1 Idea", "2 Product", "3 Experience", "4 System", "5 Build", "6 Proof" and "7 Play", in that order and visible on screen. Their hrefs are "#stop-1" through "#stop-7", in the same order.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 
@@ -9,8 +9,8 @@ _An agent performed this in the running app: it read the spec, set the scenario 
 ```gherkin
 Scenario: every pill leads to its stop
 Given the page is open
-Then the navigation named "Journey stops" has the links "1 Idea", "2 Product", "3 Experience", "4 System", "5 Specialist", "6 Build", "7 Proof" and "8 Play"
-And they lead to "#stop-1" to "#stop-8", in order
+Then the navigation named "Journey stops" has the links "1 Idea", "2 Product", "3 Experience", "4 System", "5 Build", "6 Proof" and "7 Play"
+And they lead to "#stop-1" to "#stop-7", in order
 ```
 
 **Test data**

@@ -1,6 +1,6 @@
 # WalkTerminal · nothing printed
 
-✅ **Holds.** it held when it was last performed
+✅ **Holds.** With no lines given, the "Terminal output" region shows only the paragraph "Nothing is printed in this chapter." under the header "terminal · examples/tictactoe".
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 

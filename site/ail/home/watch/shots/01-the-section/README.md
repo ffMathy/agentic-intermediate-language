@@ -1,6 +1,6 @@
 # WatchSection · the section
 
-✅ **Holds.** Following the "Watch it work" link (#watch) lands on this section, so it has the id "watch". The section shows the heading "Watch AIL build, and adopt" with the eyebrow "SEE IT RUN" directly above it. The accessibility tree is cut off before this section, so I could not read the heading's level there. I judged it to be level 2 because it uses the same section-heading style as the level 2 heading "Follow one sentence all the way down".
+✅ **Holds.** Opening /#watch scrolls straight to this section, so it carries the id "watch". Its heading "Watch AIL build, and adopt" is a section heading styled like the page's other level-2 headings (e.g. "Follow one sentence all the way down" [level=2]), though the cut-short tree did not show its own level. The eyebrow "SEE IT RUN" is shown directly above it.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 
@@ -21,11 +21,11 @@ And "SEE IT RUN" is shown above the heading
 
 _Each screen is the app just before the agent's action, or what it showed while the agent watched._
 
-1. before: click “Watch it work”<br>
-   <img src="step-01.png" width="320" alt="step 1: before: click “Watch it work”">
+1. before: scroll to “Watch AIL build, and adopt”<br>
+   <img src="step-01.png" width="320" alt="step 1: before: scroll to “Watch AIL build, and adopt”">
 
-2. before: scroll to “Watch AIL build, and adopt”<br>
-   <img src="step-02.png" width="320" alt="step 2: before: scroll to “Watch AIL build, and adopt”">
+2. before: go to /#watch<br>
+   <img src="step-02.png" width="320" alt="step 2: before: go to /#watch">
 
 **The screen it ended on**
 

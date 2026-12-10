@@ -7,14 +7,14 @@
       "file": "01-one-story-in-order/final.png",
       "doc": "01-one-story-in-order/README.md",
       "ok": true,
-      "why": "The level 1 heading reads \"Write one sentence. Watch it become working software.\" Scrolling down, the level 2 headings appear in this order: \"Between a prompt and the code, there is nothing to review.\", \"A tree of tasks, the same all the way down\", \"Follow one sentence all the way down\", \"Watch AIL build, and adopt\", \"One spec, four readers\", \"How a spec becomes code you can trust\", \"Review the spec and the screens. That's all.\", \"Already have an app? Adopt it.\", \"Browse the specs\" and \"Start in two minutes\". That is the order the scenario gives.",
+      "why": "The level 1 heading reads \"Write one sentence. Watch it become working software.\" Scrolling down, the level 2 headings appear in the stated order: \"Between a prompt and the code, there is nothing to review.\", \"A tree of tasks, the same all the way down\", \"Follow one sentence all the way down\", \"Watch AIL build, and adopt\", \"One spec, three readers\", \"How a spec becomes code you can trust\", \"Review the spec and the screens. That's all.\", \"Already have an app? Adopt it.\", \"Browse the specs\", \"Start in two minutes\". Nothing but the footer follows the last one.",
       "steps": [
         {
           "action": "scroll to “Watch AIL build, and adopt”",
           "file": "01-one-story-in-order/step-01.png"
         },
         {
-          "action": "scroll to “One spec, four readers”",
+          "action": "scroll to “One spec, three readers”",
           "file": "01-one-story-in-order/step-02.png"
         },
         {
@@ -36,6 +36,10 @@
         {
           "action": "scroll to “Start in two minutes”",
           "file": "01-one-story-in-order/step-07.png"
+        },
+        {
+          "action": "press End",
+          "file": "01-one-story-in-order/step-08.png"
         }
       ]
     },
@@ -45,7 +49,7 @@
       "file": "02-every-top-bar-link-has-a-place-to-land/final.png",
       "doc": "02-every-top-bar-link-has-a-place-to-land/README.md",
       "ok": true,
-      "why": "Opening each anchor scrolled the page to its matching section, so each id belongs to an element on the page. #tree went to the tree section, #journey to \"Follow one sentence all the way down\", #watch (through the top bar link) to the Watch section, #readers to \"One spec, four readers\", #loop to \"How a spec becomes code you can trust\", #review to \"Review the spec and the screens\", #adopt to \"Already have an app? Adopt it.\", #specs to \"Browse the specs\", and #start to \"Start in two minutes\", which is on screen now.",
+      "why": "Opening each hash scrolled the page to its own section, so all nine ids exist. #tree went to \"A tree of tasks\", #journey to the journey, and #watch to \"Watch AIL build, and adopt\" after a short wait. #readers went to \"One spec, three readers\", #loop to \"How a spec becomes code you can trust\" and #review to \"Review the spec and the screens\". #adopt went to \"Already have an app? Adopt it.\" and #specs to \"Browse the specs\", both after a short wait. #start now shows \"Start in two minutes\" at the top of the screen.",
       "steps": [
         {
           "action": "go to /#tree",
@@ -84,16 +88,20 @@
           "file": "02-every-top-bar-link-has-a-place-to-land/step-09.png"
         },
         {
-          "action": "go to /#specs",
+          "action": "wait 1.5 s",
           "file": "02-every-top-bar-link-has-a-place-to-land/step-10.png"
         },
         {
-          "action": "wait 1.5 s",
+          "action": "go to /#specs",
           "file": "02-every-top-bar-link-has-a-place-to-land/step-11.png"
         },
         {
-          "action": "go to /#start",
+          "action": "wait 1.5 s",
           "file": "02-every-top-bar-link-has-a-place-to-land/step-12.png"
+        },
+        {
+          "action": "go to /#start",
+          "file": "02-every-top-bar-link-has-a-place-to-land/step-13.png"
         }
       ]
     }

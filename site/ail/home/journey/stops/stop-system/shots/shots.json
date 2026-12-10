@@ -7,14 +7,14 @@
       "file": "01-the-system-level/final.png",
       "doc": "01-the-system-level/README.md",
       "ok": true,
-      "why": "The fourth journey stop (the article linked as #stop-4, \"depth 3 SYSTEM\") has the level 3 heading \"System level: one exact shape, one exact rule, examples that run.\" The region \"System-level spec excerpt\" shows all fifteen lines, from \"node Rules : fn   level: system\" through \"uses  GameState\". Only \"evaluate(board: Board) -> Status\" is highlighted, as a mark.",
+      "why": "The fourth stop (the system-level article) has the level 3 heading \"System level: the promise becomes an algorithm and a proof.\". The region \"System-level spec excerpt\" shows all fifteen lines, from \"node ComputerPlayer : fn level: 3-system @ai\" to \"and assert that no game ends in a win for X\". \"never loses\" and the invariant \"no game against choose ends in a win for the other player\" are highlighted as marks.",
       "steps": [
         {
-          "action": "scroll to “System level: one exact shape, one exac…”",
+          "action": "scroll to “System level: the promise becomes an al…”",
           "file": "01-the-system-level/step-01.png"
         },
         {
-          "action": "scroll to “examples/tictactoe/ail/engine/rules/rul…”",
+          "action": "scroll to “and assert that no game ends in a win f…”",
           "file": "01-the-system-level/step-02.png"
         }
       ]

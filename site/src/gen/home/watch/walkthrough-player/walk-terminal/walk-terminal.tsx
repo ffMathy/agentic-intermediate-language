@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactElement } from "react";
 
-type WalkTerminalProps = {
+/** "a header naming where the commands run, then the given lines exactly, one per line, keeping every space" */
+export type WalkTerminalProps = {
   place: string;
   lines: string[];
   caret: boolean;
@@ -73,31 +74,7 @@ function lineColor(line: string): string {
   return "var(--color-code-text)";
 }
 
-function lineStyle(line: string): CSSProperties {
-  return {
-    margin: 0,
-    minHeight: "1.5em",
-    whiteSpace: "pre-wrap",
-    overflowWrap: "anywhere",
-    color: lineColor(line),
-  };
-}
-
-function lineContent(line: string): ReactElement {
-  if (line.startsWith("$ ") || line.startsWith("> ")) {
-    return (
-      <>
-        <span data-part="prompt" style={promptStyle}>
-          {line.slice(0, 2)}
-        </span>
-        {line.slice(2)}
-      </>
-    );
-  }
-  return <>{line}</>;
-}
-
-/** a header naming where the commands run, then the given lines exactly, one per line, keeping every space; long lines wrap and are never cut off */
+/** "a header naming where the commands run, then the given lines exactly, one per line, keeping every space; long lines wrap and are never cut off" */
 export function WalkTerminal({ place, lines, caret }: WalkTerminalProps): ReactElement {
   return (
     <div style={rootStyle}>
@@ -106,14 +83,36 @@ export function WalkTerminal({ place, lines, caret }: WalkTerminalProps): ReactE
         {lines.length === 0 ? (
           <p style={emptyStyle}>Nothing is printed in this chapter.</p>
         ) : (
-          lines.map((line, index) => (
-            <div key={index} style={lineStyle(line)}>
-              {lineContent(line)}
-              {caret && index === lines.length - 1 ? (
-                <span aria-hidden="true" data-part="caret" style={caretStyle} />
-              ) : null}
-            </div>
-          ))
+          lines.map((line, index) => {
+            const hasPrompt = line.startsWith("$ ") || line.startsWith("> ");
+            const isLast = index === lines.length - 1;
+            return (
+              <div
+                key={index}
+                style={{
+                  margin: 0,
+                  minHeight: "1.5em",
+                  whiteSpace: "pre-wrap",
+                  overflowWrap: "anywhere",
+                  color: lineColor(line),
+                }}
+              >
+                {hasPrompt ? (
+                  <>
+                    <span data-part="prompt" style={promptStyle}>
+                      {line.slice(0, 2)}
+                    </span>
+                    {line.slice(2)}
+                  </>
+                ) : (
+                  line
+                )}
+                {caret && isLast ? (
+                  <span data-part="caret" aria-hidden="true" style={caretStyle} />
+                ) : null}
+              </div>
+            );
+          })
         )}
       </div>
     </div>

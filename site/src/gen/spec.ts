@@ -30,88 +30,90 @@ import shot27 from "../../ail/home/build-loop/shots/01-four-steps/final.png";
 import shot28 from "../../ail/home/hero/hero-figure/shots/01-the-picture-is-described/final.png";
 import shot29 from "../../ail/home/hero/shots/01-the-links-go-to-the-right-places/final.png";
 import shot30 from "../../ail/home/journey/journey-stop/shots/01-a-stop/final.png";
-import shot31 from "../../ail/home/journey/jump-gauge/shots/01-every-pill-leads-to-its-stop/final.png";
-import shot32 from "../../ail/home/journey/jump-gauge/shots/02-the-gauge-shows-which-stops-are-the-spec/final.png";
-import shot33 from "../../ail/home/journey/shots/01-eight-stops-in-order/final.png";
-import shot34 from "../../ail/home/journey/shots/02-the-thread-is-explained/final.png";
-import shot35 from "../../ail/home/journey/stops/stop-build/build-figure/shots/01-the-picture/final.png";
-import shot36 from "../../ail/home/journey/stops/stop-build/shots/01-the-build/final.png";
-import shot37 from "../../ail/home/journey/stops/stop-experience/experience-figure/shots/01-the-picture/final.png";
-import shot38 from "../../ail/home/journey/stops/stop-experience/shots/01-the-experience-level/final.png";
-import shot39 from "../../ail/home/journey/stops/stop-idea/idea-figure/shots/01-the-picture/final.png";
-import shot40 from "../../ail/home/journey/stops/stop-idea/shots/01-the-idea/final.png";
-import shot41 from "../../ail/home/journey/stops/stop-product/product-figure/shots/01-the-picture/final.png";
-import shot42 from "../../ail/home/journey/stops/stop-product/shots/01-the-product-level/final.png";
-import shot43 from "../../ail/home/journey/stops/stop-proof/proof-screens/shots/01-the-screens/final.png";
-import shot44 from "../../ail/home/journey/stops/stop-proof/shots/01-the-proof/final.png";
-import shot45 from "../../ail/home/journey/stops/stop-result/result-frame/shots/01-the-game-is-embedded/final.png";
-import shot46 from "../../ail/home/journey/stops/stop-result/result-frame/shots/02-the-game-fits-a-phone/final.png";
-import shot47 from "../../ail/home/journey/stops/stop-result/shots/01-the-result/final.png";
-import shot48 from "../../ail/home/journey/stops/stop-system/shots/01-the-system-level/final.png";
-import shot49 from "../../ail/home/journey/stops/stop-system/system-figure/shots/01-the-picture/final.png";
-import shot50 from "../../ail/home/readers/readers-tree/shots/01-the-stakeholder-s-level/final.png";
-import shot51 from "../../ail/home/readers/shots/01-the-first-reader/final.png";
-import shot52 from "../../ail/home/readers/shots/02-picking-another-reader/final.png";
-import shot53 from "../../ail/home/readers/shots/03-arrow-keys/final.png";
-import shot54 from "../../ail/home/review/sample-pull-request/pull-request-diff/shots/01-the-spec-change/final.png";
-import shot55 from "../../ail/home/review/sample-pull-request/shots/01-the-parts-to-review-are-open/final.png";
-import shot56 from "../../ail/home/review/sample-pull-request/shots/02-what-the-build-wrote-is-collapsed/final.png";
-import shot57 from "../../ail/home/review/shots/01-what-a-reviewer-reads/final.png";
-import shot58 from "../../ail/home/sections/footer/shots/01-the-links/final.png";
-import shot59 from "../../ail/home/sections/gap-strip/shots/01-three-cards/final.png";
-import shot60 from "../../ail/home/sections/get-started/agent-cards/shots/01-in-cursor/final.png";
-import shot61 from "../../ail/home/sections/get-started/agent-cards/shots/02-in-github-copilot/final.png";
-import shot62 from "../../ail/home/sections/get-started/review-note/shots/01-generated-code-stays-out-of-review/final.png";
-import shot63 from "../../ail/home/sections/get-started/shots/01-in-claude-code/final.png";
-import shot64 from "../../ail/home/sections/get-started/shots/02-in-a-terminal/final.png";
-import shot65 from "../../ail/home/sections/get-started/shots/03-what-to-do-next/final.png";
-import shot66 from "../../ail/home/sections/spec-browser/shots/01-the-demo-s-spec-is-shown-first/final.png";
-import shot67 from "../../ail/home/sections/spec-browser/shots/02-picking-another-file/final.png";
-import shot68 from "../../ail/home/sections/spec-browser/shots/03-showing-this-website-s-spec/final.png";
-import shot69 from "../../ail/home/sections/spec-browser/shots/04-a-screenshot-beside-its-spec/final.png";
-import shot70 from "../../ail/home/sections/spec-browser/shots/05-opened-from-a-link/final.png";
-import shot71 from "../../ail/home/sections/spec-browser/shots/06-the-language-is-defined/final.png";
-import shot72 from "../../ail/home/sections/spec-browser/shots/07-following-the-same-link-twice/final.png";
-import shot73 from "../../ail/home/sections/spec-browser/spec-tree/shots/01-screenshots-beside-their-spec/final.png";
-import shot74 from "../../ail/home/sections/top-bar/shots/01-the-links-lead-to-the-right-places/final.png";
-import shot75 from "../../ail/home/shots/01-one-story-in-order/final.png";
-import shot76 from "../../ail/home/shots/02-every-top-bar-link-has-a-place-to-land/final.png";
-import shot77 from "../../ail/home/tree/shots/01-the-tree-is-explained/final.png";
-import shot78 from "../../ail/home/tree/tree-figure/shots/01-the-picture/final.png";
-import shot79 from "../../ail/home/watch/shots/01-the-section/final.png";
-import shot80 from "../../ail/home/watch/walkthrough-player/shots/01-it-opens-paused/final.png";
-import shot81 from "../../ail/home/watch/walkthrough-player/shots/02-the-other-walkthrough/final.png";
-import shot82 from "../../ail/home/watch/walkthrough-player/shots/03-picking-a-chapter/final.png";
-import shot83 from "../../ail/home/watch/walkthrough-player/shots/04-next-and-previous/final.png";
-import shot84 from "../../ail/home/watch/walkthrough-player/shots/05-arrow-keys/final.png";
-import shot85 from "../../ail/home/watch/walkthrough-player/shots/06-playing/final.png";
-import shot86 from "../../ail/home/watch/walkthrough-player/walk-caption/shots/01-a-branch-chapter/final.png";
-import shot87 from "../../ail/home/watch/walkthrough-player/walk-controls/shots/01-on-the-first-chapter/final.png";
-import shot88 from "../../ail/home/watch/walkthrough-player/walk-controls/shots/02-moving-on/final.png";
-import shot89 from "../../ail/home/watch/walkthrough-player/walk-picture/shots/01-a-stale-chapter/final.png";
-import shot90 from "../../ail/home/watch/walkthrough-player/walk-picture/shots/02-nodes-with-no-spec-yet/final.png";
-import shot91 from "../../ail/home/watch/walkthrough-player/walk-picture/walk-inset/shots/01-a-card/final.png";
-import shot92 from "../../ail/home/watch/walkthrough-player/walk-picture/walk-inset/shots/02-a-screenshot/final.png";
-import shot93 from "../../ail/home/watch/walkthrough-player/walk-terminal/shots/01-lines-kept-exactly/final.png";
-import shot94 from "../../ail/home/watch/walkthrough-player/walk-terminal/shots/02-the-caret/final.png";
-import shot95 from "../../ail/home/watch/walkthrough-player/walk-terminal/shots/03-nothing-printed/final.png";
-import shot96 from "../../ail/home/watch/walkthrough-player/walk-timeline/shots/01-the-chapters/final.png";
-import shot97 from "../../ail/home/watch/walkthrough-player/walk-timeline/shots/02-picking-a-chapter/final.png";
-import shot98 from "../../ail/home/watch/walkthrough-player/walk-title-bar/shots/01-the-tabs/final.png";
-import shot99 from "../../ail/home/watch/walkthrough-player/walk-title-bar/shots/02-arrow-keys/final.png";
-import shot100 from "../../ail/parts/code-block/shots/01-shown-exactly/final.png";
-import shot101 from "../../ail/parts/code-block/shots/02-the-thread-is-marked/final.png";
-import shot102 from "../../ail/parts/code-block/shots/03-a-caption/final.png";
-import shot103 from "../../ail/parts/code-block/shots/04-a-long-line-wraps-under-itself/final.png";
-import shot104 from "../../ail/parts/copy-command/shots/01-copying/final.png";
-import shot105 from "../../ail/parts/mini-board/shots/01-marks/final.png";
-import shot106 from "../../ail/parts/mini-board/shots/02-numbers-in-empty-squares/final.png";
-import shot107 from "../../ail/parts/section-heading/shots/01-a-full-heading/final.png";
-import shot108 from "../../ail/parts/section-heading/shots/02-just-a-heading/final.png";
-import shot109 from "../../ail/parts/section/shots/01-an-anchored-band/final.png";
-import shot110 from "../../ail/parts/spec-editor/shots/01-readable-before-the-editor-loads/final.png";
-import shot111 from "../../ail/parts/spec-shot/shots/01-a-screenshot-is-shown/final.png";
-import shot112 from "../../ail/parts/stack/shots/01-children-keep-their-order/final.png";
+import shot31 from "../../ail/home/journey/journey-stop/shots/02-a-stop-with-a-file-to-browse/final.png";
+import shot32 from "../../ail/home/journey/jump-gauge/shots/01-every-pill-leads-to-its-stop/final.png";
+import shot33 from "../../ail/home/journey/jump-gauge/shots/02-the-gauge-shows-which-stops-are-the-spec/final.png";
+import shot34 from "../../ail/home/journey/shots/01-seven-stops-in-order/final.png";
+import shot35 from "../../ail/home/journey/shots/02-the-thread-is-explained/final.png";
+import shot36 from "../../ail/home/journey/stops/stop-build/build-figure/shots/01-the-picture/final.png";
+import shot37 from "../../ail/home/journey/stops/stop-build/shots/01-the-build/final.png";
+import shot38 from "../../ail/home/journey/stops/stop-experience/experience-figure/shots/01-the-picture/final.png";
+import shot39 from "../../ail/home/journey/stops/stop-experience/shots/01-the-experience-level/final.png";
+import shot40 from "../../ail/home/journey/stops/stop-idea/idea-figure/shots/01-the-picture/final.png";
+import shot41 from "../../ail/home/journey/stops/stop-idea/shots/01-the-idea/final.png";
+import shot42 from "../../ail/home/journey/stops/stop-product/product-figure/shots/01-the-picture/final.png";
+import shot43 from "../../ail/home/journey/stops/stop-product/shots/01-the-product-level/final.png";
+import shot44 from "../../ail/home/journey/stops/stop-proof/proof-screens/shots/01-the-screens/final.png";
+import shot45 from "../../ail/home/journey/stops/stop-proof/shots/01-the-proof/final.png";
+import shot46 from "../../ail/home/journey/stops/stop-result/result-frame/shots/01-the-game-is-embedded/final.png";
+import shot47 from "../../ail/home/journey/stops/stop-result/result-frame/shots/02-the-game-fits-a-phone/final.png";
+import shot48 from "../../ail/home/journey/stops/stop-result/shots/01-the-result/final.png";
+import shot49 from "../../ail/home/journey/stops/stop-system/shots/01-the-system-level/final.png";
+import shot50 from "../../ail/home/journey/stops/stop-system/system-figure/shots/01-the-picture/final.png";
+import shot51 from "../../ail/home/readers/readers-tree/shots/01-the-stakeholder-s-level/final.png";
+import shot52 from "../../ail/home/readers/shots/01-the-first-reader/final.png";
+import shot53 from "../../ail/home/readers/shots/02-picking-another-reader/final.png";
+import shot54 from "../../ail/home/readers/shots/03-arrow-keys/final.png";
+import shot55 from "../../ail/home/review/sample-pull-request/pull-request-diff/shots/01-the-spec-change/final.png";
+import shot56 from "../../ail/home/review/sample-pull-request/shots/01-the-parts-to-review-are-open/final.png";
+import shot57 from "../../ail/home/review/sample-pull-request/shots/02-what-the-build-wrote-is-collapsed/final.png";
+import shot58 from "../../ail/home/review/shots/01-what-a-reviewer-reads/final.png";
+import shot59 from "../../ail/home/sections/footer/shots/01-the-links/final.png";
+import shot60 from "../../ail/home/sections/gap-strip/shots/01-three-cards/final.png";
+import shot61 from "../../ail/home/sections/get-started/agent-cards/shots/01-in-cursor/final.png";
+import shot62 from "../../ail/home/sections/get-started/agent-cards/shots/02-in-github-copilot/final.png";
+import shot63 from "../../ail/home/sections/get-started/review-note/shots/01-generated-code-stays-out-of-review/final.png";
+import shot64 from "../../ail/home/sections/get-started/shots/01-in-claude-code/final.png";
+import shot65 from "../../ail/home/sections/get-started/shots/02-in-a-terminal/final.png";
+import shot66 from "../../ail/home/sections/get-started/shots/03-what-to-do-next/final.png";
+import shot67 from "../../ail/home/sections/spec-browser/shots/01-the-demo-s-spec-is-shown-first/final.png";
+import shot68 from "../../ail/home/sections/spec-browser/shots/02-picking-another-file/final.png";
+import shot69 from "../../ail/home/sections/spec-browser/shots/03-showing-this-website-s-spec/final.png";
+import shot70 from "../../ail/home/sections/spec-browser/shots/04-a-screenshot-beside-its-spec/final.png";
+import shot71 from "../../ail/home/sections/spec-browser/shots/05-opened-from-a-link/final.png";
+import shot72 from "../../ail/home/sections/spec-browser/shots/06-the-language-is-defined/final.png";
+import shot73 from "../../ail/home/sections/spec-browser/shots/07-following-the-same-link-twice/final.png";
+import shot74 from "../../ail/home/sections/spec-browser/spec-tree/shots/01-screenshots-beside-their-spec/final.png";
+import shot75 from "../../ail/home/sections/top-bar/shots/01-the-links-lead-to-the-right-places/final.png";
+import shot76 from "../../ail/home/shots/01-one-story-in-order/final.png";
+import shot77 from "../../ail/home/shots/02-every-top-bar-link-has-a-place-to-land/final.png";
+import shot78 from "../../ail/home/tree/shots/01-the-tree-is-explained/final.png";
+import shot79 from "../../ail/home/tree/tree-figure/shots/01-the-picture/final.png";
+import shot80 from "../../ail/home/watch/shots/01-the-section/final.png";
+import shot81 from "../../ail/home/watch/walkthrough-player/shots/01-it-opens-paused/final.png";
+import shot82 from "../../ail/home/watch/walkthrough-player/shots/02-the-other-walkthrough/final.png";
+import shot83 from "../../ail/home/watch/walkthrough-player/shots/03-picking-a-chapter/final.png";
+import shot84 from "../../ail/home/watch/walkthrough-player/shots/04-next-and-previous/final.png";
+import shot85 from "../../ail/home/watch/walkthrough-player/shots/05-arrow-keys/final.png";
+import shot86 from "../../ail/home/watch/walkthrough-player/shots/06-playing/final.png";
+import shot87 from "../../ail/home/watch/walkthrough-player/walk-caption/shots/01-a-branch-chapter/final.png";
+import shot88 from "../../ail/home/watch/walkthrough-player/walk-controls/shots/01-on-the-first-chapter/final.png";
+import shot89 from "../../ail/home/watch/walkthrough-player/walk-controls/shots/02-moving-on/final.png";
+import shot90 from "../../ail/home/watch/walkthrough-player/walk-picture/shots/01-a-stale-chapter/final.png";
+import shot91 from "../../ail/home/watch/walkthrough-player/walk-picture/shots/02-nodes-with-no-spec-yet/final.png";
+import shot92 from "../../ail/home/watch/walkthrough-player/walk-picture/walk-inset/shots/01-a-card/final.png";
+import shot93 from "../../ail/home/watch/walkthrough-player/walk-picture/walk-inset/shots/02-a-screenshot/final.png";
+import shot94 from "../../ail/home/watch/walkthrough-player/walk-picture/walk-inset/shots/03-nothing/final.png";
+import shot95 from "../../ail/home/watch/walkthrough-player/walk-terminal/shots/01-lines-kept-exactly/final.png";
+import shot96 from "../../ail/home/watch/walkthrough-player/walk-terminal/shots/02-the-caret/final.png";
+import shot97 from "../../ail/home/watch/walkthrough-player/walk-terminal/shots/03-nothing-printed/final.png";
+import shot98 from "../../ail/home/watch/walkthrough-player/walk-timeline/shots/01-the-chapters/final.png";
+import shot99 from "../../ail/home/watch/walkthrough-player/walk-timeline/shots/02-picking-a-chapter/final.png";
+import shot100 from "../../ail/home/watch/walkthrough-player/walk-title-bar/shots/01-the-tabs/final.png";
+import shot101 from "../../ail/home/watch/walkthrough-player/walk-title-bar/shots/02-arrow-keys/final.png";
+import shot102 from "../../ail/parts/code-block/shots/01-shown-exactly/final.png";
+import shot103 from "../../ail/parts/code-block/shots/02-the-thread-is-marked/final.png";
+import shot104 from "../../ail/parts/code-block/shots/03-a-caption/final.png";
+import shot105 from "../../ail/parts/code-block/shots/04-a-long-line-wraps-under-itself/final.png";
+import shot106 from "../../ail/parts/copy-command/shots/01-copying/final.png";
+import shot107 from "../../ail/parts/mini-board/shots/01-marks/final.png";
+import shot108 from "../../ail/parts/mini-board/shots/02-numbers-in-empty-squares/final.png";
+import shot109 from "../../ail/parts/section-heading/shots/01-a-full-heading/final.png";
+import shot110 from "../../ail/parts/section-heading/shots/02-just-a-heading/final.png";
+import shot111 from "../../ail/parts/section/shots/01-an-anchored-band/final.png";
+import shot112 from "../../ail/parts/spec-editor/shots/01-readable-before-the-editor-loads/final.png";
+import shot113 from "../../ail/parts/spec-shot/shots/01-a-screenshot-is-shown/final.png";
+import shot114 from "../../ail/parts/stack/shots/01-children-keep-their-order/final.png";
 export type SpecFile = { path: string; text: string };
 export type SpecShot = { node: string; test: string; path: string; src: string };
 export type SpecProject = { key: string; name: string; nodeCount: number; files: SpecFile[]; shots: SpecShot[] };
@@ -442,7 +444,7 @@ export const specProjects: SpecProject[] = [
       },
       {
         "path": "home/journey/stops/stop-result/result-frame/result-frame.ail.md",
-        "text": "# Result frame\n\n```ail\nnode ResultFrame : view   level: 2-experience\n  why   Show the finished game inside the page, with a hint to make the challenge fair, and where each thing on screen came from.   <- StopResult\n  what\n    a hint to pick the computer, the live game in a dark frame, a link to open it on its own, and three lines that trace what is on screen back to the spec\n    Scenario: the game is embedded\n      Given the stop is shown\n      Then a frame titled \"Tic-Tac-Toe, built from its AIL spec\" shows \"./demo/\"\n      And the link \"Open the game full screen ↗\" leads to \"./demo/\"\n      And the hint reads \"Pick “Computer”, then play as X\"\n    Scenario: the game fits a phone\n      Given the viewport is 375px wide\n      When the stop is shown\n      Then the frame titled \"Tic-Tac-Toe, built from its AIL spec\" is 520px tall\n  look\n    layout   stack(v, gap: space.3, align: center, style: width 100%) [ hint, device, open, trace ]\n    hint     a p: background color.thread, color color.text, font.small, weight 600, radius.pill, pad space.1 space.3, margin 0\n    device   a div: background color.code, pad clamp(4px, 2vw, 12px), radius.xl, width 100%, max-width 400px, box-sizing border-box\n    frame    an iframe: width 100%, height 60vw, min-height 520px, max-height 600px, border 0, radius.lg, background color.surface, display block\n    open     a link: font.small, weight 600, color.accent\n    trace    a ul: list-style none, margin 0, pad 0, width 100%, max-width 400px; stack(v, gap: space.1, align: stretch); each li font.small, color.text: what is seen, then \" ← \", then the source in font.mono, color.text.muted\n  copy\n    result.hint      \"Pick “Computer”, then play as X\"\n    result.title     \"Tic-Tac-Toe, built from its AIL spec\"\n    result.open      \"Open the game full screen ↗\"\n    result.trace.1   \"“X's turn”\"\n    result.trace.1s  \"StatusLine copy\"\n    result.trace.2   \"the O after 300 ms\"\n    result.trace.2s  \"PlayAGame decision\"\n    result.trace.3   \"the square the O picks\"\n    result.trace.3s  \"ComputerPlayer\"\n  binds\n    frame    src \"./demo/\", title from result.title, loading \"lazy\"\n    open     a link to \"./demo/\"\n  uses  Stack\n```\n"
+        "text": "# Result frame\n\n```ail\nnode ResultFrame : view   level: 2-experience\n  why   Show the finished game inside the page, with a hint to make the challenge fair, and where each thing on screen came from.   <- StopResult\n  what\n    a hint to pick the computer, the live game in a dark frame, a link to open it on its own, and three lines that trace what is on screen back to the spec\n    Scenario: the game is embedded\n      Given the stop is shown\n      Then the dark frame shows the live Tic-Tac-Toe game, the page at \"./demo/\", with its board and its \"Mode\" control\n      And the link \"Open the game full screen ↗\" leads to \"./demo/\"\n      And the hint reads \"Pick “Computer”, then play as X\"\n    Scenario: the game fits a phone\n      Given the viewport is 375px wide\n      When the stop is shown\n      Then the dark frame shows the whole game, its board and its status line included, with nothing cut off at its sides\n  look\n    layout   stack(v, gap: space.3, align: center, style: width 100%) [ hint, device, open, trace ]\n    hint     a p: background color.thread, color color.text, font.small, weight 600, radius.pill, pad space.1 space.3, margin 0\n    device   a div: background color.code, pad clamp(4px, 2vw, 12px), radius.xl, width 100%, max-width 400px, box-sizing border-box\n    frame    an iframe: width 100%, height 60vw, min-height 520px, max-height 600px, border 0, radius.lg, background color.surface, display block\n    open     a link: font.small, weight 600, color.accent\n    trace    a ul: list-style none, margin 0, pad 0, width 100%, max-width 400px; stack(v, gap: space.1, align: stretch); each li font.small, color.text: what is seen, then \" ← \", then the source in font.mono, color.text.muted\n  copy\n    result.hint      \"Pick “Computer”, then play as X\"\n    result.title     \"Tic-Tac-Toe, built from its AIL spec\"\n    result.open      \"Open the game full screen ↗\"\n    result.trace.1   \"“X's turn”\"\n    result.trace.1s  \"StatusLine copy\"\n    result.trace.2   \"the O after 300 ms\"\n    result.trace.2s  \"PlayAGame decision\"\n    result.trace.3   \"the square the O picks\"\n    result.trace.3s  \"ComputerPlayer\"\n  binds\n    frame    src \"./demo/\", title from result.title, loading \"lazy\"\n    open     a link to \"./demo/\"\n  uses  Stack\n```\n"
       },
       {
         "path": "home/journey/stops/stop-system/stop-system.ail.md",
@@ -494,7 +496,7 @@ export const specProjects: SpecProject[] = [
       },
       {
         "path": "home/sections/spec-browser/spec-browser.ail.md",
-        "text": "# Spec browser\n\nBoth example specs, browsable like code. The files are not copied into the\nspec by hand: `ail build` writes them into a data module (the `specModule`\nin ail.config.json), so the browser always shows the current specs, including\nthe one that describes this browser. The proof screenshots are in the same\ntree, beside the spec they prove, exactly where they are in the repository.\n\n```ail\nnode SpecBrowser : flow   level: 2-experience\n  why   Reading real specs is the fastest way to learn AIL, so both example specs can be browsed the way developers read code.   <- HomePage\n  what\n    the section has the id \"specs\", so the page can link to it\n    two projects can be browsed: the Tic-Tac-Toe demo and this website; the demo is shown first\n    for the shown project: how big its spec is (counted from the spec itself: how many nodes, in how many files, with how many screenshots), its spec files and its proof screenshots together, grouped by folder as they are in the repository (each screenshot in the shots/ folder beside its node's spec file), and the picked one: a spec file in a read-only editor, a screenshot as the image itself\n    at first the demo's root file is picked: the top of its spec; showing another project picks its first file\n    a link anywhere on the page can open a file here: when the page address ends with \"#spec/\", a project's key, \"/\" and the path of one of its spec files or screenshots, that project and file are shown and this section scrolls into view\n    following such a link again works too, even when the page address already ends with it\n    below 600px viewport width the file list is a drop-down of the same files, so the editor follows straight after it, and the size line is left out\n    under the browser, one line points to the language definition, which says what every part of a spec means\n    Scenario: the demo's spec is shown first\n      Given the page is open\n      Then the project \"Tic-Tac-Toe demo\" is shown as picked\n      And the file \"tictactoe.ail.md\" is shown as picked\n      And the region named \"Source of tictactoe.ail.md\" contains \"node TicTacToe : system\"\n    Scenario: picking another file\n      Given the page is open\n      When the visitor picks the file \"board/board-view/board-view.ail.md\"\n      Then \"board/board-view/board-view.ail.md\" is shown as picked and \"tictactoe.ail.md\" is not\n      And the region named \"Source of board/board-view/board-view.ail.md\" contains \"node BoardView : view\"\n    Scenario: showing this website's spec\n      Given the page is open\n      When the visitor picks the project \"This website\"\n      Then that project is shown as picked and its first file is picked\n      And the size line reads the website's number of nodes and of files\n    Scenario: a screenshot beside its spec\n      Given the page is open\n      When the visitor picks the file \"board/board-view/shots/01-picking-an-empty-square/final.png\"\n      Then that file is shown as picked\n      And the image named \"Screenshot at the end of the check “picking an empty square”\" is shown\n      And the folder \"board/board-view/shots/\" is listed after the file \"board/board-view/board-view.ail.md\"\n    Scenario: opened from a link\n      Given the page address ends with \"#spec/tictactoe/app/play/play.ail.md\"\n      When the page opens\n      Then the project \"Tic-Tac-Toe demo\" and the file \"app/play/play.ail.md\" are shown as picked\n    Scenario: the language is defined\n      Given the page is open\n      Then the section with the id \"specs\" has a link \"the language definition\" that leads to the language definition\n    Scenario: following the same link twice\n      Given the page address ends with \"#spec/tictactoe/app/play/play.ail.md\" and the page is open\n      When the visitor picks the file \"tictactoe.ail.md\"\n      And the visitor clicks a link on the page to \"#spec/tictactoe/app/play/play.ail.md\"\n      Then the file \"app/play/play.ail.md\" is shown as picked again\n  look\n    band      Section with id \"specs\", tone raised\n    layout    stack(v, gap: space.6, align: stretch) [ head, window, language ]\n    head      SectionHeading with eyebrow from browse.eyebrow, text from browse.heading, lead from browse.lead\n    window    a div: radius.lg, overflow hidden, a 1px solid color.code.border border, background color.code, box-shadow 0 12px 32px rgba(15, 23, 42, 0.18)\n    titlebar  a div: display flex, flex-wrap wrap, align-items center, gap space.3, pad space.1 space.3, background color.code.bar, a 1px solid color.code.border bottom border; holding [ dots, projects, size ]\n    dots      an aria-hidden div with three 10px circles 6px apart: color.dot.red, color.dot.amber, color.dot.green\n    projects  a div with role group named by browse.projects: display flex, gap space.1; one project button per project\n    project   a button with type \"button\": font.small, weight 600, min-height 44px, pad space.1 space.3, radius.md, border none, background transparent, color color.code.muted, cursor pointer; the picked one instead has background color.code.pick and color color.code.text\n    size      a p with class \"ail-wide\": margin 0 0 0 auto, font.mono at font.tiny, color color.code.muted\n    body      a div: display flex, flex-wrap wrap; holding [ SpecTree, editor ]\n    editor    a div: flex 999 1 420px, min-width 0, max-width 100%, overflow hidden, height clamp(380px, 120vw, 560px); holding SpecEditor for a spec file, or SpecShot for a screenshot\n    language  a p: margin 0, font.body, line-height 1.6, color.text.muted, max-width width.prose; the text browse.language.before, then the link, then browse.language.after; the link: color color.accent, weight 600, underline\n  copy\n    browse.eyebrow    \"Dogfooding\"\n    browse.heading    \"Browse the specs\"\n    browse.lead       \"Read both example specs the way you read code: the Tic-Tac-Toe demo, and this website itself, which is written in AIL and compiled by ail build too. Every screenshot that proves a part of the spec sits in a shots/ folder beside it. The files come straight from the repository at build time, so they are always current.\"\n    browse.size       \"{nodes} nodes in {files} files, {shots} screenshots\"\n    browse.projects   \"Projects\"\n    browse.source     \"Source of {path}\"\n    browse.language.before  \"Every section, the notation for types and values, and the rules ail build enforces are in \"\n    browse.language.link    \"the language definition\"\n    browse.language.after   \". A spec never uses a programming language's syntax: each compiler translates it into its target's own conventions.\"\n  binds\n    data      specProjects from the spec module, in this order: \"tictactoe\" (the demo), then \"site\" (this website)\n    state     project: text, the shown project's key, starting at \"tictactoe\"; file: text, the picked file's path, starting at \"tictactoe.ail.md\"\n    language  the link leads to \"https://github.com/ffMathy/agentic-intermediate-language/blob/main/docs/language.md\"\n    hash      open(hash): when hash starts with \"#spec/\", the rest up to its first \"/\" is a project key and the remainder a path; if that project has a file or a shot with that path, show both and scroll the section element into view\n    links     call open(location.hash) on mount and on every hashchange event of window; also listen for click events on document, and when the click's target is inside an a element whose href attribute starts with \"#spec/\", call open with that attribute (a link equal to the current address fires no hashchange); remove both listeners on unmount\n    project   one button per entry of specProjects, in order, showing its name; aria-pressed true on the shown one; pressing another one shows it and picks its first file\n    size      nodes is the shown project's nodeCount, files the number of its files, shots the number of its shots\n    editor    when the picked path is a file's: SpecEditor with text = the picked file's text, path = the shown project's key + \"/\" + the picked path, label = browse.source with {path} filled in with the picked path\n    shot      when the picked path is a shot's: SpecShot with that shot's node, test, path and src\n    tree      SpecTree with files = the shown project's file paths, shots = its shot paths, picked = the picked path, onPick(path) picks that path\n  uses  Section, SectionHeading, SpecEditor, SpecShot, SpecTree, Stack\n  children  SpecTree\n```\n"
+        "text": "# Spec browser\n\nBoth example specs, browsable like code. The files are not copied into the\nspec by hand: `ail build` writes them into a data module (the `specModule`\nin ail.config.json), so the browser always shows the current specs, including\nthe one that describes this browser. The proof screenshots are in the same\ntree, beside the spec they prove, exactly where they are in the repository.\n\n```ail\nnode SpecBrowser : flow   level: 2-experience\n  why   Reading real specs is the fastest way to learn AIL, so both example specs can be browsed the way developers read code.   <- HomePage\n  what\n    the section has the id \"specs\", so the page can link to it\n    two projects can be browsed: the Tic-Tac-Toe demo and this website; the demo is shown first\n    for the shown project: how big its spec is (counted from the spec itself: how many nodes, in how many files, with how many screenshots), its spec files and its proof screenshots together, grouped by folder as they are in the repository (each screenshot in the shots/ folder beside its node's spec file), and the picked one: a spec file in a read-only editor, a screenshot as the image itself\n    at first the demo's root file is picked: the top of its spec; showing another project picks its first file\n    a link anywhere on the page can open a file here: when the page address ends with \"#spec/\", a project's key, \"/\" and the path of one of its spec files or screenshots, that project and file are shown and this section scrolls into view\n    following such a link again works too, even when the page address already ends with it\n    below 600px viewport width the file list is a drop-down of the same files, so the editor follows straight after it, and the size line is left out\n    under the browser, one line points to the language definition, which says what every part of a spec means\n    Scenario: the demo's spec is shown first\n      Given the page is open\n      Then the project \"Tic-Tac-Toe demo\" is shown as picked\n      And the file \"tictactoe.ail.md\" is shown as picked\n      And the region named \"Source of tictactoe.ail.md\" starts with the lines \"# Tic-Tac-Toe\" and \"The whole product, specified as an AIL tree.\"\n    Scenario: picking another file\n      Given the page is open\n      When the visitor picks the file \"board/board-view/board-view.ail.md\"\n      Then \"board/board-view/board-view.ail.md\" is shown as picked and \"tictactoe.ail.md\" is not\n      And the region named \"Source of board/board-view/board-view.ail.md\" contains \"node BoardView : view\"\n    Scenario: showing this website's spec\n      Given the page is open\n      When the visitor picks the project \"This website\"\n      Then that project is shown as picked and its first file is picked\n      And the size line reads the website's number of nodes and of files\n    Scenario: a screenshot beside its spec\n      Given the page is open\n      When the visitor picks the file \"board/board-view/shots/01-picking-an-empty-square/final.png\"\n      Then that file is shown as picked\n      And the image named \"Screenshot at the end of the check “picking an empty square”\" is shown\n      And the folder \"board/board-view/shots/\" is listed after the file \"board/board-view/board-view.ail.md\"\n    Scenario: opened from a link\n      Given the page address ends with \"#spec/tictactoe/app/play/play.ail.md\"\n      When the page opens\n      Then the project \"Tic-Tac-Toe demo\" and the file \"app/play/play.ail.md\" are shown as picked\n    Scenario: the language is defined\n      Given the page is open\n      Then the section with the id \"specs\" has a link \"the language definition\" that leads to the language definition\n    Scenario: following the same link twice\n      Given the page address ends with \"#spec/tictactoe/app/play/play.ail.md\" and the page is open\n      When the visitor picks the file \"tictactoe.ail.md\"\n      And the visitor clicks a link on the page to \"#spec/tictactoe/app/play/play.ail.md\"\n      Then the file \"app/play/play.ail.md\" is shown as picked again\n  look\n    band      Section with id \"specs\", tone raised\n    layout    stack(v, gap: space.6, align: stretch) [ head, window, language ]\n    head      SectionHeading with eyebrow from browse.eyebrow, text from browse.heading, lead from browse.lead\n    window    a div: radius.lg, overflow hidden, a 1px solid color.code.border border, background color.code, box-shadow 0 12px 32px rgba(15, 23, 42, 0.18)\n    titlebar  a div: display flex, flex-wrap wrap, align-items center, gap space.3, pad space.1 space.3, background color.code.bar, a 1px solid color.code.border bottom border; holding [ dots, projects, size ]\n    dots      an aria-hidden div with three 10px circles 6px apart: color.dot.red, color.dot.amber, color.dot.green\n    projects  a div with role group named by browse.projects: display flex, gap space.1; one project button per project\n    project   a button with type \"button\": font.small, weight 600, min-height 44px, pad space.1 space.3, radius.md, border none, background transparent, color color.code.muted, cursor pointer; the picked one instead has background color.code.pick and color color.code.text\n    size      a p with class \"ail-wide\": margin 0 0 0 auto, font.mono at font.tiny, color color.code.muted\n    body      a div: display flex, flex-wrap wrap; holding [ SpecTree, editor ]\n    editor    a div: flex 999 1 420px, min-width 0, max-width 100%, overflow hidden, height clamp(380px, 120vw, 560px); holding SpecEditor for a spec file, or SpecShot for a screenshot\n    language  a p: margin 0, font.body, line-height 1.6, color.text.muted, max-width width.prose; the text browse.language.before, then the link, then browse.language.after; the link: color color.accent, weight 600, underline\n  copy\n    browse.eyebrow    \"Dogfooding\"\n    browse.heading    \"Browse the specs\"\n    browse.lead       \"Read both example specs the way you read code: the Tic-Tac-Toe demo, and this website itself, which is written in AIL and compiled by ail build too. Every screenshot that proves a part of the spec sits in a shots/ folder beside it. The files come straight from the repository at build time, so they are always current.\"\n    browse.size       \"{nodes} nodes in {files} files, {shots} screenshots\"\n    browse.projects   \"Projects\"\n    browse.source     \"Source of {path}\"\n    browse.language.before  \"Every section, the notation for types and values, and the rules ail build enforces are in \"\n    browse.language.link    \"the language definition\"\n    browse.language.after   \". A spec never uses a programming language's syntax: each compiler translates it into its target's own conventions.\"\n  binds\n    data      specProjects from the spec module, in this order: \"tictactoe\" (the demo), then \"site\" (this website)\n    state     project: text, the shown project's key, starting at \"tictactoe\"; file: text, the picked file's path, starting at \"tictactoe.ail.md\"\n    language  the link leads to \"https://github.com/ffMathy/agentic-intermediate-language/blob/main/docs/language.md\"\n    hash      open(hash): when hash starts with \"#spec/\", the rest up to its first \"/\" is a project key and the remainder a path; if that project has a file or a shot with that path, show both and scroll the section element into view\n    links     call open(location.hash) on mount and on every hashchange event of window; also listen for click events on document, and when the click's target is inside an a element whose href attribute starts with \"#spec/\", call open with that attribute (a link equal to the current address fires no hashchange); remove both listeners on unmount\n    project   one button per entry of specProjects, in order, showing its name; aria-pressed true on the shown one; pressing another one shows it and picks its first file\n    size      nodes is the shown project's nodeCount, files the number of its files, shots the number of its shots\n    editor    when the picked path is a file's: SpecEditor with text = the picked file's text, path = the shown project's key + \"/\" + the picked path, label = browse.source with {path} filled in with the picked path\n    shot      when the picked path is a shot's: SpecShot with that shot's node, test, path and src\n    tree      SpecTree with files = the shown project's file paths, shots = its shot paths, picked = the picked path, onPick(path) picks that path\n  uses  Section, SectionHeading, SpecEditor, SpecShot, SpecTree, Stack\n  children  SpecTree\n```\n"
       },
       {
         "path": "home/sections/spec-browser/spec-tree/spec-tree.ail.md",
@@ -602,7 +604,7 @@ export const specProjects: SpecProject[] = [
       },
       {
         "path": "parts/spec-editor/spec-editor.ail.md",
-        "text": "# Spec editor\n\nA read-only code editor (Monaco, the editor inside VS Code) for spec files.\nMonaco loads from a CDN at runtime; until then, and wherever it cannot load,\nthe same text is shown as a plain code block.\n\n```ail\nnode SpecEditor : view   level: 2-experience\n  why   Specs are read like code, so they are shown in the editor developers already know, and never changed there.   <- Parts\n  what\n    shows the given text in a read-only code editor with AIL colours, line numbers and wrapped lines\n    while the editor is loading, or wherever it cannot load, the same text is shown as a plain code block, so the text is always readable\n    the text can be selected and copied, never changed\n    the box is a region named by the label, loaded or not, so the text can always be found by it\n    Scenario: readable before the editor loads\n      Given the text \"node A : fn   level: 3-system\" and the label \"Source of a.ail.md\"\n      Then the region named \"Source of a.ail.md\" contains \"node A : fn   level: 3-system\"\n  look\n    box       a section element with aria-label = label (a region named by it): width 100%, max-width 100%, min-width 0, height 100%, min-height 320px, overflow hidden, background color.code\n    editor    the Monaco editor filling the box, theme \"ail-dark\"\n    fallback  CodeBlock with the text's lines and the label, inside a div with height 100% and overflow-y auto\n  binds\n    props     text: text, path: text, label: text\n    lines     the text split on line breaks, without a trailing empty line\n    editor    the default export Editor of @monaco-editor/react with value = text, path = \"ail:\" + path, language \"ail\", theme \"ail-dark\", height \"100%\", loading = the fallback, and options: readOnly true, domReadOnly true, minimap enabled false, wordWrap \"on\", lineNumbers \"on\", lineNumbersMinChars 3, glyphMargin false, folding false, lineDecorationsWidth 8, scrollBeyondLastLine false, fontSize 13, fontFamily \"Inconsolata, ui-monospace, monospace\", renderLineHighlight \"none\", automaticLayout true, padding top 12 and bottom 12, ariaLabel = label\n    language  in beforeMount, only if no registered language has the id \"ail\": register the language \"ail\" and set its Monarch tokenizer to one root state with these rules, in this order:\n                /^#.*$/ → \"keyword.md\"\n                /^```.*$/ → \"comment\"\n                /^;.*$/ → \"comment\" (a line that starts with \";\")\n                /\\s;.*$/ → \"comment\" (a \";\" after whitespace, to the end of the line; a \";\" right after a word is ordinary text, as in AIL itself)\n                /\"[^\"]*\"/ → \"string\"\n                /<-\\s*\\w+/ → \"type\"\n                /refined-by:/ → \"type\"\n                /^(node)(\\s+)(\\w+)/ → the groups \"keyword\", \"white\", \"type.identifier\"\n                /^(target|catalog|glossary)\\b/ → \"keyword\"\n                /^\\s+(why|what|how|look|copy|binds|free|uses|children|verify|entry|tokens|term|decide|because|rejected|examples|probes)\\b/ → \"keyword\"\n                /Scenario:/ → \"tag\"\n                /\\b(Given|When|Then|And)\\b/ → \"tag\"\n                /\\blevel:\\s*[\\w-]+/ → \"attribute.name\"\n                /@\\w+/ → \"attribute.name\"\n                /=>/ → \"operator\"\n              there is no rule for other capitalised words, so prose keeps the default colour\n    theme     also in beforeMount: define the theme \"ail-dark\" with base \"vs-dark\", inherit true, rules keyword #fbbf24 bold, keyword.md #f6ead6 bold, comment #8a7259, string #fde68a, type #a3e635, type.identifier #fdba74, tag #f9a8d4, attribute.name #fca5a5, operator #f6ead6, and colors editor.background #1b120a, editorLineNumber.foreground #6b5340, editorGutter.background #1b120a (the stout panel of the ale palette)\n  uses  CodeBlock\n```\n"
+        "text": "# Spec editor\n\nA read-only code editor (Monaco, the editor inside VS Code) for spec files.\nMonaco loads from a CDN at runtime; until then, and wherever it cannot load,\nthe same text is shown as a plain code block.\n\n```ail\nnode SpecEditor : view   level: 2-experience\n  why   Specs are read like code, so they are shown in the editor developers already know, and never changed there.   <- Parts\n  what\n    shows the given text in a read-only code editor with AIL colours, line numbers and wrapped lines\n    while the editor is loading, or wherever it cannot load, the same text is shown as a plain code block, so the text is always readable\n    the text can be selected and copied, never changed\n    the box is a region named by the label, loaded or not, so the text can always be found by it\n    Scenario: readable before the editor loads\n      Given the text \"node A : fn   level: 3-system\" and the label \"Source of a.ail.md\"\n      Then the region named \"Source of a.ail.md\" contains \"node A : fn   level: 3-system\"\n  look\n    box       a section element with aria-label = label (a region named by it): width 100%, max-width 100%, min-width 0, height 100%, min-height 320px, display grid, grid-template-rows minmax(0, 1fr) (so what fills it is as tall as the box, even where the box's height comes only from its min-height), overflow hidden, background color.code\n    editor    the Monaco editor filling the box, theme \"ail-dark\"\n    fallback  CodeBlock with the text's lines and the label, inside a div with height 100% and overflow-y auto\n  binds\n    props     text: text, path: text, label: text\n    lines     the text split on line breaks, without a trailing empty line\n    editor    the default export Editor of @monaco-editor/react with value = text, path = \"ail:\" + path, language \"ail\", theme \"ail-dark\", height \"100%\", loading = the fallback, and options: readOnly true, domReadOnly true, minimap enabled false, wordWrap \"on\", lineNumbers \"on\", lineNumbersMinChars 3, glyphMargin false, folding false, lineDecorationsWidth 8, scrollBeyondLastLine false, fontSize 13, fontFamily \"Inconsolata, ui-monospace, monospace\", renderLineHighlight \"none\", automaticLayout true, padding top 12 and bottom 12, ariaLabel = label\n    language  in beforeMount, only if no registered language has the id \"ail\": register the language \"ail\" and set its Monarch tokenizer to one root state with these rules, in this order:\n                /^#.*$/ → \"keyword.md\"\n                /^```.*$/ → \"comment\"\n                /^;.*$/ → \"comment\" (a line that starts with \";\")\n                /\\s;.*$/ → \"comment\" (a \";\" after whitespace, to the end of the line; a \";\" right after a word is ordinary text, as in AIL itself)\n                /\"[^\"]*\"/ → \"string\"\n                /<-\\s*\\w+/ → \"type\"\n                /refined-by:/ → \"type\"\n                /^(node)(\\s+)(\\w+)/ → the groups \"keyword\", \"white\", \"type.identifier\"\n                /^(target|catalog|glossary)\\b/ → \"keyword\"\n                /^\\s+(why|what|how|look|copy|binds|free|uses|children|verify|entry|tokens|term|decide|because|rejected|examples|probes)\\b/ → \"keyword\"\n                /Scenario:/ → \"tag\"\n                /\\b(Given|When|Then|And)\\b/ → \"tag\"\n                /\\blevel:\\s*[\\w-]+/ → \"attribute.name\"\n                /@\\w+/ → \"attribute.name\"\n                /=>/ → \"operator\"\n              there is no rule for other capitalised words, so prose keeps the default colour\n    theme     also in beforeMount: define the theme \"ail-dark\" with base \"vs-dark\", inherit true, rules keyword #fbbf24 bold, keyword.md #f6ead6 bold, comment #8a7259, string #fde68a, type #a3e635, type.identifier #fdba74, tag #f9a8d4, attribute.name #fca5a5, operator #f6ead6, and colors editor.background #1b120a, editorLineNumber.foreground #6b5340, editorGutter.background #1b120a (the stout panel of the ale palette)\n  uses  CodeBlock\n```\n"
       },
       {
         "path": "parts/spec-shot/spec-shot.ail.md",
@@ -651,496 +653,508 @@ export const specProjects: SpecProject[] = [
         "src": shot30
       },
       {
+        "node": "JourneyStop",
+        "test": "a stop with a file to browse",
+        "path": "home/journey/journey-stop/shots/02-a-stop-with-a-file-to-browse/final.png",
+        "src": shot31
+      },
+      {
         "node": "JumpGauge",
         "test": "every pill leads to its stop",
         "path": "home/journey/jump-gauge/shots/01-every-pill-leads-to-its-stop/final.png",
-        "src": shot31
+        "src": shot32
       },
       {
         "node": "JumpGauge",
         "test": "the gauge shows which stops are the spec",
         "path": "home/journey/jump-gauge/shots/02-the-gauge-shows-which-stops-are-the-spec/final.png",
-        "src": shot32
+        "src": shot33
       },
       {
         "node": "Journey",
-        "test": "eight stops in order",
-        "path": "home/journey/shots/01-eight-stops-in-order/final.png",
-        "src": shot33
+        "test": "seven stops in order",
+        "path": "home/journey/shots/01-seven-stops-in-order/final.png",
+        "src": shot34
       },
       {
         "node": "Journey",
         "test": "the thread is explained",
         "path": "home/journey/shots/02-the-thread-is-explained/final.png",
-        "src": shot34
+        "src": shot35
       },
       {
         "node": "BuildFigure",
         "test": "the picture",
         "path": "home/journey/stops/stop-build/build-figure/shots/01-the-picture/final.png",
-        "src": shot35
+        "src": shot36
       },
       {
         "node": "StopBuild",
         "test": "the build",
         "path": "home/journey/stops/stop-build/shots/01-the-build/final.png",
-        "src": shot36
+        "src": shot37
       },
       {
         "node": "ExperienceFigure",
         "test": "the picture",
         "path": "home/journey/stops/stop-experience/experience-figure/shots/01-the-picture/final.png",
-        "src": shot37
+        "src": shot38
       },
       {
         "node": "StopExperience",
         "test": "the experience level",
         "path": "home/journey/stops/stop-experience/shots/01-the-experience-level/final.png",
-        "src": shot38
+        "src": shot39
       },
       {
         "node": "IdeaFigure",
         "test": "the picture",
         "path": "home/journey/stops/stop-idea/idea-figure/shots/01-the-picture/final.png",
-        "src": shot39
+        "src": shot40
       },
       {
         "node": "StopIdea",
         "test": "the idea",
         "path": "home/journey/stops/stop-idea/shots/01-the-idea/final.png",
-        "src": shot40
+        "src": shot41
       },
       {
         "node": "ProductFigure",
         "test": "the picture",
         "path": "home/journey/stops/stop-product/product-figure/shots/01-the-picture/final.png",
-        "src": shot41
+        "src": shot42
       },
       {
         "node": "StopProduct",
         "test": "the product level",
         "path": "home/journey/stops/stop-product/shots/01-the-product-level/final.png",
-        "src": shot42
+        "src": shot43
       },
       {
         "node": "ProofScreens",
         "test": "the screens",
         "path": "home/journey/stops/stop-proof/proof-screens/shots/01-the-screens/final.png",
-        "src": shot43
+        "src": shot44
       },
       {
         "node": "StopProof",
         "test": "the proof",
         "path": "home/journey/stops/stop-proof/shots/01-the-proof/final.png",
-        "src": shot44
+        "src": shot45
       },
       {
         "node": "ResultFrame",
         "test": "the game is embedded",
         "path": "home/journey/stops/stop-result/result-frame/shots/01-the-game-is-embedded/final.png",
-        "src": shot45
+        "src": shot46
       },
       {
         "node": "ResultFrame",
         "test": "the game fits a phone",
         "path": "home/journey/stops/stop-result/result-frame/shots/02-the-game-fits-a-phone/final.png",
-        "src": shot46
+        "src": shot47
       },
       {
         "node": "StopResult",
         "test": "the result",
         "path": "home/journey/stops/stop-result/shots/01-the-result/final.png",
-        "src": shot47
+        "src": shot48
       },
       {
         "node": "StopSystem",
         "test": "the system level",
         "path": "home/journey/stops/stop-system/shots/01-the-system-level/final.png",
-        "src": shot48
+        "src": shot49
       },
       {
         "node": "SystemFigure",
         "test": "the picture",
         "path": "home/journey/stops/stop-system/system-figure/shots/01-the-picture/final.png",
-        "src": shot49
+        "src": shot50
       },
       {
         "node": "ReadersTree",
         "test": "the stakeholder's level",
         "path": "home/readers/readers-tree/shots/01-the-stakeholder-s-level/final.png",
-        "src": shot50
+        "src": shot51
       },
       {
         "node": "Readers",
         "test": "the first reader",
         "path": "home/readers/shots/01-the-first-reader/final.png",
-        "src": shot51
+        "src": shot52
       },
       {
         "node": "Readers",
         "test": "picking another reader",
         "path": "home/readers/shots/02-picking-another-reader/final.png",
-        "src": shot52
+        "src": shot53
       },
       {
         "node": "Readers",
         "test": "arrow keys",
         "path": "home/readers/shots/03-arrow-keys/final.png",
-        "src": shot53
+        "src": shot54
       },
       {
         "node": "PullRequestDiff",
         "test": "the spec change",
         "path": "home/review/sample-pull-request/pull-request-diff/shots/01-the-spec-change/final.png",
-        "src": shot54
+        "src": shot55
       },
       {
         "node": "SamplePullRequest",
         "test": "the parts to review are open",
         "path": "home/review/sample-pull-request/shots/01-the-parts-to-review-are-open/final.png",
-        "src": shot55
+        "src": shot56
       },
       {
         "node": "SamplePullRequest",
         "test": "what the build wrote is collapsed",
         "path": "home/review/sample-pull-request/shots/02-what-the-build-wrote-is-collapsed/final.png",
-        "src": shot56
+        "src": shot57
       },
       {
         "node": "ReviewSection",
         "test": "what a reviewer reads",
         "path": "home/review/shots/01-what-a-reviewer-reads/final.png",
-        "src": shot57
+        "src": shot58
       },
       {
         "node": "Footer",
         "test": "the links",
         "path": "home/sections/footer/shots/01-the-links/final.png",
-        "src": shot58
+        "src": shot59
       },
       {
         "node": "GapStrip",
         "test": "three cards",
         "path": "home/sections/gap-strip/shots/01-three-cards/final.png",
-        "src": shot59
+        "src": shot60
       },
       {
         "node": "AgentCards",
         "test": "in Cursor",
         "path": "home/sections/get-started/agent-cards/shots/01-in-cursor/final.png",
-        "src": shot60
+        "src": shot61
       },
       {
         "node": "AgentCards",
         "test": "in GitHub Copilot",
         "path": "home/sections/get-started/agent-cards/shots/02-in-github-copilot/final.png",
-        "src": shot61
+        "src": shot62
       },
       {
         "node": "ReviewNote",
         "test": "generated code stays out of review",
         "path": "home/sections/get-started/review-note/shots/01-generated-code-stays-out-of-review/final.png",
-        "src": shot62
+        "src": shot63
       },
       {
         "node": "GetStarted",
         "test": "in Claude Code",
         "path": "home/sections/get-started/shots/01-in-claude-code/final.png",
-        "src": shot63
+        "src": shot64
       },
       {
         "node": "GetStarted",
         "test": "in a terminal",
         "path": "home/sections/get-started/shots/02-in-a-terminal/final.png",
-        "src": shot64
+        "src": shot65
       },
       {
         "node": "GetStarted",
         "test": "what to do next",
         "path": "home/sections/get-started/shots/03-what-to-do-next/final.png",
-        "src": shot65
+        "src": shot66
       },
       {
         "node": "SpecBrowser",
         "test": "the demo's spec is shown first",
         "path": "home/sections/spec-browser/shots/01-the-demo-s-spec-is-shown-first/final.png",
-        "src": shot66
+        "src": shot67
       },
       {
         "node": "SpecBrowser",
         "test": "picking another file",
         "path": "home/sections/spec-browser/shots/02-picking-another-file/final.png",
-        "src": shot67
+        "src": shot68
       },
       {
         "node": "SpecBrowser",
         "test": "showing this website's spec",
         "path": "home/sections/spec-browser/shots/03-showing-this-website-s-spec/final.png",
-        "src": shot68
+        "src": shot69
       },
       {
         "node": "SpecBrowser",
         "test": "a screenshot beside its spec",
         "path": "home/sections/spec-browser/shots/04-a-screenshot-beside-its-spec/final.png",
-        "src": shot69
+        "src": shot70
       },
       {
         "node": "SpecBrowser",
         "test": "opened from a link",
         "path": "home/sections/spec-browser/shots/05-opened-from-a-link/final.png",
-        "src": shot70
+        "src": shot71
       },
       {
         "node": "SpecBrowser",
         "test": "the language is defined",
         "path": "home/sections/spec-browser/shots/06-the-language-is-defined/final.png",
-        "src": shot71
+        "src": shot72
       },
       {
         "node": "SpecBrowser",
         "test": "following the same link twice",
         "path": "home/sections/spec-browser/shots/07-following-the-same-link-twice/final.png",
-        "src": shot72
+        "src": shot73
       },
       {
         "node": "SpecTree",
         "test": "screenshots beside their spec",
         "path": "home/sections/spec-browser/spec-tree/shots/01-screenshots-beside-their-spec/final.png",
-        "src": shot73
+        "src": shot74
       },
       {
         "node": "TopBar",
         "test": "the links lead to the right places",
         "path": "home/sections/top-bar/shots/01-the-links-lead-to-the-right-places/final.png",
-        "src": shot74
+        "src": shot75
       },
       {
         "node": "HomePage",
         "test": "one story, in order",
         "path": "home/shots/01-one-story-in-order/final.png",
-        "src": shot75
+        "src": shot76
       },
       {
         "node": "HomePage",
         "test": "every top bar link has a place to land",
         "path": "home/shots/02-every-top-bar-link-has-a-place-to-land/final.png",
-        "src": shot76
+        "src": shot77
       },
       {
         "node": "TreeSection",
         "test": "the tree is explained",
         "path": "home/tree/shots/01-the-tree-is-explained/final.png",
-        "src": shot77
+        "src": shot78
       },
       {
         "node": "TreeFigure",
         "test": "the picture",
         "path": "home/tree/tree-figure/shots/01-the-picture/final.png",
-        "src": shot78
+        "src": shot79
       },
       {
         "node": "WatchSection",
         "test": "the section",
         "path": "home/watch/shots/01-the-section/final.png",
-        "src": shot79
+        "src": shot80
       },
       {
         "node": "WalkthroughPlayer",
         "test": "it opens paused",
         "path": "home/watch/walkthrough-player/shots/01-it-opens-paused/final.png",
-        "src": shot80
+        "src": shot81
       },
       {
         "node": "WalkthroughPlayer",
         "test": "the other walkthrough",
         "path": "home/watch/walkthrough-player/shots/02-the-other-walkthrough/final.png",
-        "src": shot81
+        "src": shot82
       },
       {
         "node": "WalkthroughPlayer",
         "test": "picking a chapter",
         "path": "home/watch/walkthrough-player/shots/03-picking-a-chapter/final.png",
-        "src": shot82
+        "src": shot83
       },
       {
         "node": "WalkthroughPlayer",
         "test": "next and previous",
         "path": "home/watch/walkthrough-player/shots/04-next-and-previous/final.png",
-        "src": shot83
+        "src": shot84
       },
       {
         "node": "WalkthroughPlayer",
         "test": "arrow keys",
         "path": "home/watch/walkthrough-player/shots/05-arrow-keys/final.png",
-        "src": shot84
+        "src": shot85
       },
       {
         "node": "WalkthroughPlayer",
         "test": "playing",
         "path": "home/watch/walkthrough-player/shots/06-playing/final.png",
-        "src": shot85
+        "src": shot86
       },
       {
         "node": "WalkCaption",
         "test": "a branch chapter",
         "path": "home/watch/walkthrough-player/walk-caption/shots/01-a-branch-chapter/final.png",
-        "src": shot86
+        "src": shot87
       },
       {
         "node": "WalkControls",
         "test": "on the first chapter",
         "path": "home/watch/walkthrough-player/walk-controls/shots/01-on-the-first-chapter/final.png",
-        "src": shot87
+        "src": shot88
       },
       {
         "node": "WalkControls",
         "test": "moving on",
         "path": "home/watch/walkthrough-player/walk-controls/shots/02-moving-on/final.png",
-        "src": shot88
+        "src": shot89
       },
       {
         "node": "WalkPicture",
         "test": "a stale chapter",
         "path": "home/watch/walkthrough-player/walk-picture/shots/01-a-stale-chapter/final.png",
-        "src": shot89
+        "src": shot90
       },
       {
         "node": "WalkPicture",
         "test": "nodes with no spec yet",
         "path": "home/watch/walkthrough-player/walk-picture/shots/02-nodes-with-no-spec-yet/final.png",
-        "src": shot90
+        "src": shot91
       },
       {
         "node": "WalkInset",
         "test": "a card",
         "path": "home/watch/walkthrough-player/walk-picture/walk-inset/shots/01-a-card/final.png",
-        "src": shot91
+        "src": shot92
       },
       {
         "node": "WalkInset",
         "test": "a screenshot",
         "path": "home/watch/walkthrough-player/walk-picture/walk-inset/shots/02-a-screenshot/final.png",
-        "src": shot92
+        "src": shot93
+      },
+      {
+        "node": "WalkInset",
+        "test": "nothing",
+        "path": "home/watch/walkthrough-player/walk-picture/walk-inset/shots/03-nothing/final.png",
+        "src": shot94
       },
       {
         "node": "WalkTerminal",
         "test": "lines kept exactly",
         "path": "home/watch/walkthrough-player/walk-terminal/shots/01-lines-kept-exactly/final.png",
-        "src": shot93
+        "src": shot95
       },
       {
         "node": "WalkTerminal",
         "test": "the caret",
         "path": "home/watch/walkthrough-player/walk-terminal/shots/02-the-caret/final.png",
-        "src": shot94
+        "src": shot96
       },
       {
         "node": "WalkTerminal",
         "test": "nothing printed",
         "path": "home/watch/walkthrough-player/walk-terminal/shots/03-nothing-printed/final.png",
-        "src": shot95
+        "src": shot97
       },
       {
         "node": "WalkTimeline",
         "test": "the chapters",
         "path": "home/watch/walkthrough-player/walk-timeline/shots/01-the-chapters/final.png",
-        "src": shot96
+        "src": shot98
       },
       {
         "node": "WalkTimeline",
         "test": "picking a chapter",
         "path": "home/watch/walkthrough-player/walk-timeline/shots/02-picking-a-chapter/final.png",
-        "src": shot97
+        "src": shot99
       },
       {
         "node": "WalkTitleBar",
         "test": "the tabs",
         "path": "home/watch/walkthrough-player/walk-title-bar/shots/01-the-tabs/final.png",
-        "src": shot98
+        "src": shot100
       },
       {
         "node": "WalkTitleBar",
         "test": "arrow keys",
         "path": "home/watch/walkthrough-player/walk-title-bar/shots/02-arrow-keys/final.png",
-        "src": shot99
+        "src": shot101
       },
       {
         "node": "CodeBlock",
         "test": "shown exactly",
         "path": "parts/code-block/shots/01-shown-exactly/final.png",
-        "src": shot100
+        "src": shot102
       },
       {
         "node": "CodeBlock",
         "test": "the thread is marked",
         "path": "parts/code-block/shots/02-the-thread-is-marked/final.png",
-        "src": shot101
+        "src": shot103
       },
       {
         "node": "CodeBlock",
         "test": "a caption",
         "path": "parts/code-block/shots/03-a-caption/final.png",
-        "src": shot102
+        "src": shot104
       },
       {
         "node": "CodeBlock",
         "test": "a long line wraps under itself",
         "path": "parts/code-block/shots/04-a-long-line-wraps-under-itself/final.png",
-        "src": shot103
+        "src": shot105
       },
       {
         "node": "CopyCommand",
         "test": "copying",
         "path": "parts/copy-command/shots/01-copying/final.png",
-        "src": shot104
+        "src": shot106
       },
       {
         "node": "MiniBoard",
         "test": "marks",
         "path": "parts/mini-board/shots/01-marks/final.png",
-        "src": shot105
+        "src": shot107
       },
       {
         "node": "MiniBoard",
         "test": "numbers in empty squares",
         "path": "parts/mini-board/shots/02-numbers-in-empty-squares/final.png",
-        "src": shot106
+        "src": shot108
       },
       {
         "node": "SectionHeading",
         "test": "a full heading",
         "path": "parts/section-heading/shots/01-a-full-heading/final.png",
-        "src": shot107
+        "src": shot109
       },
       {
         "node": "SectionHeading",
         "test": "just a heading",
         "path": "parts/section-heading/shots/02-just-a-heading/final.png",
-        "src": shot108
+        "src": shot110
       },
       {
         "node": "Section",
         "test": "an anchored band",
         "path": "parts/section/shots/01-an-anchored-band/final.png",
-        "src": shot109
+        "src": shot111
       },
       {
         "node": "SpecEditor",
         "test": "readable before the editor loads",
         "path": "parts/spec-editor/shots/01-readable-before-the-editor-loads/final.png",
-        "src": shot110
+        "src": shot112
       },
       {
         "node": "SpecShot",
         "test": "a screenshot is shown",
         "path": "parts/spec-shot/shots/01-a-screenshot-is-shown/final.png",
-        "src": shot111
+        "src": shot113
       },
       {
         "node": "Stack",
         "test": "children keep their order",
         "path": "parts/stack/shots/01-children-keep-their-order/final.png",
-        "src": shot112
+        "src": shot114
       }
     ]
   }

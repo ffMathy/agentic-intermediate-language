@@ -1,6 +1,6 @@
 # Section · an anchored band
 
-✅ **Holds.** it held when it was last performed
+✅ **Holds.** The part renders a single region (section) element, named "Journey", whose content is "Hello", matching the band anchored as "journey". The id itself isn't exposed in the accessibility tree; the region and its "Hello" content are.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 

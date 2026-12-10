@@ -1,6 +1,6 @@
 # StopBuild · the build
 
-✅ **Holds.** The stop-6 article (linked as "6 Build" → #stop-6) has the level 3 heading "Build: an agent compiles the node, seeing only its own slice." The region "Generated code excerpt" shows seven lines: the /** choose(...) doc comment, "export function choose(board: Board, me: Mark = "O"): number {", "let bestIndex = -1;", "let bestScore = -Infinity;", "…", "return bestIndex;", "}". "export function choose" is highlighted in yellow.
+✅ **Holds.** Stop 5 (the BUILD stop that the "5 Build" link points to as #stop-5) has the level 3 heading "Build: an agent compiles the node, seeing only its own slice." Its region "Generated code excerpt" shows the seven lines: the doc comment, "export function choose(board: Board, me: Mark = "O"): number {", "let bestIndex = -1;", "let bestScore = -Infinity;", "…", "return bestIndex;" and "}". "export function choose" is a mark, shown with a yellow highlight.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 
@@ -9,7 +9,7 @@ _An agent performed this in the running app: it read the spec, set the scenario 
 ```gherkin
 Scenario: the build
 Given the page is open
-Then the article "stop-6" has the level 3 heading "Build: an agent compiles the node, seeing only its own slice."
+Then the article "stop-5" has the level 3 heading "Build: an agent compiles the node, seeing only its own slice."
 And the region named "Generated code excerpt" shows its seven lines, with "export function choose" highlighted
 ```
 

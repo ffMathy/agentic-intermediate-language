@@ -7,10 +7,10 @@
       "file": "01-in-claude-code/final.png",
       "doc": "01-in-claude-code/README.md",
       "ok": true,
-      "why": "The card \"In Claude Code\" shows \"/plugin marketplace add ffMathy/agentic-intermediate-language\" first, then \"/plugin install ail@agentic-intermediate-language\" below it. Each has its own Copy button. Both commands wrap across two lines but the text is complete.",
+      "why": "Under \"Start in two minutes\", the card \"In Claude Code\" shows \"/plugin marketplace add ffMathy/agentic-intermediate-language\" and then \"/plugin install ail@agentic-intermediate-language\", in that order, each with its own Copy button.",
       "steps": [
         {
-          "action": "scroll to “In Claude Code”",
+          "action": "scroll to “Start in two minutes”",
           "file": "01-in-claude-code/step-01.png"
         }
       ]
@@ -21,18 +21,18 @@
       "file": "02-in-a-terminal/final.png",
       "doc": "02-in-a-terminal/README.md",
       "ok": true,
-      "why": "The \"In a terminal\" card in the Get started section holds everything the scenario names, in order. It shows \"bun add -g github:ffMathy/agentic-intermediate-language\". Below that is a table with \"ail build\", \"ail show [what]\" and \"ail adopt\", in that order, each with its description. After the table it says \"That's the whole tool: three commands.\" and \"Run these inside a project, meaning any folder with an ail.config.json. To try the tic-tac-toe demo from this page:\". Then come \"git clone https://github.com/ffMathy/agentic-intermediate-language\", \"cd agentic-intermediate-language && bun install && bun link\", \"cd examples/tictactoe && bun install && ail build\" and \"ail show\" in that order. This final screen shows the last three of those, each with its own Copy button.",
+      "why": "In the #start section, the \"In a terminal\" card (beside \"In GitHub Copilot\", below \"In Claude Code\") shows \"bun add -g github:ffMathy/agentic-intermediate-language\". Its table lists \"ail build\", \"ail show [what]\" and \"ail adopt\" in that order, each with its description and a Copy button. After the table come \"That's the whole tool: three commands.\" and \"Run these inside a project, meaning any folder with an ail.config.json…\". Then come the commands \"git clone https://github.com/ffMathy/agentic-intermediate-language\", \"cd agentic-intermediate-language && bun install && bun link\", \"cd examples/tictactoe && bun install && ail build\" and \"ail show\", in that order.",
       "steps": [
         {
           "action": "scroll to “In a terminal”",
           "file": "02-in-a-terminal/step-01.png"
         },
         {
-          "action": "scroll to “Start in two minutes”",
+          "action": "click “Get started”",
           "file": "02-in-a-terminal/step-02.png"
         },
         {
-          "action": "scroll to “Needs Bun 1.2 or later.”",
+          "action": "scroll to “Start in two minutes”",
           "file": "02-in-a-terminal/step-03.png"
         },
         {
@@ -40,28 +40,16 @@
           "file": "02-in-a-terminal/step-04.png"
         },
         {
-          "action": "scroll to “Copy”",
+          "action": "scroll to “Read the Tic-Tac-Toe spec”",
           "file": "02-in-a-terminal/step-05.png"
         },
         {
-          "action": "scroll to “Read the Tic-Tac-Toe spec”",
+          "action": "scroll to “cd examples/tictactoe && bun install &&…”",
           "file": "02-in-a-terminal/step-06.png"
         },
         {
-          "action": "scroll to “ail show”",
+          "action": "scroll to “Needs Bun 1.2 or later.”",
           "file": "02-in-a-terminal/step-07.png"
-        },
-        {
-          "action": "go to /#start",
-          "file": "02-in-a-terminal/step-08.png"
-        },
-        {
-          "action": "scroll to “In a terminal”",
-          "file": "02-in-a-terminal/step-09.png"
-        },
-        {
-          "action": "press PageDown on “That's the whole tool: three commands.”",
-          "file": "02-in-a-terminal/step-10.png"
         }
       ]
     },
@@ -71,7 +59,7 @@
       "file": "03-what-to-do-next/final.png",
       "doc": "03-what-to-do-next/README.md",
       "ok": true,
-      "why": "The heading \"Start in two minutes\" is followed by the lead \"Install it, then describe a feature in plain words. You get a spec you can review, and code that is checked against it.\" Under the cards, \"Read the Tic-Tac-Toe spec\" comes first and \"View on GitHub ↗\" second. The first opened github.com/ffMathy/agentic-intermediate-language/tree/main/examples/tictactoe, the example's spec folder. The second opened the repository root, github.com/ffMathy/agentic-intermediate-language, shown now.",
+      "why": "Under the heading \"Start in two minutes\" comes the lead \"Install it, then describe a feature in plain words. You get a spec you can review, and code that is checked against it.\" Under the cards, \"Read the Tic-Tac-Toe spec\" comes first, then \"View on GitHub ↗\". The spec link opened the examples/tictactoe folder (tree/main/examples/tictactoe). The GitHub link opened the repository page, https://github.com/ffMathy/agentic-intermediate-language, shown now.",
       "steps": [
         {
           "action": "scroll to “Start in two minutes”",

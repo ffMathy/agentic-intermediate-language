@@ -7,19 +7,11 @@
       "file": "01-the-proof/final.png",
       "doc": "01-the-proof/README.md",
       "ok": true,
-      "why": "Stop 7 (opened at #stop-7) shows the heading \"Proof: the verify line becomes a test that plays every game.\" The other stops' headings in the tree are level 3. The accessibility tree was cut short before stop 7, so its heading level and the region's name were read from the screen and URL, not the tree. Below the heading, the derived check excerpt shows seven lines: \"// ail-derived-from: ComputerPlayer@0c990bfbddc62e20\", \"test(\"never loses\", () => {\", \"…\", \"explore(Array(9).fill(null), \"X\");\", \"expect(games).toBeGreaterThan(0);\", \"expect(xWins).toBe(0);\", \"});\". \"never loses\" is highlighted in yellow.",
+      "why": "The sixth stop (the article the \"6 Proof\" link #stop-6 points to) has the level 3 heading \"Proof: the verify line becomes a test that plays every game.\" The \"Derived check excerpt\" shows all seven lines: \"// ail-derived-from: ComputerPlayer@0c990bfbddc62e20\", \"test(\"never loses\", () => {\", \"…\", \"explore(Array(9).fill(null), \"X\");\", \"expect(games).toBeGreaterThan(0);\", \"expect(xWins).toBe(0);\" and \"});\". \"never loses\" is highlighted in yellow.",
       "steps": [
         {
-          "action": "click “7 Proof”",
-          "file": "01-the-proof/step-01.png"
-        },
-        {
-          "action": "scroll to “Proof: the verify line becomes a test t…”",
-          "file": "01-the-proof/step-02.png"
-        },
-        {
           "action": "scroll to “Derived check excerpt”",
-          "file": "01-the-proof/step-03.png"
+          "file": "01-the-proof/step-01.png"
         }
       ]
     }

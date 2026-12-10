@@ -1,6 +1,6 @@
 # ProductFigure · the picture
 
-✅ **Holds.** In stop 2 (Product), an img named "Each of the six promises is joined to the node that keeps it; promise 4 goes to ComputerPlayer" is shown, and its text includes "4 never loses" and "ComputerPlayer" (highlighted row 4 joined to the ComputerPlayer box).
+✅ **Holds.** The Product stop is shown. Its image is named "Each of the six promises is joined to the node that keeps it; promise 4 goes to ComputerPlayer" and contains the texts "4 never loses" (highlighted) and "ComputerPlayer".
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 

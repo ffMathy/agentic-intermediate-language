@@ -7,7 +7,7 @@
       "file": "01-a-card/final.png",
       "doc": "01-a-card/README.md",
       "ok": true,
-      "why": "it held when it was last performed"
+      "why": "The part shows \"Compile context: WatchADemo\", then \"Target, design tokens, glossary\" and \"Why chain: TicTacToe → App\" below it, each as a separate paragraph on its own line, in that order."
     },
     {
       "test": "a screenshot",
@@ -15,7 +15,21 @@
       "file": "02-a-screenshot/final.png",
       "doc": "02-a-screenshot/README.md",
       "ok": true,
-      "why": "it held when it was last performed"
+      "why": "The image named \"Screenshot of the app at the end of the check “winning”\" is shown: the tic-tac-toe board with X winning across the top row. The caption above it reads \"Your app today · localhost:3000\" followed by the green \"MATCHES\" pill."
+    },
+    {
+      "test": "nothing",
+      "dir": "03-nothing",
+      "file": "03-nothing/final.png",
+      "doc": "03-nothing/README.md",
+      "ok": true,
+      "why": "On the parts site page for the 'nothing' scenario, the part renders nothing. After waiting, the screen is only the empty page background and the accessibility tree is empty: no label, lines, caption, verdict or image appear.",
+      "steps": [
+        {
+          "action": "wait 1 s",
+          "file": "03-nothing/step-01.png"
+        }
+      ]
     }
   ]
 }

@@ -21,6 +21,11 @@ everyone would agree on. Don't report:
 - text you can't read clearly: a tall screenshot is drawn small, and the exact
   words are already checked by the node's tests. Report a text mismatch only
   when you can read the text clearly and it clearly differs from the spec
+- that something is fixed or sticky from one screenshot alone: a screenshot
+  is the window, often scrolled, so a band at its top or bottom edge is
+  usually the end of the section next to it (a jump to an anchor stops a
+  little above it). Report it only when the same element sits at the same
+  place in screenshots taken at clearly different scroll positions
 
 Reply with exactly one of:
 

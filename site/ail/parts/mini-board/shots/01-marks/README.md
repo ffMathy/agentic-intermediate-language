@@ -1,6 +1,6 @@
 # MiniBoard · marks
 
-✅ **Holds.** The hero figure's small board matches the marks "X___O____": an X in the top-left square and an O in the centre. Exactly two marks are drawn, one X (blue) and one O (red), and the other seven squares are empty. The figure's accessible text also ends with just "X O".
+✅ **Holds.** The MiniBoard for marks "X___O____" draws exactly two marks: an X in the top-left square (index 0) and an O in the centre (index 4). The other seven squares are empty, and the image's accessible name is "X O".
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 
@@ -14,11 +14,14 @@ Then exactly two marks are drawn: an X and an O
 
 **Test data**
 
-- none: the scenario starts from the app as it opens
+- nothing typed or made beyond what the steps below show
 
-**Steps** (0)
+**Steps** (1)
 
-The agent took no action: it judged the screen the app opened on.
+_Each screen is the app just before the agent's action, or what it showed while the agent watched._
+
+1. before: make the window 1024 × 1100<br>
+   <img src="step-01.png" width="320" alt="step 1: before: make the window 1024 × 1100">
 
 **The screen it ended on**
 

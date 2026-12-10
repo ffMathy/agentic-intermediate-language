@@ -1,6 +1,6 @@
 # Readers · the first reader
 
-✅ **Holds.** After the page opened, the "Stakeholder" tab is the only one shown as picked: green fill and light text, while Design, Engineer and Specialist are plain. The panel under the tabs shows "PRODUCT LEVEL" and the stakeholder text "Reads the six promises at the top…".
+✅ **Holds.** On page load the "Stakeholder" tab is the selected one: it is filled in the product-level green with light text, while "Design" and "Engineer" are plain. The panel under the tabs shows "PRODUCT LEVEL" and the stakeholder text "Reads the six promises at the top…".
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 
@@ -21,8 +21,8 @@ And the panel shows "PRODUCT LEVEL"
 
 _Each screen is the app just before the agent's action, or what it showed while the agent watched._
 
-1. before: scroll to “One spec, four readers”<br>
-   <img src="step-01.png" width="320" alt="step 1: before: scroll to “One spec, four readers”">
+1. before: scroll to “One spec, three readers”<br>
+   <img src="step-01.png" width="320" alt="step 1: before: scroll to “One spec, three readers”">
 
 **The screen it ended on**
 

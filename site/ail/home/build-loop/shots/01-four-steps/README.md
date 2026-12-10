@@ -1,6 +1,6 @@
 # BuildLoop · four steps
 
-✅ **Holds.** The section at #loop, headed "How a spec becomes code you can trust", lists its numbered steps in order: 1 "Write", 2 "Build", 3 "Check", 4 "Ask". Below them the note reads "Example question. In the real Tic-Tac-Toe spec the answer is already written down: “New game” keeps the opponent you chose (see the GameReducer node)." So it shows both "Example question." and "(see the GameReducer node)".
+✅ **Holds.** The 'How it builds' band (the nav's #loop target) shows four step cards side by side: "Write", "Build", "Check", "Ask", in that order. Below them, the STOP example box's note reads "Example question. In the real Tic-Tac-Toe spec the answer is already written down: “New game” keeps the opponent you chose (see the GameReducer node)." That note contains both "Example question." and "(see the GameReducer node)".
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 
@@ -22,11 +22,11 @@ And it shows the text "(see the GameReducer node)"
 
 _Each screen is the app just before the agent's action, or what it showed while the agent watched._
 
-1. before: click “How it builds”<br>
-   <img src="step-01.png" width="320" alt="step 1: before: click “How it builds”">
+1. before: scroll to “How a spec becomes code you can trust”<br>
+   <img src="step-01.png" width="320" alt="step 1: before: scroll to “How a spec becomes code you can trust”">
 
-2. before: scroll to “How a spec becomes code you can trust”<br>
-   <img src="step-02.png" width="320" alt="step 2: before: scroll to “How a spec becomes code you can trust”">
+2. before: scroll to “Example question.”<br>
+   <img src="step-02.png" width="320" alt="step 2: before: scroll to “Example question.”">
 
 **The screen it ended on**
 

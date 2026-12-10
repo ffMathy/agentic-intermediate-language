@@ -6,14 +6,22 @@
       "dir": "01-a-stop",
       "file": "01-a-stop/final.png",
       "doc": "01-a-stop/README.md",
-      "ok": false,
-      "why": "The scenario gives a stop the props headline \"System level\", excerpt label \"Spec excerpt\" and turns-into text \"Tests.\". The only stop numbered 4 in the app has the heading \"System level: one exact shape, one exact rule, examples that run.\", the region \"System-level spec excerpt\" and the turns-into text \"rules.ts, plus one unit test per example line. …\". Where does the app show a stop with the Given's exact props? If none does, should this scenario be checked against stop 4's real props, so only the anatomy (id, marker, chip, reader, h3, excerpt region, \"Turns into:\" text) is judged?",
+      "ok": true,
+      "why": "Going to #stop-4 scrolled this article to the top, so its id is \"stop-4\". It shows the marker \"4\" on the rail, the chip \"SYSTEM\", \"Who reads this: engineers\" and a level 3 heading \"System level\". It holds the region \"Spec excerpt\" and the paragraph \"Turns into: Tests.\"",
       "steps": [
         {
-          "action": "scroll to “System level: one exact shape, one exac…”",
+          "action": "go to /home/journey/journey-stop/a-stop#stop-4",
           "file": "01-a-stop/step-01.png"
         }
       ]
+    },
+    {
+      "test": "a stop with a file to browse",
+      "dir": "02-a-stop-with-a-file-to-browse",
+      "file": "02-a-stop-with-a-file-to-browse/final.png",
+      "doc": "02-a-stop-with-a-file-to-browse/README.md",
+      "ok": true,
+      "why": "Under the spec excerpt the stop shows a link reading \"Open the whole file in the spec browser ↓\", and its href is \"#spec/tictactoe/ail-file.ail.md\", as the scenario states."
     }
   ]
 }

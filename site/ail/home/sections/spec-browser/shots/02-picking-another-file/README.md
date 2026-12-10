@@ -1,6 +1,6 @@
 # SpecBrowser · picking another file
 
-✅ **Holds.** it held when it was last performed
+✅ **Holds.** After picking board/board-view/board-view.ail.md, it is highlighted in the file list. tictactoe.ail.md was not highlighted when I scrolled to it in step 8. The region named "Source of board/board-view/board-view.ail.md" exists (step 7 scrolled to it) and shows "node BoardView : view" on line 4.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 
@@ -18,12 +18,24 @@ And the region named "Source of board/board-view/board-view.ail.md" contains "no
 
 - nothing typed or made beyond what the steps below show
 
-**Steps** (1)
+**Steps** (5)
 
 _Each screen is the app just before the agent's action, or what it showed while the agent watched._
 
-1. before: click “board/board-view/board-view.ail.md”<br>
-   <img src="step-01.png" width="320" alt="step 1: before: click “board/board-view/board-view.ail.md”">
+1. before: scroll to “Browse the specs”<br>
+   <img src="step-01.png" width="320" alt="step 1: before: scroll to “Browse the specs”">
+
+2. before: scroll to “Source of tictactoe.ail.md”<br>
+   <img src="step-02.png" width="320" alt="step 2: before: scroll to “Source of tictactoe.ail.md”">
+
+3. before: click “board-view.ail.md”<br>
+   <img src="step-03.png" width="320" alt="step 3: before: click “board-view.ail.md”">
+
+4. before: scroll to “tictactoe.ail.md”<br>
+   <img src="step-04.png" width="320" alt="step 4: before: scroll to “tictactoe.ail.md”">
+
+5. before: scroll to “Source of board/board-view/board-view.a…”<br>
+   <img src="step-05.png" width="320" alt="step 5: before: scroll to “Source of board/board-view/board-view.a…”">
 
 **The screen it ended on**
 

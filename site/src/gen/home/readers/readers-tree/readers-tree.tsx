@@ -1,6 +1,11 @@
+import type { CSSProperties } from "react";
 import { Stack } from "../../../parts/stack/stack";
 
-type Reader = "stakeholder" | "design" | "engineer";
+export type Reader = "stakeholder" | "design" | "engineer";
+
+export type ReadersTreeProps = {
+  reader: Reader;
+};
 
 type TreeNode = {
   name: string;
@@ -8,7 +13,13 @@ type TreeNode = {
   y: number;
 };
 
-const NODE_READER: Record<string, Reader> = {
+const readerColor: Record<Reader, string> = {
+  stakeholder: "var(--color-level-product)",
+  design: "var(--color-level-experience)",
+  engineer: "var(--color-level-system)",
+};
+
+const nodeReader: Record<string, Reader> = {
   TicTacToe: "stakeholder",
   App: "design",
   BoardKit: "design",
@@ -24,13 +35,7 @@ const NODE_READER: Record<string, Reader> = {
   ComputerPlayer: "engineer",
 };
 
-const READER_COLOR: Record<Reader, string> = {
-  stakeholder: "var(--color-level-product)",
-  design: "var(--color-level-experience)",
-  engineer: "var(--color-level-system)",
-};
-
-const WIDE_NODES: TreeNode[] = [
+const wideNodes: TreeNode[] = [
   { name: "TicTacToe", x: 272, y: 8 },
   { name: "App", x: 60, y: 56 },
   { name: "BoardKit", x: 172, y: 56 },
@@ -46,7 +51,7 @@ const WIDE_NODES: TreeNode[] = [
   { name: "ChooseOpponent", x: 112, y: 168 },
 ];
 
-const EDGES: [string, string][] = [
+const edges: [string, string][] = [
   ["TicTacToe", "App"],
   ["TicTacToe", "BoardKit"],
   ["TicTacToe", "Engine"],
@@ -61,35 +66,56 @@ const EDGES: [string, string][] = [
   ["PlayAGame", "ChooseOpponent"],
 ];
 
-const OUTLINE_ROWS: [string, number][] = [
-  ["TicTacToe", 4],
-  ["App", 28],
-  ["PlayAGame", 52],
-  ["NewGameButton", 76],
-  ["ChooseOpponent", 76],
-  ["WatchADemo", 52],
-  ["BoardKit", 28],
-  ["Engine", 28],
-  ["GameState", 52],
-  ["Rules", 52],
-  ["GameReducer", 52],
-  ["ComputerPlayer", 52],
-  ["UiKit", 28],
+const outlineOrder: string[] = [
+  "TicTacToe",
+  "App",
+  "PlayAGame",
+  "NewGameButton",
+  "ChooseOpponent",
+  "WatchADemo",
+  "BoardKit",
+  "Engine",
+  "GameState",
+  "Rules",
+  "GameReducer",
+  "ComputerPlayer",
+  "UiKit",
 ];
 
-const OUTLINE_NODES: TreeNode[] = OUTLINE_ROWS.map(([name, x], i) => ({
+const outlineX: Record<string, number> = {
+  TicTacToe: 4,
+  App: 28,
+  BoardKit: 28,
+  Engine: 28,
+  UiKit: 28,
+  PlayAGame: 52,
+  WatchADemo: 52,
+  GameState: 52,
+  Rules: 52,
+  GameReducer: 52,
+  ComputerPlayer: 52,
+  NewGameButton: 76,
+  ChooseOpponent: 76,
+};
+
+const outlineNodes: TreeNode[] = outlineOrder.map((name, i) => ({
   name,
-  x,
+  x: outlineX[name],
   y: 4 + 28 * i,
 }));
 
-function findNode(nodes: TreeNode[], name: string): TreeNode {
-  return nodes.find((n) => n.name === name) as TreeNode;
+const edgeStyle: CSSProperties = {
+  stroke: "var(--color-border)",
+  strokeWidth: 1,
+};
+
+function find(list: TreeNode[], name: string): TreeNode {
+  return list.find((n) => n.name === name) as TreeNode;
 }
 
-function rectProps(lit: boolean, reader: Reader) {
+function rectStyle(lit: boolean, reader: Reader): CSSProperties {
   return lit
-    ? { fill: READER_COLOR[reader] }
+    ? { fill: readerColor[reader], stroke: "none" }
     : {
         fill: "var(--color-surface-raised)",
         stroke: "var(--color-border)",
@@ -98,139 +124,137 @@ function rectProps(lit: boolean, reader: Reader) {
       };
 }
 
-function textProps(lit: boolean) {
-  return lit
-    ? { fill: "var(--color-on-accent)", fontWeight: 700 }
-    : { fill: "var(--color-text-muted)", fontWeight: 400 };
+function textStyle(lit: boolean, size: number): CSSProperties {
+  return {
+    fontFamily: "var(--font-mono)",
+    fontSize: size,
+    fill: lit ? "var(--color-on-accent)" : "var(--color-text-muted)",
+    fontWeight: lit ? 700 : 400,
+  };
 }
 
-/** "the nodes written at the given reader's level are filled with their level's color, and the rest fade back" */
-export function ReadersTree({ reader }: { reader: Reader }) {
+/** "a simplified Tic-Tac-Toe tree with thirteen of its nineteen nodes, and a note under it saying which parts are left out; the nodes written at the given reader's level are filled with their level's color, and the rest fade back" */
+export function ReadersTree({ reader }: ReadersTreeProps) {
   const label = `The Tic-Tac-Toe spec tree, with the level written for the ${reader} highlighted`;
-  const isLit = (name: string) => NODE_READER[name] === reader;
+  const isLit = (name: string): boolean => nodeReader[name] === reader;
 
   return (
-    <Stack dir="v" gap="space.2" align="stretch">
-      <svg
-        className="ail-wide"
-        role="img"
-        aria-label={label}
-        viewBox="0 0 640 200"
-        style={{ width: "100%", height: "auto" }}
-      >
-        {EDGES.map(([from, to]) => {
-          const p = findNode(WIDE_NODES, from);
-          const c = findNode(WIDE_NODES, to);
-          return (
-            <line
-              key={`${from}-${to}`}
-              x1={p.x + 48}
-              y1={p.y + 24}
-              x2={c.x + 48}
-              y2={c.y}
-              stroke="var(--color-border)"
-              strokeWidth={1}
-            />
-          );
-        })}
-        {WIDE_NODES.map((n) => {
-          const lit = isLit(n.name);
-          return (
-            <g key={n.name} data-lit={lit ? "true" : "false"}>
-              <rect
-                x={n.x}
-                y={n.y}
-                width={96}
-                height={24}
-                rx={6}
-                {...rectProps(lit, reader)}
-              />
-              <text
-                x={n.x + 48}
-                y={n.y + 12}
-                textAnchor="middle"
-                dominantBaseline="central"
-                fontFamily="var(--font-mono)"
-                fontSize={11}
-                {...textProps(lit)}
-              >
-                {n.name}
-              </text>
-            </g>
-          );
-        })}
-      </svg>
-      <svg
-        className="ail-narrow"
-        role="img"
-        aria-label={label}
-        viewBox="0 0 300 372"
-        style={{ width: "100%", maxWidth: "320px", height: "auto" }}
-      >
-        {EDGES.map(([from, to]) => {
-          const p = findNode(OUTLINE_NODES, from);
-          const c = findNode(OUTLINE_NODES, to);
-          const cx = p.x + 10;
-          const cy = c.y + 11;
-          return (
-            <g key={`${from}-${to}`}>
+    <div>
+      <Stack dir="v" gap="space.2" align="stretch">
+        <svg
+          className="ail-wide"
+          viewBox="0 0 640 200"
+          role="img"
+          aria-label={label}
+          style={{ width: "100%", height: "auto" }}
+        >
+          {edges.map(([from, to]) => {
+            const p = find(wideNodes, from);
+            const c = find(wideNodes, to);
+            return (
               <line
-                x1={cx}
-                y1={p.y + 22}
-                x2={cx}
-                y2={cy}
-                stroke="var(--color-border)"
-                strokeWidth={1}
+                key={`${from}-${to}`}
+                x1={p.x + 48}
+                y1={p.y + 24}
+                x2={c.x + 48}
+                y2={c.y}
+                style={edgeStyle}
               />
-              <line
-                x1={cx}
-                y1={cy}
-                x2={c.x}
-                y2={cy}
-                stroke="var(--color-border)"
-                strokeWidth={1}
-              />
-            </g>
-          );
-        })}
-        {OUTLINE_NODES.map((n) => {
-          const lit = isLit(n.name);
-          return (
-            <g key={n.name} data-lit={lit ? "true" : "false"}>
-              <rect
-                x={n.x}
-                y={n.y}
-                width={180}
-                height={22}
-                rx={6}
-                {...rectProps(lit, reader)}
-              />
-              <text
-                x={n.x + 10}
-                y={n.y + 11}
-                textAnchor="start"
-                dominantBaseline="central"
-                fontFamily="var(--font-mono)"
-                fontSize={13}
-                {...textProps(lit)}
-              >
-                {n.name}
-              </text>
-            </g>
-          );
-        })}
-      </svg>
-      <p
-        style={{
-          fontFamily: "var(--font-sans)",
-          fontSize: "var(--font-tiny)",
-          fontStyle: "italic",
-          color: "var(--color-text-muted)",
-          margin: 0,
-        }}
-      >
-        Simplified: the six parts inside BoardKit and UiKit are not drawn.
-      </p>
-    </Stack>
+            );
+          })}
+          {wideNodes.map((n) => {
+            const lit = isLit(n.name);
+            return (
+              <g key={n.name} data-lit={lit ? "true" : "false"}>
+                <rect
+                  x={n.x}
+                  y={n.y}
+                  width={96}
+                  height={24}
+                  rx={6}
+                  style={rectStyle(lit, reader)}
+                />
+                <text
+                  x={n.x + 48}
+                  y={n.y + 12}
+                  textAnchor="middle"
+                  dominantBaseline="central"
+                  style={textStyle(lit, 11)}
+                >
+                  {n.name}
+                </text>
+              </g>
+            );
+          })}
+        </svg>
+        <svg
+          className="ail-narrow"
+          viewBox="0 0 300 372"
+          role="img"
+          aria-label={label}
+          style={{ width: "100%", maxWidth: "320px", height: "auto" }}
+        >
+          {edges.map(([from, to]) => {
+            const p = find(outlineNodes, from);
+            const c = find(outlineNodes, to);
+            const lineX = p.x + 10;
+            const midY = c.y + 11;
+            return (
+              <g key={`${from}-${to}`}>
+                <line
+                  x1={lineX}
+                  y1={p.y + 22}
+                  x2={lineX}
+                  y2={midY}
+                  style={edgeStyle}
+                />
+                <line
+                  x1={lineX}
+                  y1={midY}
+                  x2={c.x}
+                  y2={midY}
+                  style={edgeStyle}
+                />
+              </g>
+            );
+          })}
+          {outlineNodes.map((n) => {
+            const lit = isLit(n.name);
+            return (
+              <g key={n.name} data-lit={lit ? "true" : "false"}>
+                <rect
+                  x={n.x}
+                  y={n.y}
+                  width={180}
+                  height={22}
+                  rx={6}
+                  style={rectStyle(lit, reader)}
+                />
+                <text
+                  x={n.x + 10}
+                  y={n.y + 11}
+                  textAnchor="start"
+                  dominantBaseline="central"
+                  style={textStyle(lit, 13)}
+                >
+                  {n.name}
+                </text>
+              </g>
+            );
+          })}
+        </svg>
+        <p
+          style={{
+            fontFamily: "var(--font-sans)",
+            fontSize: "var(--font-tiny)",
+            fontStyle: "italic",
+            color: "var(--color-text-muted)",
+            margin: 0,
+          }}
+        >
+          Simplified: the six parts inside BoardKit and UiKit are not drawn.
+        </p>
+      </Stack>
+    </div>
   );
 }

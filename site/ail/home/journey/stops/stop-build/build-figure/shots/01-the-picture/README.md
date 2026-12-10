@@ -1,6 +1,6 @@
 # BuildFigure · the picture
 
-✅ **Holds.** In stop 6 (Build), the accessibility tree shows an img named "The ComputerPlayer node goes into a compiler agent and comes out as a 69-line file; a reviewer reads the 27-line node". The screenshot shows the figure with "compiler" and "agent" in the hexagon, and the bars labelled "27 lines" and "69 lines".
+✅ **Holds.** Stop 5 (Build) shows an img named "The ComputerPlayer node goes into a compiler agent and comes out as a 69-line file; a reviewer reads the 27-line node". It visibly contains "compiler", "agent", "27 lines" and "69 lines".
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 

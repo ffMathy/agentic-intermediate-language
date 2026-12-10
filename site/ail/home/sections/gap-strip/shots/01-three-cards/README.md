@@ -1,6 +1,6 @@
 # GapStrip · three cards
 
-✅ **Holds.** The page shows the eyebrow "THE PROBLEM" directly above the level 2 heading "Between a prompt and the code, there is nothing to review." The section's level 3 headings read "A prompt is too vague", "Code is too detailed" and "AIL is the layer in between", in that order, in both the screenshot and the accessibility tree.
+✅ **Holds.** The section shows the paragraph "THE PROBLEM" directly above the level 2 heading "Between a prompt and the code, there is nothing to review." Its level 3 headings read "A prompt is too vague", "Code is too detailed" and "AIL is the layer in between", in that order, both on screen and in the accessibility tree.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 

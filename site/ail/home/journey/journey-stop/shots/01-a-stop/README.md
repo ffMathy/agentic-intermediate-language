@@ -1,6 +1,6 @@
 # JourneyStop · a stop
 
-❌ **Does not hold.** The scenario gives a stop the props headline "System level", excerpt label "Spec excerpt" and turns-into text "Tests.". The only stop numbered 4 in the app has the heading "System level: one exact shape, one exact rule, examples that run.", the region "System-level spec excerpt" and the turns-into text "rules.ts, plus one unit test per example line. …". Where does the app show a stop with the Given's exact props? If none does, should this scenario be checked against stop 4's real props, so only the anatomy (id, marker, chip, reader, h3, excerpt region, "Turns into:" text) is judged?
+✅ **Holds.** Going to #stop-4 scrolled this article to the top, so its id is "stop-4". It shows the marker "4" on the rail, the chip "SYSTEM", "Who reads this: engineers" and a level 3 heading "System level". It holds the region "Spec excerpt" and the paragraph "Turns into: Tests."
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 
@@ -21,8 +21,8 @@ And it holds the region named "Spec excerpt" and the text "Turns into:" followed
 
 _Each screen is the app just before the agent's action, or what it showed while the agent watched._
 
-1. before: scroll to “System level: one exact shape, one exac…”<br>
-   <img src="step-01.png" width="320" alt="step 1: before: scroll to “System level: one exact shape, one exac…”">
+1. before: go to /home/journey/journey-stop/a-stop#stop-4<br>
+   <img src="step-01.png" width="320" alt="step 1: before: go to /home/journey/journey-stop/a-stop#stop-4">
 
 **The screen it ended on**
 

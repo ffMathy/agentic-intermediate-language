@@ -1,6 +1,6 @@
 # WalkPicture · a stale chapter
 
-✅ **Holds.** The build walkthrough is at "Chapter 2 of 10", "What is out of date". The tree image was found by its full accessible name "Tic-Tac-Toe spec · 16 nodes: TicTacToe: up to date; App: out of date; …", which lists the 16 nodes in drawing order. In the picture, the boxes "App" and "WatchADemo" read "stale" with an amber outline, and the box "Rules" reads "✓ fresh".
+✅ **Holds.** The image is named "Tic-Tac-Toe spec · 16 nodes: TicTacToe: up to date; App: out of date; PlayAGame: up to date; WatchADemo: out of date; …; ComputerPlayer: up to date". That name lists all 16 nodes in the spec's drawing order. On screen the App and WatchADemo boxes read "stale" and the Rules box reads "✓ fresh".
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 
@@ -15,35 +15,11 @@ And the boxes of "WatchADemo" and "App" read "stale", and the box of "Rules" rea
 
 **Test data**
 
-- nothing typed or made beyond what the steps below show
+- none: the scenario starts from the app as it opens
 
-**Steps** (8)
+**Steps** (0)
 
-_Each screen is the app just before the agent's action, or what it showed while the agent watched._
-
-1. before: click “Watch it work”<br>
-   <img src="step-01.png" width="320" alt="step 1: before: click “Watch it work”">
-
-2. before: scroll to “ail build”<br>
-   <img src="step-02.png" width="320" alt="step 2: before: scroll to “ail build”">
-
-3. before: scroll to “ail build”<br>
-   <img src="step-03.png" width="320" alt="step 3: before: scroll to “ail build”">
-
-4. before: scroll to “Engine · library”<br>
-   <img src="step-04.png" width="320" alt="step 4: before: scroll to “Engine · library”">
-
-5. before: press PageDown<br>
-   <img src="step-05.png" width="320" alt="step 5: before: press PageDown">
-
-6. before: click “Next”<br>
-   <img src="step-06.png" width="320" alt="step 6: before: click “Next”">
-
-7. before: scroll to “Engine · library”<br>
-   <img src="step-07.png" width="320" alt="step 7: before: scroll to “Engine · library”">
-
-8. before: hover over “Tic-Tac-Toe spec · 16 nodes: TicTacToe:…”<br>
-   <img src="step-08.png" width="320" alt="step 8: before: hover over “Tic-Tac-Toe spec · 16 nodes: TicTacToe:…”">
+The agent took no action: it judged the screen the app opened on.
 
 **The screen it ended on**
 

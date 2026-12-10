@@ -7,17 +7,7 @@
       "file": "01-on-the-first-chapter/final.png",
       "doc": "01-on-the-first-chapter/README.md",
       "ok": true,
-      "why": "On chapter 1 of 10 (\"The spec changes, not code\"), the play button reads \"Play\". The controls row shows three buttons in order: Previous (accessible name \"Previous chapter\", found by that name earlier), Play, then Next. Previous is greyed out at reduced opacity, which is how a disabled button looks. Next is shown at full strength, so it is enabled.",
-      "steps": [
-        {
-          "action": "click “Watch it work”",
-          "file": "01-on-the-first-chapter/step-01.png"
-        },
-        {
-          "action": "scroll to “Previous chapter”",
-          "file": "01-on-the-first-chapter/step-02.png"
-        }
-      ]
+      "why": "The row shows the buttons \"Previous chapter\" (text \"Previous\"), \"Play\" and \"Next chapter\" (text \"Next\"), in that order. \"Previous chapter\" is marked [disabled] and drawn faded, while \"Next chapter\" carries no disabled mark."
     },
     {
       "test": "moving on",
@@ -25,38 +15,11 @@
       "file": "02-moving-on/final.png",
       "doc": "02-moving-on/README.md",
       "ok": true,
-      "why": "I opened chapter 2 with \"Next chapter\" and pressed Play, so the play button read \"Pause\" on a middle chapter. One press of \"Next chapter\" moved it to \"Chapter 3 of 10\", titled \"Checks written once, then pinned\", which is highlighted in the chapter row with its progress bar just starting. It stayed on chapter 3 for 0.5 s, 1 s and 1.5 s after the press, so it advanced exactly one chapter. The play button still reads \"Pause\".",
+      "why": "With the play button reading \"Pause\", I pressed \"Next chapter\" once. The page then shows a single report, \"Asked for: next chapter\", so the controls asked for the next chapter once.",
       "steps": [
         {
-          "action": "scroll to “Next chapter”",
+          "action": "click “Next chapter”",
           "file": "02-moving-on/step-01.png"
-        },
-        {
-          "action": "click “Next chapter”",
-          "file": "02-moving-on/step-02.png"
-        },
-        {
-          "action": "click “Play”",
-          "file": "02-moving-on/step-03.png"
-        },
-        {
-          "action": "click “Next chapter”",
-          "file": "02-moving-on/step-04.png"
-        },
-        {
-          "action": "0.5 s after click “Next chapter”",
-          "file": "02-moving-on/step-05.png",
-          "watched": true
-        },
-        {
-          "action": "1 s after click “Next chapter”",
-          "file": "02-moving-on/step-06.png",
-          "watched": true
-        },
-        {
-          "action": "1.5 s after click “Next chapter”",
-          "file": "02-moving-on/step-07.png",
-          "watched": true
         }
       ]
     }

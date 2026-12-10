@@ -7,7 +7,7 @@
       "file": "01-a-branch-chapter/final.png",
       "doc": "01-a-branch-chapter/README.md",
       "ok": true,
-      "why": "it held when it was last performed"
+      "why": "The part shows the paragraph \"Chapter 7 of 10 · a branch off the main path\", then a level 3 heading \"Branch: the spec must decide\", with the paragraph \"Suppose only what had changed.\" directly under it."
     }
   ]
 }

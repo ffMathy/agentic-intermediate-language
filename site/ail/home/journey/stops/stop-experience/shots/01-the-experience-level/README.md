@@ -1,6 +1,6 @@
 # StopExperience · the experience level
 
-✅ **Holds.** The third journey article (the one the "3 Experience" link #stop-3 points to) has the level 3 heading "Experience level: what the player sees, as scenarios anyone can test." Below it, the region "Experience-level spec excerpt" shows eleven lines on screen. They run from "node PlayAGame : flow   level: experience" through "…", the scenario, "how" and "decide the computer answers after 300 ms" to "rejected a random pause because it makes behaviour unpredictable and tests slow". "the computer places an O" is a highlighted mark in that region.
+✅ **Holds.** The third stop's article has the level 3 heading "Experience level: what the player sees, as scenarios anyone can test." The "3 Experience" link in the journey map points to #stop-3, which is where I took the id from. The region "Experience-level spec excerpt" shows all eleven lines, from "node PlayAGame : flow   level: 2-experience" to "rejected a random pause because it makes behaviour unpredictable and tests slow". Only "the computer places an O" is marked and highlighted in yellow.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 
@@ -24,8 +24,8 @@ _Each screen is the app just before the agent's action, or what it showed while 
 1. before: scroll to “Experience level: what the player sees,…”<br>
    <img src="step-01.png" width="320" alt="step 1: before: scroll to “Experience level: what the player sees,…”">
 
-2. before: scroll to “the computer places an O”<br>
-   <img src="step-02.png" width="320" alt="step 2: before: scroll to “the computer places an O”">
+2. before: scroll to “Experience-level spec excerpt”<br>
+   <img src="step-02.png" width="320" alt="step 2: before: scroll to “Experience-level spec excerpt”">
 
 **The screen it ended on**
 

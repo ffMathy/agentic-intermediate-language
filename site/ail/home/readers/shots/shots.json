@@ -7,10 +7,10 @@
       "file": "01-the-first-reader/final.png",
       "doc": "01-the-first-reader/README.md",
       "ok": true,
-      "why": "After the page opened, the \"Stakeholder\" tab is the only one shown as picked: green fill and light text, while Design, Engineer and Specialist are plain. The panel under the tabs shows \"PRODUCT LEVEL\" and the stakeholder text \"Reads the six promises at the top…\".",
+      "why": "On page load the \"Stakeholder\" tab is the selected one: it is filled in the product-level green with light text, while \"Design\" and \"Engineer\" are plain. The panel under the tabs shows \"PRODUCT LEVEL\" and the stakeholder text \"Reads the six promises at the top…\".",
       "steps": [
         {
-          "action": "scroll to “One spec, four readers”",
+          "action": "scroll to “One spec, three readers”",
           "file": "01-the-first-reader/step-01.png"
         }
       ]
@@ -21,14 +21,14 @@
       "file": "02-picking-another-reader/final.png",
       "doc": "02-picking-another-reader/README.md",
       "ok": true,
-      "why": "After clicking \"Specialist\", that tab has the picked style (filled crimson background, light text). \"Stakeholder\" has the plain style (surface background, dark text). The panel under the tabs reads \"SPECIALIST LEVEL\" with the text \"Reads the algorithm, its invariant and how it is proved: full minimax, memoized by board, checked against every possible game.\"",
+      "why": "After clicking \"Engineer\", that tab is shown picked (filled in the system level's orange) while \"Stakeholder\" and \"Design\" are plain and unpicked. The panel under the tabs reads \"SYSTEM LEVEL\", followed by \"Reads everything down to the contracts and the algorithms…\".",
       "steps": [
         {
-          "action": "scroll to “One spec, four readers”",
+          "action": "scroll to “One spec, three readers”",
           "file": "02-picking-another-reader/step-01.png"
         },
         {
-          "action": "click “Specialist”",
+          "action": "click “Engineer”",
           "file": "02-picking-another-reader/step-02.png"
         }
       ]
@@ -39,10 +39,10 @@
       "file": "03-arrow-keys/final.png",
       "doc": "03-arrow-keys/README.md",
       "ok": true,
-      "why": "After clicking \"Stakeholder\" and pressing the left arrow on it, the \"Specialist\" tab has the picked dark red background and a focus ring around it. \"Stakeholder\" shows the plain style. The panel below now reads \"SPECIALIST LEVEL\", so the selection wrapped from the first tab to the last and focus moved with it.",
+      "why": "After pressing ArrowLeft once on the focused \"Stakeholder\" tab, the \"Engineer\" tab is the picked one: it has the orange reader colour fill, \"Stakeholder\" and \"Design\" are plain, and the panel reads \"SYSTEM LEVEL\". Engineer also shows the focus ring (an outer outline), so focus moved to it with the selection, wrapping from the first tab to the last.",
       "steps": [
         {
-          "action": "scroll to “One spec, four readers”",
+          "action": "scroll to “One spec, three readers”",
           "file": "03-arrow-keys/step-01.png"
         },
         {

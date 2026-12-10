@@ -1,6 +1,6 @@
 # WalkTimeline · the chapters
 
-✅ **Holds.** it held when it was last performed
+✅ **Holds.** The accessibility tree shows a list named "Chapters" with the buttons "Chapter 1: One", "Chapter 2: Two" and "Chapter 3: Three", in that order. On screen, One's bar is fully filled, Two's is half filled and Three's is empty, so only "Chapter 2: Two" renders as current. The tree doesn't list aria-current, so the current-step check is judged from the rendering, not the attribute itself.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 

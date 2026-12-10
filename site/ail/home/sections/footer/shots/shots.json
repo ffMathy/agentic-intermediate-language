@@ -7,10 +7,10 @@
       "file": "01-the-links/final.png",
       "doc": "01-the-links/README.md",
       "ok": true,
-      "why": "Each footer link opened its stated destination. Shapeshifter → github.com/ffMathy/Shapeshifter; Valafind → github.com/ffMathy/valafind; GitHub → the agentic-intermediate-language repository; Design proposal → blob/main/docs/proposal.md; Language definition → docs/language.md; Claude Code guide → docs/claude-code.md; Cursor guide → docs/cursor.md; Copilot guide → docs/copilot.md; This site's spec → tree/main/site (the screen now shows the repository's site folder).",
+      "why": "I clicked each footer link from the running page. \"Shapeshifter\" opened github.com/ffMathy/Shapeshifter and \"Valafind\" opened github.com/ffMathy/valafind. \"GitHub\" opened the agentic-intermediate-language repository. \"Design proposal\" opened docs/proposal.md, \"Language definition\" docs/language.md, \"Claude Code guide\" docs/claude-code.md, \"Cursor guide\" docs/cursor.md and \"Copilot guide\" docs/copilot.md. \"This site's spec\" opened tree/main/site, the site folder now shown with its ail/ spec folder.",
       "steps": [
         {
-          "action": "scroll to “More about AIL”",
+          "action": "scroll to “This site's spec”",
           "file": "01-the-links/step-01.png"
         },
         {
@@ -18,7 +18,7 @@
           "file": "01-the-links/step-02.png"
         },
         {
-          "action": "go to /",
+          "action": "go to http://localhost:4175/",
           "file": "01-the-links/step-03.png"
         },
         {
@@ -34,11 +34,11 @@
           "file": "01-the-links/step-06.png"
         },
         {
-          "action": "scroll to “More about AIL”",
+          "action": "scroll to “This site's spec”",
           "file": "01-the-links/step-07.png"
         },
         {
-          "action": "click “GitHub”",
+          "action": "click “Design proposal”",
           "file": "01-the-links/step-08.png"
         },
         {
@@ -46,19 +46,19 @@
           "file": "01-the-links/step-09.png"
         },
         {
-          "action": "scroll to “Design proposal”",
+          "action": "scroll to “This site's spec”",
           "file": "01-the-links/step-10.png"
         },
         {
-          "action": "click “Design proposal”",
+          "action": "click “GitHub”",
           "file": "01-the-links/step-11.png"
         },
         {
-          "action": "go to /",
+          "action": "go to http://localhost:4175/",
           "file": "01-the-links/step-12.png"
         },
         {
-          "action": "scroll to “Language definition”",
+          "action": "scroll to “This site's spec”",
           "file": "01-the-links/step-13.png"
         },
         {
@@ -66,11 +66,11 @@
           "file": "01-the-links/step-14.png"
         },
         {
-          "action": "go to /",
+          "action": "go to http://localhost:4175/",
           "file": "01-the-links/step-15.png"
         },
         {
-          "action": "scroll to “Claude Code guide”",
+          "action": "scroll to “This site's spec”",
           "file": "01-the-links/step-16.png"
         },
         {
@@ -78,11 +78,11 @@
           "file": "01-the-links/step-17.png"
         },
         {
-          "action": "go to /",
+          "action": "go to http://localhost:4175/",
           "file": "01-the-links/step-18.png"
         },
         {
-          "action": "scroll to “Cursor guide”",
+          "action": "scroll to “This site's spec”",
           "file": "01-the-links/step-19.png"
         },
         {
@@ -90,11 +90,11 @@
           "file": "01-the-links/step-20.png"
         },
         {
-          "action": "go to /",
+          "action": "go to http://localhost:4175/",
           "file": "01-the-links/step-21.png"
         },
         {
-          "action": "scroll to “Copilot guide”",
+          "action": "scroll to “This site's spec”",
           "file": "01-the-links/step-22.png"
         },
         {
@@ -102,7 +102,7 @@
           "file": "01-the-links/step-23.png"
         },
         {
-          "action": "go to /",
+          "action": "go to http://localhost:4175/",
           "file": "01-the-links/step-24.png"
         },
         {

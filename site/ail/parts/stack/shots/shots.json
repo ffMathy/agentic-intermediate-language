@@ -7,7 +7,7 @@
       "file": "01-children-keep-their-order/final.png",
       "doc": "01-children-keep-their-order/README.md",
       "ok": true,
-      "why": "it held when it was last performed"
+      "why": "The parts page shows the children \"a\", \"b\" and \"c\" laid out top to bottom in that order (accessibility tree: \"a b c\")."
     }
   ]
 }

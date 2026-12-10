@@ -7,41 +7,7 @@
       "file": "01-a-stale-chapter/final.png",
       "doc": "01-a-stale-chapter/README.md",
       "ok": true,
-      "why": "The build walkthrough is at \"Chapter 2 of 10\", \"What is out of date\". The tree image was found by its full accessible name \"Tic-Tac-Toe spec · 16 nodes: TicTacToe: up to date; App: out of date; …\", which lists the 16 nodes in drawing order. In the picture, the boxes \"App\" and \"WatchADemo\" read \"stale\" with an amber outline, and the box \"Rules\" reads \"✓ fresh\".",
-      "steps": [
-        {
-          "action": "click “Watch it work”",
-          "file": "01-a-stale-chapter/step-01.png"
-        },
-        {
-          "action": "scroll to “ail build”",
-          "file": "01-a-stale-chapter/step-02.png"
-        },
-        {
-          "action": "scroll to “ail build”",
-          "file": "01-a-stale-chapter/step-03.png"
-        },
-        {
-          "action": "scroll to “Engine · library”",
-          "file": "01-a-stale-chapter/step-04.png"
-        },
-        {
-          "action": "press PageDown",
-          "file": "01-a-stale-chapter/step-05.png"
-        },
-        {
-          "action": "click “Next”",
-          "file": "01-a-stale-chapter/step-06.png"
-        },
-        {
-          "action": "scroll to “Engine · library”",
-          "file": "01-a-stale-chapter/step-07.png"
-        },
-        {
-          "action": "hover over “Tic-Tac-Toe spec · 16 nodes: TicTacToe:…”",
-          "file": "01-a-stale-chapter/step-08.png"
-        }
-      ]
+      "why": "The image is named \"Tic-Tac-Toe spec · 16 nodes: TicTacToe: up to date; App: out of date; PlayAGame: up to date; WatchADemo: out of date; …; ComputerPlayer: up to date\". That name lists all 16 nodes in the spec's drawing order. On screen the App and WatchADemo boxes read \"stale\" and the Rules box reads \"✓ fresh\"."
     },
     {
       "test": "nodes with no spec yet",
@@ -49,25 +15,7 @@
       "file": "02-nodes-with-no-spec-yet/final.png",
       "doc": "02-nodes-with-no-spec-yet/README.md",
       "ok": true,
-      "why": "With the 'ail adopt' tab on chapter 1 of 10 (\"An old app, no spec\"), the PlayAGame box read \"the slice\" and the App box showed only its name with no word (seen on an earlier screen). The legend under the tree, visible now, lists \"no spec yet\" with a dotted outline, next to \"the slice being adopted\", \"spec written\" and the other states.",
-      "steps": [
-        {
-          "action": "click “Watch it work”",
-          "file": "02-nodes-with-no-spec-yet/step-01.png"
-        },
-        {
-          "action": "scroll to “ail adopt”",
-          "file": "02-nodes-with-no-spec-yet/step-02.png"
-        },
-        {
-          "action": "click “ail adopt”",
-          "file": "02-nodes-with-no-spec-yet/step-03.png"
-        },
-        {
-          "action": "press PageDown",
-          "file": "02-nodes-with-no-spec-yet/step-04.png"
-        }
-      ]
+      "why": "In the picture the box of \"PlayAGame\" has a dashed highlighted outline and reads \"the slice\". The box of \"App\" has a dotted outline and shows only its name, with no word. The image name says \"App: no spec yet\". The legend lists \"no spec yet\", then \"the slice being adopted\"."
     }
   ]
 }

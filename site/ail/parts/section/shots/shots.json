@@ -7,7 +7,7 @@
       "file": "01-an-anchored-band/final.png",
       "doc": "01-an-anchored-band/README.md",
       "ok": true,
-      "why": "it held when it was last performed"
+      "why": "The part renders a single region (section) element, named \"Journey\", whose content is \"Hello\", matching the band anchored as \"journey\". The id itself isn't exposed in the accessibility tree; the region and its \"Hello\" content are."
     }
   ]
 }

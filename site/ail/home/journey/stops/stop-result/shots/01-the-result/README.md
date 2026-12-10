@@ -1,6 +1,6 @@
 # StopResult · the result
 
-✅ **Holds.** Stop 8 (article stop-8) has the level 3 heading "The result: try to beat it." (seen when I scrolled to it). Its region "The promise, one last time" (scrolling to it found it) shows the indented line "4. The computer never loses.", with only "The computer never loses." highlighted in yellow. Below it, the stop reads "Turns into: Every square, word and move in this game comes from the spec above. Apart from a short index.html, none of its code was written by hand."
+✅ **Holds.** Stop 7 has the level 3 heading "The result: try to beat it.". The region "The promise, one last time" shows "4. The computer never loses." with "The computer never loses." highlighted in yellow. The stop's Turns into note reads "Apart from a short index.html, none of its code was written by hand."
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 
@@ -9,7 +9,7 @@ _An agent performed this in the running app: it read the spec, set the scenario 
 ```gherkin
 Scenario: the result
 Given the page is open
-Then the article "stop-8" has the level 3 heading "The result: try to beat it."
+Then the article "stop-7" has the level 3 heading "The result: try to beat it."
 And the region named "The promise, one last time" shows "    4. The computer never loses." with "The computer never loses." highlighted
 And the stop reads "Apart from a short index.html, none of its code was written by hand."
 ```

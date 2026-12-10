@@ -1,6 +1,6 @@
 # Readers · arrow keys
 
-✅ **Holds.** After clicking "Stakeholder" and pressing the left arrow on it, the "Specialist" tab has the picked dark red background and a focus ring around it. "Stakeholder" shows the plain style. The panel below now reads "SPECIALIST LEVEL", so the selection wrapped from the first tab to the last and focus moved with it.
+✅ **Holds.** After pressing ArrowLeft once on the focused "Stakeholder" tab, the "Engineer" tab is the picked one: it has the orange reader colour fill, "Stakeholder" and "Design" are plain, and the panel reads "SYSTEM LEVEL". Engineer also shows the focus ring (an outer outline), so focus moved to it with the selection, wrapping from the first tab to the last.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 
@@ -10,7 +10,7 @@ _An agent performed this in the running app: it read the spec, set the scenario 
 Scenario: arrow keys
 Given the tab "Stakeholder" has focus
 When the visitor presses the left arrow key
-Then the tab "Specialist" is selected and has focus
+Then the tab "Engineer" is selected and has focus
 ```
 
 **Test data**
@@ -21,8 +21,8 @@ Then the tab "Specialist" is selected and has focus
 
 _Each screen is the app just before the agent's action, or what it showed while the agent watched._
 
-1. before: scroll to “One spec, four readers”<br>
-   <img src="step-01.png" width="320" alt="step 1: before: scroll to “One spec, four readers”">
+1. before: scroll to “One spec, three readers”<br>
+   <img src="step-01.png" width="320" alt="step 1: before: scroll to “One spec, three readers”">
 
 2. before: press ArrowLeft on “Stakeholder”<br>
    <img src="step-02.png" width="320" alt="step 2: before: press ArrowLeft on “Stakeholder”">

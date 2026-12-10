@@ -1,6 +1,6 @@
 # Readers · picking another reader
 
-✅ **Holds.** After clicking "Specialist", that tab has the picked style (filled crimson background, light text). "Stakeholder" has the plain style (surface background, dark text). The panel under the tabs reads "SPECIALIST LEVEL" with the text "Reads the algorithm, its invariant and how it is proved: full minimax, memoized by board, checked against every possible game."
+✅ **Holds.** After clicking "Engineer", that tab is shown picked (filled in the system level's orange) while "Stakeholder" and "Design" are plain and unpicked. The panel under the tabs reads "SYSTEM LEVEL", followed by "Reads everything down to the contracts and the algorithms…".
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 
@@ -9,9 +9,9 @@ _An agent performed this in the running app: it read the spec, set the scenario 
 ```gherkin
 Scenario: picking another reader
 Given the page is open
-When the visitor picks the tab "Specialist"
-Then the tab "Specialist" is selected and "Stakeholder" is not
-And the panel shows "SPECIALIST LEVEL"
+When the visitor picks the tab "Engineer"
+Then the tab "Engineer" is selected and "Stakeholder" is not
+And the panel shows "SYSTEM LEVEL"
 ```
 
 **Test data**
@@ -22,11 +22,11 @@ And the panel shows "SPECIALIST LEVEL"
 
 _Each screen is the app just before the agent's action, or what it showed while the agent watched._
 
-1. before: scroll to “One spec, four readers”<br>
-   <img src="step-01.png" width="320" alt="step 1: before: scroll to “One spec, four readers”">
+1. before: scroll to “One spec, three readers”<br>
+   <img src="step-01.png" width="320" alt="step 1: before: scroll to “One spec, three readers”">
 
-2. before: click “Specialist”<br>
-   <img src="step-02.png" width="320" alt="step 2: before: click “Specialist”">
+2. before: click “Engineer”<br>
+   <img src="step-02.png" width="320" alt="step 2: before: click “Engineer”">
 
 **The screen it ended on**
 

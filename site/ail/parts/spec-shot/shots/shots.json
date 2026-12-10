@@ -7,7 +7,7 @@
       "file": "01-a-screenshot-is-shown/final.png",
       "doc": "01-a-screenshot-is-shown/README.md",
       "ok": true,
-      "why": "it held when it was last performed"
+      "why": "The region named \"Screenshot board/board-view/shots/01-a-win.png\" holds the img named \"Screenshot at the end of the check “a win”\", and its caption reads \"BoardView · the screen at the end of the check “a win”\", so it contains \"BoardView\"."
     }
   ]
 }

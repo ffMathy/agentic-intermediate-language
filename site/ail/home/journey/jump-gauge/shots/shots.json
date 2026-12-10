@@ -7,7 +7,7 @@
       "file": "01-every-pill-leads-to-its-stop/final.png",
       "doc": "01-every-pill-leads-to-its-stop/README.md",
       "ok": true,
-      "why": "The navigation \"Journey stops\" holds the links \"1 Idea\", \"2 Product\", \"3 Experience\", \"4 System\", \"5 Specialist\", \"6 Build\", \"7 Proof\" and \"8 Play\", in that order. Their hrefs are \"#stop-1\" through \"#stop-8\", also in order. All eight pills are visible on screen.",
+      "why": "The navigation \"Journey stops\" holds the links \"1 Idea\", \"2 Product\", \"3 Experience\", \"4 System\", \"5 Build\", \"6 Proof\" and \"7 Play\", in that order and visible on screen. Their hrefs are \"#stop-1\" through \"#stop-7\", in the same order.",
       "steps": [
         {
           "action": "scroll to “Journey stops”",
@@ -21,7 +21,7 @@
       "file": "02-the-gauge-shows-which-stops-are-the-spec/final.png",
       "doc": "02-the-gauge-shows-which-stops-are-the-spec/README.md",
       "ok": true,
-      "why": "In the navigation \"Journey stops\", the accessibility tree has the text \"The spec: four levels\" right after \"1 Idea\" and before the link \"2 Product\". It has the text \"What it becomes\" after \"5 Specialist\" and before the link \"6 Build\". On screen these show as the labels \"THE SPEC: FOUR LEVELS\" above pills 2–5 and \"WHAT IT BECOMES\" above pills 6–8.",
+      "why": "The navigation \"Journey stops\" has the text \"The spec: three levels\" right before the link \"2 Product\" and the text \"What it becomes\" right before the link \"5 Build\". It shows them uppercase as \"THE SPEC: THREE LEVELS\" above pills 2–4 and \"WHAT IT BECOMES\" above pills 5–7.",
       "steps": [
         {
           "action": "scroll to “Journey stops”",

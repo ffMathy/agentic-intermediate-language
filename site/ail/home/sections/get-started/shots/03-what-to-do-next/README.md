@@ -1,6 +1,6 @@
 # GetStarted · what to do next
 
-✅ **Holds.** The heading "Start in two minutes" is followed by the lead "Install it, then describe a feature in plain words. You get a spec you can review, and code that is checked against it." Under the cards, "Read the Tic-Tac-Toe spec" comes first and "View on GitHub ↗" second. The first opened github.com/ffMathy/agentic-intermediate-language/tree/main/examples/tictactoe, the example's spec folder. The second opened the repository root, github.com/ffMathy/agentic-intermediate-language, shown now.
+✅ **Holds.** Under the heading "Start in two minutes" comes the lead "Install it, then describe a feature in plain words. You get a spec you can review, and code that is checked against it." Under the cards, "Read the Tic-Tac-Toe spec" comes first, then "View on GitHub ↗". The spec link opened the examples/tictactoe folder (tree/main/examples/tictactoe). The GitHub link opened the repository page, https://github.com/ffMathy/agentic-intermediate-language, shown now.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 

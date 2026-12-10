@@ -1,35 +1,13 @@
 import { useRef } from "react";
-import type { CSSProperties, KeyboardEvent } from "react";
+import type { KeyboardEvent } from "react";
 
-/** The tab key: "build" | "adopt". */
-export type WalkTab = "build" | "adopt";
+type Walk = "build" | "adopt";
 
-/** props: tab: "build" | "adopt", now: text, total: text, onPick(tab: "build" | "adopt") */
-export type WalkTitleBarProps = {
-  tab: WalkTab;
-  now: string;
-  total: string;
-  onPick: (tab: WalkTab) => void;
-};
+const keys: Walk[] = ["build", "adopt"];
 
-const TABS: { key: WalkTab; label: string }[] = [
-  { key: "build", label: "ail build" },
-  { key: "adopt", label: "ail adopt" },
-];
-
-const barStyle: CSSProperties = {
-  display: "flex",
-  flexWrap: "wrap",
-  alignItems: "center",
-  gap: "var(--space-3)",
-  padding: "var(--space-1) var(--space-3)",
-  background: "var(--color-code-bar)",
-  borderBottom: "1px solid var(--color-code-border)",
-};
-
-const dotsStyle: CSSProperties = {
-  display: "flex",
-  gap: "6px",
+const labels: Record<Walk, string> = {
+  build: "ail build",
+  adopt: "ail adopt",
 };
 
 const dotColors = [
@@ -38,57 +16,50 @@ const dotColors = [
   "var(--color-dot-green)",
 ];
 
-const tabsStyle: CSSProperties = {
-  display: "flex",
-  gap: "var(--space-1)",
-};
-
-const timeStyle: CSSProperties = {
-  margin: "0 0 0 auto",
-  fontFamily: "var(--font-mono)",
-  fontSize: "var(--font-small)",
-  color: "var(--color-code-muted)",
-};
-
-function tabStyle(picked: boolean): CSSProperties {
-  return {
-    height: "44px",
-    padding: "0 var(--space-3)",
-    borderRadius: "var(--radius-md)",
-    border: "none",
-    fontFamily: "var(--font-mono)",
-    fontSize: "var(--font-small)",
-    fontWeight: 600,
-    cursor: "pointer",
-    background: picked ? "var(--color-code-pick)" : "transparent",
-    color: picked ? "var(--color-code-text)" : "var(--color-code-muted)",
-  };
-}
-
 /** three window dots, the tabs "ail build" and "ail adopt", then the time played and the total time */
-export function WalkTitleBar({ tab, now, total, onPick }: WalkTitleBarProps) {
-  const refs = useRef<Record<WalkTab, HTMLButtonElement | null>>({
+export function WalkTitleBar({
+  tab,
+  now,
+  total,
+  onPick,
+}: {
+  tab: Walk;
+  now: string;
+  total: string;
+  onPick: (tab: Walk) => void;
+}) {
+  const refs = useRef<Record<Walk, HTMLButtonElement | null>>({
     build: null,
     adopt: null,
   });
 
-  function handleKeyDown(event: KeyboardEvent<HTMLButtonElement>, key: WalkTab) {
+  const onKeyDown = (key: Walk) => (event: KeyboardEvent<HTMLButtonElement>) => {
     if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") {
       return;
     }
-    const other: WalkTab = key === "build" ? "adopt" : "build";
+    event.preventDefault();
+    const other: Walk = key === "build" ? "adopt" : "build";
     onPick(other);
     refs.current[other]?.focus();
-  }
+  };
 
   return (
-    <div style={barStyle}>
-      <div aria-hidden="true" style={dotsStyle}>
+    <div
+      style={{
+        display: "flex",
+        flexWrap: "wrap",
+        alignItems: "center",
+        gap: "var(--space-3)",
+        padding: "var(--space-1) var(--space-3)",
+        background: "var(--color-code-bar)",
+        borderBottom: "1px solid var(--color-code-border)",
+      }}
+    >
+      <div aria-hidden="true" style={{ display: "flex", gap: "6px" }}>
         {dotColors.map((color) => (
-          <span
+          <div
             key={color}
             style={{
-              display: "block",
               width: "10px",
               height: "10px",
               borderRadius: "50%",
@@ -97,8 +68,12 @@ export function WalkTitleBar({ tab, now, total, onPick }: WalkTitleBarProps) {
           />
         ))}
       </div>
-      <div role="tablist" aria-label="Walkthroughs" style={tabsStyle}>
-        {TABS.map(({ key, label }) => {
+      <div
+        role="tablist"
+        aria-label="Walkthroughs"
+        style={{ display: "flex", gap: "var(--space-1)" }}
+      >
+        {keys.map((key) => {
           const picked = key === tab;
           return (
             <button
@@ -112,16 +87,34 @@ export function WalkTitleBar({ tab, now, total, onPick }: WalkTitleBarProps) {
               aria-selected={picked}
               aria-controls="walk-panel"
               tabIndex={picked ? 0 : -1}
-              style={tabStyle(picked)}
               onClick={() => onPick(key)}
-              onKeyDown={(event) => handleKeyDown(event, key)}
+              onKeyDown={onKeyDown(key)}
+              style={{
+                height: "44px",
+                padding: "0 var(--space-3)",
+                borderRadius: "var(--radius-md)",
+                border: "none",
+                fontFamily: "var(--font-mono)",
+                fontSize: "var(--font-small)",
+                fontWeight: 600,
+                cursor: "pointer",
+                background: picked ? "var(--color-code-pick)" : "transparent",
+                color: picked ? "var(--color-code-text)" : "var(--color-code-muted)",
+              }}
             >
-              {label}
+              {labels[key]}
             </button>
           );
         })}
       </div>
-      <p style={timeStyle}>
+      <p
+        style={{
+          margin: "0 0 0 auto",
+          fontFamily: "var(--font-mono)",
+          fontSize: "var(--font-small)",
+          color: "var(--color-code-muted)",
+        }}
+      >
         <span style={{ color: "var(--color-code-text)" }}>{now}</span>
         {` / ${total}`}
       </p>

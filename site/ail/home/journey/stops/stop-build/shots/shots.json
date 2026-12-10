@@ -7,7 +7,7 @@
       "file": "01-the-build/final.png",
       "doc": "01-the-build/README.md",
       "ok": true,
-      "why": "The stop-6 article (linked as \"6 Build\" → #stop-6) has the level 3 heading \"Build: an agent compiles the node, seeing only its own slice.\" The region \"Generated code excerpt\" shows seven lines: the /** choose(...) doc comment, \"export function choose(board: Board, me: Mark = \"O\"): number {\", \"let bestIndex = -1;\", \"let bestScore = -Infinity;\", \"…\", \"return bestIndex;\", \"}\". \"export function choose\" is highlighted in yellow.",
+      "why": "Stop 5 (the BUILD stop that the \"5 Build\" link points to as #stop-5) has the level 3 heading \"Build: an agent compiles the node, seeing only its own slice.\" Its region \"Generated code excerpt\" shows the seven lines: the doc comment, \"export function choose(board: Board, me: Mark = \"O\"): number {\", \"let bestIndex = -1;\", \"let bestScore = -Infinity;\", \"…\", \"return bestIndex;\" and \"}\". \"export function choose\" is a mark, shown with a yellow highlight.",
       "steps": [
         {
           "action": "scroll to “Build: an agent compiles the node, seei…”",

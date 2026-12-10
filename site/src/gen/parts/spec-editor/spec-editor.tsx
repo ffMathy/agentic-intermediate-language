@@ -1,15 +1,20 @@
 import Editor from "@monaco-editor/react";
-import type { BeforeMount } from "@monaco-editor/react";
+import type { Monaco } from "@monaco-editor/react";
 import { CodeBlock } from "../code-block/code-block";
 
-export type SpecEditorProps = {
-  text: string;
-  path: string;
-  label: string;
-};
+function linesOf(text: string): string[] {
+  const lines = text.split(/\r?\n/);
+  if (lines.length > 0 && lines[lines.length - 1] === "") {
+    lines.pop();
+  }
+  return lines;
+}
 
-const beforeMount: BeforeMount = (monaco) => {
-  if (!monaco.languages.getLanguages().some((language) => language.id === "ail")) {
+function beforeMount(monaco: Monaco): void {
+  const registered = monaco.languages
+    .getLanguages()
+    .some((language) => language.id === "ail");
+  if (!registered) {
     monaco.languages.register({ id: "ail" });
     monaco.languages.setMonarchTokensProvider("ail", {
       tokenizer: {
@@ -56,25 +61,26 @@ const beforeMount: BeforeMount = (monaco) => {
       "editorGutter.background": "#1b120a",
     },
   });
-};
-
-function linesOf(text: string): string[] {
-  const lines = text.split(/\r?\n/);
-  if (lines.length > 0 && lines[lines.length - 1] === "") {
-    lines.pop();
-  }
-  return lines;
 }
 
 /** "shows the given text in a read-only code editor with AIL colours, line numbers and wrapped lines" */
-export function SpecEditor({ text, path, label }: SpecEditorProps) {
+export function SpecEditor({
+  text,
+  path,
+  label,
+}: {
+  text: string;
+  path: string;
+  label: string;
+}) {
   const fallback = (
     <div style={{ height: "100%", overflowY: "auto" }}>
       <CodeBlock lines={linesOf(text)} label={label} />
     </div>
   );
   return (
-    <div
+    <section
+      aria-label={label}
       style={{
         width: "100%",
         maxWidth: "100%",
@@ -112,6 +118,6 @@ export function SpecEditor({ text, path, label }: SpecEditorProps) {
           ariaLabel: label,
         }}
       />
-    </div>
+    </section>
   );
 }

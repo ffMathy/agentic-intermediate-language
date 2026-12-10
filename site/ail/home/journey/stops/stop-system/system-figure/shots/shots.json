@@ -7,10 +7,10 @@
       "file": "01-the-picture/final.png",
       "doc": "01-the-picture/README.md",
       "ok": true,
-      "why": "In stop 4 (System) an img named \"A board goes into the one rule and comes out as won, draw or playing\" is shown. Its text includes \"won · X\", \"draw\" and \"playing\", and the screenshot shows the three answer pills.",
+      "why": "Stop 4 (System) shows an img named \"A tree of possible games: every ending is an O win or a draw, never an X win\". Its text includes \"O wins\", \"draw\" and \"X wins: never\", and the screen shows them in the legend beside the tree.",
       "steps": [
         {
-          "action": "scroll to “A board goes into the one rule and come…”",
+          "action": "scroll to “A tree of possible games: every ending …”",
           "file": "01-the-picture/step-01.png"
         }
       ]

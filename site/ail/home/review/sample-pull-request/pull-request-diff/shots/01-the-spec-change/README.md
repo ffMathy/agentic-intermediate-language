@@ -1,6 +1,6 @@
 # PullRequestDiff · the spec change
 
-✅ **Holds.** The spec file's diff shows the path "examples/tictactoe/ail/app/demo/demo.ail.md" in its file bar. It also shows the added line "+    Scenario: watch again" and the removed line "-    layout   stack(v, gap: space.4, align: center) [ StatusLine, BoardView ]", each with its leading mark.
+✅ **Holds.** The diff's file bar shows "examples/tictactoe/ail/app/demo/demo.ail.md" with the "spec" tag. The diff shows the added line "+    Scenario: watch again" on a green background and the removed line "-    layout   stack(v, gap: space.4, align: center) [ StatusLine, BoardView ]" on a red background.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 
@@ -18,12 +18,15 @@ And it shows the line "-    layout   stack(v, gap: space.4, align: center) [ Sta
 
 - nothing typed or made beyond what the steps below show
 
-**Steps** (1)
+**Steps** (2)
 
 _Each screen is the app just before the agent's action, or what it showed while the agent watched._
 
-1. before: scroll to “examples/tictactoe/ail/app/demo/demo.ai…”<br>
-   <img src="step-01.png" width="320" alt="step 1: before: scroll to “examples/tictactoe/ail/app/demo/demo.ai…”">
+1. before: click “Three readers”<br>
+   <img src="step-01.png" width="320" alt="step 1: before: click “Three readers”">
+
+2. before: scroll to “examples/tictactoe/ail/app/demo/demo.ai…”<br>
+   <img src="step-02.png" width="320" alt="step 2: before: scroll to “examples/tictactoe/ail/app/demo/demo.ai…”">
 
 **The screen it ended on**
 

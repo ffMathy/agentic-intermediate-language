@@ -1,6 +1,6 @@
 # WalkControls · on the first chapter
 
-✅ **Holds.** On chapter 1 of 10 ("The spec changes, not code"), the play button reads "Play". The controls row shows three buttons in order: Previous (accessible name "Previous chapter", found by that name earlier), Play, then Next. Previous is greyed out at reduced opacity, which is how a disabled button looks. Next is shown at full strength, so it is enabled.
+✅ **Holds.** The row shows the buttons "Previous chapter" (text "Previous"), "Play" and "Next chapter" (text "Next"), in that order. "Previous chapter" is marked [disabled] and drawn faded, while "Next chapter" carries no disabled mark.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 
@@ -15,17 +15,11 @@ And "Previous chapter" is disabled and "Next chapter" is not
 
 **Test data**
 
-- nothing typed or made beyond what the steps below show
+- none: the scenario starts from the app as it opens
 
-**Steps** (2)
+**Steps** (0)
 
-_Each screen is the app just before the agent's action, or what it showed while the agent watched._
-
-1. before: click “Watch it work”<br>
-   <img src="step-01.png" width="320" alt="step 1: before: click “Watch it work”">
-
-2. before: scroll to “Previous chapter”<br>
-   <img src="step-02.png" width="320" alt="step 2: before: scroll to “Previous chapter”">
+The agent took no action: it judged the screen the app opened on.
 
 **The screen it ended on**
 

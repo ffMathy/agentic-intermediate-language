@@ -2,89 +2,96 @@
   "node": "Journey",
   "shots": [
     {
-      "test": "eight stops in order",
-      "dir": "01-eight-stops-in-order",
-      "file": "01-eight-stops-in-order/final.png",
-      "doc": "01-eight-stops-in-order/README.md",
+      "test": "seven stops in order",
+      "dir": "01-seven-stops-in-order",
+      "file": "01-seven-stops-in-order/final.png",
+      "doc": "01-seven-stops-in-order/README.md",
       "ok": true,
-      "why": "The journey section (reached by #journey under the 'THE JOURNEY' heading) shows eight stop headings in order. Stops 1–6 appear in the tree as level 3 headings, from \"It starts with what the product owner wants.\" to \"Build: an agent compiles the node, seeing only its own slice.\". Stop 7's heading, \"Proof: the verify line becomes a test that plays every game.\", is on screen now. Stop 8's heading, \"The result: try to beat it.\", was on screen earlier. The map links #stop-1 to #stop-8 each landed on stops 1 to 8 in turn (Idea, Product, Experience, System, Specialist, Build, Proof, Result), so the ids run stop-1 to stop-8 in order. The tree shown was cut short, so the heading levels of stops 7 and 8 were judged from their matching on-screen style rather than read from the tree.",
+      "why": "The journey section (opened by the #journey link, headed \"Follow one sentence all the way down\") holds a list of seven stops. Each has a level 3 heading, in order: \"It starts with what the product owner wants.\", the Product, Experience, System, Build and Proof headings, then \"The result: try to beat it.\" The map links #stop-1 to #stop-7 each scrolled to the matching stop, so the stops have the ids stop-1 to stop-7 in order. On this screen #stop-6 shows the Proof stop.",
       "steps": [
         {
           "action": "scroll to “Follow one sentence all the way down”",
-          "file": "01-eight-stops-in-order/step-01.png"
+          "file": "01-seven-stops-in-order/step-01.png"
         },
         {
           "action": "scroll to “The result: try to beat it.”",
-          "file": "01-eight-stops-in-order/step-02.png"
-        },
-        {
-          "action": "go to /#stop-7",
-          "file": "01-eight-stops-in-order/step-03.png"
-        },
-        {
-          "action": "go to /#stop-1",
-          "file": "01-eight-stops-in-order/step-04.png"
+          "file": "01-seven-stops-in-order/step-02.png"
         },
         {
           "action": "click “1 Idea”",
-          "file": "01-eight-stops-in-order/step-05.png"
+          "file": "01-seven-stops-in-order/step-03.png"
+        },
+        {
+          "action": "click “7 Play”",
+          "file": "01-seven-stops-in-order/step-04.png"
+        },
+        {
+          "action": "wait 1.5 s",
+          "file": "01-seven-stops-in-order/step-05.png"
         },
         {
           "action": "click “2 Product”",
-          "file": "01-eight-stops-in-order/step-06.png"
+          "file": "01-seven-stops-in-order/step-06.png"
         },
         {
-          "action": "click “3 Experience”",
-          "file": "01-eight-stops-in-order/step-07.png"
-        },
-        {
-          "action": "wait 0.8 s",
-          "file": "01-eight-stops-in-order/step-08.png"
-        },
-        {
-          "action": "click “4 System”",
-          "file": "01-eight-stops-in-order/step-09.png"
-        },
-        {
-          "action": "wait 0.8 s",
-          "file": "01-eight-stops-in-order/step-10.png"
-        },
-        {
-          "action": "click “5 Specialist”",
-          "file": "01-eight-stops-in-order/step-11.png"
-        },
-        {
-          "action": "wait 0.8 s",
-          "file": "01-eight-stops-in-order/step-12.png"
-        },
-        {
-          "action": "click “6 Build”",
-          "file": "01-eight-stops-in-order/step-13.png"
-        },
-        {
-          "action": "wait 0.8 s",
-          "file": "01-eight-stops-in-order/step-14.png"
-        },
-        {
-          "action": "click “8 Play”",
-          "file": "01-eight-stops-in-order/step-15.png"
-        },
-        {
-          "action": "wait 1 s",
-          "file": "01-eight-stops-in-order/step-16.png"
-        },
-        {
-          "action": "click “7 Proof”",
-          "file": "01-eight-stops-in-order/step-17.png"
-        },
-        {
-          "action": "0.6 s after click “7 Proof”",
-          "file": "01-eight-stops-in-order/step-18.png",
+          "action": "0.5 s after click “2 Product”",
+          "file": "01-seven-stops-in-order/step-07.png",
           "watched": true
         },
         {
-          "action": "1.1 s after click “7 Proof”",
-          "file": "01-eight-stops-in-order/step-19.png",
+          "action": "1 s after click “2 Product”",
+          "file": "01-seven-stops-in-order/step-08.png",
+          "watched": true
+        },
+        {
+          "action": "click “3 Experience”",
+          "file": "01-seven-stops-in-order/step-09.png",
+          "watched": true
+        },
+        {
+          "action": "wait 1.5 s",
+          "file": "01-seven-stops-in-order/step-10.png"
+        },
+        {
+          "action": "click “4 System”",
+          "file": "01-seven-stops-in-order/step-11.png"
+        },
+        {
+          "action": "wait 1.5 s",
+          "file": "01-seven-stops-in-order/step-12.png"
+        },
+        {
+          "action": "click “5 Build”",
+          "file": "01-seven-stops-in-order/step-13.png"
+        },
+        {
+          "action": "0.5 s after click “5 Build”",
+          "file": "01-seven-stops-in-order/step-14.png",
+          "watched": true
+        },
+        {
+          "action": "1 s after click “5 Build”",
+          "file": "01-seven-stops-in-order/step-15.png",
+          "watched": true
+        },
+        {
+          "action": "click “6 Proof”",
+          "file": "01-seven-stops-in-order/step-16.png",
+          "watched": true
+        },
+        {
+          "action": "0.5 s after click “6 Proof”",
+          "file": "01-seven-stops-in-order/step-17.png",
+          "watched": true
+        },
+        {
+          "action": "1 s after click “6 Proof”",
+          "file": "01-seven-stops-in-order/step-18.png",
+          "watched": true
+        },
+        {
+          "action": "1.5 s after click “6 Proof”",
+          "file": "01-seven-stops-in-order/step-19.png",
           "watched": true
         }
       ]
@@ -95,7 +102,7 @@
       "file": "02-the-thread-is-explained/final.png",
       "doc": "02-the-thread-is-explained/README.md",
       "ok": true,
-      "why": "In the Journey section, under the introduction, the legend shows a yellow swatch next to the label \"the thread we are following\", exactly the text the scenario states.",
+      "why": "In the journey section, the legend next to the yellow swatch below the intro reads \"the thread we are following\", as the scenario requires.",
       "steps": [
         {
           "action": "scroll to “Follow one sentence all the way down”",

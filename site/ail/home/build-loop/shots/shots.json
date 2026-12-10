@@ -3,7 +3,21 @@
   "shots": [
     {
       "test": "four steps",
-      "file": "01-four-steps.png"
+      "dir": "01-four-steps",
+      "file": "01-four-steps/final.png",
+      "doc": "01-four-steps/README.md",
+      "ok": true,
+      "why": "The section at #loop, headed \"How a spec becomes code you can trust\", lists its numbered steps in order: 1 \"Write\", 2 \"Build\", 3 \"Check\", 4 \"Ask\". Below them the note reads \"Example question. In the real Tic-Tac-Toe spec the answer is already written down: “New game” keeps the opponent you chose (see the GameReducer node).\" So it shows both \"Example question.\" and \"(see the GameReducer node)\".",
+      "steps": [
+        {
+          "action": "click “How it builds”",
+          "file": "01-four-steps/step-01.png"
+        },
+        {
+          "action": "scroll to “How a spec becomes code you can trust”",
+          "file": "01-four-steps/step-02.png"
+        }
+      ]
     }
   ]
 }

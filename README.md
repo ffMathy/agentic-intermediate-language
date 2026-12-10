@@ -32,7 +32,7 @@ node PlayAGame : flow   level: experience
 </td>
 <td>
 
-[`shots/04-winning.png`](examples/tictactoe/ail/app/play/shots/04-winning.png)
+[`shots/04-winning/`](examples/tictactoe/ail/app/play/shots/04-winning)
 
 <img src="examples/tictactoe/ail/app/play/shots/04-winning/final.png" alt="The screen at the end of the check 'winning': X wins, top row highlighted" width="320">
 
@@ -44,7 +44,7 @@ Nobody writes a test for it. When the node needs verifying again, an agent perfo
 
 ## A spec is a tree of small tasks
 
-![The Tic-Tac-Toe spec as a tree: TicTacToe, its App, BoardKit, Engine and UiKit, and their nodes](site/ail/home/tree/tree-figure/shots/01-the-picture.png)
+![The Tic-Tac-Toe spec as a tree: TicTacToe, its App, BoardKit, Engine and UiKit, and their nodes](site/ail/home/tree/tree-figure/shots/01-the-picture/final.png)
 
 Every node has a folder of its own, with its screens in `shots/`. Folders mirror the tree:
 
@@ -62,11 +62,11 @@ ail/app/play/
 
 ## How it builds
 
-![Write, build, check, ask: four steps, repeated for every change](site/ail/home/build-loop/shots/01-four-steps.png)
+![Write, build, check, ask: four steps, repeated for every change](site/ail/home/build-loop/shots/01-four-steps/final.png)
 
 ## What you review
 
-![A sample pull request: the spec diff and the screens are open, the generated code, checks and lock are collapsed](site/ail/home/review/sample-pull-request/shots/01-the-parts-to-review-are-open.png)
+![A sample pull request: the spec diff and the screens are open, the generated code, checks and lock are collapsed](site/ail/home/review/sample-pull-request/shots/01-the-parts-to-review-are-open/final.png)
 
 The spec and the screens. Generated code is committed but collapsed: mark it in `.gitattributes`.
 
@@ -99,7 +99,7 @@ Then ask for features in plain words. The agent changes the spec, never the code
 
 ## Adopt an existing app
 
-![An existing app is described by an AIL spec, which builds a new app; the same checks pass on both](site/ail/home/adopt/adopt-figure/shots/01-the-picture.png)
+![An existing app is described by an AIL spec, which builds a new app; the same checks pass on both](site/ail/home/adopt/adopt-figure/shots/01-the-picture/final.png)
 
 | | from |
 |---|---|

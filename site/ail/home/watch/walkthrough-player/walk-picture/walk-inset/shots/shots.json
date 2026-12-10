@@ -3,11 +3,19 @@
   "shots": [
     {
       "test": "a card",
-      "file": "01-a-card.png"
+      "dir": "01-a-card",
+      "file": "01-a-card/final.png",
+      "doc": "01-a-card/README.md",
+      "ok": true,
+      "why": "it held when it was last performed"
     },
     {
       "test": "a screenshot",
-      "file": "02-a-screenshot.png"
+      "dir": "02-a-screenshot",
+      "file": "02-a-screenshot/final.png",
+      "doc": "02-a-screenshot/README.md",
+      "ok": true,
+      "why": "it held when it was last performed"
     }
   ]
 }

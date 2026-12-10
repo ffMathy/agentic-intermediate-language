@@ -3,7 +3,11 @@
   "shots": [
     {
       "test": "children keep their order",
-      "file": "01-children-keep-their-order.png"
+      "dir": "01-children-keep-their-order",
+      "file": "01-children-keep-their-order/final.png",
+      "doc": "01-children-keep-their-order/README.md",
+      "ok": true,
+      "why": "it held when it was last performed"
     }
   ]
 }

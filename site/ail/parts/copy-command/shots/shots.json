@@ -3,15 +3,19 @@
   "shots": [
     {
       "test": "copying",
-      "file": "01-copying.png",
+      "dir": "01-copying",
+      "file": "01-copying/final.png",
+      "doc": "01-copying/README.md",
+      "ok": true,
+      "why": "it held when it was last performed",
       "steps": [
         {
           "action": "click “Copy ail build”",
-          "file": "01-copying-step-01.png"
+          "file": "01-copying/step-01.png"
         },
         {
           "action": "time passes",
-          "file": "01-copying-step-02.png"
+          "file": "01-copying/step-02.png"
         }
       ]
     }

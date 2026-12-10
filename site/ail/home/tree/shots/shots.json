@@ -3,7 +3,17 @@
   "shots": [
     {
       "test": "the tree is explained",
-      "file": "01-the-tree-is-explained.png"
+      "dir": "01-the-tree-is-explained",
+      "file": "01-the-tree-is-explained/final.png",
+      "doc": "01-the-tree-is-explained/README.md",
+      "ok": true,
+      "why": "Going to /#tree scrolled the page to the 'RECURSIVE BY DESIGN' section, so it has the id \"tree\". Its level-2 heading reads \"A tree of tasks, the same all the way down\". After the tree figure come the level-3 headings \"One shape at every level\", \"Built one node at a time\" and \"Checked node by node\", in that order. The link \"Read the paper (arXiv:2512.24601) ↗\" has the URL https://arxiv.org/abs/2512.24601.",
+      "steps": [
+        {
+          "action": "go to /#tree",
+          "file": "01-the-tree-is-explained/step-01.png"
+        }
+      ]
     }
   ]
 }

@@ -16,5 +16,11 @@
         "shots": true
       }
     ]
+  },
+  "run": {
+    "app": {
+      "start": "bun --port=4175 ./index.html",
+      "ready": "http://localhost:4175/"
+    }
   }
 }

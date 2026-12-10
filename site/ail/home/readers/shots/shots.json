@@ -3,25 +3,51 @@
   "shots": [
     {
       "test": "the first reader",
-      "file": "01-the-first-reader.png"
+      "dir": "01-the-first-reader",
+      "file": "01-the-first-reader/final.png",
+      "doc": "01-the-first-reader/README.md",
+      "ok": true,
+      "why": "After the page opened, the \"Stakeholder\" tab is the only one shown as picked: green fill and light text, while Design, Engineer and Specialist are plain. The panel under the tabs shows \"PRODUCT LEVEL\" and the stakeholder text \"Reads the six promises at the top…\".",
+      "steps": [
+        {
+          "action": "scroll to “One spec, four readers”",
+          "file": "01-the-first-reader/step-01.png"
+        }
+      ]
     },
     {
       "test": "picking another reader",
-      "file": "02-picking-another-reader.png",
+      "dir": "02-picking-another-reader",
+      "file": "02-picking-another-reader/final.png",
+      "doc": "02-picking-another-reader/README.md",
+      "ok": true,
+      "why": "After clicking \"Specialist\", that tab has the picked style (filled crimson background, light text). \"Stakeholder\" has the plain style (surface background, dark text). The panel under the tabs reads \"SPECIALIST LEVEL\" with the text \"Reads the algorithm, its invariant and how it is proved: full minimax, memoized by board, checked against every possible game.\"",
       "steps": [
         {
+          "action": "scroll to “One spec, four readers”",
+          "file": "02-picking-another-reader/step-01.png"
+        },
+        {
           "action": "click “Specialist”",
-          "file": "02-picking-another-reader-step-01.png"
+          "file": "02-picking-another-reader/step-02.png"
         }
       ]
     },
     {
       "test": "arrow keys",
-      "file": "03-arrow-keys.png",
+      "dir": "03-arrow-keys",
+      "file": "03-arrow-keys/final.png",
+      "doc": "03-arrow-keys/README.md",
+      "ok": true,
+      "why": "After clicking \"Stakeholder\" and pressing the left arrow on it, the \"Specialist\" tab has the picked dark red background and a focus ring around it. \"Stakeholder\" shows the plain style. The panel below now reads \"SPECIALIST LEVEL\", so the selection wrapped from the first tab to the last and focus moved with it.",
       "steps": [
         {
+          "action": "scroll to “One spec, four readers”",
+          "file": "03-arrow-keys/step-01.png"
+        },
+        {
           "action": "press ArrowLeft on “Stakeholder”",
-          "file": "03-arrow-keys-step-01.png"
+          "file": "03-arrow-keys/step-02.png"
         }
       ]
     }

@@ -3,7 +3,21 @@
   "shots": [
     {
       "test": "the result",
-      "file": "01-the-result.png"
+      "dir": "01-the-result",
+      "file": "01-the-result/final.png",
+      "doc": "01-the-result/README.md",
+      "ok": true,
+      "why": "Stop 8 (article stop-8) has the level 3 heading \"The result: try to beat it.\" (seen when I scrolled to it). Its region \"The promise, one last time\" (scrolling to it found it) shows the indented line \"4. The computer never loses.\", with only \"The computer never loses.\" highlighted in yellow. Below it, the stop reads \"Turns into: Every square, word and move in this game comes from the spec above. Apart from a short index.html, none of its code was written by hand.\"",
+      "steps": [
+        {
+          "action": "scroll to “The result: try to beat it.”",
+          "file": "01-the-result/step-01.png"
+        },
+        {
+          "action": "scroll to “The promise, one last time”",
+          "file": "01-the-result/step-02.png"
+        }
+      ]
     }
   ]
 }

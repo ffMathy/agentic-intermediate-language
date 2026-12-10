@@ -3,15 +3,27 @@
   "shots": [
     {
       "test": "lines kept exactly",
-      "file": "01-lines-kept-exactly.png"
+      "dir": "01-lines-kept-exactly",
+      "file": "01-lines-kept-exactly/final.png",
+      "doc": "01-lines-kept-exactly/README.md",
+      "ok": true,
+      "why": "it held when it was last performed"
     },
     {
       "test": "the caret",
-      "file": "02-the-caret.png"
+      "dir": "02-the-caret",
+      "file": "02-the-caret/final.png",
+      "doc": "02-the-caret/README.md",
+      "ok": true,
+      "why": "it held when it was last performed"
     },
     {
       "test": "nothing printed",
-      "file": "03-nothing-printed.png"
+      "dir": "03-nothing-printed",
+      "file": "03-nothing-printed/final.png",
+      "doc": "03-nothing-printed/README.md",
+      "ok": true,
+      "why": "it held when it was last performed"
     }
   ]
 }

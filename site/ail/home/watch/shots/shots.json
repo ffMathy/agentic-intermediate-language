@@ -3,7 +3,21 @@
   "shots": [
     {
       "test": "the section",
-      "file": "01-the-section.png"
+      "dir": "01-the-section",
+      "file": "01-the-section/final.png",
+      "doc": "01-the-section/README.md",
+      "ok": true,
+      "why": "Following the \"Watch it work\" link (#watch) lands on this section, so it has the id \"watch\". The section shows the heading \"Watch AIL build, and adopt\" with the eyebrow \"SEE IT RUN\" directly above it. The accessibility tree is cut off before this section, so I could not read the heading's level there. I judged it to be level 2 because it uses the same section-heading style as the level 2 heading \"Follow one sentence all the way down\".",
+      "steps": [
+        {
+          "action": "click “Watch it work”",
+          "file": "01-the-section/step-01.png"
+        },
+        {
+          "action": "scroll to “Watch AIL build, and adopt”",
+          "file": "01-the-section/step-02.png"
+        }
+      ]
     }
   ]
 }

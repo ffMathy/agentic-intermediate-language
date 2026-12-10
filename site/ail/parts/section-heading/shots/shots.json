@@ -3,11 +3,19 @@
   "shots": [
     {
       "test": "a full heading",
-      "file": "01-a-full-heading.png"
+      "dir": "01-a-full-heading",
+      "file": "01-a-full-heading/final.png",
+      "doc": "01-a-full-heading/README.md",
+      "ok": true,
+      "why": "it held when it was last performed"
     },
     {
       "test": "just a heading",
-      "file": "02-just-a-heading.png"
+      "dir": "02-just-a-heading",
+      "file": "02-just-a-heading/final.png",
+      "doc": "02-just-a-heading/README.md",
+      "ok": true,
+      "why": "it held when it was last performed"
     }
   ]
 }

@@ -3,7 +3,17 @@
   "shots": [
     {
       "test": "the picture",
-      "file": "01-the-picture.png"
+      "dir": "01-the-picture",
+      "file": "01-the-picture/final.png",
+      "doc": "01-the-picture/README.md",
+      "ok": true,
+      "why": "In stop 4 (System) an img named \"A board goes into the one rule and comes out as won, draw or playing\" is shown. Its text includes \"won · X\", \"draw\" and \"playing\", and the screenshot shows the three answer pills.",
+      "steps": [
+        {
+          "action": "scroll to “A board goes into the one rule and come…”",
+          "file": "01-the-picture/step-01.png"
+        }
+      ]
     }
   ]
 }

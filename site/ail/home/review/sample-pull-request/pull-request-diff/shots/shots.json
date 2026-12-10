@@ -3,7 +3,17 @@
   "shots": [
     {
       "test": "the spec change",
-      "file": "01-the-spec-change.png"
+      "dir": "01-the-spec-change",
+      "file": "01-the-spec-change/final.png",
+      "doc": "01-the-spec-change/README.md",
+      "ok": true,
+      "why": "The spec file's diff shows the path \"examples/tictactoe/ail/app/demo/demo.ail.md\" in its file bar. It also shows the added line \"+    Scenario: watch again\" and the removed line \"-    layout   stack(v, gap: space.4, align: center) [ StatusLine, BoardView ]\", each with its leading mark.",
+      "steps": [
+        {
+          "action": "scroll to “examples/tictactoe/ail/app/demo/demo.ai…”",
+          "file": "01-the-spec-change/step-01.png"
+        }
+      ]
     }
   ]
 }

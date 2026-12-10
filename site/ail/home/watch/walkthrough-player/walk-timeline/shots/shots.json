@@ -3,11 +3,19 @@
   "shots": [
     {
       "test": "the chapters",
-      "file": "01-the-chapters.png"
+      "dir": "01-the-chapters",
+      "file": "01-the-chapters/final.png",
+      "doc": "01-the-chapters/README.md",
+      "ok": true,
+      "why": "it held when it was last performed"
     },
     {
       "test": "picking a chapter",
-      "file": "02-picking-a-chapter.png"
+      "dir": "02-picking-a-chapter",
+      "file": "02-picking-a-chapter/final.png",
+      "doc": "02-picking-a-chapter/README.md",
+      "ok": true,
+      "why": "it held when it was last performed"
     }
   ]
 }

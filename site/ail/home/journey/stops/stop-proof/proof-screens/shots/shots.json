@@ -3,7 +3,25 @@
   "shots": [
     {
       "test": "the screens",
-      "file": "01-the-screens.png"
+      "dir": "01-the-screens",
+      "file": "01-the-screens/final.png",
+      "doc": "01-the-screens/README.md",
+      "ok": true,
+      "why": "Stop 7 shows two screenshots side by side. The first is the image named \"Screenshot at the end of the check “winning”\" with the caption ✓ “winning”. The second is the image named \"Screenshot at the end of the check “the computer answers”\" with the caption ✓ “the computer answers”. Under them the line reads \"Committed beside the spec, in examples/tictactoe/ail/app/play/shots/\".",
+      "steps": [
+        {
+          "action": "click “7 Proof”",
+          "file": "01-the-screens/step-01.png"
+        },
+        {
+          "action": "scroll to “Committed beside the spec, in”",
+          "file": "01-the-screens/step-02.png"
+        },
+        {
+          "action": "hover over “Screenshot at the end of the check “the…”",
+          "file": "01-the-screens/step-03.png"
+        }
+      ]
     }
   ]
 }

@@ -3,11 +3,17 @@
   "shots": [
     {
       "test": "a stop",
-      "file": "01-a-stop.png"
-    },
-    {
-      "test": "a stop with a file to browse",
-      "file": "02-a-stop-with-a-file-to-browse.png"
+      "dir": "01-a-stop",
+      "file": "01-a-stop/final.png",
+      "doc": "01-a-stop/README.md",
+      "ok": false,
+      "why": "The scenario gives a stop the props headline \"System level\", excerpt label \"Spec excerpt\" and turns-into text \"Tests.\". The only stop numbered 4 in the app has the heading \"System level: one exact shape, one exact rule, examples that run.\", the region \"System-level spec excerpt\" and the turns-into text \"rules.ts, plus one unit test per example line. …\". Where does the app show a stop with the Given's exact props? If none does, should this scenario be checked against stop 4's real props, so only the anatomy (id, marker, chip, reader, h3, excerpt region, \"Turns into:\" text) is judged?",
+      "steps": [
+        {
+          "action": "scroll to “System level: one exact shape, one exac…”",
+          "file": "01-a-stop/step-01.png"
+        }
+      ]
     }
   ]
 }

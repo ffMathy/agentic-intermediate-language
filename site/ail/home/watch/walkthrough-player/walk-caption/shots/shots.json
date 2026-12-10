@@ -3,7 +3,11 @@
   "shots": [
     {
       "test": "a branch chapter",
-      "file": "01-a-branch-chapter.png"
+      "dir": "01-a-branch-chapter",
+      "file": "01-a-branch-chapter/final.png",
+      "doc": "01-a-branch-chapter/README.md",
+      "ok": true,
+      "why": "it held when it was last performed"
     }
   ]
 }

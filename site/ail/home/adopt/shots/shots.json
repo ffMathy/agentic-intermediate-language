@@ -3,7 +3,29 @@
   "shots": [
     {
       "test": "adopting is explained",
-      "file": "01-adopting-is-explained.png"
+      "dir": "01-adopting-is-explained",
+      "file": "01-adopting-is-explained/final.png",
+      "doc": "01-adopting-is-explained/README.md",
+      "ok": true,
+      "why": "The \"Adopt an app\" link (#adopt) leads to the section with the h2 \"Already have an app? Adopt it.\". Its h3 step titles appear in order: \"Why, from people and tickets\", \"What, from the running app\", \"How, from the code\", \"Proof, on the old app\". Its two command cards show \"/ail:adopt\" (In Claude Code, Cursor or Copilot) and \"ail adopt\" (In a terminal).",
+      "steps": [
+        {
+          "action": "click “Adopt an app”",
+          "file": "01-adopting-is-explained/step-01.png"
+        },
+        {
+          "action": "scroll to “Already have an app? Adopt it.”",
+          "file": "01-adopting-is-explained/step-02.png"
+        },
+        {
+          "action": "scroll to “Proof, on the old app”",
+          "file": "01-adopting-is-explained/step-03.png"
+        },
+        {
+          "action": "scroll to “/ail:adopt”",
+          "file": "01-adopting-is-explained/step-04.png"
+        }
+      ]
     }
   ]
 }

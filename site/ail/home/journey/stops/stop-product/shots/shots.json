@@ -3,7 +3,21 @@
   "shots": [
     {
       "test": "the product level",
-      "file": "01-the-product-level.png"
+      "dir": "01-the-product-level",
+      "file": "01-the-product-level/final.png",
+      "doc": "01-the-product-level/README.md",
+      "ok": true,
+      "why": "The second stop (the one the \"#stop-2\" nav link points to) has the level 3 heading \"Product level: each requirement becomes a promise with an owner.\" The region \"Product-level spec excerpt\" shows all eleven lines, from \"node TicTacToe : system   level: product\" to \"children  App, BoardKit, Engine, UiKit\". Only \"4. The computer never loses.\" and \"refined-by: ComputerPlayer\" are marked; both are highlighted in yellow on screen.",
+      "steps": [
+        {
+          "action": "scroll to “Product level: each requirement becomes…”",
+          "file": "01-the-product-level/step-01.png"
+        },
+        {
+          "action": "scroll to “Product-level spec excerpt”",
+          "file": "01-the-product-level/step-02.png"
+        }
+      ]
     }
   ]
 }

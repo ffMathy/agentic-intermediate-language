@@ -20,9 +20,9 @@ export interface Task { title: string; text: string }
 
 /** One action of the agent, as it answers. */
 export interface Action {
-  do: "click" | "fill" | "press" | "select" | "hover" | "scroll" | "goto" | "wait" | "done" | "stop";
+  do: "click" | "fill" | "press" | "select" | "hover" | "scroll" | "goto" | "wait" | "resize" | "done" | "stop";
   role?: string; name?: string; text?: string; nth?: number;
-  value?: string; key?: string; path?: string; ms?: number;
+  value?: string; key?: string; path?: string; ms?: number; width?: number; height?: number;
   pass?: boolean; why?: string; question?: string; note?: string;
   /** With done: the test data the agent made in the app to set the scenario up (records, accounts, moves), one line each. */
   data?: string[];
@@ -91,6 +91,7 @@ export function describe(a: Action): string {
     case "scroll": return `scroll to${on}`;
     case "goto": return `go to ${a.path ?? "/"}`;
     case "wait": return `wait ${secs(a.ms ?? 1000)}`;
+    case "resize": return `make the window ${a.width ?? VIEWPORT.width} × ${a.height ?? VIEWPORT.height}`;
     default: return a.do;
   }
 }
@@ -120,6 +121,11 @@ export async function act(page: Page, a: Action, baseUrl: string): Promise<strin
   switch (a.do) {
     case "goto": await page.goto(new URL(a.path ?? "/", baseUrl).toString(), { waitUntil: "load" }); return "done";
     case "wait": await page.waitForTimeout(Math.min(Math.max(a.ms ?? 1000, 0), 15000)); return "done";
+    case "resize": {
+      const clamp = (v: number | undefined, d: number) => Math.min(Math.max(Math.round(v ?? d), 240), 2560);
+      await page.setViewportSize({ width: clamp(a.width, VIEWPORT.width), height: clamp(a.height, VIEWPORT.height) });
+      return "done";
+    }
     case "press": {
       const loc = await locate(page, a);
       if (loc) await loc.press(a.key ?? "Enter", t); else await page.keyboard.press(a.key ?? "Enter");

@@ -3,57 +3,85 @@
   "shots": [
     {
       "test": "the demo's spec is shown first",
-      "file": "01-the-demo-s-spec-is-shown-first.png"
+      "dir": "01-the-demo-s-spec-is-shown-first",
+      "file": "01-the-demo-s-spec-is-shown-first/final.png",
+      "doc": "01-the-demo-s-spec-is-shown-first/README.md",
+      "ok": true,
+      "why": "it held when it was last performed"
     },
     {
       "test": "picking another file",
-      "file": "02-picking-another-file.png",
+      "dir": "02-picking-another-file",
+      "file": "02-picking-another-file/final.png",
+      "doc": "02-picking-another-file/README.md",
+      "ok": true,
+      "why": "it held when it was last performed",
       "steps": [
         {
           "action": "click “board/board-view/board-view.ail.md”",
-          "file": "02-picking-another-file-step-01.png"
+          "file": "02-picking-another-file/step-01.png"
         }
       ]
     },
     {
       "test": "showing this website's spec",
-      "file": "03-showing-this-website-s-spec.png",
+      "dir": "03-showing-this-website-s-spec",
+      "file": "03-showing-this-website-s-spec/final.png",
+      "doc": "03-showing-this-website-s-spec/README.md",
+      "ok": true,
+      "why": "it held when it was last performed",
       "steps": [
         {
           "action": "click “This website”",
-          "file": "03-showing-this-website-s-spec-step-01.png"
+          "file": "03-showing-this-website-s-spec/step-01.png"
         }
       ]
     },
     {
       "test": "a screenshot beside its spec",
-      "file": "04-a-screenshot-beside-its-spec.png",
+      "dir": "04-a-screenshot-beside-its-spec",
+      "file": "04-a-screenshot-beside-its-spec/final.png",
+      "doc": "04-a-screenshot-beside-its-spec/README.md",
+      "ok": true,
+      "why": "it held when it was last performed",
       "steps": [
         {
           "action": "click “board/board-view/shots/01-picking-an-em…”",
-          "file": "04-a-screenshot-beside-its-spec-step-01.png"
+          "file": "04-a-screenshot-beside-its-spec/step-01.png"
         }
       ]
     },
     {
       "test": "opened from a link",
-      "file": "05-opened-from-a-link.png"
+      "dir": "05-opened-from-a-link",
+      "file": "05-opened-from-a-link/final.png",
+      "doc": "05-opened-from-a-link/README.md",
+      "ok": true,
+      "why": "it held when it was last performed"
     },
     {
       "test": "the language is defined",
-      "file": "06-the-language-is-defined.png"
+      "dir": "06-the-language-is-defined",
+      "file": "06-the-language-is-defined/final.png",
+      "doc": "06-the-language-is-defined/README.md",
+      "ok": true,
+      "why": "it held when it was last performed"
     },
     {
       "test": "following the same link twice",
-      "file": "07-following-the-same-link-twice.png",
+      "dir": "07-following-the-same-link-twice",
+      "file": "07-following-the-same-link-twice/final.png",
+      "doc": "07-following-the-same-link-twice/README.md",
+      "ok": true,
+      "why": "it held when it was last performed",
       "steps": [
         {
           "action": "click “tictactoe.ail.md”",
-          "file": "07-following-the-same-link-twice-step-01.png"
+          "file": "07-following-the-same-link-twice/step-01.png"
         },
         {
           "action": "click “Open play”",
-          "file": "07-following-the-same-link-twice-step-02.png"
+          "file": "07-following-the-same-link-twice/step-02.png"
         }
       ]
     }

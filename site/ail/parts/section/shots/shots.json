@@ -3,7 +3,11 @@
   "shots": [
     {
       "test": "an anchored band",
-      "file": "01-an-anchored-band.png"
+      "dir": "01-an-anchored-band",
+      "file": "01-an-anchored-band/final.png",
+      "doc": "01-an-anchored-band/README.md",
+      "ok": true,
+      "why": "it held when it was last performed"
     }
   ]
 }

@@ -50,6 +50,7 @@ test("each scenario and verify item is a task, and an action is read from the la
   expect(parseAction('I will click it.\n{"do": "click", "role": "button", "name": "Pay"}')).toEqual({ do: "click", role: "button", name: "Pay" });
   expect(parseAction("no action")).toBeNull();
   expect(say({ do: "fill", role: "textbox", name: "Name", value: "Ada" })).toBe("type “Ada” into “Name”");
+  expect(say({ do: "resize", width: 375, height: 740 })).toBe("make the window 375 × 740");
 });
 
 test("the agent performs a scenario: the screen before each action is a step, what it watched too, and what it typed is test data", async () => {

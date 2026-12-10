@@ -3,7 +3,21 @@
   "shots": [
     {
       "test": "the experience level",
-      "file": "01-the-experience-level.png"
+      "dir": "01-the-experience-level",
+      "file": "01-the-experience-level/final.png",
+      "doc": "01-the-experience-level/README.md",
+      "ok": true,
+      "why": "The third journey article (the one the \"3 Experience\" link #stop-3 points to) has the level 3 heading \"Experience level: what the player sees, as scenarios anyone can test.\" Below it, the region \"Experience-level spec excerpt\" shows eleven lines on screen. They run from \"node PlayAGame : flow   level: experience\" through \"…\", the scenario, \"how\" and \"decide the computer answers after 300 ms\" to \"rejected a random pause because it makes behaviour unpredictable and tests slow\". \"the computer places an O\" is a highlighted mark in that region.",
+      "steps": [
+        {
+          "action": "scroll to “Experience level: what the player sees,…”",
+          "file": "01-the-experience-level/step-01.png"
+        },
+        {
+          "action": "scroll to “the computer places an O”",
+          "file": "01-the-experience-level/step-02.png"
+        }
+      ]
     }
   ]
 }

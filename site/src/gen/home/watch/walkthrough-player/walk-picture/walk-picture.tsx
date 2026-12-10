@@ -10,6 +10,7 @@ type StateLook = {
   fill: string;
   word?: string;
   wordColor?: string;
+  nameColor: string;
   meaning: string;
 };
 
@@ -20,6 +21,7 @@ const STATES: Record<NodeState, StateLook> = {
     fill: "var(--color-code)",
     word: "✓ fresh",
     wordColor: "var(--color-dot-green)",
+    nameColor: "var(--color-code-text)",
     meaning: "up to date",
   },
   stale: {
@@ -28,6 +30,7 @@ const STATES: Record<NodeState, StateLook> = {
     fill: "var(--color-code)",
     word: "stale",
     wordColor: "var(--color-dot-amber)",
+    nameColor: "var(--color-code-text)",
     meaning: "out of date",
   },
   writing: {
@@ -36,6 +39,7 @@ const STATES: Record<NodeState, StateLook> = {
     fill: "var(--color-code)",
     word: "writing",
     wordColor: "var(--color-thread)",
+    nameColor: "var(--color-code-text)",
     meaning: "spec being written",
   },
   compiling: {
@@ -44,6 +48,7 @@ const STATES: Record<NodeState, StateLook> = {
     fill: "var(--color-code)",
     word: "building",
     wordColor: "var(--color-thread)",
+    nameColor: "var(--color-code-text)",
     meaning: "being compiled",
   },
   contract: {
@@ -53,6 +58,7 @@ const STATES: Record<NodeState, StateLook> = {
     fill: "var(--color-code)",
     word: "contract only",
     wordColor: "var(--color-thread)",
+    nameColor: "var(--color-code-text)",
     meaning: "only its contract is sent",
   },
   checking: {
@@ -62,6 +68,7 @@ const STATES: Record<NodeState, StateLook> = {
     fill: "var(--color-code)",
     word: "checking",
     wordColor: "var(--color-thread)",
+    nameColor: "var(--color-code-text)",
     meaning: "being checked",
   },
   rejected: {
@@ -70,6 +77,7 @@ const STATES: Record<NodeState, StateLook> = {
     fill: "var(--color-code)",
     word: "rejected",
     wordColor: "var(--color-dot-red)",
+    nameColor: "var(--color-code-text)",
     meaning: "attempt rejected",
   },
   stopped: {
@@ -78,6 +86,7 @@ const STATES: Record<NodeState, StateLook> = {
     fill: "var(--color-code)",
     word: "STOP",
     wordColor: "var(--color-dot-red)",
+    nameColor: "var(--color-code-text)",
     meaning: "stopped with a question",
   },
   skipped: {
@@ -87,6 +96,7 @@ const STATES: Record<NodeState, StateLook> = {
     fill: "var(--color-code)",
     word: "skipped",
     wordColor: "var(--color-code-muted)",
+    nameColor: "var(--color-code-text)",
     meaning: "waits for a node above it",
   },
   unwritten: {
@@ -94,6 +104,7 @@ const STATES: Record<NodeState, StateLook> = {
     width: 1.5,
     dash: "2 3",
     fill: "none",
+    nameColor: "var(--color-code-muted)",
     meaning: "no spec yet",
   },
   slice: {
@@ -103,6 +114,7 @@ const STATES: Record<NodeState, StateLook> = {
     fill: "var(--color-code)",
     word: "the slice",
     wordColor: "var(--color-thread)",
+    nameColor: "var(--color-code-text)",
     meaning: "the slice being adopted",
   },
   written: {
@@ -111,6 +123,7 @@ const STATES: Record<NodeState, StateLook> = {
     fill: "var(--color-code)",
     word: "written",
     wordColor: "var(--color-code-text)",
+    nameColor: "var(--color-code-text)",
     meaning: "spec written",
   },
   adopted: {
@@ -120,6 +133,7 @@ const STATES: Record<NodeState, StateLook> = {
     fill: "var(--color-code)",
     word: "adopted",
     wordColor: "var(--color-level-experience)",
+    nameColor: "var(--color-code-text)",
     meaning: "adopted, not checked yet",
   },
   proven: {
@@ -128,6 +142,7 @@ const STATES: Record<NodeState, StateLook> = {
     fill: "var(--color-code)",
     word: "✓ proven",
     wordColor: "var(--color-dot-green)",
+    nameColor: "var(--color-code-text)",
     meaning: "checked and proven",
   },
 };
@@ -311,12 +326,10 @@ export function WalkPicture({
                     textAnchor="middle"
                     fontSize={12}
                     fontWeight={600}
+                    fill={look.nameColor}
                     style={{
                       fontFamily: "var(--font-sans)",
-                      fill:
-                        look.word === undefined
-                          ? "var(--color-code-muted)"
-                          : "var(--color-code-text)",
+                      fill: look.nameColor,
                     }}
                   >
                     {name}
@@ -376,7 +389,7 @@ export function WalkPicture({
                     <span
                       style={{
                         fontWeight: 600,
-                        color: "var(--color-code-muted)",
+                        color: look.nameColor,
                       }}
                     >
                       {name}

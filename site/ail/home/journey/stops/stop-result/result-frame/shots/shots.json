@@ -3,11 +3,19 @@
   "shots": [
     {
       "test": "the game is embedded",
-      "file": "01-the-game-is-embedded.png"
+      "dir": "01-the-game-is-embedded",
+      "file": "01-the-game-is-embedded/final.png",
+      "doc": "01-the-game-is-embedded/README.md",
+      "ok": true,
+      "why": "it held when it was last performed"
     },
     {
       "test": "the game fits a phone",
-      "file": "02-the-game-fits-a-phone.png"
+      "dir": "02-the-game-fits-a-phone",
+      "file": "02-the-game-fits-a-phone/final.png",
+      "doc": "02-the-game-fits-a-phone/README.md",
+      "ok": true,
+      "why": "it held when it was last performed"
     }
   ]
 }

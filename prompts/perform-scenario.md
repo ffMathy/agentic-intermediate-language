@@ -40,10 +40,14 @@ visible `text`. `note` is a short reminder to yourself, shown next turn.
     {"do": "scroll", "role": "heading", "name": "One spec, four readers"}
     {"do": "goto", "path": "/settings"}
     {"do": "wait", "ms": 1000}
+    {"do": "resize", "width": 375, "height": 740}
     {"do": "click", "role": "button", "name": "Watch", "watch": 3000, "every": 500}
     {"do": "done", "pass": true, "why": "The status says \"X wins!\" and the top row is highlighted.", "data": ["a game where X took the top row while O took the middle left and the centre"]}
     {"do": "done", "pass": false, "why": "After the click the status still says \"X's turn\"; the scenario says \"O's turn\"."}
     {"do": "stop", "question": "The app never shows a disabled button, so \"Given a disabled button\" can't be set up: which screen shows one?"}
+
+`resize` sets the window's size, for a Given about a screen size (a phone is
+375 wide); the screens after it are that size.
 
 `watch` (with any action) keeps looking for that many milliseconds after it, a
 screen every `every` milliseconds, and shows you those screens next turn: use

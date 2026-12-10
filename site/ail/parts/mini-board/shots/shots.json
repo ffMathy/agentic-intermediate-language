@@ -3,11 +3,25 @@
   "shots": [
     {
       "test": "marks",
-      "file": "01-marks.png"
+      "dir": "01-marks",
+      "file": "01-marks/final.png",
+      "doc": "01-marks/README.md",
+      "ok": true,
+      "why": "The hero figure's small board matches the marks \"X___O____\": an X in the top-left square and an O in the centre. Exactly two marks are drawn, one X (blue) and one O (red), and the other seven squares are empty. The figure's accessible text also ends with just \"X O\"."
     },
     {
       "test": "numbers in empty squares",
-      "file": "02-numbers-in-empty-squares.png"
+      "dir": "02-numbers-in-empty-squares",
+      "file": "02-numbers-in-empty-squares/final.png",
+      "doc": "02-numbers-in-empty-squares/README.md",
+      "ok": true,
+      "why": "In the System figure, the board shows X X X in the top row and O O in the middle row. The remaining empty squares show the numbers 5, 6, 7 and 8, and no square shows any other number. The accessibility tree agrees: \"X X X O O 5 6 7 8\". The \"9\" in \"9 squares, row by row\" belongs to the caption below the board, not to the board.",
+      "steps": [
+        {
+          "action": "scroll to “A board goes into the one rule and come…”",
+          "file": "02-numbers-in-empty-squares/step-01.png"
+        }
+      ]
     }
   ]
 }

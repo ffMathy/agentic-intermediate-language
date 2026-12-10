@@ -3,19 +3,35 @@
   "shots": [
     {
       "test": "shown exactly",
-      "file": "01-shown-exactly.png"
+      "dir": "01-shown-exactly",
+      "file": "01-shown-exactly/final.png",
+      "doc": "01-shown-exactly/README.md",
+      "ok": true,
+      "why": "it held when it was last performed"
     },
     {
       "test": "the thread is marked",
-      "file": "02-the-thread-is-marked.png"
+      "dir": "02-the-thread-is-marked",
+      "file": "02-the-thread-is-marked/final.png",
+      "doc": "02-the-thread-is-marked/README.md",
+      "ok": true,
+      "why": "it held when it was last performed"
     },
     {
       "test": "a caption",
-      "file": "03-a-caption.png"
+      "dir": "03-a-caption",
+      "file": "03-a-caption/final.png",
+      "doc": "03-a-caption/README.md",
+      "ok": true,
+      "why": "it held when it was last performed"
     },
     {
       "test": "a long line wraps under itself",
-      "file": "04-a-long-line-wraps-under-itself.png"
+      "dir": "04-a-long-line-wraps-under-itself",
+      "file": "04-a-long-line-wraps-under-itself/final.png",
+      "doc": "04-a-long-line-wraps-under-itself/README.md",
+      "ok": true,
+      "why": "it held when it was last performed"
     }
   ]
 }

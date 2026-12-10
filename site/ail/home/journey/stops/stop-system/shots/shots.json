@@ -3,7 +3,21 @@
   "shots": [
     {
       "test": "the system level",
-      "file": "01-the-system-level.png"
+      "dir": "01-the-system-level",
+      "file": "01-the-system-level/final.png",
+      "doc": "01-the-system-level/README.md",
+      "ok": true,
+      "why": "The fourth journey stop (the article linked as #stop-4, \"depth 3 SYSTEM\") has the level 3 heading \"System level: one exact shape, one exact rule, examples that run.\" The region \"System-level spec excerpt\" shows all fifteen lines, from \"node Rules : fn   level: system\" through \"uses  GameState\". Only \"evaluate(board: Board) -> Status\" is highlighted, as a mark.",
+      "steps": [
+        {
+          "action": "scroll to “System level: one exact shape, one exac…”",
+          "file": "01-the-system-level/step-01.png"
+        },
+        {
+          "action": "scroll to “examples/tictactoe/ail/engine/rules/rul…”",
+          "file": "01-the-system-level/step-02.png"
+        }
+      ]
     }
   ]
 }

@@ -57,7 +57,7 @@ interface Section { title: string; ok: boolean; tests: TestResult[]; problems: s
  * `base` they are copied under `outDir` and linked as `<base>/<path>`, and
  * without them only the tests are listed.
  */
-export function renderChecks(p: Project, r: BuildReport, opts: { shots?: Shot[]; outDir?: string; base?: string; link?: (file: string) => string | null } = {}): string {
+export function renderChecks(p: Project, r: BuildReport, opts: { shots?: Shot[]; outDir?: string; base?: string; link?: (file: string) => string | null; doc?: (file: string) => string | null } = {}): string {
   const link = (file: string): string | null => {
     if (opts.link) return existsSync(file) ? opts.link(file) : null;
     if (!opts.outDir || !opts.base || !existsSync(file)) return null;
@@ -97,7 +97,7 @@ export function renderChecks(p: Project, r: BuildReport, opts: { shots?: Shot[];
   }
 
   // Each scenario that has screens is a block of its own: its README.md, with the steps, the test data and the screens.
-  const block = (shot: Omit<Shot, "node">) => scenarioBlock(shot, (f) => { const u = link(f); return u && encodeURI(u); });
+  const block = (shot: Omit<Shot, "node">) => scenarioBlock(shot, (f) => { const u = link(f); return u && encodeURI(u); }, "", { doc: opts.doc && ((f) => { const u = opts.doc!(f); return u && encodeURI(u); }) });
   const out: string[] = [];
   const all = sections.flatMap((s) => s.tests);
   const passed = all.filter((t) => t.ok).length;
@@ -162,8 +162,15 @@ export const hasSection = (body: string, project: string, section: string, kind:
 /** A section for a description, cut short to fit GitHub's limit alongside the rest. */
 export function sectionFor(project: string, checks: string, max = 30000): string {
   let text = `### AIL checks · \`${project}\`\n\n${checks.trim()}`;
-  if (text.length > max) text = text.slice(0, max).replace(/<details>(?![\s\S]*<\/details>)[\s\S]*$/, "") + "\n\n_Cut short; every check is in the job summary._";
-  return text;
+  if (text.length <= max) return text;
+  // Cut after the last whole check: a top-level <details> block (a scenario's block nests in its check's) that ends in time.
+  let depth = 0, cut = text.indexOf("<details>");
+  for (const m of text.matchAll(/<\/?details>/g)) {
+    if (m.index! + m[0].length > max) break;
+    depth += m[0] === "<details>" ? 1 : -1;
+    if (depth === 0 && m[0] === "</details>") cut = m.index! + m[0].length;
+  }
+  return text.slice(0, cut < 0 ? max : cut).trimEnd() + "\n\n_Cut short: the rest is in each scenario's README.md, in its node's shots/._";
 }
 
 // --- for agents: the section, from the last build, linked to the pushed commit ---
@@ -241,7 +248,10 @@ export function prSection(p: Project): string {
   else if (r.head && uncommittedOutputs(p)) notes.push("the screenshots the build took are not committed: commit and push them, or their links won't show");
   else if (at && !git(p.root, "branch", "-r", "--contains", at)) notes.push(`commit ${at.slice(0, 12)} is not pushed yet: push it, or its screens won't show`);
   const key = projectKey(p);
-  const body = renderChecks(p, r, { link: link ?? (() => null) });
+  let body = renderChecks(p, r, { link: link ?? (() => null) });
+  // Too long for a description with every step's screen: each scenario lists its steps and links its README for them.
+  const page = at ? githubLink(p, at, false) : null;
+  if (sectionFor(key, body) !== `### AIL checks · \`${key}\`\n\n${body.trim()}` && page) body = renderChecks(p, r, { link: link ?? (() => null), doc: page });
   const section = upsertSection("", key, sectionFor(key, body)).trim();
   return (notes.length ? notes.map((n) => `! ${n}`).join("\n") + "\n\n" : "") + section + "\n";
 }

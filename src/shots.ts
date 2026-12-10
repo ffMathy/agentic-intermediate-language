@@ -235,13 +235,18 @@ const escHtml = (x: string) => x.replace(/&/g, "&amp;").replace(/</g, "&lt;").re
  * shows), each image pointed through `link`; an image `link` can't place is left out. An older, flat screenshot (no
  * README) shows its final screen and its steps.
  */
-export function scenarioBlock(s: Omit<Shot, "node">, link: (file: string) => string | null, indent = ""): string {
+export function scenarioBlock(s: Omit<Shot, "node">, link: (file: string) => string | null, indent = "", opts: { doc?: (file: string) => string | null } = {}): string {
   const mark = s.ok === false ? "❌" : s.ok ? "✅" : "📷";
   const summary = `${indent}<details><summary>${mark} ${escHtml(s.test)}${s.steps?.length ? ` · ${s.steps.length} step(s)` : ""}</summary>`;
   let body: string;
   if (s.doc && existsSync(s.doc)) {
     const at = dirname(s.doc);
-    body = readFileSync(s.doc, "utf8").replace(/^# .*\n+/, "")
+    // With `doc` (a description that would be too long otherwise), the steps are listed without their screens, and
+    // the README itself is linked for them.
+    const page = opts.doc?.(s.doc) ?? null;
+    let text = readFileSync(s.doc, "utf8").replace(/^# .*\n+/, "");
+    if (page) text = text.replace(/<br>\n\s*<img src="step-[^"]*"[^>]*>/g, "").replace(/(\*\*Steps\*\* \(\d+\)\n)/, `$1\n[Every step with its screen](${page})\n`);
+    body = text
       .replace(/<img src="([^"]+)"[^>]*>/g, (tag, src: string) => {
         const url = /^[a-z]+:/i.test(src) ? src : link(join(at, decodeURI(src)));
         return url ? tag.replace(`src="${src}"`, `src="${url}"`) : "";

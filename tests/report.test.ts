@@ -180,3 +180,20 @@ test("screens link to the commit that holds the build's own screenshots, and onl
   sh("-c", "user.email=a@b", "-c", "user.name=a", "commit", "-qam", "spec change");
   expect(screensCommit(p, ran.head!)).toBe(ran.head!);
 });
+
+test("a long section is cut after a whole check, though scenarios nest in checks", () => {
+  const check = (i: number) => `<details><summary>${i}</summary>\n\n<details><summary>s</summary>\n\n${"x".repeat(100)}\n\n</details>\n\n</details>`;
+  const s = sectionFor("site", Array.from({ length: 20 }, (_, i) => check(i)).join("\n"), 1000);
+  expect(s.length).toBeLessThan(1100);
+  expect(s.match(/<details>/g)!.length).toBe(s.match(/<\/details>/g)!.length);
+  expect(s).toContain("Cut short");
+});
+
+test("too long with every step's screen, a scenario lists its steps and links its README for them", () => {
+  const { p } = receipt();
+  const md = renderChecks(p, report(), { link: (f) => `https://x/raw/${f.split("/").slice(-2).join("/")}`, doc: (f) => `https://x/blob/${f.split("/").slice(-2).join("/")}` });
+  expect(md).toContain("[Every step with its screen](https://x/blob/01-paying/README.md)");
+  expect(md).toContain("1. before: click “Pay”\n");
+  expect(md).not.toContain("step-01.png");
+  expect(md).toContain('<img src="https://x/raw/01-paying/final.png"');
+});

@@ -2,31 +2,27 @@
 
 ```ail
 node SystemFigure : view   level: 2-experience
-  why   Show that a board is nine numbered squares and that one rule turns any board into exactly one of three answers.   <- StopSystem
+  why   Show what "looking at every game" means: a tree of possible games in which X never wins.   <- StopSystem
   what
-    a board with its top row of X marks highlighted and its empty squares numbered, an arrow into the rule, and three possible answers, the first of them lit
+    a board at the top branching into three boards, each branching into three outcomes; every outcome is an O win or a draw, and the legend says X wins never
     Scenario: the picture
       Given the stop is shown
-      Then an image named "A board goes into the one rule and comes out as won, draw or playing" is shown
-      And it contains the texts "won · X", "draw" and "playing"
+      Then an image named "A tree of possible games: every ending is an O win or a draw, never an X win" is shown
+      And it contains the texts "O wins", "draw" and "X wins: never"
   look
-    svg       viewBox 0 0 360 164, width 100%, max-width 360px, height auto, display block
-    board     MiniBoard at x 8, y 20, cell 28, marks "XXXOO____", highlight 0, 1 and 2, numbers shown
-    shape     text at 8, 124, font-size 11, fill color.text.muted
-    into      line 96,62 to 132,62, stroke color.text.muted, stroke-width 2; head path "M126 57 L134 62 L126 67 Z", fill color.text.muted
-    rule      rect x 136 y 44 width 96 height 36 rx 8, fill color.level.system; mono text at 184, 67, text-anchor middle, font-size 13, fill color.on.accent
-    fan       lines from 232,62 to 268,27, to 268,62 and to 268,97, stroke color.text.muted, stroke-width 1.5
-    answers   rects x 268 width 84 height 26 rx 13 at y 14, 49 and 84; mono texts at x 310, y + 17, text-anchor middle, font-size 13, fill color.text
-    won       the first answer has fill color.thread and stroke color.thread.strong; the others fill color.surface and stroke color.border
-    bracket   path "M136 120 V128 H232 V120", stroke color.text.muted, stroke-width 1.5, fill none; text at 184, 152, text-anchor middle, font-size 13, fill color.text.muted
+    svg       viewBox 0 0 360 210, width 100%, max-width 360px, height auto, display block
+    edges     drawn first, stroke color.level.system, stroke-width 1, opacity 0.5: from 130,44 to 46,80, 130,80 and 214,80; from each child's bottom center (46, 130 or 214; y 104) to its three leaves at x − 24, x and x + 24, y 145
+    root      MiniBoard at x 112, y 8, cell 12, marks "X___O____"
+    children  MiniBoard at x 34, 118 and 202, y 80, cell 8, with marks "X_X_O____", "XX__O____" and "X___O___X"
+    leaves    circles r 5 at y 150 and x 22, 46, 70, 106, 130, 154, 190, 214, 238; fill color.pass for the 2nd, 4th and 8th, color.code.muted for the others
+    legend    circles r 5 at cx 270, cy 40, 64 and 88, filled color.pass, color.code.muted and color.player.x; the third crossed by line 262,88 to 278,88, stroke color.text, stroke-width 1.5; texts at x 282, y 44, 68 and 92, font-size 12, fill color.text
+    facts     mono text at 180, 196, text-anchor middle, font-size 12, fill color.text.muted
   copy
-    system.figure.label    "A board goes into the one rule and comes out as won, draw or playing"
-    system.figure.shape    "9 squares, row by row"
-    system.figure.rule     "evaluate"
-    system.figure.won      "won · X"
-    system.figure.draw     "draw"
-    system.figure.playing  "playing"
-    system.figure.shared   "Engine: shared by play and watch"
+    system.figure.label  "A tree of possible games: every ending is an O win or a draw, never an X win"
+    system.figure.owins  "O wins"
+    system.figure.draw   "draw"
+    system.figure.xwins  "X wins: never"
+    system.figure.facts  "≤ 5,478 positions · memoized · every game checked"
   binds
     svg       role img with aria-label from system.figure.label
   uses  MiniBoard

@@ -1,4 +1,4 @@
-// ail-derived-from: StopBuild@feabd49dfe8e432b
+// ail-derived-from: StopBuild@df766b74eef4955b
 import { afterEach, expect, test } from "bun:test";
 import { cleanup, render, screen, within } from "@testing-library/react";
 import { StopBuild } from "../../../../../src/gen/home/journey/stops/stop-build/stop-build";
@@ -10,12 +10,12 @@ afterEach(() => {
 test("the build", () => {
   render(<StopBuild />);
 
-  const article = screen
-    .getAllByRole("article")
-    .find((element) => element.id === "stop-6");
-  expect(article).toBeDefined();
-  if (!article) return;
-
+  const article = document.getElementById("stop-5");
+  expect(article).not.toBeNull();
+  if (article === null) {
+    return;
+  }
+  expect(article.tagName.toLowerCase()).toBe("article");
   expect(
     within(article).getByRole("heading", {
       level: 3,
@@ -34,12 +34,12 @@ test("the build", () => {
     "  return bestIndex;",
     "}",
   ];
+  let position = 0;
   for (const line of lines) {
-    expect(text).toContain(line);
+    const found = text.indexOf(line, position);
+    expect(found).toBeGreaterThanOrEqual(0);
+    position = found + line.length;
   }
 
-  const highlighted = Array.from(region.querySelectorAll("*")).filter(
-    (element) => element.textContent === "export function choose",
-  );
-  expect(highlighted.length).toBeGreaterThan(0);
+  expect(within(region).getAllByText("export function choose").length).toBeGreaterThan(0);
 });

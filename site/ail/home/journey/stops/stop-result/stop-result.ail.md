@@ -1,4 +1,4 @@
-# Stop 8: the result
+# Stop 7: the result
 
 The end of the journey is the real game, embedded from `./demo/`, where the
 Pages workflow publishes it. The demo opens with a friend as the opponent, so
@@ -13,11 +13,11 @@ node StopResult : view   level: 2-experience
     the last stop, in the accent color; its rail ends at its marker, and its figure is the playable game
     Scenario: the result
       Given the page is open
-      Then the article "stop-8" has the level 3 heading "The result: try to beat it."
+      Then the article "stop-7" has the level 3 heading "The result: try to beat it."
       And the region named "The promise, one last time" shows "    4. The computer never loses." with "The computer never loses." highlighted
       And the stop reads "Apart from a short index.html, none of its code was written by hand."
   look
-    stop     JourneyStop with number 8, color color.accent, last, figure ResultFrame, browse "#spec/tictactoe/tictactoe.ail.md"
+    stop     JourneyStop with number 7, color color.accent, last, figure ResultFrame, browse "#spec/tictactoe/tictactoe.ail.md"
   copy
     result.depth     "result"
     result.chip      "RESULT"

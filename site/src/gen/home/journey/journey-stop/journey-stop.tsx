@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { Stack } from "../../../parts/stack/stack";
 import { CodeBlock } from "../../../parts/code-block/code-block";
 
-/** "props number: integer, color: token name, depth: text, chip: text, reader: text, headline: text, explanation: text, lines: list of text, label: text, file: text, highlight: list of text, turnsInto: text, figure: a rendered view, last?: boolean, browse?: text" */
+/** "props number: integer, color: token name, depth: text, chip: text, reader: text, headline: text, explanation: text, lines: list of text, label: text, file: text, highlight: list of text, turnsInto: text, figure: a rendered view (an instance that the stop shows as it is, not the view to render), last?: boolean, browse?: text (the link's target)" */
 export type JourneyStopProps = {
   number: number;
   color: string;

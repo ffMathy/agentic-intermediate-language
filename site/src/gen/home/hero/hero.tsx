@@ -75,7 +75,7 @@ export function Hero() {
               Follow the sentence ↓
             </a>
             <a
-              href="#stop-8"
+              href="#stop-7"
               style={{
                 background: "transparent",
                 color: "var(--color-text)",

@@ -1,4 +1,4 @@
-// ail-derived-from: HeroFigure@1c6603f3cf594e6d
+// ail-derived-from: HeroFigure@fa00c3b73a528a98
 import { afterEach, expect, test } from "bun:test";
 import { cleanup, render, screen } from "@testing-library/react";
 import { HeroFigure } from "../../../../src/gen/home/hero/hero-figure/hero-figure";
@@ -9,19 +9,23 @@ afterEach(() => {
 
 test("the picture is described", () => {
   render(<HeroFigure />);
-  const figure = screen.getByRole("img", {
-    name: "One sentence sinks through four levels of spec and comes out as code and a game board",
+
+  const image = screen.getByRole("img", {
+    name: "One sentence sinks through three levels of spec and comes out as code and a game board",
   });
-  expect(figure).toBeTruthy();
-  const text = figure.textContent ?? "";
+  expect(image).toBeTruthy();
+
+  const texts = Array.from(image.querySelectorAll("text")).map((element) =>
+    (element.textContent ?? "").trim(),
+  );
+
   for (const expected of [
     "Tic-Tac-Toe.",
     "The computer never loses.",
     "Product",
     "Experience",
     "System",
-    "Specialist",
   ]) {
-    expect(text).toContain(expected);
+    expect(texts).toContain(expected);
   }
 });

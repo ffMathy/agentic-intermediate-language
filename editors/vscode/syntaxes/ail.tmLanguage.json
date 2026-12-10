@@ -37,7 +37,7 @@
         },
         { "match": "^(target|catalog|glossary)\\b", "captures": { "1": { "name": "keyword.control.statement.ail" } } },
         {
-          "match": "\\b(level)(:)\\s*((?:\\d+-)?(?:product|experience|system|specialist)\\b|[\\w-]+)",
+          "match": "\\b(level)(:)\\s*((?:\\d+-)?(?:product|experience|system)\\b|[\\w-]+)",
           "captures": {
             "1": { "name": "variable.parameter.level.ail" },
             "2": { "name": "punctuation.separator.ail" },

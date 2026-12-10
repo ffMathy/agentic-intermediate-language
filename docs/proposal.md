@@ -29,7 +29,7 @@ Models are not deterministic, and no prompt will make them so. AIL's answer:
 Everything is one recursive shape, from the product down to a button:
 
 ```ail
-node Name : kind   level: 1-product|2-experience|3-system|4-specialist   @tags
+node Name : kind   level: 1-product|2-experience|3-system   @tags
   why       rationale, traced to an ancestor with  <- Ancestor
   what      observable contract: claims, scenarios, examples, probes
   how       decide … because … rejected … because …
@@ -51,7 +51,8 @@ Two graphs live in one file:
 
 - **children** form the *review tree*. A parent's claims are refined by its
   descendants (`refined-by:`). You read top-down and stop where the detail
-  stops mattering to you.
+  stops mattering to you. A product claim nothing refines yet is open work:
+  the backlog lives in the spec, as sentences anyone can write (section 3).
 - **uses** form the *dependency graph*. A node sees only the `what` of the
   nodes it uses, never their `how`. That is encapsulation, enforced by the
   compiler rather than by convention.
@@ -99,16 +100,15 @@ Node folders are measured from `specRoot`, so `ail/app/play/` generates
 
 | level | reader | allowed language |
 |---|---|---|
-| 1-product | anyone | plain sentences; every claim `refined-by` a descendant |
+| 1-product | anyone | plain sentences; a claim is `refined-by` a descendant, or open |
 | 2-experience | design, QA, product | glossary terms, Given/When/Then, look and copy |
-| 3-system | generalist engineers | types, contracts, `expr => expected`, decisions |
-| 4-specialist | experts | invariants, algorithms, proofs |
+| 3-system | engineers | types, contracts, `expr => expected`, decisions, invariants, algorithms, proofs |
 
 Readability and precision don't compete, because they live at different
 depths:
 
 - Plain claims are **proven by children**. *"The computer never loses"* is a
-  product sentence; the specialist node `ComputerPlayer` makes it true, and a
+  product sentence; the system node `ComputerPlayer` makes it true, and a
   derived check enumerates every game to prove it.
 - Lint (part of the check that ends every `ail build`) enforces the vocabulary. Code notation (calls,
   operators, camelCase, braces) in `product`/`experience` prose is an error. Notation belongs in `look`, `copy` or `binds`, or one
@@ -118,6 +118,31 @@ depths:
 - Each reader reads down to the level written for them and stops there; the
   levels themselves are the views, so no separate rendering per audience is
   needed.
+
+### Who writes which level
+
+The levels say who can *read* a node. Writing follows the work:
+
+- **A ticket is a spec edit.** Product work is a stream of changes ("add an
+  undo"), not a description of the whole product. So a product manager adds a
+  claim to a product node, or a scenario to an experience node, which is what
+  a ticket's acceptance criteria already are. They need no node names.
+- **Breaking work down is refining it.** A product claim without `refined-by`
+  is open: wanted, not yet designed. Every build lists it (`open-claim`), and
+  it checks nothing, so it fails no build. Engineers, or agents, break it down
+  by writing the nodes that make it true and adding `refined-by`. The task
+  breakdown a tracker would hold is the refinement, kept in the tree.
+- **Review is per level.** The pull request's map shows each changed node at
+  its level, so the product owner reviews the sentences they wrote, now traced
+  down to the checks that prove them.
+
+There is no level for experts. How technical a node is and who has to approve
+it are different questions: a pricing rule may be plain enough for the
+experience level and still need finance to sign it off. Algorithms, invariants
+and proofs are system-level notation like any other.
+
+The product level stays thin: the reason the product exists and the promises
+that last. The experience level is where product, design and QA write most.
 
 ## 4. How the output becomes deterministic
 

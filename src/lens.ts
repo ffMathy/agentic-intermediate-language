@@ -10,7 +10,6 @@ const AUDIENCE: Record<string, string> = {
   product: "stakeholders / product",
   experience: "design, QA and product",
   system: "engineers",
-  specialist: "domain specialists",
 };
 
 function block(n: AilNode, keys: string[] | "all"): string {

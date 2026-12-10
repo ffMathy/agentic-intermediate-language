@@ -1,6 +1,6 @@
-// ail-derived-from: PlayAGame@5445e0669a18e44c
+// ail-derived-from: PlayAGame@a8f851a7057bbab2
 import { afterEach, expect, test } from "bun:test";
-import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { PlayAGame } from "../../../src/gen/app/play/play-a-game";
 
 afterEach(() => {
@@ -14,38 +14,43 @@ function squares(): HTMLButtonElement[] {
   return buttons;
 }
 
+function markOf(square: HTMLElement): string {
+  const text = (square.textContent ?? "").trim();
+  if (text === "X" || text === "O") {
+    return text;
+  }
+  return "";
+}
+
+function marks(): string[] {
+  return squares().map(markOf);
+}
+
 function statusText(): string {
-  const el = document.querySelector("[aria-live]");
+  const el = document.querySelector("[aria-live], [role='status']");
   expect(el).not.toBeNull();
-  return (el?.textContent ?? "").trim();
+  return (el?.textContent ?? "").replace(/\s+/g, " ").trim();
 }
 
 function pick(index: number): void {
   fireEvent.click(squares()[index]);
 }
 
-function hasMark(el: HTMLElement, mark: "X" | "O"): boolean {
-  return new RegExp(`\\b${mark}\\b`).test(el.textContent ?? "");
+function look(square: HTMLElement): string {
+  return `${square.getAttribute("style") ?? ""}|${square.className}`;
 }
 
 function chooseComputer(): void {
-  const roles = ["radio", "button", "tab", "menuitemradio", "switch", "option"] as const;
-  for (const role of roles) {
-    const el = screen.queryByRole(role, { name: "Computer" });
-    if (el) {
-      if (role === "option") {
-        const select = el.closest("select");
-        expect(select).not.toBeNull();
-        fireEvent.change(select as HTMLSelectElement, {
-          target: { value: (el as HTMLOptionElement).value },
-        });
-      } else {
-        fireEvent.click(el);
-      }
+  for (const role of ["radio", "button", "tab", "menuitemradio"]) {
+    const option = screen.queryByRole(role, { name: "Computer" });
+    if (option) {
+      fireEvent.click(option);
       return;
     }
   }
-  throw new Error('No control named "Computer" found');
+  const select = screen.getByRole("combobox", { name: "Opponent" }) as HTMLSelectElement;
+  const option = within(select).getByRole("option", { name: "Computer" }) as HTMLOptionElement;
+  fireEvent.change(select, { target: { value: option.value } });
 }
 
 test("X always starts", () => {
@@ -55,28 +60,18 @@ test("X always starts", () => {
 
 test("taking turns", () => {
   render(<PlayAGame />);
-  const emptyText = squares()[4].textContent;
   pick(4);
-  const center = squares()[4];
-  expect(center.textContent).not.toBe(emptyText);
-  expect(hasMark(center, "X")).toBe(true);
-  expect(hasMark(center, "O")).toBe(false);
+  expect(markOf(squares()[4])).toBe("X");
   expect(statusText()).toBe("O's turn");
 });
 
 test("a taken square can't be picked", () => {
   render(<PlayAGame />);
-  const emptyText = squares()[0].textContent;
   pick(4);
-  const before = squares().map((s) => s.textContent);
+  const before = marks();
   pick(4);
-  const after = squares().map((s) => s.textContent);
-  expect(after).toEqual(before);
-  expect(hasMark(squares()[4], "X")).toBe(true);
-  expect(hasMark(squares()[4], "O")).toBe(false);
-  squares().forEach((s, i) => {
-    if (i !== 4) expect(s.textContent).toBe(emptyText);
-  });
+  expect(marks()).toEqual(before);
+  expect(markOf(squares()[4])).toBe("X");
   expect(statusText()).toBe("O's turn");
 });
 
@@ -87,38 +82,39 @@ test("winning", () => {
   pick(1);
   pick(6);
   expect(statusText()).toBe("X's turn");
+  const topLeftBefore = look(squares()[0]);
   pick(2);
   expect(statusText()).toBe("X wins!");
-  const all = squares();
-  all.forEach((s, i) => {
-    const style = s.getAttribute("style") ?? "";
-    if (i <= 2) {
-      expect(style).toContain("var(--color-highlight)");
-    } else {
-      expect(style).not.toContain("var(--color-highlight)");
-    }
-  });
-  all.forEach((s) => {
-    expect(s.disabled).toBe(true);
-  });
+  const after = squares();
+  expect(look(after[0])).not.toBe(topLeftBefore);
+  expect(look(after[1])).toBe(look(after[0]));
+  expect(look(after[2])).toBe(look(after[0]));
+  for (const square of after) {
+    expect(square.disabled).toBe(true);
+  }
+  const before = marks();
+  pick(8);
+  expect(marks()).toEqual(before);
+  expect(statusText()).toBe("X wins!");
 });
 
 test("draw", () => {
   render(<PlayAGame />);
-  for (const i of [0, 1, 2, 4, 3, 5, 7, 6]) pick(i);
+  for (const index of [0, 1, 2, 4, 3, 5, 7, 6]) {
+    pick(index);
+  }
   pick(8);
   expect(statusText()).toBe("It's a draw");
 });
 
 test("new game", () => {
   render(<PlayAGame />);
-  const emptyText = squares()[0].textContent;
-  for (const i of [0, 3, 1, 4, 2]) pick(i);
+  for (const index of [0, 4, 1, 6, 2]) {
+    pick(index);
+  }
   expect(statusText()).toBe("X wins!");
   fireEvent.click(screen.getByRole("button", { name: "New game" }));
-  squares().forEach((s) => {
-    expect(s.textContent).toBe(emptyText);
-  });
+  expect(marks()).toEqual(["", "", "", "", "", "", "", "", ""]);
   expect(statusText()).toBe("X's turn");
 });
 
@@ -126,15 +122,12 @@ test("the computer answers", async () => {
   render(<PlayAGame />);
   chooseComputer();
   pick(4);
-  await waitFor(
-    () => {
-      const os = squares().filter((s) => hasMark(s, "O") && !hasMark(s, "X"));
-      expect(os.length).toBe(1);
-    },
-    { timeout: 2000 },
-  );
-  const xs = squares().filter((s) => hasMark(s, "X") && !hasMark(s, "O"));
-  expect(xs.length).toBe(1);
-  expect(hasMark(squares()[4], "X")).toBe(true);
+  await act(async () => {
+    await new Promise((resolve) => setTimeout(resolve, 450));
+  });
+  const current = marks();
+  expect(current[4]).toBe("X");
+  expect(current.filter((m) => m === "X").length).toBe(1);
+  expect(current.filter((m) => m === "O").length).toBe(1);
   expect(statusText()).toBe("X's turn");
 });

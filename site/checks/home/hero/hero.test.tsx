@@ -1,4 +1,4 @@
-// ail-derived-from: Hero@5a8e445c83ed5ea2
+// ail-derived-from: Hero@3c98d2f283cfe175
 import { afterEach, expect, test } from "bun:test";
 import { cleanup, render, screen } from "@testing-library/react";
 import { Hero } from "../../../src/gen/home/hero/hero";
@@ -9,13 +9,15 @@ afterEach(() => {
 
 test("the links go to the right places", () => {
   render(<Hero />);
-  expect(
-    screen.getByRole("link", { name: "Follow the sentence ↓" }).getAttribute("href"),
-  ).toBe("#journey");
-  expect(
-    screen.getByRole("link", { name: "Try to beat the computer ↓" }).getAttribute("href"),
-  ).toBe("#stop-8");
-  expect(
-    screen.getByRole("link", { name: "View on GitHub ↗" }).getAttribute("href"),
-  ).toBe("https://github.com/ffMathy/agentic-intermediate-language");
+
+  const follow = screen.getByRole("link", { name: "Follow the sentence ↓" });
+  expect(follow.getAttribute("href")).toBe("#journey");
+
+  const play = screen.getByRole("link", { name: "Try to beat the computer ↓" });
+  expect(play.getAttribute("href")).toBe("#stop-7");
+
+  const github = screen.getByRole("link", { name: "View on GitHub ↗" });
+  expect(github.getAttribute("href")).toBe(
+    "https://github.com/ffMathy/agentic-intermediate-language",
+  );
 });

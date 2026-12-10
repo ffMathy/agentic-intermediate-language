@@ -130,7 +130,7 @@ export function lint(p: Project): Diagnostic[] {
     const isRoot = !p.parent.has(n.name);
 
     if (!n.level) push("error", "missing-level", n, `node ${n.name} has no level (one of ${LEVELS.map(levelLabel).join(", ")})`);
-    else if (!LEVELS.includes(n.level)) push("error", "bad-level", n, `unknown level "${n.levelAs ?? n.level}" (one of ${LEVELS.map(levelLabel).join(", ")})`);
+    else if (!LEVELS.includes(n.level)) push("error", "bad-level", n, `unknown level "${n.levelAs ?? n.level}" (one of ${LEVELS.map(levelLabel).join(", ")})${(n.level as string) === "specialist" ? "; there is no specialist level: algorithms, invariants and proofs are system-level" : ""}`);
     // The depth is written with the name, so nobody has to remember the order of the levels.
     else if (n.levelAs !== undefined && n.levelAs !== levelLabel(n.level))
       push("error", "level-depth", n, `write the level as "level: ${levelLabel(n.level)}", its depth first, not "level: ${n.levelAs}"`);
@@ -179,10 +179,12 @@ export function lint(p: Project): Diagnostic[] {
 
     // --- refinement -------------------------------------------------------
     if (n.level === "product") {
+      // A claim nothing refines yet is open work: wanted, not yet designed. Whoever writes it needs no node names;
+      // whoever breaks it down adds `refined-by`. Until then every build lists it, and it promises nothing that is checked.
       const what = n.sections.find((s) => s.key === "what");
-      const lines = what ? (what.inline ? [what.inline, ...what.body] : what.body) : [];
-      const claimCount = lines.filter((l) => /^\S/.test(l)).length;
-      if (claimCount > n.claims.length) push("error", "missing-refinement", n, `every product-level claim needs "refined-by: <Node>" (${claimCount - n.claims.length} without)`);
+      const refined = new Set(n.claims.map((c) => c.line));
+      for (const it of what ? itemsOf(sectionLines(what), what.line + 1) : [])
+        if (!refined.has(it.line)) push("warning", "open-claim", n, `open work: nothing refines "${[it.head, ...it.children.map((c) => c.trim())].join(" ")}" yet; add "refined-by: <Node>" once a node makes it true`, it.line);
       for (const k of ["how", "look", "binds", "copy"]) if (n.sections.some((s) => s.key === k)) push("error", "plain-level-detail", n, `product-level nodes state outcomes only; move \`${k}\` into a child`);
     }
     // A claim is refined by a descendant, or by a shared node one of them uses.

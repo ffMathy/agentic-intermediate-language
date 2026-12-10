@@ -2,8 +2,8 @@
   "node": "Journey",
   "shots": [
     {
-      "test": "eight stops in order",
-      "file": "01-eight-stops-in-order.png"
+      "test": "seven stops in order",
+      "file": "01-seven-stops-in-order.png"
     },
     {
       "test": "the thread is explained",

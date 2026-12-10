@@ -15,7 +15,7 @@ app/                      🟡 App: switches between the two areas
 ui/                       🟡 UiKit (library), with stack/, text/, button/, segmented/
 board/                    🟡 BoardKit (library), with board-view/ and status-line/
 engine/                   🟠 Engine (library), with game-state/, rules/, game-reducer/
-  computer-player/        🔴 ComputerPlayer
+  computer-player/        🟠 ComputerPlayer
 ```
 
 Both areas, play and watch, reuse the same board, status line, rules and

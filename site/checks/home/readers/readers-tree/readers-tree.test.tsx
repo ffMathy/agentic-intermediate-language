@@ -1,4 +1,4 @@
-// ail-derived-from: ReadersTree@afe39a61f5698f80
+// ail-derived-from: ReadersTree@5b8392c0bc144f07
 import { afterEach, expect, test } from "bun:test";
 import { cleanup, render, screen } from "@testing-library/react";
 import { ReadersTree } from "../../../../src/gen/home/readers/readers-tree/readers-tree";
@@ -20,7 +20,7 @@ test("the stakeholder's level", () => {
   expect(nodes.length).toBe(13);
   const lit = nodes.filter((g) => g.getAttribute("data-lit") === "true");
   expect(lit.length).toBe(1);
-  expect((lit[0].textContent ?? "").trim()).toBe("TicTacToe");
+  expect(lit[0].textContent?.trim()).toBe("TicTacToe");
 
   expect(
     screen.getByText("Simplified: the six parts inside BoardKit and UiKit are not drawn."),

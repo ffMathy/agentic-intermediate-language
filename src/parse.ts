@@ -7,10 +7,10 @@
 // sections: a keyword at the body's base indent followed by more-indented
 // continuation lines.
 
-export type Level = "product" | "experience" | "system" | "specialist";
-export const LEVELS: Level[] = ["product", "experience", "system", "specialist"];
+export type Level = "product" | "experience" | "system";
+export const LEVELS: Level[] = ["product", "experience", "system"];
 
-/** How deep a level is, counted from 1 (product) to 4 (specialist). */
+/** How deep a level is, counted from 1 (product) to 3 (system). */
 export const levelDepth = (l: Level) => LEVELS.indexOf(l) + 1;
 
 /** A level as it is written in a spec, its depth first: `2-experience`. Unknown or missing levels read as written. */

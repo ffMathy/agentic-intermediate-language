@@ -60,7 +60,7 @@ test("components: layout notation, variants, owners, quotes and file names", () 
   const lib = "lib/lib.ail.md";
   // a Box view with one variant
   edit(dir, lib, "  children  Price", "  children  Price, Box");
-  writeFileSync(join(dir, "lib/box.ail.md"), "```ail\nnode Box : view   level: system\n  why   A box.   <- Lib\n  what\n    Scenario: shown\n      Then it is shown\n  look\n    tight  pad space.1\n```\n");
+  writeFileSync(join(dir, "lib/box.ail.md"), "```ail\nnode Box : view   level: 3-system\n  why   A box.   <- Lib\n  what\n    Scenario: shown\n      Then it is shown\n  look\n    tight  pad space.1\n```\n");
   // AreaA's look uses box(...) notation without listing Box
   edit(dir, "a/a.ail.md", "  uses  Price", "  look\n    layout  box(v) [ total ]\n  uses  Price");
   expect(lint(load(dir)).filter((d) => d.code === "missing-uses").map((d) => d.node)).toEqual(["AreaA"]);

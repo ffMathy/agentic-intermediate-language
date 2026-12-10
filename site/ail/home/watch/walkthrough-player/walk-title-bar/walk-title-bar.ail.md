@@ -7,7 +7,7 @@ state and runs the timer.
 More nodes, each in a folder of its own: [`WalkCaption`](../walk-caption/walk-caption.ail.md), [`WalkTerminal`](../walk-terminal/walk-terminal.ail.md), [`WalkPicture`](../walk-picture/walk-picture.ail.md), [`WalkInset`](../walk-picture/walk-inset/walk-inset.ail.md), [`WalkControls`](../walk-controls/walk-controls.ail.md), [`WalkTimeline`](../walk-timeline/walk-timeline.ail.md).
 
 ```ail
-node WalkTitleBar : view   level: experience
+node WalkTitleBar : view   level: 2-experience
   why   The player looks like a terminal window, with the two walkthroughs as its tabs and the time at its right end.   <- WalkthroughPlayer
   what
     three window dots, the tabs "ail build" and "ail adopt", then the time played and the total time

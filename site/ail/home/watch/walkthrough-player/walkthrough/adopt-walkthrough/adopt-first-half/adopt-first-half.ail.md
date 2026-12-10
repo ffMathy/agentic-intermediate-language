@@ -1,7 +1,7 @@
 # Adopt first half
 
 ```ail
-node AdoptFirstHalf : data   level: system
+node AdoptFirstHalf : data   level: 3-system
   why   The first five chapters of the adopt walkthrough: from the request to the how, written from the code.   <- AdoptWalkthrough
   what
     ADOPT_FIRST_HALF: list of Beat = [
@@ -31,7 +31,7 @@ node AdoptFirstHalf : data   level: system
         { id: "what", seconds: 10, branch: false, title: "What, from the running app",
           caption: "The agent plays the app with Playwright. What it sees becomes scenarios with the exact on-screen text, quirks included. Text a part owns, like a button's label, goes in its node.",
           lines: [
-            "node PlayAGame : flow   level: experience",
+            "node PlayAGame : flow   level: 2-experience",
             "  what",
             "    Scenario: winning",
             "      Given X has the top-left and top-middle squares, O has the center and bottom-left squares, and it is X's turn",

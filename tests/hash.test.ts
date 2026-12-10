@@ -8,8 +8,8 @@ import { load, tempProject } from "./helpers.ts";
 const node = (src: string) => parseFile("x", "```ail\n" + src + "\n```").nodes[0]!;
 
 test("cosmetic edits do not change the canonical form", () => {
-  const a = node('node A : fn   level: system\n  why   x  y\n  what\n    f(1) => 2   ; a comment\n  how\n    decide z');
-  const b = node('node A : fn level: system\n\n  how\n      decide z\n  what\n      f(1) => 2\n  why x y   ; other comment');
+  const a = node('node A : fn   level: 3-system\n  why   x  y\n  what\n    f(1) => 2   ; a comment\n  how\n    decide z');
+  const b = node('node A : fn level: 3-system\n\n  how\n      decide z\n  what\n      f(1) => 2\n  why x y   ; other comment');
   expect(canonicalNode(a)).toBe(canonicalNode(b));
 });
 

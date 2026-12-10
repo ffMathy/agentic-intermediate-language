@@ -13,7 +13,7 @@ export function StopSpecialist() {
       headline="Specialist level: the promise becomes an algorithm and a proof."
       explanation="This is where “never loses” is made true. The node fixes the algorithm, the exact scoring, the tie-break and an invariant, and says how the promise will be checked. Rejected alternatives stay in the spec, so nobody argues them again."
       lines={[
-        "node ComputerPlayer : fn   level: specialist   @ai",
+        "node ComputerPlayer : fn   level: 4-specialist   @ai",
         "  why   Make \"the computer never loses\" true and provable, while still answering instantly.   <- Engine",
         "  what",
         "    choose(board: Board, me: Mark = \"O\") -> number    — precondition: the game on board is still playing",

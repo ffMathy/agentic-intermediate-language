@@ -3,7 +3,7 @@
 More nodes, each in a folder of its own: [`SystemFigure`](system-figure/system-figure.ail.md).
 
 ```ail
-node StopSystem : view   level: experience
+node StopSystem : view   level: 2-experience
   why   Show the system level: one exact shape for a board, one exact rule for a win, and examples that run as tests.   <- Journey
   what
     the fourth stop, in the system color
@@ -21,7 +21,7 @@ node StopSystem : view   level: experience
     system.body      "To prove anything about every game, the engine needs one exact board and one definition of a win. Prose gives way to types and examples, and every example line becomes a unit test, word for word. Playing and watching share this engine, so they can never disagree."
     system.label     "System-level spec excerpt"
     system.file      "examples/tictactoe/ail/engine/rules/rules.ail.md"
-    system.line.1    "node Rules : fn   level: system"
+    system.line.1    "node Rules : fn   level: 3-system"
     system.line.2    "  why   The one definition of a win and a draw.   <- Engine"
     system.line.3    "  what"
     system.line.4    "    LINES: list of list of integer = [[0,1,2], [3,4,5], [6,7,8], …]"

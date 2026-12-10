@@ -1,7 +1,7 @@
 # Product figure
 
 ```ail
-node ProductFigure : view   level: experience
+node ProductFigure : view   level: 2-experience
   why   Make visible that every promise at the top has an owner further down.   <- StopProduct
   what
     six promises on the left, each joined to the node that keeps it on the right; promise 4 and its owner stand out, and their joining line moves

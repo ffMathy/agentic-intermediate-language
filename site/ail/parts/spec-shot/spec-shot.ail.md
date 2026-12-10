@@ -4,7 +4,7 @@ A proof screenshot, shown where the spec editor would show a file: the image
 on the dark code panel, with the node and the check it proves under it.
 
 ```ail
-node SpecShot : view   level: experience
+node SpecShot : view   level: 2-experience
   why   A screenshot is part of what a spec folder holds, so it is shown in the same panel as the spec files, said to be the proof of one check.   <- Parts
   what
     shows the screenshot as large as fits, without cropping or stretching, with the node's name and the check it ends under it

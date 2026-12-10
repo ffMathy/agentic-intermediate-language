@@ -6,7 +6,7 @@ the page follows.
 More nodes, each in a folder of its own: [`HeroFigure`](hero-figure/hero-figure.ail.md).
 
 ```ail
-node Hero : view   level: experience
+node Hero : view   level: 2-experience
   why   Say what AIL is before anything else, and set up the single sentence the page follows.   <- HomePage
   what
     an eyebrow, the page's only level 1 heading, a short explanation, three links and a note, beside a picture of the sentence sinking through the levels

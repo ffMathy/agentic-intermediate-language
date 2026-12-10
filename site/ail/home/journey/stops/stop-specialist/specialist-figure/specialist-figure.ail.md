@@ -1,7 +1,7 @@
 # Specialist figure
 
 ```ail
-node SpecialistFigure : view   level: experience
+node SpecialistFigure : view   level: 2-experience
   why   Show what "looking at every game" means: a tree of possible games in which X never wins.   <- StopSpecialist
   what
     a board at the top branching into three boards, each branching into three outcomes; every outcome is an O win or a draw, and the legend says X wins never

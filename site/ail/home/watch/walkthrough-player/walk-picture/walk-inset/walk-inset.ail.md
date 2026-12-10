@@ -1,7 +1,7 @@
 # Walk inset
 
 ```ail
-node WalkInset : view   level: experience
+node WalkInset : view   level: 2-experience
   why   Each chapter has one detail worth a closer look: a card of what the tool reads or writes, or a screenshot of the app it checks.   <- WalkPicture
   what
     a card shows its label and then its lines in a small code font, each on its own line, keeping their spaces

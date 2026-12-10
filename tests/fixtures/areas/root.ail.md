@@ -9,7 +9,7 @@ target
 ```
 
 ```ail
-node Shop : system   level: product
+node Shop : system   level: 1-product
   why   People buy things here.
   what
     1. Prices are shown in whole kroner everywhere.   refined-by: Price

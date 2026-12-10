@@ -29,7 +29,7 @@ target
 const SPEC = `${TARGET}
 
 \`\`\`ail
-node Calc : system   level: product
+node Calc : system   level: 1-product
   why   People need to work with numbers.
   what
     1. You can add two numbers.   refined-by: Add
@@ -37,14 +37,14 @@ node Calc : system   level: product
 \`\`\`
 
 \`\`\`ail
-node Clock : data   level: system   @existing
+node Clock : data   level: 3-system   @existing
   why   The time comes from the platform.   <- Calc
   what
     now() -> time
 \`\`\`
 
 \`\`\`ail
-node Add : fn   level: system
+node Add : fn   level: 3-system
   why   Addition.   <- Calc
   what
     add(a: number, b: number) -> number

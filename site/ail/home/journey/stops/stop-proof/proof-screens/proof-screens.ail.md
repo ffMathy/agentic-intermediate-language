@@ -1,7 +1,7 @@
 # Proof screens
 
 ```ail
-node ProofScreens : view   level: experience
+node ProofScreens : view   level: 2-experience
   why   Show that proof covers what people see, too: the screens the checks end on are pictured, judged against the look, and committed.   <- StopProof
   what
     two screenshots of the demo's play screen, taken at the end of its checks "winning" and "the computer answers", side by side when there is room, each with a check mark and the check's name under it

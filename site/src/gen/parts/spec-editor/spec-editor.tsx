@@ -29,7 +29,7 @@ const beforeMount: BeforeMount = (monaco) => {
           ],
           [/Scenario:/, "tag"],
           [/\b(Given|When|Then|And)\b/, "tag"],
-          [/\blevel:\s*\w+/, "attribute.name"],
+          [/\blevel:\s*[\w-]+/, "attribute.name"],
           [/@\w+/, "attribute.name"],
           [/=>/, "operator"],
         ],

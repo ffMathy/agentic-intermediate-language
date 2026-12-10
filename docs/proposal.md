@@ -29,7 +29,7 @@ Models are not deterministic, and no prompt will make them so. AIL's answer:
 Everything is one recursive shape, from the product down to a button:
 
 ```ail
-node Name : kind   level: product|experience|system|specialist   @tags
+node Name : kind   level: 1-product|2-experience|3-system|4-specialist   @tags
   why       rationale, traced to an ancestor with  <- Ancestor
   what      observable contract: claims, scenarios, examples, probes
   how       decide … because … rejected … because …
@@ -99,10 +99,10 @@ Node folders are measured from `specRoot`, so `ail/app/play/` generates
 
 | level | reader | allowed language |
 |---|---|---|
-| product | anyone | plain sentences; every claim `refined-by` a descendant |
-| experience | design, QA, product | glossary terms, Given/When/Then, look and copy |
-| system | generalist engineers | types, contracts, `expr => expected`, decisions |
-| specialist | experts | invariants, algorithms, proofs |
+| 1-product | anyone | plain sentences; every claim `refined-by` a descendant |
+| 2-experience | design, QA, product | glossary terms, Given/When/Then, look and copy |
+| 3-system | generalist engineers | types, contracts, `expr => expected`, decisions |
+| 4-specialist | experts | invariants, algorithms, proofs |
 
 Readability and precision don't compete, because they live at different
 depths:

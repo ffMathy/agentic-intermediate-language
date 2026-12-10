@@ -83,7 +83,7 @@ catalog
 ## 🟢 Product
 
 ```ail
-node TicTacToe : system   level: product
+node TicTacToe : system   level: 1-product
   why   A quick, familiar game people can finish in under a minute,
         alone or with a friend on the same device.
   what

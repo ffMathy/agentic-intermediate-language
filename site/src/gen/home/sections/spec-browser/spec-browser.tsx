@@ -114,7 +114,7 @@ export function SpecBrowser() {
                     display: "block",
                     width: "10px",
                     height: "10px",
-                    borderRadius: "var(--radius-pill)",
+                    borderRadius: "50%",
                     background: color,
                   }}
                 />

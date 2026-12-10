@@ -46,7 +46,7 @@ const scopeOf = (lines: [string, string[]][][], line: number, text: string) =>
 
 test("a node colors as AIL", () => {
   const lines = tokenize(ail, [
-    `node GameState : data   level: system   @engine`,
+    `node GameState : data   level: 3-system   @engine`,
     `  why   One shape for a game.   <- Engine`,
     `  what`,
     `    type Board    = list of Cell    ; always 9 cells`,
@@ -64,7 +64,7 @@ test("a node colors as AIL", () => {
   expect(scopeOf(lines, 0, "node")).toBe("keyword.control.statement.ail");
   expect(scopeOf(lines, 0, "GameState")).toBe("entity.name.type.node.ail");
   expect(scopeOf(lines, 0, "data")).toBe("storage.type.kind.ail");
-  expect(scopeOf(lines, 0, "system")).toBe("constant.language.level.ail");
+  expect(scopeOf(lines, 0, "3-system")).toBe("constant.language.level.ail");
   expect(scopeOf(lines, 0, "@engine")).toBe("entity.other.attribute-name.tag.ail");
   expect(scopeOf(lines, 1, "why")).toBe("keyword.other.section.ail");
   expect(scopeOf(lines, 1, "Engine")).toBe("entity.name.type.reference.ail");
@@ -92,7 +92,7 @@ test("a ; right after a word is text, as in AIL itself, and quoted text keeps it
 });
 
 test("```ail blocks in Markdown color as AIL, and nothing outside them does", () => {
-  const lines = tokenize(markdown, ["# GameState", "", "node is a word here.", "```ail", "node A : fn   level: system", "```", "node again"].join("\n"));
+  const lines = tokenize(markdown, ["# GameState", "", "node is a word here.", "```ail", "node A : fn   level: 3-system", "```", "node again"].join("\n"));
   expect(scopeOf(lines, 4, "node")).toBe("keyword.control.statement.ail");
   expect(lines[4]!.every(([, s]) => s.includes("meta.embedded.block.ail"))).toBe(true);
   expect(lines[2]!.flatMap(([, s]) => s)).not.toContain("keyword.control.statement.ail");

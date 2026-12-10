@@ -15,7 +15,7 @@ const MD = [
   "",
   "node Prose is not AIL, and neither is GameState here.",
   "```ail",
-  "node GameReducer : fn   level: system",
+  "node GameReducer : fn   level: 3-system",
   "  why   Keep every rule in one place.   <- Engine   ; Rules, in a comment",
   "  look",
   "    layout   stack(v) [ Button.primary, \"GameState in quotes\" ]",

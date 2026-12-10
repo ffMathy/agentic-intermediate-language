@@ -1,7 +1,7 @@
 # Journey stop
 
 ```ail
-node JourneyStop : view   level: experience
+node JourneyStop : view   level: 2-experience
   why   Every stop has the same anatomy, so the visitor compares levels instead of learning a new layout each time.   <- Journey
   what
     a numbered marker on a vertical rail in the stop's color, with a short depth label under the marker

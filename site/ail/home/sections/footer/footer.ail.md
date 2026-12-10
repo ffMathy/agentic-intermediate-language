@@ -1,7 +1,7 @@
 # Footer
 
 ```ail
-node Footer : view   level: experience
+node Footer : view   level: 2-experience
   why   Close the page by restating that everything on it was built the way it describes, and point to the deeper material.   <- HomePage
   what
     a strip of the four level colors, one sentence on where this page and the game came from, one sentence naming the other projects written in AIL, each name a link to its repository, and seven links

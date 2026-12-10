@@ -6,7 +6,7 @@ reads and lights up the level written for them in the Tic-Tac-Toe tree.
 More nodes, each in a folder of its own: [`ReadersTree`](readers-tree/readers-tree.ail.md).
 
 ```ail
-node Readers : flow   level: experience
+node Readers : flow   level: 2-experience
   why   Explain why levels exist: each level of the tree is written for one kind of reader, and each reader's view goes only as deep as they need.   <- HomePage
   what
     the section has the id "readers", so the page can link to it

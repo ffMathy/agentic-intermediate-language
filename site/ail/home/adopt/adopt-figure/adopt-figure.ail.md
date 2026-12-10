@@ -1,7 +1,7 @@
 # Adopt figure
 
 ```ail
-node AdoptFigure : view   level: experience
+node AdoptFigure : view   level: 2-experience
   why   Show the whole idea at a glance: one spec in the middle, proved against the old app and then against the new one.   <- AdoptSection
   what
     three boxes in a row, "Your app today", "AIL spec" and "Your app, rebuilt", joined by arrows; the spec box in the middle is dark like the code panels, and under the row a line says the same checks pass on both

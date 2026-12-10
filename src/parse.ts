@@ -10,6 +10,13 @@
 export type Level = "product" | "experience" | "system" | "specialist";
 export const LEVELS: Level[] = ["product", "experience", "system", "specialist"];
 
+/** How deep a level is, counted from 1 (product) to 4 (specialist). */
+export const levelDepth = (l: Level) => LEVELS.indexOf(l) + 1;
+
+/** A level as it is written in a spec, its depth first: `2-experience`. Unknown or missing levels read as written. */
+export const levelLabel = (l: Level | string | null | undefined) =>
+  !l ? "?" : LEVELS.includes(l as Level) ? `${levelDepth(l as Level)}-${l}` : l;
+
 export interface Section {
   key: string;
   inline: string;
@@ -38,7 +45,10 @@ export interface AilNode {
   /** Folder of the defining file, relative to the project root ("" at the root). */
   dir: string;
   kind: string;
+  /** The level's name (`experience`), whatever depth was written before it. */
   level: Level | null;
+  /** The level exactly as the header writes it (`2-experience`), for the linter. */
+  levelAs?: string | null;
   tags: string[];
   file: string;
   line: number;
@@ -163,17 +173,19 @@ export const sectionText = (s: Section) => sectionLines(s).map((l) => l.trim()).
 const splitList = (s: string) => s.replace(/[\[\]]/g, " ").split(/[\s,]+/).filter(Boolean);
 
 function parseNode(header: string, sections: Section[], file: string, line: number, raw: string[]): AilNode {
-  // node <Name> : <kind> [level: <level>] [@tag ...]
+  // node <Name> : <kind> [level: <depth>-<level>] [@tag ...]
   const m = /^node\s+([A-Za-z_][\w]*)\s*(?::\s*([\w-]+))?(.*)$/.exec(header);
   if (!m) throw new Error(`malformed node header: "${header}"`);
   const rest = m[3] ?? "";
-  const level = /level:\s*(\w+)/.exec(rest)?.[1] ?? null;
+  // The depth in front of the name (`2-experience`) is for the reader: the name is what the level is.
+  const levelAs = /level:\s*([\w-]+)/.exec(rest)?.[1] ?? null;
+  const level = levelAs?.replace(/^\d+-/, "") ?? null;
   const tags = [...rest.matchAll(/@([\w.-]+)/g)].map((t) => t[1]!);
   const get = (k: string) => sections.find((s) => s.key === k);
 
   const dir = file.includes("/") ? file.slice(0, file.lastIndexOf("/")) : "";
   const node: AilNode = {
-    name: m[1]!, dir, kind: m[2] ?? "node", level: (level as Level) ?? null, tags, file, line, sections, raw,
+    name: m[1]!, dir, kind: m[2] ?? "node", level: (level as Level) ?? null, levelAs, tags, file, line, sections, raw,
     why: null, claims: [], scenarios: [], examples: [], probes: [], decisions: [],
     children: [], uses: [], free: [], entry: null,
   };

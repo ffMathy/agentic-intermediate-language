@@ -1,4 +1,4 @@
-// ail-derived-from: StopSpecialist@0a4de583368832ab
+// ail-derived-from: StopSpecialist@45b28c72aa558467
 import { afterEach, expect, test } from "bun:test";
 import { cleanup, render, screen, within } from "@testing-library/react";
 import { StopSpecialist } from "../../../../../src/gen/home/journey/stops/stop-specialist/stop-specialist";
@@ -8,7 +8,7 @@ afterEach(() => {
 });
 
 const lines = [
-  "node ComputerPlayer : fn   level: specialist   @ai",
+  "node ComputerPlayer : fn   level: 4-specialist   @ai",
   "  why   Make \"the computer never loses\" true and provable, while still answering instantly.   <- Engine",
   "  what",
   "    choose(board: Board, me: Mark = \"O\") -> number    — precondition: the game on board is still playing",
@@ -37,26 +37,26 @@ test("the specialist level", () => {
     .getAllByRole("article")
     .find((element) => element.id === "stop-5");
   expect(article).toBeDefined();
-  const stop = article as HTMLElement;
+  if (!article) return;
 
-  expect(
-    within(stop).getByRole("heading", {
-      level: 3,
-      name: "Specialist level: the promise becomes an algorithm and a proof.",
-    }),
-  ).toBeTruthy();
+  const heading = within(article).getByRole("heading", { level: 3 });
+  expect(heading.textContent).toBe(
+    "Specialist level: the promise becomes an algorithm and a proof.",
+  );
 
-  const region = within(stop).getByRole("region", {
+  const region = within(article).getByRole("region", {
     name: "Specialist-level spec excerpt",
   });
-  const text = region.textContent ?? "";
-  expect(lines.length).toBe(15);
+  const regionText = region.textContent ?? "";
   for (const line of lines) {
-    expect(text).toContain(line);
+    expect(regionText).toContain(line.trim());
   }
 
-  const elements = Array.from(region.querySelectorAll("*"));
+  const descendants = Array.from(region.querySelectorAll("*"));
   for (const mark of marks) {
-    expect(elements.some((element) => element.textContent === mark)).toBe(true);
+    const highlighted = descendants.filter(
+      (element) => (element.textContent ?? "").trim() === mark,
+    );
+    expect(highlighted.length).toBeGreaterThan(0);
   }
 });

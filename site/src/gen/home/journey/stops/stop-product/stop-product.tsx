@@ -13,7 +13,7 @@ export function StopProduct() {
       headline="Product level: each requirement becomes a promise with an owner."
       explanation="In the root node, the owner's six requirements become the product's promises, word for word. Each one must name a deeper node that makes it true, and a check rejects code notation at this level, so anyone can review it."
       lines={[
-        "node TicTacToe : system   level: product",
+        "node TicTacToe : system   level: 1-product",
         "  …",
         "  what",
         "    1. Two players take turns placing their mark on a 3 × 3 board.          refined-by: PlayAGame",

@@ -3,7 +3,7 @@
 More nodes, each in a folder of its own: [`IdeaFigure`](idea-figure/idea-figure.ail.md).
 
 ```ail
-node StopIdea : view   level: experience
+node StopIdea : view   level: 2-experience
   why   The journey starts where every project starts: someone saying what they want, in words anyone could say.   <- Journey
   what
     the first stop, in the accent color, before any level of the spec

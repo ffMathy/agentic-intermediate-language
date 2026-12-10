@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 
 const diffLines: string[] = [
-  "@@ node WatchADemo : flow   level: experience",
+  "@@ node WatchADemo : flow   level: 2-experience",
   "     the board can't be picked during the demo",
   "+    \"Watch again\" appears once the demo has ended",
   "@@ Scenario: perfect play ends in a draw",

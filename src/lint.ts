@@ -130,7 +130,7 @@ export function lint(p: Project): Diagnostic[] {
     const isRoot = !p.parent.has(n.name);
 
     if (!n.level) push("error", "missing-level", n, `node ${n.name} has no level (one of ${LEVELS.join(", ")})`);
-    else if (!LEVELS.includes(n.level)) push("error", "bad-level", n, `unknown level "${n.level}"`);
+    else if (!LEVELS.includes(n.level)) push("error", "bad-level", n, `unknown level "${n.level}"; the levels are ${LEVELS.join(", ")}${(n.level as string) === "specialist" ? ' (there is no specialist level: algorithms, invariants and proofs are system-level)' : ""}`);
 
     for (const s of n.sections) if (!NODE_SECTIONS.has(s.key)) push("error", "unknown-section", n, `unknown section "${s.key}"; a node's sections are ${[...NODE_SECTIONS].join(", ")} (docs/language.md)`, s.line);
 

@@ -1,67 +1,96 @@
 import { MiniBoard } from "../../../../../parts/mini-board/mini-board";
 
-const sans = "var(--font-sans)";
-const mono = "var(--font-mono)";
-const muted = "var(--color-text-muted)";
+const childXs = [46, 130, 214];
 
-const answers = [
-  { y: 14, text: "won · X", fill: "var(--color-thread)", stroke: "var(--color-thread-strong)" },
-  { y: 49, text: "draw", fill: "var(--color-surface)", stroke: "var(--color-border)" },
-  { y: 84, text: "playing", fill: "var(--color-surface)", stroke: "var(--color-border)" },
+const children = [
+  { x: 34, marks: "X_X_O____" },
+  { x: 118, marks: "XX__O____" },
+  { x: 202, marks: "X___O___X" },
 ];
 
-/** a board with its top row of X marks highlighted and its empty squares numbered, an arrow into the rule, and three possible answers, the first of them lit */
+const leafXs = [22, 46, 70, 106, 130, 154, 190, 214, 238];
+
+const passLeaves = [1, 3, 7];
+
+const edgeStyle = {
+  stroke: "var(--color-level-system)",
+  strokeWidth: 1,
+  opacity: 0.5,
+};
+
+const legendTextStyle = {
+  fontFamily: "var(--font-sans)",
+  fontSize: 12,
+  fill: "var(--color-text)",
+};
+
+/** a board at the top branching into three boards, each branching into three outcomes; every outcome is an O win or a draw, and the legend says X wins never */
 export function SystemFigure() {
   return (
     <svg
-      viewBox="0 0 360 164"
+      viewBox="0 0 360 210"
       role="img"
-      aria-label="A board goes into the one rule and comes out as won, draw or playing"
-      style={{ width: "100%", maxWidth: "360px", height: "auto", display: "block" }}
+      aria-label="A tree of possible games: every ending is an O win or a draw, never an X win"
+      style={{
+        width: "100%",
+        maxWidth: "360px",
+        height: "auto",
+        display: "block",
+      }}
     >
-      <MiniBoard x={8} y={20} cell={28} marks="XXXOO____" highlight={[0, 1, 2]} numbers={true} />
-      <text x={8} y={124} fontSize={11} style={{ fill: muted, fontFamily: sans }}>
-        9 squares, row by row
-      </text>
-      <line x1={96} y1={62} x2={132} y2={62} strokeWidth={2} style={{ stroke: muted }} />
-      <path d="M126 57 L134 62 L126 67 Z" style={{ fill: muted }} />
-      <rect x={136} y={44} width={96} height={36} rx={8} style={{ fill: "var(--color-level-system)" }} />
-      <text
-        x={184}
-        y={67}
-        textAnchor="middle"
-        fontSize={13}
-        style={{ fill: "var(--color-on-accent)", fontFamily: mono }}
-      >
-        evaluate
-      </text>
-      <line x1={232} y1={62} x2={268} y2={27} strokeWidth={1.5} style={{ stroke: muted }} />
-      <line x1={232} y1={62} x2={268} y2={62} strokeWidth={1.5} style={{ stroke: muted }} />
-      <line x1={232} y1={62} x2={268} y2={97} strokeWidth={1.5} style={{ stroke: muted }} />
-      {answers.map((answer) => (
-        <g key={answer.text}>
-          <rect
-            x={268}
-            y={answer.y}
-            width={84}
-            height={26}
-            rx={13}
-            style={{ fill: answer.fill, stroke: answer.stroke }}
-          />
-          <text
-            x={310}
-            y={answer.y + 17}
-            textAnchor="middle"
-            fontSize={13}
-            style={{ fill: "var(--color-text)", fontFamily: mono }}
-          >
-            {answer.text}
-          </text>
-        </g>
+      {childXs.map((cx) => (
+        <line key={`root-${cx}`} x1={130} y1={44} x2={cx} y2={80} style={edgeStyle} />
       ))}
-      <path d="M136 120 V128 H232 V120" strokeWidth={1.5} style={{ stroke: muted, fill: "none" }} />
-      <text x={184} y={152} textAnchor="middle" fontSize={13} style={{ fill: muted, fontFamily: sans }}>
-        Engine: shared by play and watch
+      {childXs.map((cx) =>
+        [cx - 24, cx, cx + 24].map((lx) => (
+          <line key={`child-${cx}-${lx}`} x1={cx} y1={104} x2={lx} y2={145} style={edgeStyle} />
+        )),
+      )}
+      <MiniBoard x={112} y={8} cell={12} marks="X___O____" />
+      {children.map((child) => (
+        <MiniBoard key={child.x} x={child.x} y={80} cell={8} marks={child.marks} />
+      ))}
+      {leafXs.map((lx, index) => (
+        <circle
+          key={lx}
+          cx={lx}
+          cy={150}
+          r={5}
+          style={{
+            fill: passLeaves.includes(index) ? "var(--color-pass)" : "var(--color-code-muted)",
+          }}
+        />
+      ))}
+      <circle cx={270} cy={40} r={5} style={{ fill: "var(--color-pass)" }} />
+      <circle cx={270} cy={64} r={5} style={{ fill: "var(--color-code-muted)" }} />
+      <circle cx={270} cy={88} r={5} style={{ fill: "var(--color-player-x)" }} />
+      <line
+        x1={262}
+        y1={88}
+        x2={278}
+        y2={88}
+        style={{ stroke: "var(--color-text)", strokeWidth: 1.5 }}
+      />
+      <text x={282} y={44} style={legendTextStyle}>
+        O wins
+      </text>
+      <text x={282} y={68} style={legendTextStyle}>
+        draw
+      </text>
+      <text x={282} y={92} style={legendTextStyle}>
+        X wins: never
+      </text>
+      <text
+        x={180}
+        y={196}
+        textAnchor="middle"
+        style={{
+          fontFamily: "var(--font-mono)",
+          fontSize: 12,
+          fill: "var(--color-text-muted)",
+        }}
+      >
+        ≤ 5,478 positions · memoized · every game checked
       </text>
     </svg>
   );

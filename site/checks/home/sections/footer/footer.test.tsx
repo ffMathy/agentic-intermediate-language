@@ -1,4 +1,4 @@
-// ail-derived-from: Footer@afd20054e2240e56
+// ail-derived-from: Footer@72e485c627aba7bc
 import { afterEach, expect, test } from "bun:test";
 import { cleanup, render, screen } from "@testing-library/react";
 import { Footer } from "../../../../src/gen/home/sections/footer/footer";

@@ -4,14 +4,14 @@
 node Footer : view   level: experience
   why   Close the page by restating that everything on it was built the way it describes, and point to the deeper material.   <- HomePage
   what
-    a strip of the four level colors, one sentence on where this page and the game came from, one sentence naming the other projects written in AIL, each name a link to its repository, and seven links
+    a strip of the three level colors, one sentence on where this page and the game came from, one sentence naming the other projects written in AIL, each name a link to its repository, and seven links
     Scenario: the links
       Given the page is open
       Then "Shapeshifter" leads to the Shapeshifter repository and "Valafind" to the Valafind repository
       And "GitHub" leads to the repository, "Design proposal" to the design document, "Language definition" to the definition of AIL, "Claude Code guide" to the Claude Code guide, "Cursor guide" to the Cursor guide, "Copilot guide" to the GitHub Copilot guide and "This site's spec" to the site's spec folder
   look
     bar       a footer element: background color.code, color color.code.muted, font.small
-    strip     a div at the top, height 4px, display flex; four equal children with flex 1, colored color.level.product, color.level.experience, color.level.system and color.level.specialist
+    strip     a div at the top, height 4px, display flex; three equal children with flex 1, colored color.level.product, color.level.experience and color.level.system
     inner     a div with max-width width.content, margin 0 auto, box-sizing content-box, pad clamp(24px, 6vw, 32px) space.4 (the space.4 side padding sits outside the width, so the content box is at most width.content wide); stack(v, gap: space.4, align: start) [ text, built, links ]
     text      a p: line-height 1.6, max-width width.prose, margin 0
     built     a p: line-height 1.6, max-width width.prose, margin 0; footer.built.lead, then the link shapeshifter, footer.built.and, the link valafind and footer.built.end, as one sentence

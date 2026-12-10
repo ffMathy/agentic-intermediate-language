@@ -1,9 +1,9 @@
 # Computer player
 
-The specialist node behind "the computer never loses".
+The node behind "the computer never loses": its algorithm, its invariant and how it is proved.
 
 ```ail
-node ComputerPlayer : fn   level: specialist   @ai
+node ComputerPlayer : fn   level: system   @ai
   why   Make "the computer never loses" true and provable, while still answering instantly.   <- Engine
   what
     choose(board: Board, me: Mark = "O") -> number    — precondition: the game on board is still playing

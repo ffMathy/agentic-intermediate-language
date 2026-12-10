@@ -1,18 +1,18 @@
-# Stop 6: the build
+# Stop 5: the build
 
 More nodes, each in a folder of its own: [`BuildFigure`](build-figure/build-figure.ail.md).
 
 ```ail
 node StopBuild : view   level: experience
-  why   Show what the build produces from the specialist node, and how little of it a person has to read.   <- Journey
+  why   Show what the build produces from the ComputerPlayer node, and how little of it a person has to read.   <- Journey
   what
-    the sixth stop, in the build color, showing the start and end of the generated file
+    the fifth stop, in the build color, showing the start and end of the generated file
     Scenario: the build
       Given the page is open
-      Then the article "stop-6" has the level 3 heading "Build: an agent compiles the node, seeing only its own slice."
+      Then the article "stop-5" has the level 3 heading "Build: an agent compiles the node, seeing only its own slice."
       And the region named "Generated code excerpt" shows its seven lines, with "export function choose" highlighted
   look
-    stop     JourneyStop with number 6, color color.level.build, figure BuildFigure
+    stop     JourneyStop with number 5, color color.level.build, figure BuildFigure
   copy
     build.depth     "build"
     build.chip      "BUILD"

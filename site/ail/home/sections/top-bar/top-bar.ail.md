@@ -8,7 +8,7 @@ node TopBar : view   level: experience
     when there is not enough room, the links go under the name, in one row that scrolls sideways
     Scenario: the links lead to the right places
       Given the page is open
-      Then the navigation named "Sections" has the links "The journey", "Watch it work", "Four readers", "How it builds", "Adopt an app", "Browse the specs", "Get started" and "GitHub ↗", in that order
+      Then the navigation named "Sections" has the links "The journey", "Watch it work", "Three readers", "How it builds", "Adopt an app", "Browse the specs", "Get started" and "GitHub ↗", in that order
       And they lead to "#journey", "#watch", "#readers", "#loop", "#adopt", "#specs", "#start" and the repository
   look
     bar       a header element: full width, background color.surface, a 1px solid color.border bottom border, box-sizing border-box, pad space.2 space.4
@@ -25,7 +25,7 @@ node TopBar : view   level: experience
     bar.nav       "Sections"
     bar.journey   "The journey"
     bar.watch     "Watch it work"
-    bar.readers   "Four readers"
+    bar.readers   "Three readers"
     bar.loop      "How it builds"
     bar.adopt     "Adopt an app"
     bar.self      "Browse the specs"

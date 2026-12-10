@@ -1,4 +1,4 @@
-// ail-derived-from: ProductFigure@24b4fabe73f6ae2c
+// ail-derived-from: ProductFigure@7c4f2e2e0813cba3
 import { afterEach, expect, test } from "bun:test";
 import { cleanup, render, screen } from "@testing-library/react";
 import { ProductFigure } from "../../../../../../src/gen/home/journey/stops/stop-product/product-figure/product-figure";

@@ -1,11 +1,11 @@
 import { JourneyStop } from "../../journey-stop/journey-stop";
 import { BuildFigure } from "./build-figure/build-figure";
 
-/** the sixth stop, in the build color, showing the start and end of the generated file */
+/** the fifth stop, in the build color, showing the start and end of the generated file */
 export function StopBuild() {
   return (
     <JourneyStop
-      number={6}
+      number={5}
       color="color.level.build"
       depth="build"
       chip="BUILD"

@@ -15,7 +15,7 @@ test("comments are stripped outside quotes only", () => {
 test("node header, sections and derived fields", () => {
   const md = [
     "```ail",
-    "node Thing : fn   level: specialist   @ai @perf",
+    "node Thing : fn   level: system   @ai @perf",
     "  why   Because.   <- Parent",
     "  what",
     "    f(x) -> number",
@@ -38,7 +38,7 @@ test("node header, sections and derived fields", () => {
   ].join("\n");
   const n = parseFile("t.ail.md", md).nodes[0]!;
   expect(n.kind).toBe("fn");
-  expect(n.level).toBe("specialist");
+  expect(n.level).toBe("system");
   expect(n.tags).toEqual(["ai", "perf"]);
   expect(n.why).toEqual({ text: "Because.   <- Parent", ref: "Parent" });
   expect(n.scenarios).toEqual([{ title: "it works", steps: ["Given a", "Then b"], line: expect.any(Number) }]);

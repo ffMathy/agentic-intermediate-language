@@ -1,19 +1,33 @@
 import { MiniBoard } from "../../../parts/mini-board/mini-board";
 
 const strata = [
-  { y: 96, fill: "var(--color-level-product)", name: "Product", reader: "anyone" },
-  { y: 154, fill: "var(--color-level-experience)", name: "Experience", reader: "design · QA" },
-  { y: 212, fill: "var(--color-level-system)", name: "System", reader: "engineers" },
-  { y: 270, fill: "var(--color-level-specialist)", name: "Specialist", reader: "experts" },
+  {
+    y: 96,
+    fill: "var(--color-level-product)",
+    name: "Product",
+    reader: "anyone",
+  },
+  {
+    y: 154,
+    fill: "var(--color-level-experience)",
+    name: "Experience",
+    reader: "design · QA",
+  },
+  {
+    y: 212,
+    fill: "var(--color-level-system)",
+    name: "System",
+    reader: "engineers",
+  },
 ];
 
-/** a picture of a speech bubble saying "Tic-Tac-Toe." and then "The computer never loses.", four colored layers named Product, Experience, System and Specialist, a block of code and a small game board, joined by one yellow line */
+/** "a picture of a speech bubble saying "Tic-Tac-Toe." and then "The computer never loses.", three colored layers named Product, Experience and System, a block of code and a small game board, joined by one yellow line" */
 export function HeroFigure() {
   return (
     <svg
-      viewBox="0 0 320 500"
+      viewBox="0 0 320 442"
       role="img"
-      aria-label="One sentence sinks through four levels of spec and comes out as code and a game board"
+      aria-label="One sentence sinks through three levels of spec and comes out as code and a game board"
       style={{
         width: "100%",
         maxWidth: "340px",
@@ -28,10 +42,10 @@ export function HeroFigure() {
         width={280}
         height={72}
         rx={12}
+        strokeWidth={1.5}
         style={{
           fill: "var(--color-surface)",
           stroke: "var(--color-border)",
-          strokeWidth: 1.5,
         }}
       />
       <path
@@ -40,21 +54,18 @@ export function HeroFigure() {
       />
       <path
         d="M44 82 L40 94 L68 82"
-        style={{
-          fill: "none",
-          stroke: "var(--color-border)",
-          strokeWidth: 1.5,
-        }}
+        strokeWidth={1.5}
+        style={{ fill: "none", stroke: "var(--color-border)" }}
       />
       <text
         x={160}
         y={34}
         textAnchor="middle"
+        fontSize={13}
+        fontWeight={600}
         style={{
-          fontFamily: "var(--font-sans)",
-          fontSize: 13,
-          fontWeight: 600,
           fill: "var(--color-text-muted)",
+          fontFamily: "var(--font-sans)",
         }}
       >
         Tic-Tac-Toe.
@@ -63,81 +74,80 @@ export function HeroFigure() {
         x={160}
         y={62}
         textAnchor="middle"
+        fontSize={19}
+        fontWeight={700}
         style={{
-          fontFamily: "var(--font-display)",
-          fontSize: 19,
-          fontWeight: 700,
           fill: "var(--color-text)",
+          fontFamily: "var(--font-display)",
         }}
       >
         The computer never loses.
       </text>
-      {strata.map((s) => (
-        <g key={s.name}>
-          <rect
-            x={40}
-            y={s.y}
-            width={240}
-            height={52}
-            rx={8}
-            style={{ fill: s.fill }}
-          />
-          <text
-            x={52}
-            y={s.y + 31}
-            style={{
-              fontFamily: "var(--font-sans)",
-              fontSize: 13,
-              fontWeight: 600,
-              fill: "var(--color-on-accent)",
-            }}
-          >
-            {s.name}
-          </text>
-          <text
-            x={268}
-            y={s.y + 31}
-            textAnchor="end"
-            style={{
-              fontFamily: "var(--font-sans)",
-              fontSize: 12,
-              fill: "var(--color-on-accent)",
-              opacity: 0.85,
-            }}
-          >
-            {s.reader}
-          </text>
-        </g>
+      {strata.map((stratum) => (
+        <rect
+          key={stratum.name}
+          x={40}
+          y={stratum.y}
+          width={240}
+          height={52}
+          rx={8}
+          style={{ fill: stratum.fill }}
+        />
+      ))}
+      {strata.map((stratum) => (
+        <text
+          key={stratum.name}
+          x={52}
+          y={stratum.y + 31}
+          fontSize={13}
+          fontWeight={600}
+          style={{
+            fill: "var(--color-on-accent)",
+            fontFamily: "var(--font-sans)",
+          }}
+        >
+          {stratum.name}
+        </text>
+      ))}
+      {strata.map((stratum) => (
+        <text
+          key={stratum.name}
+          x={268}
+          y={stratum.y + 31}
+          textAnchor="end"
+          fontSize={12}
+          opacity={0.85}
+          style={{
+            fill: "var(--color-on-accent)",
+            fontFamily: "var(--font-sans)",
+          }}
+        >
+          {stratum.reader}
+        </text>
       ))}
       <line
         x1={28}
         y1={104}
         x2={28}
-        y2={312}
-        style={{
-          stroke: "var(--color-text-muted)",
-          strokeWidth: 1.5,
-          fill: "none",
-        }}
+        y2={254}
+        strokeWidth={1.5}
+        style={{ stroke: "var(--color-text-muted)", fill: "none" }}
       />
       <path
-        d="M23 304 L28 314 L33 304"
-        style={{
-          stroke: "var(--color-text-muted)",
-          strokeWidth: 1.5,
-          fill: "none",
-        }}
+        d="M23 246 L28 256 L33 246"
+        strokeWidth={1.5}
+        style={{ stroke: "var(--color-text-muted)", fill: "none" }}
       />
       <text
         x={14}
-        y={209}
-        transform="rotate(-90 14 209)"
+        y={180}
+        transform="rotate(-90 14 180)"
         textAnchor="middle"
         dominantBaseline="middle"
+        fontSize={12}
         style={{
-          fontFamily: "var(--font-sans)",
-          fontSize: 12,
           fill: "var(--color-text-muted)",
+          fontFamily: "var(--font-sans)",
         }}
       >
         more precise
@@ -146,18 +156,18 @@ export function HeroFigure() {
         x1={160}
         y1={82}
         x2={160}
-        y2={406}
+        y2={348}
+        strokeWidth={3}
+        strokeLinecap="round"
+        strokeDasharray={400}
         style={{
           stroke: "var(--color-thread)",
-          strokeWidth: 3,
-          strokeLinecap: "round",
-          strokeDasharray: 400,
           animation: "ail-thread 2.4s ease-out 1 both",
         }}
       />
       <rect
         x={40}
-        y={330}
+        y={272}
         width={240}
         height={64}
         rx={8}
@@ -165,38 +175,38 @@ export function HeroFigure() {
       />
       <text
         x={54}
-        y={352}
+        y={294}
+        fontSize={12}
         style={{
-          fontFamily: "var(--font-mono)",
-          fontSize: 12,
           fill: "var(--color-code-text)",
+          fontFamily: "var(--font-mono)",
         }}
       >
         export function choose(
       </text>
       <text
         x={66}
-        y={368}
+        y={310}
+        fontSize={12}
         style={{
-          fontFamily: "var(--font-mono)",
-          fontSize: 12,
           fill: "var(--color-code-text)",
+          fontFamily: "var(--font-mono)",
         }}
       >
-        {"board: Board, me: Mark = \"O\""}
+        board: Board, me: Mark = "O"
       </text>
       <text
         x={54}
-        y={384}
+        y={326}
+        fontSize={12}
         style={{
-          fontFamily: "var(--font-mono)",
-          fontSize: 12,
           fill: "var(--color-code-text)",
+          fontFamily: "var(--font-mono)",
         }}
       >
         {"): number {"}
       </text>
-      <MiniBoard x={118} y={406} cell={28} marks="X___O____" />
+      <MiniBoard x={118} y={348} cell={28} marks="X___O____" />
     </svg>
   );
 }

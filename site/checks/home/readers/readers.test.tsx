@@ -1,4 +1,4 @@
-// ail-derived-from: Readers@5695d6bb7e3b4be4
+// ail-derived-from: Readers@c818554bec0d9875
 import { afterEach, expect, test } from "bun:test";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { Readers } from "../../../src/gen/home/readers/readers";
@@ -17,12 +17,13 @@ test("the first reader", () => {
 
 test("picking another reader", () => {
   render(<Readers />);
-  const specialist = screen.getByRole("tab", { name: "Specialist" });
-  fireEvent.click(specialist);
-  expect(screen.getByRole("tab", { name: "Specialist" }).getAttribute("aria-selected")).toBe("true");
-  expect(screen.getByRole("tab", { name: "Stakeholder" }).getAttribute("aria-selected")).toBe("false");
+  act(() => {
+    fireEvent.click(screen.getByRole("tab", { name: "Engineer" }));
+  });
+  expect(screen.getByRole("tab", { name: "Engineer" }).getAttribute("aria-selected")).toBe("true");
+  expect(screen.getByRole("tab", { name: "Stakeholder" }).getAttribute("aria-selected")).not.toBe("true");
   const panel = screen.getByRole("tabpanel");
-  expect(panel.textContent ?? "").toContain("SPECIALIST LEVEL");
+  expect(panel.textContent ?? "").toContain("SYSTEM LEVEL");
 });
 
 test("arrow keys", () => {
@@ -32,8 +33,10 @@ test("arrow keys", () => {
     stakeholder.focus();
   });
   expect(document.activeElement).toBe(stakeholder);
-  fireEvent.keyDown(stakeholder, { key: "ArrowLeft" });
-  const specialist = screen.getByRole("tab", { name: "Specialist" });
-  expect(specialist.getAttribute("aria-selected")).toBe("true");
-  expect(document.activeElement).toBe(specialist);
+  act(() => {
+    fireEvent.keyDown(stakeholder, { key: "ArrowLeft" });
+  });
+  const engineer = screen.getByRole("tab", { name: "Engineer" });
+  expect(engineer.getAttribute("aria-selected")).toBe("true");
+  expect(document.activeElement).toBe(engineer);
 });

@@ -7,8 +7,8 @@
 // sections: a keyword at the body's base indent followed by more-indented
 // continuation lines.
 
-export type Level = "product" | "experience" | "system" | "specialist";
-export const LEVELS: Level[] = ["product", "experience", "system", "specialist"];
+export type Level = "product" | "experience" | "system";
+export const LEVELS: Level[] = ["product", "experience", "system"];
 
 export interface Section {
   key: string;

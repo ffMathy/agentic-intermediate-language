@@ -59,6 +59,14 @@ test("product nodes may not carry how/look/binds", () => {
   expect(codes(dir)).toContain("plain-level-detail");
 });
 
+test("there is no specialist level", () => {
+  const dir = tempProject();
+  edit(dir, "node Add : fn   level: system", "node Add : fn   level: specialist");
+  const bad = lint(load(dir)).filter((d) => d.code === "bad-level");
+  expect(bad.map((d) => d.severity)).toEqual(["error"]);
+  expect(bad[0]!.message).toContain("algorithms, invariants and proofs are system-level");
+});
+
 test("levels may only deepen", () => {
   const dir = tempProject();
   edit(dir, "node Add : fn   level: system", "node Add : fn   level: product");

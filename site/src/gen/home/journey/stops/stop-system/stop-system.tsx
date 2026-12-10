@@ -10,31 +10,34 @@ export function StopSystem() {
       depth="depth 3"
       chip="SYSTEM"
       reader="engineers"
-      headline="System level: one exact shape, one exact rule, examples that run."
-      explanation="To prove anything about every game, the engine needs one exact board and one definition of a win. Prose gives way to types and examples, and every example line becomes a unit test, word for word. Playing and watching share this engine, so they can never disagree."
+      headline="System level: the promise becomes an algorithm and a proof."
+      explanation="This is where “never loses” is made true. Prose gives way to types, examples and decisions: the node fixes the algorithm, the exact scoring, the tie-break and an invariant, and says how the promise will be checked. Rejected alternatives stay in the spec, so nobody argues them again."
       lines={[
-        "node Rules : fn   level: system",
-        "  why   The one definition of a win and a draw.   <- Engine",
+        "node ComputerPlayer : fn   level: system   @ai",
+        "  why   Make \"the computer never loses\" true and provable, while still answering instantly.   <- Engine",
         "  what",
-        "    LINES: list of list of integer = [[0,1,2], [3,4,5], [6,7,8], …]",
-        "    evaluate(board: Board) -> Status",
-        "      the first line in LINES order whose three cells hold the same mark → won(mark, line)",
-        "      otherwise, if every cell is filled → draw",
-        "      otherwise → playing",
-        "    tie-break: when one move completes two lines, the winning line is the first in LINES order",
-        "    examples",
-        "      evaluate(boardFrom(\"XXX/OO_/___\")) => ({ kind: \"won\", mark: \"X\", line: [0, 1, 2] })",
-        "      …",
-        "      evaluate(boardFrom(\"XOX/XOO/OXX\")) => ({ kind: \"draw\" })",
-        "      LINES.length => 8",
-        "  uses  GameState",
+        "    choose(board: Board, me: Mark = \"O\") -> number    — precondition: the game on board is still playing",
+        "    scoring, from me's point of view, where d counts the moves from board to the end of the game, this one included:",
+        "      me wins → 10 − d;  me loses → d − 10;  draw → 0",
+        "    tie-break: among equally scored moves, the lowest index",
+        "    invariant: whatever the other player does, no game against choose ends in a win for the other player",
+        "  how",
+        "    decide full minimax over the remaining game tree, memoized by board",
+        "      because there are at most 5,478 legal positions; exact search takes well under a millisecond and makes \"never loses\" provable",
+        "      rejected hand-written heuristics (centre, corners, block, fork) because they are hard to prove correct and easy to get subtly wrong",
+        "  verify",
+        "    never loses: from the empty board, play every possible sequence of X moves against choose as O",
+        "                 and assert that no game ends in a win for X",
       ]}
       label="System-level spec excerpt"
-      file="examples/tictactoe/ail/engine/rules/rules.ail.md"
-      highlight={["evaluate(board: Board) -> Status"]}
-      turnsInto="rules.ts, plus one unit test per example line. ComputerPlayer looks ahead with these same rules."
+      file="examples/tictactoe/ail/engine/computer-player/computer-player.ail.md"
+      highlight={[
+        "never loses",
+        "no game against choose ends in a win for the other player",
+      ]}
+      turnsInto="A minimax search in TypeScript, and a check that plays every possible game against it."
       figure={<SystemFigure />}
-      browse="#spec/tictactoe/engine/rules/rules.ail.md"
+      browse="#spec/tictactoe/engine/computer-player/computer-player.ail.md"
     />
   );
 }

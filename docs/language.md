@@ -85,7 +85,7 @@ per line. A plain-language level uses these words instead of jargon.
 
 ### `node`
 ```ail
-node Name : kind   level: product|experience|system|specialist   @tag …
+node Name : kind   level: product|experience|system   @tag …
 ```
 - `Name` is a word in UpperCamelCase, unique in the project.
 - `kind` is one of:
@@ -107,8 +107,7 @@ node Name : kind   level: product|experience|system|specialist   @tag …
 |---|---|---|
 | product | anyone | plain sentences; a claim ends `refined-by: Node` once a node makes it true |
 | experience | design, QA, product | glossary words, Given/When/Then, look and copy |
-| system | engineers | AIL notation: types, signatures, examples, decisions |
-| specialist | experts | invariants and algorithms |
+| system | engineers | AIL notation: types, signatures, examples, decisions, invariants and algorithms |
 
 Product and experience prose has no code notation at all
 `[code-in-plain-level]`. Notation goes in `look`, `copy` or `binds`, or one

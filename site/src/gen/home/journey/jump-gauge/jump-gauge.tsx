@@ -1,15 +1,20 @@
 import type { CSSProperties } from "react";
 import { Stack } from "../../../parts/stack/stack";
 
-const pills: { n: number; text: string; color: string }[] = [
-  { n: 1, text: "1 Idea", color: "var(--color-accent)" },
-  { n: 2, text: "2 Product", color: "var(--color-level-product)" },
-  { n: 3, text: "3 Experience", color: "var(--color-level-experience)" },
-  { n: 4, text: "4 System", color: "var(--color-level-system)" },
-  { n: 5, text: "5 Specialist", color: "var(--color-level-specialist)" },
-  { n: 6, text: "6 Build", color: "var(--color-level-build)" },
-  { n: 7, text: "7 Proof", color: "var(--color-level-build)" },
-  { n: 8, text: "8 Play", color: "var(--color-accent)" },
+type Stop = {
+  n: number;
+  label: string;
+  color: string;
+};
+
+const stops: Stop[] = [
+  { n: 1, label: "1 Idea", color: "var(--color-accent)" },
+  { n: 2, label: "2 Product", color: "var(--color-level-product)" },
+  { n: 3, label: "3 Experience", color: "var(--color-level-experience)" },
+  { n: 4, label: "4 System", color: "var(--color-level-system)" },
+  { n: 5, label: "5 Build", color: "var(--color-level-build)" },
+  { n: 6, label: "6 Proof", color: "var(--color-level-build)" },
+  { n: 7, label: "7 Play", color: "var(--color-accent)" },
 ];
 
 const groupLabelStyle: CSSProperties = {
@@ -36,40 +41,35 @@ function pillStyle(color: string): CSSProperties {
   };
 }
 
-function Pill({ index }: { index: number }) {
-  const pill = pills[index];
+function Pill({ stop }: { stop: Stop }) {
   return (
-    <a href={`#stop-${pill.n}`} style={pillStyle(pill.color)}>
-      {pill.text}
+    <a href={`#stop-${stop.n}`} style={pillStyle(stop.color)}>
+      {stop.label}
     </a>
   );
 }
 
-function Group({ label, from, to }: { label: string; from: number; to: number }) {
-  const indices: number[] = [];
-  for (let i = from; i <= to; i++) {
-    indices.push(i);
-  }
+function Group({ label, members }: { label: string; members: Stop[] }) {
   return (
     <Stack dir="v" gap="space.1" align="start">
       <span style={groupLabelStyle}>{label}</span>
       <Stack dir="h" gap="space.2" align="center" wrap={true}>
-        {indices.map((i) => (
-          <Pill key={i} index={i} />
+        {members.map((stop) => (
+          <Pill key={stop.n} stop={stop} />
         ))}
       </Stack>
     </Stack>
   );
 }
 
-/** "eight pills, one per stop, each in its stop's color, with no lines between them, in three groups" */
+/** seven pills, one per stop, each in its stop's color, with no lines between them, in three groups */
 export function JumpGauge() {
   return (
     <nav aria-label="Journey stops">
       <Stack dir="h" gap="space.4" align="end" wrap={true}>
-        <Pill index={0} />
-        <Group label="The spec: four levels" from={1} to={4} />
-        <Group label="What it becomes" from={5} to={7} />
+        <Pill stop={stops[0]} />
+        <Group label="The spec: three levels" members={stops.slice(1, 4)} />
+        <Group label="What it becomes" members={stops.slice(4, 7)} />
       </Stack>
     </nav>
   );

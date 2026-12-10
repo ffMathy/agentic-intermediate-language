@@ -15,7 +15,7 @@ command calls it: `/ail:build` in Claude Code); `ail_adopt` checks a running app
 
 ## Node shape
 ```ail
-node Name : kind   level: product|experience|system|specialist   @tag
+node Name : kind   level: product|experience|system   @tag
   why       rationale   <- AncestorName
   what      the observable contract: claims, types, signatures, constants, Scenario: …, examples, probes
   how       decide X
@@ -67,8 +67,7 @@ A node's sections are only those above, and `what`'s only labels are
 |---|---|---|
 | product | anyone | plain sentences; a claim ends `refined-by: Node` once a node makes it true |
 | experience | design, QA, product | glossary words, Given/When/Then, look and copy |
-| system | engineers | types, contracts, `expr => expected` examples, decisions |
-| specialist | experts | invariants and algorithms |
+| system | engineers | types, contracts, `expr => expected` examples, decisions, invariants and algorithms |
 
 A product claim without `refined-by` is open work: someone wants it and no
 node makes it true yet. It is a warning (`open-claim`), not an error, so a

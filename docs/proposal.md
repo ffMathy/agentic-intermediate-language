@@ -29,7 +29,7 @@ Models are not deterministic, and no prompt will make them so. AIL's answer:
 Everything is one recursive shape, from the product down to a button:
 
 ```ail
-node Name : kind   level: product|experience|system|specialist   @tags
+node Name : kind   level: product|experience|system   @tags
   why       rationale, traced to an ancestor with  <- Ancestor
   what      observable contract: claims, scenarios, examples, probes
   how       decide … because … rejected … because …
@@ -102,14 +102,13 @@ Node folders are measured from `specRoot`, so `ail/app/play/` generates
 |---|---|---|
 | product | anyone | plain sentences; a claim is `refined-by` a descendant, or open |
 | experience | design, QA, product | glossary terms, Given/When/Then, look and copy |
-| system | generalist engineers | types, contracts, `expr => expected`, decisions |
-| specialist | experts | invariants, algorithms, proofs |
+| system | engineers | types, contracts, `expr => expected`, decisions, invariants, algorithms, proofs |
 
 Readability and precision don't compete, because they live at different
 depths:
 
 - Plain claims are **proven by children**. *"The computer never loses"* is a
-  product sentence; the specialist node `ComputerPlayer` makes it true, and a
+  product sentence; the system node `ComputerPlayer` makes it true, and a
   derived check enumerates every game to prove it.
 - Lint (part of the check that ends every `ail build`) enforces the vocabulary. Code notation (calls,
   operators, camelCase, braces) in `product`/`experience` prose is an error. Notation belongs in `look`, `copy` or `binds`, or one
@@ -136,6 +135,11 @@ The levels say who can *read* a node. Writing follows the work:
 - **Review is per level.** The pull request's map shows each changed node at
   its level, so the product owner reviews the sentences they wrote, now traced
   down to the checks that prove them.
+
+There is no level for experts. How technical a node is and who has to approve
+it are different questions: a pricing rule may be plain enough for the
+experience level and still need finance to sign it off. Algorithms, invariants
+and proofs are system-level notation like any other.
 
 The product level stays thin: the reason the product exists and the promises
 that last. The experience level is where product, design and QA write most.

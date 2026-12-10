@@ -12,7 +12,7 @@ node HomePage : view   level: experience
     Scenario: one story, in order
       Given the page is open
       Then the level 1 heading reads "Write one sentence. Watch it become working software."
-      And the level 2 headings read "Between a prompt and the code, there is nothing to review.", "A tree of tasks, the same all the way down", "Follow one sentence all the way down", "Watch AIL build, and adopt", "One spec, four readers", "How a spec becomes code you can trust", "Review the spec and the screens. That's all.", "Already have an app? Adopt it.", "Browse the specs" and "Start in two minutes", in that order
+      And the level 2 headings read "Between a prompt and the code, there is nothing to review.", "A tree of tasks, the same all the way down", "Follow one sentence all the way down", "Watch AIL build, and adopt", "One spec, three readers", "How a spec becomes code you can trust", "Review the spec and the screens. That's all.", "Already have an app? Adopt it.", "Browse the specs" and "Start in two minutes", in that order
     Scenario: every top bar link has a place to land
       Given the page is open
       Then the page has elements with the ids "tree", "journey", "watch", "readers", "loop", "review", "adopt", "specs" and "start"

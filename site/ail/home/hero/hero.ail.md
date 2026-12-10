@@ -14,7 +14,7 @@ node Hero : view   level: experience
     Scenario: the links go to the right places
       Given the page is open
       Then "Follow the sentence ↓" leads to "#journey"
-      And "Try to beat the computer ↓" leads to "#stop-8"
+      And "Try to beat the computer ↓" leads to "#stop-7"
       And "View on GitHub ↗" leads to the repository
   look
     band      Section, tone plain
@@ -39,7 +39,7 @@ node Hero : view   level: experience
     hero.note      "This website is itself written in AIL and compiled by the same tool."
   binds
     follow   a link to "#journey"
-    play     a link to "#stop-8"
+    play     a link to "#stop-7"
     github   a link to "https://github.com/ffMathy/agentic-intermediate-language"
   uses      Section, Stack, HeroFigure
   children  HeroFigure

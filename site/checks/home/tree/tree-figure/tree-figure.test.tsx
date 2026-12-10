@@ -1,4 +1,4 @@
-// ail-derived-from: TreeFigure@6112706bf63833cd
+// ail-derived-from: TreeFigure@dbaa72a58ef5a4ed
 import { afterEach, expect, test } from "bun:test";
 import { cleanup, render, screen, within } from "@testing-library/react";
 import { TreeFigure } from "../../../../src/gen/home/tree/tree-figure/tree-figure";
@@ -35,10 +35,9 @@ const names = [
 test("the picture", () => {
   render(<TreeFigure />);
   const images = screen.getAllByRole("img", { name: label });
-  expect(images.length).toBeGreaterThan(0);
-  for (const image of images) {
-    for (const name of names) {
-      expect(within(image).getAllByText(name).length).toBeGreaterThan(0);
-    }
+  expect(images.length).toBeGreaterThanOrEqual(1);
+  const image = images[0];
+  for (const name of names) {
+    expect(within(image).getByText(name)).toBeTruthy();
   }
 });

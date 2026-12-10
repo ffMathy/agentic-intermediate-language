@@ -5,6 +5,7 @@
 // stop the app. Each node's verdict is its `tests` check (verify.ts).
 import type { AilNode } from "./parse.ts";
 import { agentVerified, type Project, type RunSpec } from "./project.ts";
+import { isPart } from "./parts.ts";
 import type { Provider } from "./providers/index.ts";
 import { hasLook, judgeShots } from "./look.ts";
 import { mkdtempSync, rmSync } from "node:fs";
@@ -35,7 +36,7 @@ export function appUrl(spec: RunSpec): string | null {
 }
 
 /** What an agent's performance (and the look's verdict) mean for a node: its `tests` check. */
-export function verdictOf(perf: Performance, look?: { ok: boolean; problems: string[] }): Check {
+export function verdictOf(perf: Performance, look?: { ok: boolean; problems: string[] }, parts = false): Check {
   const tests = perf.runs.map((r) => ({ name: r.title, ok: r.ok }));
   const failed = perf.runs.filter((r) => !r.ok);
   const problems = [
@@ -44,7 +45,7 @@ export function verdictOf(perf: Performance, look?: { ok: boolean; problems: str
     ...(look && !look.ok ? look.problems.map((x) => `✗ look: ${x}`) : []),
   ];
   if (problems.length) return { kind: "tests", ok: false, severity: "error", detail: problems.join("\n"), tests };
-  return { kind: "tests", ok: true, severity: "error", detail: `${tests.length} scenario(s) hold, performed by an agent in the app${look ? "; its screens match its look" : ""}`, tests };
+  return { kind: "tests", ok: true, severity: "error", detail: `${tests.length} scenario(s) hold, performed by an agent ${parts ? "on the parts site" : "in the app"}${look ? "; its screens match its look" : ""}`, tests };
 }
 
 /**
@@ -58,26 +59,47 @@ export async function verifyByAgent(p: Project, nodes: AilNode[], opts: {
   const run: AgentRun = { verdicts: new Map(), stops: new Map(), failures: new Map() };
   const todo = nodes.filter(agentVerified);
   if (!todo.length) return run;
-  const spec = p.config.run?.[opts.app];
-  if (!spec) return { ...run, error: `ail.config.json has no run.${opts.app} saying how to start the app, so no agent can perform the scenarios of ${todo.map((n) => n.name).join(", ")}. Add it (its start command, and the URL it answers at as ready or url) and build again` };
-  const url = appUrl(spec);
-  if (!url) return { ...run, error: `run.${opts.app} in ail.config.json gives no URL to open the app at: add url (or a ready URL)` };
+  // Parts are performed on the parts site (parts.ts), everything else in the app: each is started only when needed.
+  const groups = [
+    { name: opts.app, what: "the app", nodes: todo.filter((n) => !isPart(n)) },
+    { name: "parts", what: "the parts site", nodes: todo.filter(isPart) },
+  ].filter((g) => g.nodes.length);
+  const sites: { name: string; what: string; nodes: AilNode[]; url: string }[] = [];
+  for (const g of groups) {
+    const spec = p.config.run?.[g.name];
+    const names = g.nodes.map((n) => n.name).join(", ");
+    const problem = !spec
+      ? g.name === "parts"
+        ? `${names} ${g.nodes.length > 1 ? "are parts" : "is a part"} (${g.nodes.length > 1 ? "they take" : "it takes"} props), so an agent performs ${g.nodes.length > 1 ? "their" : "its"} scenarios on the parts site, one page per scenario; ail.config.json has no run.parts saying how to start it. Add it (its start command, and the URL it answers at as ready or url), with path.stage and path.parts in the target, and build again`
+        : `ail.config.json has no run.${g.name} saying how to start the app, so no agent can perform the scenarios of ${names}. Add it (its start command, and the URL it answers at as ready or url) and build again`
+      : !appUrl(spec) ? `run.${g.name} in ail.config.json gives no URL to open ${g.what} at: add url (or a ready URL)` : null;
+    if (problem) {
+      if (groups.length === 1) return { ...run, error: problem };
+      for (const n of g.nodes) run.verdicts.set(n.name, { kind: "tests", ok: false, severity: "error", detail: problem });
+      continue;
+    }
+    sites.push({ ...g, url: appUrl(spec!)! });
+  }
+  if (!sites.length) return run;
   let chromium: typeof import("playwright").chromium;
   try { ({ chromium } = await import("playwright")); }
   catch { return { ...run, error: "an agent performs scenarios in a browser, which needs Playwright: run `bun add -g playwright` and `bunx playwright install chromium`" }; }
-  let app: { stop: () => void };
-  try { app = await startApp(p, spec, log); }
-  catch (e) { return { ...run, error: (e as Error).message }; }
+  const apps: { stop: () => void }[] = [];
+  for (const site of sites) {
+    try { apps.push(await startApp(p, p.config.run![site.name]!, log, site.what)); }
+    catch (e) { for (const a of apps) a.stop(); return { ...run, error: (e as Error).message }; }
+  }
   const browser = await chromium.launch(process.env.AIL_CHROMIUM ? { executablePath: process.env.AIL_CHROMIUM } : {});
   // Nothing in the project changes while the app runs: it may show the project's own files (a page that shows its
   // screenshots does), and a dev server would rebuild from them mid-run. The screens wait outside it until the app stops.
   const stage = mkdtempSync(join(tmpdir(), "ail-perform-"));
   const done: Performance[] = [];
   try {
-    await mapLimit(todo, opts.jobs ?? 4, async (n) => {
-      log(`${n.name}: an agent performs its scenarios in the app (${url})`);
+    await mapLimit(sites.flatMap((s) => s.nodes.map((n) => ({ n, site: s }))), opts.jobs ?? 4, async ({ n, site }) => {
+      const parts = site.name === "parts";
+      log(`${n.name}: an agent performs its scenarios ${parts ? "on the parts site" : "in the app"} (${site.url})`);
       let perf: Performance;
-      try { perf = await performNode(p, n, { provider: opts.provider, browser, url, log }); }
+      try { perf = await performNode(p, n, { provider: opts.provider, browser, url: site.url, parts, log }); }
       catch (e) { run.verdicts.set(n.name, { kind: "tests", ok: false, severity: "error", detail: `the agent could not perform its scenarios: ${(e as Error).message}` }); return; }
       const shots = writeScreens(n, perf, join(stage, n.name), slugOf);
       // A STOP leaves the node's screens as they were: its scenarios were not all performed.
@@ -88,14 +110,14 @@ export async function verifyByAgent(p: Project, nodes: AilNode[], opts: {
         catch (e) { look = { ok: false, problems: [`its screens were not compared with its look: ${(e as Error).message}`] }; }
         log(`${n.name}: ${look.ok ? `${shots.length} screen(s) match its look` : "its screens don't match its look"}`);
       }
-      const verdict = verdictOf(perf, look);
+      const verdict = verdictOf(perf, look, parts);
       run.verdicts.set(n.name, verdict);
       if (perf.stop) run.stops.set(n.name, perf.stop);
       else if (!verdict.ok) run.failures.set(n.name, verdict.detail);
     });
   } finally {
     await browser.close();
-    app.stop();
+    for (const a of apps) a.stop();
     rmSync(stage, { recursive: true, force: true });
   }
   for (const perf of done) saveScreens(p, p.nodes.get(perf.node)!, perf);

@@ -154,10 +154,12 @@ before each click, typing or wait (`step-<kk>.png`), the screen it ended on
 and its verdict, so a reviewer sees how the agent got the app there. A model compares the final screens with the node's `look` and `copy`. A
 scenario the agent can't perform without guessing comes back as a STOP
 question: answer it in the spec. Never write a test file for such a node.
-A part whose scenarios set what a person can't (a UI-kit component given its
-props) is shown on a gallery page: a node of its kit, at an address of its own,
-that shows each part in the states its scenarios name, and on screen what it
-asks for (the tutorial's `KitGallery`, at `#kit`).
+A part (a node that takes `props`: a button, a layout) is performed on the
+parts site instead: a separate app, started as `run.parts` says, that shows
+each part alone at `/<its spec folder>/<the scenario's slug>`, set up as the
+Given says. The compiler writes each part's stage (`path.stage`) and the parts
+site's entry (`path.parts`) like any code; write the part's scenarios about
+its props, never about a page that happens to use it.
 Rules, reducers and other nodes with no look keep derived checks. A screen
 that is wrong while every check passes means the `look` is missing something. On pull requests, you put the screenshots in
 the description yourself (the `pull-request` skill).

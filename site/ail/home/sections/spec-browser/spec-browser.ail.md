@@ -35,7 +35,7 @@ node SpecBrowser : flow   level: 2-experience
       And the size line reads the website's number of nodes and of files
     Scenario: a screenshot beside its spec
       Given the page is open
-      When the visitor picks the file "board/board-view/shots/01-picking-an-empty-square.png"
+      When the visitor picks the file "board/board-view/shots/01-picking-an-empty-square/final.png"
       Then that file is shown as picked
       And the image named "Screenshot at the end of the check “picking an empty square”" is shown
       And the folder "board/board-view/shots/" is listed after the file "board/board-view/board-view.ail.md"

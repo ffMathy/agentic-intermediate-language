@@ -57,14 +57,14 @@ async function startOne(p: Project, what: string, spec: RunSpec, env: Record<str
  * each is ready, and create the seed data through the app's own interface.
  * stop() ends them all, the app first.
  */
-export async function startApp(p: Project, spec: RunSpec, log: (s: string) => void = () => {}): Promise<{ stop: () => void }> {
+export async function startApp(p: Project, spec: RunSpec, log: (s: string) => void = () => {}, what = "the app"): Promise<{ stop: () => void }> {
   const stops: (() => void)[] = [];
   const stopAll = () => { for (const s of [...stops].reverse()) s(); };
   // Every service's env reaches the app and the seed (e.g. where the backend listens).
   const env = { ...Object.assign({}, ...Object.values(spec.services ?? {}).map((s) => s.env ?? {})), ...(spec.env ?? {}) } as Record<string, string>;
   try {
     for (const [name, service] of Object.entries(spec.services ?? {})) stops.push(await startOne(p, `the service ${name}`, service, env, log));
-    stops.push(await startOne(p, "the app", spec, env, log));
+    stops.push(await startOne(p, what, spec, env, log));
     if (spec.seed) {
       log(`seeding through the app: ${spec.seed}`);
       const r = Bun.spawnSync(["sh", "-c", spec.seed], { cwd: resolve(p.root, spec.cwd ?? "."), env: { ...process.env, ...env }, stdout: "pipe", stderr: "pipe", timeout: (spec.seedTimeout ?? 120) * 1000 });

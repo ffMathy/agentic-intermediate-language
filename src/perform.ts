@@ -7,6 +7,7 @@
 // which ail carries out with Playwright. The screen before each action is a
 // step, and the screen the agent decides on is the final one: both are saved,
 // so the proof shows how the agent got the app there, not only where it ended.
+import { partPages } from "./parts.ts";
 import { createHash } from "node:crypto";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { basename, join } from "node:path";
@@ -159,14 +160,14 @@ async function tree(page: Page): Promise<string> {
 }
 
 /** The text that tells the agent what to prove, where, and what it did so far. */
-export function performTask(p: Project, n: AilNode, task: Task, url: string, at: string, history: string[], aria: string): string {
+export function performTask(p: Project, n: AilNode, task: Task, url: string, at: string, history: string[], aria: string, page?: string): string {
   const chain = ancestors(p, n.name).map((a) => a.name);
   const users = p.ordered.filter((u) => u.uses.includes(n.name) || u.children.includes(n.name)).map((u) => u.name);
   return [
     `## Node ${n.name}`,
     ...(chain.length ? [`Its place in the spec: ${[...chain, n.name].join(" › ")}.`] : []),
     // What each says about itself (not its scenarios): where it is in the app, such as a page's address.
-    ...(users.length ? ["Shown by these nodes: find it where the app shows them.", ...users.map((u) => {
+    ...(page ? [] : users.length ? ["Shown by these nodes: find it where the app shows them.", ...users.map((u) => {
       const what = p.nodes.get(u)!.sections.filter((x) => x.key === "what").flatMap((x) => [x.inline, ...x.body]).map((l) => l.trim())
         .filter((l) => l && !/^(Scenario|Given|When|Then|And|But)\b/.test(l) && !/^\d+\.\s/.test(l)).slice(0, 4);
       return `- ${u}${what.length ? `: ${what.join(" ")}` : ""}`;
@@ -176,11 +177,16 @@ export function performTask(p: Project, n: AilNode, task: Task, url: string, at:
     "## What to prove",
     "```", task.text, "```",
     "",
-    `## The app`,
-    `It runs at ${url}. The page now open is ${at}.`,
+    ...(page ? [
+      "## The parts site",
+      `${n.name} is a part: the parts site shows it alone, set up as this scenario's Given says, at ${page}. It runs at ${url}; the page now open is ${at}. Do what the When says to the part, and judge the Then by what it shows there. The page may also show what the part reported through its events, such as "Asked for: …".`,
+    ] : [
+      `## The app`,
+      `It runs at ${url}. The page now open is ${at}.`,
+    ]),
     "",
     "## What you did so far",
-    ...(history.length ? history.map((h, i) => `${i + 1}. ${h}`) : ["Nothing yet: the app has just opened."]),
+    ...(history.length ? history.map((h, i) => `${i + 1}. ${h}`) : [page ? "Nothing yet: the scenario's page has just opened." : "Nothing yet: the app has just opened."]),
     "",
     "## The page now",
     "The screenshot attached above shows the screen. Its accessibility tree:",
@@ -193,7 +199,9 @@ export function performTask(p: Project, n: AilNode, task: Task, url: string, at:
 const sig = (png: Buffer) => createHash("sha256").update(png).digest("hex");
 
 /** Perform one task in a fresh browser context, from the app's start page. */
-export async function performScenario(p: Project, n: AilNode, task: Task, opts: { provider: Provider; browser: Browser; url: string; log?: (s: string) => void }): Promise<ScenarioRun & { stop?: string }> {
+export async function performScenario(p: Project, n: AilNode, task: Task, opts: { provider: Provider; browser: Browser; url: string; page?: string; log?: (s: string) => void }): Promise<ScenarioRun & { stop?: string }> {
+  // A part starts on its scenario's page of the parts site; anything else on the app's start page.
+  const start = opts.page ? new URL(opts.page.replace(/^\//, ""), opts.url.endsWith("/") ? opts.url : `${opts.url}/`).toString() : opts.url;
   const context = await opts.browser.newContext({ viewport: VIEWPORT, deviceScaleFactor: 1 });
   const page = await context.newPage();
   const history: string[] = [];
@@ -206,13 +214,13 @@ export async function performScenario(p: Project, n: AilNode, task: Task, opts: 
   let last: string | null = null, unread = 0;
   let watched: PerformedStep[] = [];
   try {
-    await page.goto(opts.url, { waitUntil: "load", timeout: 30000 });
+    await page.goto(start, { waitUntil: "load", timeout: 30000 });
     for (let turn = 0; turn < MAX_ACTIONS; turn++) {
       await settle(page);
       const png = await page.screenshot({ animations: "disabled" });
       const reply = await opts.provider.complete({
         system: loadPrompt("perform-scenario"),
-        prompt: performTask(p, n, task, opts.url, page.url(), history, await tree(page)),
+        prompt: performTask(p, n, task, opts.url, page.url(), history, await tree(page), opts.page && start),
         images: [
           ...watched.map((w) => ({ label: `While you watched: ${w.action}`, mediaType: "image/png" as const, data: w.png.toString("base64") })),
           { label: "The screen now", mediaType: "image/png", data: png.toString("base64") },
@@ -263,10 +271,11 @@ export async function performScenario(p: Project, n: AilNode, task: Task, opts: 
 }
 
 /** Perform every task of a node, one after the other. A STOP ends the node: the spec must answer it first. */
-export async function performNode(p: Project, n: AilNode, opts: { provider: Provider; browser: Browser; url: string; log?: (s: string) => void }): Promise<Performance> {
+export async function performNode(p: Project, n: AilNode, opts: { provider: Provider; browser: Browser; url: string; parts?: boolean; log?: (s: string) => void }): Promise<Performance> {
   const runs: ScenarioRun[] = [];
-  for (const task of tasksOf(n)) {
-    const r = await performScenario(p, n, task, opts);
+  const pages = opts.parts ? partPages(n) : [];
+  for (const [i, task] of tasksOf(n).entries()) {
+    const r = await performScenario(p, n, task, { ...opts, page: pages[i]?.path });
     opts.log?.(`${n.name} · ${task.title}: ${r.ok ? "holds" : r.stop ? `STOP: ${r.stop}` : `fails: ${r.why}`}`);
     if (r.stop) return { node: n.name, runs: [...runs, r], stop: r.stop };
     runs.push(r);

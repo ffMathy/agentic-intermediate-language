@@ -12,7 +12,7 @@ tictactoe.ail.md          🟢 TicTacToe (this file)
 app/                      🟡 App: switches between the two areas
   play/                   🟡 PlayAGame, with new-game-button/ and choose-opponent/
   demo/                   🟡 WatchADemo
-ui/                       🟡 UiKit (library), with stack/, text/, button/, segmented/, kit-gallery/
+ui/                       🟡 UiKit (library), with stack/, text/, button/, segmented/
 board/                    🟡 BoardKit (library), with board-view/ and status-line/
 engine/                   🟠 Engine (library), with game-state/, rules/, game-reducer/
   computer-player/        🟠 ComputerPlayer

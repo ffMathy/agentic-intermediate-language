@@ -8,7 +8,6 @@ node App : flow   level: 2-experience
   what
     two areas, "Play" and "Watch", picked with one control named "Mode"; "Play" is shown first
     each time an area is picked, it starts fresh
-    at the address ending with "#kit", the KitGallery is shown instead, alone
     Scenario: switching to the demo
       Given the play area is shown
       When the viewer picks "Watch"
@@ -30,7 +29,6 @@ node App : flow   level: 2-experience
     state   area: "play" | "watch", starting at "play"
     mode    value = area, onChange(a) = set area
     area    PlayAGame when "play", WatchADemo when "watch"
-    kit     KitGallery alone, instead of everything else, while the page's address ends with "#kit"; follows the address as it changes
-  uses      PlayAGame, WatchADemo, KitGallery, Stack, Segmented
+  uses      PlayAGame, WatchADemo, Stack, Segmented
   children  PlayAGame, WatchADemo
 ```

@@ -13,7 +13,10 @@ reviewer sees how you got the app there.
 
 1. Find the node. It may be a whole page, or one part of one (a button, a
    board, a section). "Shown by" names the nodes that show it: find it where
-   the app shows them, scrolling to it if you need to.
+   the app shows them, scrolling to it if you need to. A part (a node that
+   takes props) is performed on the parts site instead, which opens on the
+   scenario's own page: the part alone, already given what the Given states.
+   Check that it is, then go on from there; never go to the app for it.
 2. Set up what the Given describes, through the app itself: click, type,
    choose and navigate as a user would, with the values the Given states (any
    sensible values where it states none). Never assume a state you did not

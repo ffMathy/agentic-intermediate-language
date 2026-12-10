@@ -23,6 +23,7 @@ import { oracleHash } from "./hash.ts";
 
 import { fileHash, readLock } from "./lock.ts";
 import type { AilNode } from "./parse.ts";
+import { ownFiles } from "./parts.ts";
 import { agentVerified, AIL_HOME, expandPath, isCompilable, kebab, modulePath, specModulePath, topoByUses, type Project } from "./project.ts";
 
 export interface Check {
@@ -256,8 +257,10 @@ export function verifyNode(p: Project, n: AilNode, opts: { checkDrift?: boolean;
   if (opts.checkDrift !== false) {
     const entry = readLock(p).nodes[n.name];
     const actual = fileHash(p, path);
+    // Its stage on the parts site, or the parts site's entry, is generated with it, and drifts the same way.
+    const drifted = ownFiles(p, n).filter((f) => entry?.files[f] !== (f === path ? actual : fileHash(p, f)));
     if (!entry) checks.push(fail("drift", "not recorded in ail.lock.json (compile or submit it through ail)", "warning"));
-    else if (entry.files[path] !== actual) checks.push(fail("drift", `${path} differs from the generated version; change the spec instead and rebuild`));
+    else if (drifted.length) checks.push(fail("drift", `${drifted.join(", ")} ${drifted.length > 1 ? "differ" : "differs"} from the generated version; change the spec instead and rebuild`));
     else checks.push(pass("drift"));
   }
 

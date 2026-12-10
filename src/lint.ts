@@ -2,6 +2,7 @@
 import { posix } from "node:path";
 import { specFilesIn, specModuleProjects } from "./compile.ts";
 import { itemsOf, levelLabel, LEVELS, NODE_SECTIONS, sectionLines, stripComment, type AilNode, type Level } from "./parse.ts";
+import { isPart } from "./parts.ts";
 import { ancestors, dependencies, descendants, isCompilable, isExisting, kebab, modulePath, PATH_PLACEHOLDERS, SHOTS, type Project } from "./project.ts";
 
 export type Severity = "error" | "warning";
@@ -117,6 +118,12 @@ export function lint(p: Project): Diagnostic[] {
       if (!t.settings[other] || !t.settings["checks.path"])
         push("error", "checks-incomplete", null, `\`${key}\` needs \`${other}\`, and the target's own \`checks.path\` and \`checks.run\`: a kind's checks (where its check goes, and the command that runs it) come in pairs`, t.line, t.file);
     }
+    // Parts (nodes that take props) are performed on the parts site, which the compiler writes: a stage per part, and its entry.
+    const parts = p.ordered.filter((n) => isPart(n) && isCompilable(p, n));
+    if (parts.length && (!t.settings["path.stage"] || !t.settings["path.parts"]))
+      push("error", "no-parts-site", null, `${parts.map((n) => n.name).join(", ")} ${parts.length > 1 ? "are parts" : "is a part"} (${parts.length > 1 ? "they take" : "it takes"} props): an agent performs ${parts.length > 1 ? "their" : "its"} scenarios on the parts site, one page per scenario, at /<its spec folder>/<the scenario>. Say where the compiler writes each part's stage (\`path.stage\`, e.g. src/gen/{dir}/{kebab}.stage.tsx) and the parts site's entry (\`path.parts\`), and how to start it in ail.config.json's run.parts`, t.line, t.file);
+    else if (parts.length && !/\{(dir|kebab|name)\}/.test(t.settings["path.stage"]!))
+      push("error", "no-parts-site", null, "`path.stage` names one file for every part: give it {dir}, {kebab} or {name}", t.line, t.file);
   }
 
   const nodeNames = new Set(p.nodes.keys());

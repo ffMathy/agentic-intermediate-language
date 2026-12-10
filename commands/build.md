@@ -42,6 +42,8 @@ in its database, as `/ail:adopt` describes, and the URL the agent opens it at
 agent creates it through the app. If it can't run locally yet, make it possible. Then
 build again. For an adopted app that ail
 hasn't rebuilt yet, `run.app` is the same as `run.legacy` (`ail_adopt` records
-it). If starting it needs something this machine lacks, such as a simulator or
+it). Parts (nodes that take props) are performed on the parts site instead: if
+there is no `run.parts`, record how to serve the parts site's entry (the
+target's `path.parts`, which the build writes) at every path, the same way. If starting it needs something this machine lacks, such as a simulator or
 a device, install it if you can; otherwise the build has failed, and say
 exactly what is missing.

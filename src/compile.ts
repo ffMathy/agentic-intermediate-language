@@ -9,6 +9,7 @@ import { buildContext, checkImports } from "./context.ts";
 import { compileHash, conventionsHash, intentHash, oracleHash, sha256 } from "./hash.ts";
 import { fileHash, readLock, writeLock } from "./lock.ts";
 import { parseFile, type AilNode } from "./parse.ts";
+import { ownFiles, partsEntryPath, siteParts, stagePath, partPages } from "./parts.ts";
 import { adoptedFresh, plan, upgradeLock } from "./plan.ts";
 import { AIL_HOME, isCompilable, kebab, modulePath, SHOTS, specModulePath, topoByUses, type Project } from "./project.ts";
 import type { Provider } from "./providers/index.ts";
@@ -177,14 +178,16 @@ export interface SubmitResult { ok: boolean; node: string; error?: string; verif
 export function submit(p: Project, n: AilNode, files: Record<string, string>, by = "agent"): SubmitResult {
   const path = modulePath(p, n);
   if (!path || !isCompilable(p, n)) return { ok: false, node: n.name, error: `${n.name} is not a compilable node` };
+  const own = ownFiles(p, n);
   const check = needsDerivedCheck(n, p) ? checkPath(p, n) : null;
-  const extra = Object.keys(files).filter((f) => f !== path && f !== check);
-  if (extra.length) return { ok: false, node: n.name, error: `${n.name} may only write ${path}${check ? ` and ${check}` : ""}; refused ${extra.join(", ")}` };
-  if (!(path in files)) return { ok: false, node: n.name, error: `no content for ${path}` };
+  const extra = Object.keys(files).filter((f) => !own.includes(f) && f !== check);
+  if (extra.length) return { ok: false, node: n.name, error: `${n.name} may only write ${[...own, ...(check ? [check] : [])].join(", ")}; refused ${extra.join(", ")}` };
+  const missing = own.filter((f) => !(f in files));
+  if (missing.length) return { ok: false, node: n.name, error: `no content for ${missing.join(", ")}` };
 
   writeGlue(p);
   prune(p);
-  const writes: [string, string][] = [[path, files[path]!]];
+  const writes: [string, string][] = own.map((f) => [f, files[f]!]);
   if (check && files[check] !== undefined) writes.unshift([check, stampCheck(p, n, files[check]!)]);
   const backups = writes.map(([rel]) => [rel, existsSync(join(p.root, rel)) ? readFileSync(join(p.root, rel), "utf8") : null] as const);
   for (const [rel, body] of writes) { mkdirSync(dirname(join(p.root, rel)), { recursive: true }); writeFileSync(join(p.root, rel), body); }
@@ -194,10 +197,10 @@ export function submit(p: Project, n: AilNode, files: Record<string, string>, by
     return { ok: false, node: n.name, verify, error: "verification failed; previous version restored" };
   }
   const lock = readLock(p);
-  // The node moved (e.g. into a subfolder): remove its old, untouched output.
+  // The node moved (e.g. into a subfolder), or no longer has a stage: remove its old, untouched output.
   for (const [old, h] of Object.entries(lock.nodes[n.name]?.files ?? {}))
-    if (old !== path && fileHash(p, old) === h) rmSync(join(p.root, old));
-  lock.nodes[n.name] = { hash: compileHash(p, n), files: { [path]: sha256(files[path]!) }, by, intent: intentHash(p, n), conventions: conventionsHash(p, n) };
+    if (!own.includes(old) && fileHash(p, old) === h) rmSync(join(p.root, old));
+  lock.nodes[n.name] = { hash: compileHash(p, n), files: Object.fromEntries(own.map((f) => [f, sha256(files[f]!)])), by, intent: intentHash(p, n), conventions: conventionsHash(p, n) };
   writeLock(p, lock);
   return { ok: true, node: n.name, verify };
 }
@@ -276,25 +279,49 @@ export interface CompileOptions {
 
 export interface CompileOutcome { node: string; status: "fresh" | "compiled" | "stopped" | "failed" | "skipped"; attempts: number; detail: string }
 
-export function compileTask(p: Project, n: AilNode, current?: string | null): string {
+/** What a node's compile must write beside its module: a part's stage, or the root's entry of the parts site. */
+function partsTask(p: Project, n: AilNode): string[] {
+  const stage = stagePath(p, n), entry = partsEntryPath(p, n);
+  const out: string[] = [];
+  if (stage) out.push(
+    "## Its stage on the parts site",
+    `${n.name} is a part: an agent performs its scenarios on the parts site, a separate app that shows each part alone, one page per scenario. Write its stage, ${stage}: for each page below, ${n.name} alone, set up as that scenario's Given says (the props it states, any sensible values where it states none). Keep whatever its events change as a user of it would, so a When has the effect it would have in the app, and show what it reports through its events (e.g. "Asked for: …") wherever a Then is about them.${p.target?.settings.stage ? ` Follow the target's \`stage\` convention.` : ""}`,
+    ...partPages(n).map((g) => `- ${g.path}: ${g.task}`),
+    "",
+  );
+  if (entry) {
+    const parts = siteParts(p);
+    out.push(
+      "## The parts site's entry",
+      `Write ${entry}: the parts site. It serves each page below by showing that page of the stage named, and, at any other path, a list of links to every page.${p.target?.settings.parts ? ` Follow the target's \`parts\` convention.` : ""}`,
+      ...(parts.length ? parts.flatMap((x) => [`- ${x.node.name}, stage ${x.stage}:`, ...x.pages.map((g) => `  - ${g.path}: ${g.task}`)]) : ["(no parts yet: it lists none)"]),
+      "",
+    );
+  }
+  return out;
+}
+
+export function compileTask(p: Project, n: AilNode, current?: Record<string, string> | string | null): string {
+  const own = ownFiles(p, n);
+  const cur = typeof current === "string" ? { [modulePath(p, n)!]: current } : current ?? null;
+  const which = own.length > 1 ? `The only files you may write are ${own.join(", ")}.` : `The only file you may write is ${own[0]}.`;
   return [
     buildContext(p, n),
-    ...(current == null ? [] : [
-      "## The current code",
-      `${modulePath(p, n)} was built from an earlier version of this spec (of the node, or of a dependency's contract). Change it only as far as the spec as now written needs: keep every part the change does not concern exactly as it is, names and order included.`,
+    ...partsTask(p, n),
+    ...(cur == null ? [] : Object.entries(cur).flatMap(([f, code]) => [
+      own.length > 1 ? `## The current code of ${f}` : "## The current code",
+      `${f} was built from an earlier version of this spec (of the node, or of a dependency's contract). Change it only as far as the spec as now written needs: keep every part the change does not concern exactly as it is, names and order included.`,
       "```",
-      current.trimEnd(),
+      code.trimEnd(),
       "```",
       "",
-    ]),
+    ])),
     "## Task",
-    current == null
-      ? `Implement ${n.name} as specified. The only file you may write is ${modulePath(p, n)}.`
-      : `Update ${n.name}'s current code so it implements the spec exactly as now written. The only file you may write is ${modulePath(p, n)}.`,
-    "Reply with exactly one block:",
-    `=== FILE: ${modulePath(p, n)} ===`,
-    "<complete file contents>",
-    "=== END ===",
+    cur == null
+      ? `Implement ${n.name} as specified. ${which}`
+      : `Update ${n.name}'s current code so it implements the spec exactly as now written. ${which}`,
+    own.length > 1 ? "Reply with exactly one block per file:" : "Reply with exactly one block:",
+    ...own.flatMap((f) => [`=== FILE: ${f} ===`, "<complete file contents>", "=== END ==="]),
     "If you would have to choose anything the spec, the target or the catalog does not determine,",
     "and it is not listed in `free`, reply instead with a single line: STOP: <the question the spec must answer>",
   ].join("\n");
@@ -316,11 +343,15 @@ export async function compileNode(p: Project, n: AilNode, opts: CompileOptions, 
  * its conventions (the target settings and tokens it uses) are those it was built with. A new convention, hand edits
  * to its code, or `--force` write it anew.
  */
-export function editable(p: Project, n: AilNode, opts: { force?: boolean }, status?: string): string | null {
+export function editable(p: Project, n: AilNode, opts: { force?: boolean }, status?: string): Record<string, string> | null {
   if (opts.force || (status !== "stale" && status !== "fresh")) return null;
   const e = readLock(p).nodes[n.name], path = modulePath(p, n);
   if (!e || e.adopted || !path || !e.files[path] || e.conventions !== conventionsHash(p, n)) return null;
-  return fileHash(p, path) === e.files[path] ? readFileSync(join(p.root, path), "utf8") : null;
+  if (fileHash(p, path) !== e.files[path]) return null;
+  // Each file it owns that is as it was built is edited; one it has not written yet (a new stage) is written anew.
+  const out: Record<string, string> = {};
+  for (const f of ownFiles(p, n)) if (e.files[f] && fileHash(p, f) === e.files[f]) out[f] = readFileSync(join(p.root, f), "utf8");
+  return out;
 }
 
 /** Run `fn` over `items` with at most `limit` running at once; results keep input order. */
@@ -390,7 +421,7 @@ export async function compile(p: Project, names: string[], opts: CompileOptions)
         log(`${n.name}: wrote ${r.file}; review it, since it now defines "correct"`);
       }
       const current = editable(p, n, opts, statuses.get(n.name));
-      if (current != null) log(`${n.name}: editing its current code`);
+      if (current != null && Object.keys(current).length) log(`${n.name}: editing its current code`);
       const task = () => compileTask(p, n, current);
       let prompt = feedback ? `${task()}\n\n## The current build was rejected\nAn agent performed its scenarios in the running app, and a model compared the screens with the look and copy above:\n${feedback}` : task();
       const max = opts.maxAttempts ?? 3;

@@ -15,7 +15,9 @@
   changed, checks the spec and the build in full, and runs the checks of what
   changed since they last passed. For a node with a look, a flow or the
   root, that is an agent performing its scenarios in the running app
-  (`run.app`), screenshotting every step: nobody writes test code for them.
+  (`run.app`), or, for a part (a node that takes props), on the parts site
+  (`run.parts`), which shows each part alone, one page per scenario,
+  screenshotting every step: nobody writes test code for them.
   Commit `ail.lock.json`, which records each pass, and the screenshots and
   README.md of each scenario in the spec folders' `shots/`. A build in which a check that had
   to run didn't has failed: install what it needs, or say what is missing.

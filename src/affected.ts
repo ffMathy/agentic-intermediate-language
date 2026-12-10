@@ -21,6 +21,7 @@ import { agentVerified, dependencies, modulePath, specModulePath, type Project }
 import { isShotFile, legacyShotsDir } from "./shots.ts";
 import { importSpecifier } from "./context.ts";
 import { derivedCheckFile } from "./verify.ts";
+import { ownFiles } from "./parts.ts";
 import { existsSync, readFileSync } from "node:fs";
 
 export interface Affected {
@@ -81,7 +82,7 @@ export function nodeFiles(p: Project): Map<string, string[]> {
   };
   const sm = specModulePath(p);
   for (const n of p.ordered) {
-    own(modulePath(p, n), n.name);
+    for (const f of ownFiles(p, n)) own(f, n.name);
     // The spec module (glue, written from the spec files) belongs to the nodes whose code imports it.
     if (sm && importsSpecModule(p, modulePath(p, n), sm)) own(sm, n.name);
     own(derivedCheckFile(p, n).file, n.name);

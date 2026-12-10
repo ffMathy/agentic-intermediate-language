@@ -41,7 +41,8 @@ There are four statements `[parse]`.
 
 ### `target`
 Settings, one per section: `code`, `libs`, `styling`, `path.<kind>`,
-`generated`, `tokens-css`, `tests` and any convention the project wants
+`path.stage` and `path.parts` with `stage` and `parts` (the parts site, see
+Checks), `generated`, `tokens-css`, `tests` and any convention the project wants
 every compiler to follow (naming, exports, state, effects, comments,
 formatting). This is the only place a programming language, a framework or a
 library is named. A project has one target `[no-target]`.
@@ -288,6 +289,26 @@ into the platform (`svg`, `hash`, `tablist`) and say what it does in words.
   the page's accessibility tree, and answers with one action at a time.
   A scenario it can't perform without guessing is a STOP question for the
   spec, like the compiler's.
+- A part, a node the agent verifies whose `binds` lists `props` (a button,
+  a layout, a code block), is performed on the **parts site** instead of in
+  the app, since only its users set its props. The parts site is a separate
+  app that shows each part alone, one page per scenario (and `verify` item),
+  at `<its URL>/<the part's spec folder>/<the scenario's slug>`, e.g.
+  `/ui/stack/children-keep-their-order`, set up as the scenario's Given
+  says; any other path lists every page. Nothing about it depends on a
+  language or framework:
+  - the compiler writes each part's **stage** with its code, at the target's
+    `path.stage` (e.g. `src/gen/{dir}/{kebab}.stage.tsx`): the part on each of
+    its pages, keeping what its events change as a user of it would, and
+    showing what it reports through them where a Then is about it;
+  - the root writes the parts site's entry with the app's, at the target's
+    `path.parts`, serving every stage's pages;
+  - the target's `stage` and `parts` settings say how, in its own terms,
+    and concern only the parts and the root;
+  - `run.parts` in `ail.config.json` says how to start it and where it
+    answers, like `run.app` (a web target serves one page, such as
+    `parts.html`, at every path).
+  A project with parts and no parts site fails lint (`no-parts-site`).
 - The agent's screens are the proof, committed in the node's `shots/`, a
   folder per scenario (`<nn>-<scenario>/`): the screen before each action it
   took (`step-<kk>.png`, and the screens it watched where the app moves by

@@ -7,7 +7,7 @@
       "file": "01-it-opens-paused/final.png",
       "doc": "01-it-opens-paused/README.md",
       "ok": true,
-      "why": "When the page opens, the player shows the \"ail build\" tab selected, the chapter heading \"The spec changes, not code\", \"Chapter 1 of 10\", the terminal line \"$ ail build\" and the time \"0:06 / 1:25\". The large \"Play the walkthrough (1:25)\" button covers the terminal, and the \"Play\" control button is shown. I saw all of these without pressing anything.",
+      "why": "Paused on open. The \"ail build\" tab is highlighted as selected, the title bar reads \"0:06 / 1:25\" and the terminal shows \"$ ail build\". The caption reads \"Chapter 1 of 10\" with the heading \"The spec changes, not code\". The large button \"Play the walkthrough (1:25)\" is over the stage and the \"Play\" control button is shown. I saw these across scrolls: the title bar, terminal and the start of the big button on earlier screens, the caption, Play button and end of the big button on this one.",
       "steps": [
         {
           "action": "click “Watch it work”",
@@ -26,8 +26,16 @@
           "file": "01-it-opens-paused/step-04.png"
         },
         {
-          "action": "scroll to “Play the walkthrough (1:25)”",
+          "action": "scroll to “Play”",
           "file": "01-it-opens-paused/step-05.png"
+        },
+        {
+          "action": "scroll to “ail build”",
+          "file": "01-it-opens-paused/step-06.png"
+        },
+        {
+          "action": "scroll to “Chapter 1 of 10”",
+          "file": "01-it-opens-paused/step-07.png"
         }
       ]
     },
@@ -37,31 +45,27 @@
       "file": "02-the-other-walkthrough/final.png",
       "doc": "02-the-other-walkthrough/README.md",
       "ok": true,
-      "why": "After picking \"ail adopt\", the player shows that tab highlighted as the selected one and \"ail build\" plain, not selected. The time in the title bar reads \"0:06 / 1:38\". When I scrolled to it in step 4, the chapter heading read \"An old app, no spec\".",
+      "why": "After picking \"ail adopt\", that tab is highlighted as the selected tab and \"ail build\" is not. The title bar's time reads \"0:06 / 1:38\". The chapter heading read \"An old app, no spec\" when I scrolled to it in step 3.",
       "steps": [
         {
-          "action": "click “Watch it work”",
+          "action": "scroll to “Walkthrough player”",
           "file": "02-the-other-walkthrough/step-01.png"
         },
         {
-          "action": "scroll to “Walkthrough player”",
+          "action": "click “ail adopt”",
           "file": "02-the-other-walkthrough/step-02.png"
         },
         {
-          "action": "click “ail adopt”",
+          "action": "scroll to “An old app, no spec”",
           "file": "02-the-other-walkthrough/step-03.png"
         },
         {
-          "action": "scroll to “An old app, no spec”",
+          "action": "scroll to “Walkthrough player”",
           "file": "02-the-other-walkthrough/step-04.png"
         },
         {
-          "action": "scroll to “Walkthrough player”",
-          "file": "02-the-other-walkthrough/step-05.png"
-        },
-        {
           "action": "scroll to “ail adopt”",
-          "file": "02-the-other-walkthrough/step-06.png"
+          "file": "02-the-other-walkthrough/step-05.png"
         }
       ]
     },
@@ -71,35 +75,31 @@
       "file": "03-picking-a-chapter/final.png",
       "doc": "03-picking-a-chapter/README.md",
       "ok": true,
-      "why": "Pressing \"Chapter 5: Rejected, then tried again\" showed the heading \"Rejected, then tried again\", with that chapter bold as the current step in the row. The terminal showed all three of its lines, starting with \"· WatchADemo: attempt 1 rejected\". Pressing \"Chapter 10: Everything checks out\" then showed \"Chapter 10 of 10\" and \"Everything checks out\", with the Next button greyed out (disabled), while Previous and Play stay active.",
+      "why": "Pressing \"Chapter 5: Rejected, then tried again\" showed the heading \"Rejected, then tried again\" with that step marked current. The terminal showed all three lines, starting with \"· WatchADemo: attempt 1 rejected\". After pressing \"Chapter 10: Everything checks out\", the player shows \"Chapter 10 of 10\" and the \"Next\" button is greyed out as disabled.",
       "steps": [
         {
           "action": "click “Watch it work”",
           "file": "03-picking-a-chapter/step-01.png"
         },
         {
-          "action": "scroll to “Chapter 5: Rejected, then tried again”",
+          "action": "click “Chapter 5: Rejected, then tried again”",
           "file": "03-picking-a-chapter/step-02.png"
         },
         {
-          "action": "click “Chapter 5: Rejected, then tried again”",
+          "action": "scroll to “Walkthrough player”",
           "file": "03-picking-a-chapter/step-03.png"
         },
         {
-          "action": "scroll to “Walkthrough player”",
+          "action": "scroll to “· WatchADemo: attempt 1 rejected”",
           "file": "03-picking-a-chapter/step-04.png"
         },
         {
-          "action": "scroll to “· WatchADemo: attempt 1 rejected”",
+          "action": "scroll to “Chapter 5: Rejected, then tried again”",
           "file": "03-picking-a-chapter/step-05.png"
         },
         {
-          "action": "scroll to “Chapter 5: Rejected, then tried again”",
-          "file": "03-picking-a-chapter/step-06.png"
-        },
-        {
           "action": "click “Chapter 10: Everything checks out”",
-          "file": "03-picking-a-chapter/step-07.png"
+          "file": "03-picking-a-chapter/step-06.png"
         }
       ]
     },
@@ -109,19 +109,23 @@
       "file": "04-next-and-previous/final.png",
       "doc": "04-next-and-previous/README.md",
       "ok": true,
-      "why": "On opening, \"Previous chapter\" was disabled. After pressing \"Next chapter\" the heading read \"What is out of date\". After pressing \"Previous chapter\" it reads \"The spec changes, not code\" again, with \"Chapter 1 of 10\" shown and Previous disabled.",
+      "why": "When the page opened on chapter 1, \"Previous chapter\" was disabled (greyed out). After pressing \"Next chapter\" the heading read \"What is out of date\". After pressing \"Previous chapter\" the screen shows \"Chapter 1 of 10\" with the heading \"The spec changes, not code\", and Previous is greyed out again.",
       "steps": [
         {
-          "action": "scroll to “Previous chapter”",
+          "action": "scroll to “Walkthrough player”",
           "file": "04-next-and-previous/step-01.png"
         },
         {
-          "action": "click “Next chapter”",
+          "action": "scroll to “Previous chapter”",
           "file": "04-next-and-previous/step-02.png"
         },
         {
-          "action": "click “Previous chapter”",
+          "action": "click “Next chapter”",
           "file": "04-next-and-previous/step-03.png"
+        },
+        {
+          "action": "click “Previous chapter”",
+          "file": "04-next-and-previous/step-04.png"
         }
       ]
     },
@@ -131,7 +135,7 @@
       "file": "05-arrow-keys/final.png",
       "doc": "05-arrow-keys/README.md",
       "ok": true,
-      "why": "After pressing the right arrow key on the focused \"ail build\" tab, \"ail adopt\" was selected and focused: it had the focus ring and the time read 0:06 / 1:38. After pressing the left arrow key, \"ail build\" is selected again and has the focus ring. The build walkthrough is showing (\"$ ail build\", the time 0:06 / 1:25, the Tic-Tac-Toe spec tree).",
+      "why": "After ArrowRight on the focused \"ail build\" tab, \"ail adopt\" became the selected tab, showed the focus ring and the time read 1:38. After ArrowLeft, \"ail build\" is the selected tab again with the focus ring on it, and the player shows the build walkthrough (0:06 / 1:25).",
       "steps": [
         {
           "action": "scroll to “ail build”",
@@ -142,7 +146,7 @@
           "file": "05-arrow-keys/step-02.png"
         },
         {
-          "action": "press ArrowLeft on “ail adopt”",
+          "action": "press ArrowLeft",
           "file": "05-arrow-keys/step-03.png"
         }
       ]
@@ -153,7 +157,7 @@
       "file": "06-playing/final.png",
       "doc": "06-playing/README.md",
       "ok": true,
-      "why": "After pressing \"Play\":\n- The \"Pause\" button was shown.\n- The large \"Play the walkthrough (1:25)\" button was gone.\n- The time read \"0:00 / 1:25\".\n- About 1.5 s later the watched screens showed \"0:01 / 1:25\".\n\nAfter pressing \"Pause\" the control button reads \"Play\" again. The screen now shows \"0:08 / 1:25\" on chapter 2 because the walkthrough kept playing until Pause was pressed.",
+      "why": "After pressing \"Play\", the watched screens showed the \"Pause\" button and no \"Play the walkthrough (1:25)\" button, with the time at \"0:00 / 1:25\". About 1.5 s later the time read \"0:01 / 1:25\". After pressing \"Pause\", the controls show the \"Play\" button again, and the player is paused (time now 0:09 / 1:25, chapter 2).",
       "steps": [
         {
           "action": "scroll to “Walkthrough player”",
@@ -164,124 +168,83 @@
           "file": "06-playing/step-02.png"
         },
         {
-          "action": "0.5 s after click “Play”",
+          "action": "0.4 s after click “Play”",
           "file": "06-playing/step-03.png",
           "watched": true
         },
         {
-          "action": "1.1 s after click “Play”",
+          "action": "0.7 s after click “Play”",
           "file": "06-playing/step-04.png",
           "watched": true
         },
         {
-          "action": "1.6 s after click “Play”",
+          "action": "1 s after click “Play”",
           "file": "06-playing/step-05.png",
           "watched": true
         },
         {
-          "action": "2 s after click “Play”",
+          "action": "1.3 s after click “Play”",
           "file": "06-playing/step-06.png",
           "watched": true
         },
         {
-          "action": "go to /",
-          "file": "06-playing/step-07.png"
-        },
-        {
-          "action": "scroll to “Walkthrough player”",
-          "file": "06-playing/step-08.png"
-        },
-        {
-          "action": "make the window 1024 × 1300",
-          "file": "06-playing/step-09.png"
-        },
-        {
-          "action": "scroll to “ail build”",
-          "file": "06-playing/step-10.png"
-        },
-        {
-          "action": "click “Play”",
-          "file": "06-playing/step-11.png"
-        },
-        {
-          "action": "0.6 s after click “Play”",
-          "file": "06-playing/step-12.png",
+          "action": "1.6 s after click “Play”",
+          "file": "06-playing/step-07.png",
           "watched": true
         },
         {
-          "action": "1.1 s after click “Play”",
+          "action": "go to /#watch",
+          "file": "06-playing/step-08.png"
+        },
+        {
+          "action": "make the window 1024 × 1400",
+          "file": "06-playing/step-09.png"
+        },
+        {
+          "action": "go to /",
+          "file": "06-playing/step-10.png"
+        },
+        {
+          "action": "scroll to “Walkthrough player”",
+          "file": "06-playing/step-11.png"
+        },
+        {
+          "action": "click “Play”",
+          "file": "06-playing/step-12.png"
+        },
+        {
+          "action": "0.4 s after click “Play”",
           "file": "06-playing/step-13.png",
           "watched": true
         },
         {
-          "action": "1.6 s after click “Play”",
+          "action": "0.7 s after click “Play”",
           "file": "06-playing/step-14.png",
           "watched": true
         },
         {
-          "action": "2.1 s after click “Play”",
+          "action": "1 s after click “Play”",
           "file": "06-playing/step-15.png",
           "watched": true
         },
         {
-          "action": "2.6 s after click “Play”",
+          "action": "1.3 s after click “Play”",
           "file": "06-playing/step-16.png",
           "watched": true
         },
         {
-          "action": "3.1 s after click “Play”",
+          "action": "1.6 s after click “Play”",
           "file": "06-playing/step-17.png",
           "watched": true
         },
         {
-          "action": "make the window 1024 × 2000",
-          "file": "06-playing/step-18.png"
-        },
-        {
-          "action": "go to /",
-          "file": "06-playing/step-19.png"
-        },
-        {
-          "action": "scroll to “ail build”",
-          "file": "06-playing/step-20.png"
-        },
-        {
-          "action": "click “Play”",
-          "file": "06-playing/step-21.png"
-        },
-        {
-          "action": "0.6 s after click “Play”",
-          "file": "06-playing/step-22.png",
-          "watched": true
-        },
-        {
-          "action": "1.1 s after click “Play”",
-          "file": "06-playing/step-23.png",
-          "watched": true
-        },
-        {
-          "action": "1.6 s after click “Play”",
-          "file": "06-playing/step-24.png",
-          "watched": true
-        },
-        {
-          "action": "2.1 s after click “Play”",
-          "file": "06-playing/step-25.png",
-          "watched": true
-        },
-        {
-          "action": "2.6 s after click “Play”",
-          "file": "06-playing/step-26.png",
-          "watched": true
-        },
-        {
-          "action": "3.1 s after click “Play”",
-          "file": "06-playing/step-27.png",
+          "action": "1.9 s after click “Play”",
+          "file": "06-playing/step-18.png",
           "watched": true
         },
         {
           "action": "click “Pause”",
-          "file": "06-playing/step-28.png"
+          "file": "06-playing/step-19.png"
         }
       ]
     }

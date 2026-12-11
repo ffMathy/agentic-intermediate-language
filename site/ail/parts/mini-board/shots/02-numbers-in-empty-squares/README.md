@@ -18,11 +18,11 @@ Then the numbers 5, 6, 7 and 8 are drawn, and no other numbers
 
 **Steps** (1)
 
-_Each screen is the app just before the agent's action, or what it showed while the agent watched._
+_Each screen is the app after what happened before it: the agent's action, or a moment while the agent watched._
 
-1. before: make the window 1024 × 1100<br>
-   <img src="step-01.png" width="320" alt="step 1: before: make the window 1024 × 1100">
+1. at the start<br>
+   <img src="step-01.png" width="512" alt="step 1: at the start">
 
-**The screen it ended on**
+**The screen it ended on**, after: make the window 1024 × 1100
 
-<img src="final.png" width="480" alt="numbers in empty squares: the final screen">
+<img src="final.png" width="512" alt="numbers in empty squares: the final screen">

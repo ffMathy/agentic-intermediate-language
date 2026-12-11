@@ -21,23 +21,23 @@ And no more squares can be picked
 
 **Steps** (5)
 
-_Each screen is the app just before the agent's action, or what it showed while the agent watched._
+_Each screen is the app after what happened before it: the agent's action, or a moment while the agent watched._
 
-1. before: click “Row 1, column 1, empty”<br>
-   <img src="step-01.png" width="320" alt="step 1: before: click “Row 1, column 1, empty”">
+1. at the start<br>
+   <img src="step-01.png" width="512" alt="step 1: at the start">
 
-2. before: click “Row 2, column 2, empty”<br>
-   <img src="step-02.png" width="320" alt="step 2: before: click “Row 2, column 2, empty”">
+2. after: click “Row 1, column 1, empty”<br>
+   <img src="step-02.png" width="512" alt="step 2: after: click “Row 1, column 1, empty”">
 
-3. before: click “Row 1, column 2, empty”<br>
-   <img src="step-03.png" width="320" alt="step 3: before: click “Row 1, column 2, empty”">
+3. after: click “Row 2, column 2, empty”<br>
+   <img src="step-03.png" width="512" alt="step 3: after: click “Row 2, column 2, empty”">
 
-4. before: click “Row 3, column 1, empty”<br>
-   <img src="step-04.png" width="320" alt="step 4: before: click “Row 3, column 1, empty”">
+4. after: click “Row 1, column 2, empty”<br>
+   <img src="step-04.png" width="512" alt="step 4: after: click “Row 1, column 2, empty”">
 
-5. before: click “Row 1, column 3, empty”<br>
-   <img src="step-05.png" width="320" alt="step 5: before: click “Row 1, column 3, empty”">
+5. after: click “Row 3, column 1, empty”<br>
+   <img src="step-05.png" width="512" alt="step 5: after: click “Row 3, column 1, empty”">
 
-**The screen it ended on**
+**The screen it ended on**, after: click “Row 1, column 3, empty”
 
-<img src="final.png" width="480" alt="winning: the final screen">
+<img src="final.png" width="512" alt="winning: the final screen">

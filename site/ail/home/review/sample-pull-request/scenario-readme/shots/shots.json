@@ -7,7 +7,7 @@
       "file": "01-a-readme-with-its-steps/final.png",
       "doc": "01-a-readme-with-its-steps/README.md",
       "ok": true,
-      "why": "The region named \"examples/tictactoe/ail/app/demo/shots/04-watch-again/README.md\" has the h4 \"WatchADemo · watch again\". It shows \"✅ Holds. The board is empty again.\" and the images \"step 1: before: click “Watch”\", \"step 2: 👁 watched, 0.2 s after click “Watch again”\" and \"watch again: the final screen\", in that order."
+      "why": "The region named \"examples/tictactoe/ail/app/demo/shots/04-watch-again/README.md\" has the level-4 heading \"WatchADemo · watch again\". It shows \"✅ Holds. The board is empty again.\" The images \"step 1: at the start\", \"step 2: 👁 watched, 0.2 s after click “Watch again”\" and \"watch again: the final screen\" appear in that order."
     },
     {
       "test": "a verdict that does not hold",
@@ -15,7 +15,7 @@
       "file": "02-a-verdict-that-does-not-hold/final.png",
       "doc": "02-a-verdict-that-does-not-hold/README.md",
       "ok": true,
-      "why": "The README's verdict paragraph reads \"❌ Does not hold. The board is empty again.\". It shows \"Does not hold.\" and not the holding verdict \"✅ Holds.\"."
+      "why": "The README's verdict paragraph reads \"❌ Does not hold. The board is empty again.\" and the page shows no \"Holds.\" anywhere."
     }
   ]
 }

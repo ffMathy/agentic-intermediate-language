@@ -19,11 +19,11 @@ Then the board asks to place a mark on square 4
 
 **Steps** (1)
 
-_Each screen is the app just before the agent's action, or what it showed while the agent watched._
+_Each screen is the app after what happened before it: the agent's action, or a moment while the agent watched._
 
-1. before: click “Row 2, column 2, empty”<br>
-   <img src="step-01.png" width="320" alt="step 1: before: click “Row 2, column 2, empty”">
+1. at the start<br>
+   <img src="step-01.png" width="512" alt="step 1: at the start">
 
-**The screen it ended on**
+**The screen it ended on**, after: click “Row 2, column 2, empty”
 
-<img src="final.png" width="480" alt="picking an empty square: the final screen">
+<img src="final.png" width="512" alt="picking an empty square: the final screen">

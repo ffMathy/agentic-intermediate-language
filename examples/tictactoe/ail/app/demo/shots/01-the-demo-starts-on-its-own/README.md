@@ -18,17 +18,17 @@ Then the board is empty and the status says "X's turn"
 
 **Steps** (3)
 
-_Each screen is the app just before the agent's action, or what it showed while the agent watched._
+_Each screen is the app after what happened before it: the agent's action, or a moment while the agent watched._
 
-1. before: click “Watch”<br>
-   <img src="step-01.png" width="320" alt="step 1: before: click “Watch”">
+1. at the start<br>
+   <img src="step-01.png" width="512" alt="step 1: at the start">
 
 2. 👁 watched, 0.2 s after click “Watch”<br>
-   <img src="step-02.png" width="320" alt="step 2: 👁 watched, 0.2 s after click “Watch”">
+   <img src="step-02.png" width="512" alt="step 2: 👁 watched, 0.2 s after click “Watch”">
 
 3. 👁 watched, 0.4 s after click “Watch”<br>
-   <img src="step-03.png" width="320" alt="step 3: 👁 watched, 0.4 s after click “Watch”">
+   <img src="step-03.png" width="512" alt="step 3: 👁 watched, 0.4 s after click “Watch”">
 
-**The screen it ended on**
+**The screen it ended on**, after: click “Watch”
 
-<img src="final.png" width="480" alt="the demo starts on its own: the final screen">
+<img src="final.png" width="512" alt="the demo starts on its own: the final screen">

@@ -1,6 +1,6 @@
 # SpecBrowser · picking another file
 
-✅ **Holds.** After clicking "board/board-view/board-view.ail.md", the file list highlights that file (orange left border, highlighted background). The region named "Source of board/board-view/board-view.ail.md" exists (step 13 scrolled to it) and its line 4 reads "node BoardView : view". The browser picks one file at a time, so "tictactoe.ail.md" is no longer picked, though that entry was not on screen to see directly.
+✅ **Holds.** After picking board/board-view/board-view.ail.md, the tree highlights 'board-view.ail.md' (under board/board-view/) as the only picked file, so tictactoe.ail.md is not picked. The region named 'Source of board/board-view/board-view.ail.md' exists (scrolling to it by that name worked) and its editor shows '# Board view' followed by 'node BoardView : view   level: 2-experience'.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 
@@ -18,28 +18,22 @@ And the region named "Source of board/board-view/board-view.ail.md" contains "no
 
 - nothing typed or made beyond what the steps below show
 
-**Steps** (6)
+**Steps** (4)
 
-_Each screen is the app just before the agent's action, or what it showed while the agent watched._
+_Each screen is the app after what happened before it: the agent's action, or a moment while the agent watched._
 
-1. before: scroll to “Browse the specs”<br>
-   <img src="step-01.png" width="320" alt="step 1: before: scroll to “Browse the specs”">
+1. at the start<br>
+   <img src="step-01.png" width="512" alt="step 1: at the start">
 
-2. before: scroll to “tictactoe.ail.md”<br>
-   <img src="step-02.png" width="320" alt="step 2: before: scroll to “tictactoe.ail.md”">
+2. after: scroll to “Browse the specs”<br>
+   <img src="step-02.png" width="512" alt="step 2: after: scroll to “Browse the specs”">
 
-3. before: scroll to “Browse the specs”<br>
-   <img src="step-03.png" width="320" alt="step 3: before: scroll to “Browse the specs”">
+3. after: click “board-view.ail.md”<br>
+   <img src="step-03.png" width="512" alt="step 3: after: click “board-view.ail.md”">
 
-4. before: scroll to “Source of tictactoe.ail.md”<br>
-   <img src="step-04.png" width="320" alt="step 4: before: scroll to “Source of tictactoe.ail.md”">
+4. after: scroll to “tictactoe.ail.md”<br>
+   <img src="step-04.png" width="512" alt="step 4: after: scroll to “tictactoe.ail.md”">
 
-5. before: click “board/board-view/board-view.ail.md”<br>
-   <img src="step-05.png" width="320" alt="step 5: before: click “board/board-view/board-view.ail.md”">
+**The screen it ended on**, after: scroll to “board-view.ail.md”
 
-6. before: scroll to “Source of board/board-view/board-view.a…”<br>
-   <img src="step-06.png" width="320" alt="step 6: before: scroll to “Source of board/board-view/board-view.a…”">
-
-**The screen it ended on**
-
-<img src="final.png" width="480" alt="picking another file: the final screen">
+<img src="final.png" width="512" alt="picking another file: the final screen">

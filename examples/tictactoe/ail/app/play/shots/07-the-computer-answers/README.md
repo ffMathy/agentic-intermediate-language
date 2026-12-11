@@ -20,32 +20,32 @@ And the status says "X's turn" again
 
 **Steps** (8)
 
-_Each screen is the app just before the agent's action, or what it showed while the agent watched._
+_Each screen is the app after what happened before it: the agent's action, or a moment while the agent watched._
 
-1. before: click “Computer”<br>
-   <img src="step-01.png" width="320" alt="step 1: before: click “Computer”">
+1. at the start<br>
+   <img src="step-01.png" width="512" alt="step 1: at the start">
 
-2. before: click “Row 2, column 2, empty”<br>
-   <img src="step-02.png" width="320" alt="step 2: before: click “Row 2, column 2, empty”">
+2. after: click “Computer”<br>
+   <img src="step-02.png" width="512" alt="step 2: after: click “Computer”">
 
 3. 👁 watched, 0.3 s after click “Row 2, column 2, empty”<br>
-   <img src="step-03.png" width="320" alt="step 3: 👁 watched, 0.3 s after click “Row 2, column 2, empty”">
+   <img src="step-03.png" width="512" alt="step 3: 👁 watched, 0.3 s after click “Row 2, column 2, empty”">
 
 4. 👁 watched, 0.5 s after click “Row 2, column 2, empty”<br>
-   <img src="step-04.png" width="320" alt="step 4: 👁 watched, 0.5 s after click “Row 2, column 2, empty”">
+   <img src="step-04.png" width="512" alt="step 4: 👁 watched, 0.5 s after click “Row 2, column 2, empty”">
 
 5. 👁 watched, 0.8 s after click “Row 2, column 2, empty”<br>
-   <img src="step-05.png" width="320" alt="step 5: 👁 watched, 0.8 s after click “Row 2, column 2, empty”">
+   <img src="step-05.png" width="512" alt="step 5: 👁 watched, 0.8 s after click “Row 2, column 2, empty”">
 
 6. 👁 watched, 1 s after click “Row 2, column 2, empty”<br>
-   <img src="step-06.png" width="320" alt="step 6: 👁 watched, 1 s after click “Row 2, column 2, empty”">
+   <img src="step-06.png" width="512" alt="step 6: 👁 watched, 1 s after click “Row 2, column 2, empty”">
 
 7. 👁 watched, 1.3 s after click “Row 2, column 2, empty”<br>
-   <img src="step-07.png" width="320" alt="step 7: 👁 watched, 1.3 s after click “Row 2, column 2, empty”">
+   <img src="step-07.png" width="512" alt="step 7: 👁 watched, 1.3 s after click “Row 2, column 2, empty”">
 
 8. 👁 watched, 1.5 s after click “Row 2, column 2, empty”<br>
-   <img src="step-08.png" width="320" alt="step 8: 👁 watched, 1.5 s after click “Row 2, column 2, empty”">
+   <img src="step-08.png" width="512" alt="step 8: 👁 watched, 1.5 s after click “Row 2, column 2, empty”">
 
-**The screen it ended on**
+**The screen it ended on**, after: click “Row 2, column 2, empty”
 
-<img src="final.png" width="480" alt="the computer answers: the final screen">
+<img src="final.png" width="512" alt="the computer answers: the final screen">

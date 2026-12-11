@@ -21,29 +21,29 @@ Then one square shows O and the status says "X's turn"
 
 **Steps** (7)
 
-_Each screen is the app just before the agent's action, or what it showed while the agent watched._
+_Each screen is the app after what happened before it: the agent's action, or a moment while the agent watched._
 
-1. before: click “Watch”<br>
-   <img src="step-01.png" width="320" alt="step 1: before: click “Watch”">
+1. at the start<br>
+   <img src="step-01.png" width="512" alt="step 1: at the start">
 
 2. 👁 watched, 0.3 s after click “Watch”<br>
-   <img src="step-02.png" width="320" alt="step 2: 👁 watched, 0.3 s after click “Watch”">
+   <img src="step-02.png" width="512" alt="step 2: 👁 watched, 0.3 s after click “Watch”">
 
 3. 👁 watched, 0.5 s after click “Watch”<br>
-   <img src="step-03.png" width="320" alt="step 3: 👁 watched, 0.5 s after click “Watch”">
+   <img src="step-03.png" width="512" alt="step 3: 👁 watched, 0.5 s after click “Watch”">
 
 4. 👁 watched, 0.8 s after click “Watch”<br>
-   <img src="step-04.png" width="320" alt="step 4: 👁 watched, 0.8 s after click “Watch”">
+   <img src="step-04.png" width="512" alt="step 4: 👁 watched, 0.8 s after click “Watch”">
 
 5. 👁 watched, 1 s after click “Watch”<br>
-   <img src="step-05.png" width="320" alt="step 5: 👁 watched, 1 s after click “Watch”">
+   <img src="step-05.png" width="512" alt="step 5: 👁 watched, 1 s after click “Watch”">
 
 6. 👁 watched, 1.3 s after click “Watch”<br>
-   <img src="step-06.png" width="320" alt="step 6: 👁 watched, 1.3 s after click “Watch”">
+   <img src="step-06.png" width="512" alt="step 6: 👁 watched, 1.3 s after click “Watch”">
 
 7. 👁 watched, 1.5 s after click “Watch”<br>
-   <img src="step-07.png" width="320" alt="step 7: 👁 watched, 1.5 s after click “Watch”">
+   <img src="step-07.png" width="512" alt="step 7: 👁 watched, 1.5 s after click “Watch”">
 
-**The screen it ended on**
+**The screen it ended on**, after: click “Watch”
 
-<img src="final.png" width="480" alt="the computer plays both sides: the final screen">
+<img src="final.png" width="512" alt="the computer plays both sides: the final screen">

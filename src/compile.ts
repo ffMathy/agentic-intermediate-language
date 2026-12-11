@@ -5,6 +5,7 @@
 // write the files its node owns, and nothing is accepted unless verify passes.
 import { existsSync, mkdirSync, readFileSync, writeFileSync, rmSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
+import { afterCaptions } from "./captions.ts";
 import { buildContext, checkImports } from "./context.ts";
 import { compileHash, conventionsHash, intentHash, oracleHash, sha256 } from "./hash.ts";
 import { fileHash, readLock, writeLock } from "./lock.ts";
@@ -89,7 +90,7 @@ export function projectShots(specDir: string): ProjectShot[] {
       node: idx.node, test: s.test, file: at(s.file), ok: s.ok !== false, why: s.why ?? "",
       doc: s.doc && existsSync(at(s.doc)) ? at(s.doc) : null,
       // Captioned as the scenario's README.md captions them.
-      steps: (s.steps ?? []).map((t) => ({ caption: t.watched ? `👁 watched, ${t.action}` : `before: ${t.action}`, file: at(t.file) })),
+      steps: (() => { const c = afterCaptions(s.steps ?? []); return (s.steps ?? []).map((t, k) => ({ caption: c[k]!, file: at(t.file) })); })(),
     }));
   });
 }

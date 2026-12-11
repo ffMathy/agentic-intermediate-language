@@ -13,7 +13,7 @@ node SamplePullRequest : view   level: 2-experience
       Then the region named "Sample pull request" contains "examples/tictactoe/ail/app/demo/demo.ail.md"
       And it contains "+    Scenario: watch again"
       And it has the regions named "examples/tictactoe/ail/app/demo/shots/03-perfect-play-ends-in-a-draw/README.md" and "examples/tictactoe/ail/app/demo/shots/04-watch-again/README.md", in that order
-      And the second has the heading "WatchADemo · watch again", shows "Holds.", and shows the image named "step 1: before: click “Watch”" before the one named "watch again: the final screen"
+      And the second has the heading "WatchADemo · watch again", shows "Holds.", and shows the image named "step 1: at the start" before the one named "watch again: the final screen"
     Scenario: what the build wrote is collapsed
       Given the section is shown
       Then the region named "Sample pull request" contains "examples/tictactoe/src/gen/app/demo/watch-a-demo.tsx", "examples/tictactoe/ail.lock.json", "examples/tictactoe/ail/app/demo/shots/shots.json" and "examples/tictactoe/ail/app/demo/shots/04-watch-again/step-01.png"

@@ -20,14 +20,14 @@ And the stop reads "Apart from a short index.html, none of its code was written 
 
 **Steps** (2)
 
-_Each screen is the app just before the agent's action, or what it showed while the agent watched._
+_Each screen is the app after what happened before it: the agent's action, or a moment while the agent watched._
 
-1. before: scroll to “The result: try to beat it.”<br>
-   <img src="step-01.png" width="320" alt="step 1: before: scroll to “The result: try to beat it.”">
+1. at the start<br>
+   <img src="step-01.png" width="512" alt="step 1: at the start">
 
-2. before: scroll to “The promise, one last time”<br>
-   <img src="step-02.png" width="320" alt="step 2: before: scroll to “The promise, one last time”">
+2. after: scroll to “The result: try to beat it.”<br>
+   <img src="step-02.png" width="512" alt="step 2: after: scroll to “The result: try to beat it.”">
 
-**The screen it ended on**
+**The screen it ended on**, after: scroll to “The promise, one last time”
 
-<img src="final.png" width="480" alt="the result: the final screen">
+<img src="final.png" width="512" alt="the result: the final screen">

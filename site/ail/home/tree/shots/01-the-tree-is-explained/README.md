@@ -20,20 +20,20 @@ And the link "Read the paper (arXiv:2512.24601) ↗" leads to "https://arxiv.org
 
 **Steps** (4)
 
-_Each screen is the app just before the agent's action, or what it showed while the agent watched._
+_Each screen is the app after what happened before it: the agent's action, or a moment while the agent watched._
 
-1. before: go to /#tree<br>
-   <img src="step-01.png" width="320" alt="step 1: before: go to /#tree">
+1. at the start<br>
+   <img src="step-01.png" width="512" alt="step 1: at the start">
 
-2. before: go to /#journey<br>
-   <img src="step-02.png" width="320" alt="step 2: before: go to /#journey">
+2. after: go to /#tree<br>
+   <img src="step-02.png" width="512" alt="step 2: after: go to /#tree">
 
-3. before: go to /#tree<br>
-   <img src="step-03.png" width="320" alt="step 3: before: go to /#tree">
+3. after: go to /#journey<br>
+   <img src="step-03.png" width="512" alt="step 3: after: go to /#journey">
 
-4. before: scroll to “A tree of tasks, the same all the way d…”<br>
-   <img src="step-04.png" width="320" alt="step 4: before: scroll to “A tree of tasks, the same all the way d…”">
+4. after: go to /#tree<br>
+   <img src="step-04.png" width="512" alt="step 4: after: go to /#tree">
 
-**The screen it ended on**
+**The screen it ended on**, after: scroll to “A tree of tasks, the same all the way d…”
 
-<img src="final.png" width="480" alt="the tree is explained: the final screen">
+<img src="final.png" width="512" alt="the tree is explained: the final screen">

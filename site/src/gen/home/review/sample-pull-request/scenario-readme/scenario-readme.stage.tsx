@@ -8,7 +8,7 @@ const shot = (label: string): string =>
 const path = "examples/tictactoe/ail/app/demo/shots/04-watch-again/README.md";
 
 const steps = [
-  { caption: "before: click “Watch”", src: shot("step 1") },
+  { caption: "at the start", src: shot("step 1") },
   { caption: "👁 watched, 0.2 s after click “Watch again”", src: shot("step 2") },
 ];
 

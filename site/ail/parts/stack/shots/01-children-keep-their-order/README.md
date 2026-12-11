@@ -22,4 +22,4 @@ The agent took no action: it judged the screen the app opened on.
 
 **The screen it ended on**
 
-<img src="final.png" width="480" alt="children keep their order: the final screen">
+<img src="final.png" width="512" alt="children keep their order: the final screen">

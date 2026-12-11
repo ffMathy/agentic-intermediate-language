@@ -121,13 +121,13 @@ test("the spec module gives each screenshot its path, beside its spec, so a page
   expect(mod).toContain(`"path": "home/review/sample-pull-request/shots/01-the-parts-to-review-are-open/final.png"`);
 });
 
-test("with shots \"steps\", each screenshot comes with its README.md and the screen before each of its steps, captioned as the README captions them", () => {
+test("with shots \"steps\", each screenshot comes with its README.md and the screen of each of its steps, captioned as the README captions them", () => {
   const site = load(join(KATA, "..", "..", "site"));
   const mod = specModule(site);
   // The demo's steps are shipped (its project says shots "steps"); the site's own are not.
   expect(mod).toContain(`"doc": "app/demo/shots/04-watch-again/README.md"`);
   expect(mod).toContain(`"path": "app/demo/shots/04-watch-again/step-01.png"`);
-  expect(mod).toContain(`"caption": "before: click “Watch”"`);
+  expect(mod).toContain(`"caption": "at the start"`);
   expect(mod).not.toContain(`"path": "home/review/sample-pull-request/shots/01-the-parts-to-review-are-open/step-01.png"`);
 });
 

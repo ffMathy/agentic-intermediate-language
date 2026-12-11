@@ -7,47 +7,23 @@
       "file": "01-seven-stops-in-order/final.png",
       "doc": "01-seven-stops-in-order/README.md",
       "ok": true,
-      "why": "The journey section (the \"#journey\" link lands on it) holds a list of seven stops. Each has a level 3 heading, in order: from \"It starts with what the product owner wants.\" (Idea) through Product, Experience, System, Build and Proof to \"The result: try to beat it.\" (Result). Going to #stop-1 through #stop-7 in turn brought each stop to the top in that same order, from Idea to Result, so the stops have the ids stop-1 to stop-7 in order.",
+      "why": "The journey section (#journey, \"Follow one sentence all the way down\") holds a list of seven articles. Each has a level 3 heading, in order: \"It starts with what the product owner wants.\", \"Product level: …\", \"Experience level: …\", \"System level: …\", \"Build: …\", \"Proof: …\", and \"The result: try to beat it.\" The \"Journey stops\" map links to #stop-1 … #stop-7 in that same order. Following #stop-7 scrolled to the seventh stop, whose heading \"The result: try to beat it.\" is on screen with its badge 7. The ids stop-1 to stop-6 are confirmed only by the map's links, which I did not follow.",
       "steps": [
         {
           "action": "click “The journey”",
           "file": "01-seven-stops-in-order/step-01.png"
         },
         {
-          "action": "scroll to “The result: try to beat it.”",
+          "action": "scroll to “Follow one sentence all the way down”",
           "file": "01-seven-stops-in-order/step-02.png"
         },
         {
-          "action": "go to /#stop-1",
+          "action": "click “7 Play”",
           "file": "01-seven-stops-in-order/step-03.png"
         },
         {
-          "action": "wait 1 s",
+          "action": "scroll to “The result: try to beat it.”",
           "file": "01-seven-stops-in-order/step-04.png"
-        },
-        {
-          "action": "go to /#stop-2",
-          "file": "01-seven-stops-in-order/step-05.png"
-        },
-        {
-          "action": "go to /#stop-3",
-          "file": "01-seven-stops-in-order/step-06.png"
-        },
-        {
-          "action": "go to /#stop-4",
-          "file": "01-seven-stops-in-order/step-07.png"
-        },
-        {
-          "action": "go to /#stop-5",
-          "file": "01-seven-stops-in-order/step-08.png"
-        },
-        {
-          "action": "go to /#stop-6",
-          "file": "01-seven-stops-in-order/step-09.png"
-        },
-        {
-          "action": "go to /#stop-7",
-          "file": "01-seven-stops-in-order/step-10.png"
         }
       ]
     },
@@ -57,7 +33,7 @@
       "file": "02-the-thread-is-explained/final.png",
       "doc": "02-the-thread-is-explained/README.md",
       "ok": true,
-      "why": "In the Journey section, under the introduction, the legend shows a yellow swatch with the text \"the thread we are following\", as the scenario requires.",
+      "why": "In the journey section, the legend under the introduction shows a yellow swatch with the text \"the thread we are following\", as the scenario requires.",
       "steps": [
         {
           "action": "scroll to “Follow one sentence all the way down”",

@@ -4,7 +4,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { loadProject } from "../src/project.ts";
-import { githubLink, hasSection, lastReportPath, prSection, projectKey, renderChecks, sectionFor, upsertSection, writeReport, type BuildReport } from "../src/report.ts";
+import { MAX_LINK, githubLink, hasSection, lastReportPath, prSection, projectKey, renderChecks, sectionFor, upsertSection, writeReport, type BuildReport } from "../src/report.ts";
 import { nodeShotsDir, saveScreens } from "../src/shots.ts";
 import { runBunTest } from "../src/verify.ts";
 import { KATA, load, specFile, tempProject } from "./helpers.ts";
@@ -248,6 +248,12 @@ test("a page link too long for a description links its folder instead, which Git
   const deep = link(join(KATA, `ail/ui/${"deeper/".repeat(8)}shots/01-${"a-long-scenario-name-".repeat(2)}/README.md`));
   expect(deep).toContain("/tree/0123456789ab/");
   expect(deep).not.toEndWith("README.md");
+  expect(deep.length).toBeLessThan(MAX_LINK);
+  // the scenario's folder still too long: the nearest folder above it that is short enough (its node's shots/)
+  const deeper = link(join(KATA, `ail/ui/${"deeper/".repeat(9)}shots/01-${"a-long-scenario-name-".repeat(3)}/README.md`));
+  expect(deeper.length).toBeLessThan(MAX_LINK);
+  expect(deeper).toContain("/tree/0123456789ab/");
+  expect(deeper).toContain("/ail/ui/deeper/");
   // images are files, not pages: they keep their own link
   expect(githubLink(p, "abc123")!(join(KATA, "a.png"))).toEndWith("a.png?raw=true");
 });

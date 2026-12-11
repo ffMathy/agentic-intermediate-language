@@ -118,11 +118,15 @@ export function lint(p: Project): Diagnostic[] {
       if (!t.settings[other] || !t.settings["checks.path"])
         push("error", "checks-incomplete", null, `\`${key}\` needs \`${other}\`, and the target's own \`checks.path\` and \`checks.run\`: a kind's checks (where its check goes, and the command that runs it) come in pairs`, t.line, t.file);
     }
-    // Parts (nodes that take props) are performed on the parts site, which the compiler writes: a stage per part, and its entry.
+    // Parts (nodes that take props) are performed in the app where it shows them, or on a parts site when the target
+    // has one: a stage per part and its entry, which the compiler writes (run.parts starts it, or a model works out
+    // how). Half a parts site is an error; none is fine.
     const parts = p.ordered.filter((n) => isPart(n) && isCompilable(p, n));
-    if (parts.length && (!t.settings["path.stage"] || !t.settings["path.parts"]))
-      push("error", "no-parts-site", null, `${parts.map((n) => n.name).join(", ")} ${parts.length > 1 ? "are parts" : "is a part"} (${parts.length > 1 ? "they take" : "it takes"} props): an agent performs ${parts.length > 1 ? "their" : "its"} scenarios on the parts site, one page per scenario, at /<its spec folder>/<the scenario>. Say where the compiler writes each part's stage (\`path.stage\`, e.g. src/gen/{dir}/{kebab}.stage.tsx) and the parts site's entry (\`path.parts\`), and how to start it in ail.config.json's run.parts`, t.line, t.file);
-    else if (parts.length && !/\{(dir|kebab|name)\}/.test(t.settings["path.stage"]!))
+    const stage = t.settings["path.stage"], entry = t.settings["path.parts"], runParts = !!p.config.run?.parts;
+    if (parts.length && (stage || entry || runParts) && !(stage && entry)) {
+      const missing = [!stage && "`path.stage` (where the compiler writes each part's stage, e.g. src/gen/{dir}/{kebab}.stage.tsx)", !entry && "`path.parts` (the parts site's entry)"].filter(Boolean);
+      push("error", "no-parts-site", null, `the parts site is half set up: it needs ${missing.join(" and ")}. Give it both, or neither and no run.parts, and an agent performs ${parts.length > 1 ? "the parts'" : `${parts[0]!.name}'s`} scenarios in the app where it shows ${parts.length > 1 ? "them" : "it"}`, t.line, t.file);
+    } else if (parts.length && stage && !/\{(dir|kebab|name)\}/.test(stage))
       push("error", "no-parts-site", null, "`path.stage` names one file for every part: give it {dir}, {kebab} or {name}", t.line, t.file);
   }
 

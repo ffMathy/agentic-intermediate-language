@@ -282,16 +282,27 @@ into the platform (`svg`, `hash`, `tablist`) and say what it does in words.
   end-to-end files. Whenever one needs verifying again (`ail build` runs the
   checks of what changed since they last passed), an agent performs its
   scenarios and `verify` items in the running app, started as `run.app` in
-  `ail.config.json` says (`run.legacy` while adopting): it opens the app in
-  a browser, finds the node where the app shows it, sets up what each Given
-  describes through the app itself (the test data, the state), does what the
-  When says, and decides whether every Then holds. It sees the screen and
-  the page's accessibility tree, and answers with one action at a time.
+  `ail.config.json` says (`run.legacy` while adopting): it opens the app,
+  finds the node where the app shows it, sets up what each Given describes
+  through the app itself (the test data, the state), does what the When
+  says, and decides whether every Then holds. It answers with one action at
+  a time. A web app (its `run` gives a URL, as `url` or a URL `ready`) opens
+  in a browser, where the agent sees the screen and the page's accessibility
+  tree. Any other app is a desktop app: ail starts it on an X display (a
+  virtual one, Xvfb, unless `display` or `DISPLAY` in its `env` names one
+  that runs) and gives it `DISPLAY`; it is ready once it shows a window,
+  unless `ready` says otherwise. There the agent sees the whole screen and
+  the windows open, and points at what it clicks, types into, scrolls or
+  drags, which ail carries out with `xdotool`. When `run` doesn't say how
+  to start the app, a model works it out from the project (its files, its
+  README, its scripts), ail tries what it answers, tells it what went wrong
+  until it starts, and saves it in `ail.config.json`.
   A scenario it can't perform without guessing is a STOP question for the
   spec, like the compiler's.
 - A part, a node the agent verifies whose `binds` lists `props` (a button,
-  a layout, a code block), is performed on the **parts site** instead of in
-  the app, since only its users set its props. The parts site is a separate
+  a layout, a code block), is performed in the app, where its users show it,
+  or, when the target has one, on the **parts site**, which can set its
+  props as each scenario's Given says. The parts site is a separate
   app that shows each part alone, one page per scenario (and `verify` item),
   at `<its URL>/<the part's spec folder>/<the scenario's slug>`, e.g.
   `/ui/stack/children-keep-their-order`, set up as the scenario's Given
@@ -307,8 +318,9 @@ into the platform (`svg`, `hash`, `tablist`) and say what it does in words.
     and concern only the parts and the root;
   - `run.parts` in `ail.config.json` says how to start it and where it
     answers, like `run.app` (a web target serves one page, such as
-    `parts.html`, at every path).
-  A project with parts and no parts site fails lint (`no-parts-site`).
+    `parts.html`, at every path); without it, a model works it out.
+  The parts site is optional: a target with only one of `path.stage` and
+  `path.parts` fails lint (`no-parts-site`).
 - The agent's screens are the proof, committed in the node's `shots/`, a
   folder per scenario (`<nn>-<scenario>/`): the screen before each action it
   took (`step-<kk>.png`, and the screens it watched where the app moves by

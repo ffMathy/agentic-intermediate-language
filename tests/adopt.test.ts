@@ -46,12 +46,29 @@ function withCheckout(dir: string, spec = CHECKOUT()) {
   writeFileSync(specFile(dir, "a/checkout/checkout.ail.md"), spec);
 }
 
-test("without a run entry, adopt says to find out how to start the app", async () => {
+test("without a run entry, a model works out how to start the app, then the agent performs in it and it is saved", async () => {
   const dir = tempProject("areas");
   withCheckout(dir);
-  const r = await adopt(load(dir), { models: [agent(dir)] });
+  const port = freePort();
+  writeFileSync(join(dir, "server.ts"), `Bun.serve({ port: ${port}, fetch: () => ${html("<h1>Receipt</h1>")} });`);
+  const start = `bun server.ts`;
+  const model = `mock:${mockFile(dir, {
+    "legacy#start-app": [JSON.stringify({ start, url: `http://127.0.0.1:${port}/`, timeout: 20 })],
+    "Checkout#perform": [JSON.stringify({ do: "done", pass: true, why: "The receipt is shown." })],
+  })}`;
+  const r = await adopt(load(dir), { models: [model] });
+  expect(r.ok).toBe(true);
+  expect(r.app).toBe("run.legacy");
+  expect(JSON.parse(readFileSync(join(dir, "ail.config.json"), "utf8")).run.legacy).toMatchObject({ start, ready: `http://127.0.0.1:${port}/` });
+});
+
+test("when a model says the app can't be started here, adopt says why", async () => {
+  const dir = tempProject("areas");
+  withCheckout(dir);
+  const model = `mock:${mockFile(dir, { "legacy#start-app": ['{"cannot": "it is an iOS app: it needs a simulator"}'] })}`;
+  const r = await adopt(load(dir), { models: [model] });
   expect(r.ok).toBe(false);
-  expect(r.error).toContain("find out how");
+  expect(r.error).toContain("needs a simulator");
 });
 
 test("the app is started as run says, an agent performs every scenario in it, and it is stopped", async () => {

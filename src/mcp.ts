@@ -31,7 +31,7 @@ export const TOOLS: Tool[] = [
   },
   {
     name: "ail_adopt",
-    description: "Does the app behave as the spec says? Starts the app as ail.config.json's `run` says (`app`: which entry; default run.legacy while adopting an existing app, else run.app), has an agent perform the scenarios of every node with a look, every flow and the root in it, in a browser, saving a screenshot of every step beside each spec, and stops it. No test code is written for them. Use it while bringing an existing app under AIL, to prove the spec describes it; once all hold, every node is recorded as built by that app. Can take minutes.",
+    description: "Does the app behave as the spec says? Starts the app as ail.config.json's `run` says (`app`: which entry; default run.legacy while adopting an existing app, else run.app; when it doesn't say, a model works it out from the project and it is saved there), has an agent perform the scenarios of every node with a look, every flow and the root in it, in a browser for a web app or on an X display for a desktop app, saving a screenshot of every step beside each spec, and stops it. No test code is written for them. Use it while bringing an existing app under AIL, to prove the spec describes it; once all hold, every node is recorded as built by that app. Can take minutes.",
     inputSchema: obj({ app: str, nodes: { type: "array", items: str } }),
     run: async (p, a, progress) => {
       const r = await adopt(p, { app: a.app as string | undefined, names: (a.nodes as string[]) ?? [], log: progress, suggestReview: true, record: true }); return { text: formatAdopt(r), isError: !r.ok }; },

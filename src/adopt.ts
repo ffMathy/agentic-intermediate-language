@@ -63,7 +63,8 @@ export function recordAdopted(p: Project): string[] {
 }
 
 /**
- * Start the app named in run (by default run.legacy while adopting, else run.app), have an agent perform the
+ * Start the app named in run (by default run.legacy while adopting, else run.app; a model works out how when the
+ * config doesn't say, and it is saved there), have an agent perform the
  * scenarios of every node it verifies (or those of `names`) in it, and stop it. With `record`, once all hold, every
  * node is recorded as built by that app.
  */
@@ -76,11 +77,10 @@ export async function adopt(p: Project, opts: {
   // Adopting is the moment to set up review: suggest keeping generated code out of PR diffs.
   const review = opts.suggestReview ? reviewAttributes(p) : undefined;
   const name = runSpecName(p, opts.app);
-  const label = name ? `run.${name}` : "no app";
+  const label = `run.${name}`;
   const names = opts.names ?? [];
   const nodes = p.ordered.filter((n) => agentVerified(n) && (!names.length || names.includes(n.name)));
   if (!nodes.length) return { ok: true, app: label, results: [], review };
-  if (!name) return { ok: false, app: label, results: [], review, error: "there is no run.legacy or run.app in ail.config.json saying how to start the app; find out how (its README, scripts, CI config, build files) and add it" };
   const model = resolveModels(opts.models ?? [], p.config.models)[0]!;
   const noModel = modelUnavailable(model);
   if (noModel) return { ok: false, app: label, results: [], review, error: `an agent performs the scenarios, and there is no model here: ${noModel}` };

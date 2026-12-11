@@ -209,10 +209,17 @@ export function githubLink(p: Project, sha: string, raw = true): ((file: string)
     const path = relative(top, file).split("\\").join("/");
     if (raw) return `${url("blob", path)}?raw=true`;
     const page = url("blob", path);
+    if (page.length < MAX_LINK) return page;
     // Too long, and some hosts write the link as code instead of a link (Claude Code's GitHub writes do, from 150
-    // characters): the folder instead, which GitHub shows with its README.md (a scenario's) or lists the spec file in.
-    const folder = url("tree", path.split("/").slice(0, -1).join("/"));
-    return page.length < MAX_LINK || folder.length >= page.length ? page : folder;
+    // characters): the folder instead, which GitHub shows with its README.md (a scenario's) or lists the spec file in;
+    // still too long (a deep node with long scenario names), the nearest folder above it whose link is short enough,
+    // such as the node's shots/, which lists every scenario's folder.
+    const folders = path.split("/").slice(0, -1);
+    for (let n = folders.length; n > 0; n--) {
+      const folder = url("tree", folders.slice(0, n).join("/"));
+      if (folder.length < MAX_LINK) return folder;
+    }
+    return page;
   };
 }
 

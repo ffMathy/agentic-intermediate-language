@@ -44,11 +44,11 @@ export function recordRunApp(p: Project): boolean {
  * Record each compilable node that isn't built yet (or was adopted from an
  * older spec) as built by the existing app, at its current compile hash.
  */
-export function recordAdopted(p: Project): string[] {
+export function recordAdopted(p: Project, names: string[] = []): string[] {
   const lock = readLock(p);
   const done: string[] = [];
   let backfilled = false;
-  for (const n of p.ordered.filter((x) => isCompilable(p, x))) {
+  for (const n of p.ordered.filter((x) => isCompilable(p, x) && (!names.length || names.includes(x.name)))) {
     const e = lock.nodes[n.name];
     const hash = compileHash(p, n);
     if (e && !e.adopted) continue; // built by ail: leave it
@@ -80,7 +80,8 @@ export async function adopt(p: Project, opts: {
   const label = `run.${name}`;
   const names = opts.names ?? [];
   const nodes = p.ordered.filter((n) => agentVerified(n) && (!names.length || names.includes(n.name)));
-  if (!nodes.length) return { ok: true, app: label, results: [], review };
+  // No scenario among them for an agent to perform: nothing to prove in the app, so record them as they are.
+  if (!nodes.length) return { ok: true, app: label, results: [], review, recorded: opts.record ? recordAdopted(p, names) : [] };
   const model = resolveModels(opts.models ?? [], p.config.models)[0]!;
   const noModel = modelUnavailable(model);
   if (noModel) return { ok: false, app: label, results: [], review, error: `an agent performs the scenarios, and there is no model here: ${noModel}` };
@@ -93,7 +94,7 @@ export async function adopt(p: Project, opts: {
   });
   const ok = results.every((r) => r.status === "pass");
   // Proven on the existing app: record every node as built by it, so the first ail build has nothing to redo.
-  const recorded = ok && opts.record ? recordAdopted(p) : [];
+  const recorded = ok && opts.record ? recordAdopted(p, names) : [];
   const runApp = ok && !!opts.record && recordRunApp(p);
   return { ok, app: label, results, review, recorded, runApp };
 }

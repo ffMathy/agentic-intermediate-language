@@ -143,6 +143,11 @@ test("adopting records the existing app as the build, and as the app every build
   const f = join(dir, p.nodes.get("Price")!.file);
   writeFileSync(f, readFileSync(f, "utf8").replace("price(1999) => 19", "price(1999) => 19\n      price(0) => 0"));
   expect(plan(load(dir)).filter((e) => e.status !== "fresh").map((e) => e.node).sort()).toEqual(["AreaA", "AreaB", "Price"]);
+  // adopting it again by name records only that node, even with no scenario of its own for an agent to perform
+  const again = await adopt(load(dir), { names: ["Price"], record: true, models: [agent(dir)] });
+  expect(again.ok).toBe(true);
+  expect(again.recorded).toEqual(["Price"]);
+  expect(plan(load(dir)).filter((e) => e.status !== "fresh").map((e) => e.node).sort()).toEqual(["AreaA", "AreaB"]);
 }, 60_000);
 
 test("the app's services start first, seed data goes in through the app's API before the agent opens it, and everything stops afterwards", async () => {

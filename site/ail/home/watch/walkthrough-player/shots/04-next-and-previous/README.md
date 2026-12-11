@@ -1,6 +1,6 @@
 # WalkthroughPlayer · next and previous
 
-✅ **Holds.** On opening, chapter 1's "Previous chapter" button was shown disabled. Pressing "Next chapter" showed the heading "What is out of date". Pressing "Previous chapter" now shows "Chapter 1 of 10" with the heading "The spec changes, not code".
+✅ **Holds.** On chapter 1 the "Previous" button was disabled (dimmed). After pressing "Next chapter" the heading read "What is out of date". After pressing "Previous chapter" the screen shows "Chapter 1 of 10" with the heading "The spec changes, not code", and "Previous" is disabled again.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 
@@ -24,8 +24,8 @@ Then the chapter heading reads "The spec changes, not code"
 
 _Each screen is the app just before the agent's action, or what it showed while the agent watched._
 
-1. before: click “Watch it work”<br>
-   <img src="step-01.png" width="320" alt="step 1: before: click “Watch it work”">
+1. before: scroll to “Walkthrough player”<br>
+   <img src="step-01.png" width="320" alt="step 1: before: scroll to “Walkthrough player”">
 
 2. before: scroll to “Previous chapter”<br>
    <img src="step-02.png" width="320" alt="step 2: before: scroll to “Previous chapter”">

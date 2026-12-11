@@ -15,7 +15,7 @@ function TheCaret(): ReactElement {
   return (
     <WalkTerminal
       place="terminal · examples/tictactoe"
-      lines={["· App: deriving checks from its scenarios"]}
+      lines={["· WatchADemo: an agent performs its scenarios in the app (http://localhost:4173)"]}
       caret={true}
     />
   );

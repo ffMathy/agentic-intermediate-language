@@ -7,7 +7,7 @@
       "file": "01-lines-kept-exactly/final.png",
       "doc": "01-lines-kept-exactly/README.md",
       "ok": true,
-      "why": "The region \"Terminal output\" shows exactly two lines, each on its own row: \"$ ail build\" and \"✓ spec     no errors\". The run of spaces between \"spec\" and \"no errors\" is kept on screen. The \"$\" is drawn in the thread colour (yellow) and set apart from the white \"ail build\", so the prompt is a part of its own."
+      "why": "The \"Terminal output\" region shows exactly two lines, \"$ ail build\" and \"✓ spec     no errors\", each on its own line. The wide gap between \"spec\" and \"no errors\" is kept on screen. The first line's prompt \"$ \" is drawn in the thread colour, apart from \"ail build\", so it is a part of its own."
     },
     {
       "test": "the caret",
@@ -15,7 +15,7 @@
       "file": "02-the-caret/final.png",
       "doc": "02-the-caret/README.md",
       "ok": true,
-      "why": "The \"Terminal output\" region shows the one line \"· App: deriving checks from its scenarios\". Exactly one yellow block caret appears on the screen, straight after the end of that line. No other caret is visible."
+      "why": "The \"Terminal output\" region shows the single line \"· WatchADemo: an agent performs its scenarios in the app (http://localhost:4173)\", followed directly by one yellow block caret at its end. No other caret appears anywhere in the terminal."
     },
     {
       "test": "nothing printed",
@@ -23,7 +23,7 @@
       "file": "03-nothing-printed/final.png",
       "doc": "03-nothing-printed/README.md",
       "ok": true,
-      "why": "With no lines given, the region \"Terminal output\" shows only the text \"Nothing is printed in this chapter.\" under the header \"terminal · examples/tictactoe\"."
+      "why": "With no lines given, the region \"Terminal output\" shows \"Nothing is printed in this chapter.\" in italic muted text under the header \"terminal · examples/tictactoe\"."
     }
   ]
 }

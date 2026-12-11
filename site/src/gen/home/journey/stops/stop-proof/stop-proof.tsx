@@ -11,9 +11,9 @@ export function StopProof() {
       chip="PROOF"
       reader="everyone: a green check means the sentence at the top is true"
       headline="Proof: the verify line becomes a test that plays every game."
-      explanation="The verify line from the system level became a derived check, pinned to a hash of the node: it plays every possible game against the computer and asserts that X never wins. What people see is proven too. The final screen of every check is screenshotted, a model compares it with the spec's look, and the screenshots are committed beside the spec they prove, so a reviewer sees exactly what was proven, next to what it was proven against. Every ail build runs it all, on your machine and in CI."
+      explanation="The verify line from the system level became a derived check, pinned to a hash of the node: it plays every possible game against the computer and asserts that X never wins. What people see is proven too, with no test code: an agent performs every scenario in the running app, as a person would, screenshotting each step, and a model compares the screens with the spec's look. The screenshots and a README of each scenario's steps and verdict are committed beside the spec they prove, so a reviewer sees exactly what was proven, next to what it was proven against. Every ail build checks what changed, and CI confirms it."
       lines={[
-        "// ail-derived-from: ComputerPlayer@0c990bfbddc62e20",
+        "// ail-derived-from: ComputerPlayer@c3511cdd0bcb0d19",
         "test(\"never loses\", () => {",
         "  …",
         "  explore(Array(9).fill(null), \"X\");",

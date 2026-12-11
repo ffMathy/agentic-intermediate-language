@@ -90,7 +90,7 @@ const points = [
   },
   {
     title: "Checked node by node",
-    text: "Each node's examples and scenarios run as tests against its own code, so every branch is checked on its own, and together they keep the promise at the top.",
+    text: "Each node's examples run as tests against its own code, and an agent performs its scenarios in the running app, so every branch is checked on its own, and together they keep the promise at the top.",
   },
 ];
 

@@ -7,19 +7,15 @@
       "file": "01-the-section/final.png",
       "doc": "01-the-section/README.md",
       "ok": true,
-      "why": "At http://localhost:4175/#watch (reached through the 'Watch it work' link to #watch) the section shows the heading \"Watch AIL build, and adopt\" with the eyebrow \"SEE IT RUN\" directly above it. The heading matches the page's other level-2 section headings in style; the accessibility tree was cut off before this section, so its exact level was not read there.",
+      "why": "Following the \"Watch it work\" link (#watch) brings up the section. It shows the eyebrow \"SEE IT RUN\" directly above the heading \"Watch AIL build, and adopt\", which is styled like the page's other level 2 section headings. Below them are the lead sentence and the walkthrough player. The accessibility tree was cut off before this section, so the heading level was judged from how it looks.",
       "steps": [
         {
-          "action": "scroll to “Watch AIL build, and adopt”",
+          "action": "click “Watch it work”",
           "file": "01-the-section/step-01.png"
         },
         {
-          "action": "click “Watch it work”",
-          "file": "01-the-section/step-02.png"
-        },
-        {
           "action": "scroll to “Watch AIL build, and adopt”",
-          "file": "01-the-section/step-03.png"
+          "file": "01-the-section/step-02.png"
         }
       ]
     }

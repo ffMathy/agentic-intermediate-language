@@ -7,7 +7,7 @@
       "file": "01-a-card/final.png",
       "doc": "01-a-card/README.md",
       "ok": true,
-      "why": "The card shows \"Compile context: WatchADemo\", then \"Target, design tokens, glossary\" and \"Why chain: TicTacToe → App\", each as its own paragraph on its own line, in that order."
+      "why": "The card shows \"Compile context: WatchADemo\", then \"Target, design tokens, glossary\" and \"Why chain: TicTacToe → App\" below it, each as its own paragraph on its own line."
     },
     {
       "test": "a screenshot",
@@ -15,7 +15,7 @@
       "file": "02-a-screenshot/final.png",
       "doc": "02-a-screenshot/README.md",
       "ok": true,
-      "why": "The figure shows the img named \"Screenshot of the app at the end of the check “winning”\" (a tic-tac-toe board with X winning the top row). Above it is the caption \"Your app today · localhost:3000\" followed by the \"MATCHES\" pill."
+      "why": "The figure shows the image named \"Screenshot of the app at the end of the check “winning”\" (an X-wins board). Above it the caption shows \"Your app today · localhost:3000\" and the green \"MATCHES\" pill."
     },
     {
       "test": "nothing",
@@ -23,11 +23,15 @@
       "file": "03-nothing/final.png",
       "doc": "03-nothing/README.md",
       "ok": true,
-      "why": "The parts page for an inset of kind none shows nothing: the screen is blank and the accessibility tree is empty, which is what \"Then nothing is shown\" asks for.",
+      "why": "On the parts site's 'nothing' page the part renders nothing: the screen is blank and the accessibility tree is empty. The same site rendered the card scenario, so the blank page is not a loading failure.",
       "steps": [
         {
-          "action": "wait 1 s",
+          "action": "go to /home/watch/walkthrough-player/walk-picture/walk-inset/a-card",
           "file": "03-nothing/step-01.png"
+        },
+        {
+          "action": "go to /home/watch/walkthrough-player/walk-picture/walk-inset/nothing",
+          "file": "03-nothing/step-02.png"
         }
       ]
     }

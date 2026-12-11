@@ -195,7 +195,14 @@ export interface SubmitResult { ok: boolean; node: string; error?: string; verif
  * (checks/<dir>/<kebab>.test.ts(x)); the check is pinned to the current spec.
  * Deterministic glue is refreshed and orphaned output pruned on the way.
  */
-export function submit(p: Project, n: AilNode, files: Record<string, string>, by = "agent"): SubmitResult {
+/**
+ * A check derived in this build for a node still being compiled, and what its file held before: while another node is
+ * verified, the check is put back to that, since it tests code not written yet (or written by an attempt that may
+ * still be rejected), and in a shared test project its build errors were the other node's, attempt after attempt.
+ */
+export interface PendingCheck { node: string; abs: string; before: string | null }
+
+export function submit(p: Project, n: AilNode, files: Record<string, string>, by = "agent", pending: PendingCheck[] = []): SubmitResult {
   const path = modulePath(p, n);
   if (!path || !isCompilable(p, n)) return { ok: false, node: n.name, error: `${n.name} is not a compilable node` };
   const own = ownFiles(p, n);
@@ -211,7 +218,16 @@ export function submit(p: Project, n: AilNode, files: Record<string, string>, by
   if (check && files[check] !== undefined) writes.unshift([check, stampCheck(p, n, files[check]!)]);
   const backups = writes.map(([rel]) => [rel, existsSync(join(p.root, rel)) ? readFileSync(join(p.root, rel), "utf8") : null] as const);
   for (const [rel, body] of writes) { mkdirSync(dirname(join(p.root, rel)), { recursive: true }); writeFileSync(join(p.root, rel), body); }
-  const verify = verifyNode(p, n, { checkDrift: false, agentLater: true });
+  // Verified with the other nodes' pending checks as they were before this build (submit is synchronous, so no other
+  // node's verification sees them set aside).
+  const aside = pending.filter((c) => c.node !== n.name).map((c) => {
+    const now = existsSync(c.abs) ? readFileSync(c.abs, "utf8") : null;
+    if (c.before === null) rmSync(c.abs, { force: true }); else writeFileSync(c.abs, c.before);
+    return { abs: c.abs, now };
+  });
+  let verify: ReturnType<typeof verifyNode>;
+  try { verify = verifyNode(p, n, { checkDrift: false, agentLater: true }); }
+  finally { for (const a of aside) { if (a.now === null) rmSync(a.abs, { force: true }); else { mkdirSync(dirname(a.abs), { recursive: true }); writeFileSync(a.abs, a.now); } } }
   if (!verify.ok) {
     for (const [rel, old] of backups) { if (old === null) rmSync(join(p.root, rel)); else writeFileSync(join(p.root, rel), old); }
     return { ok: false, node: n.name, verify, error: "verification failed; previous version restored" };
@@ -417,6 +433,8 @@ export async function compile(p: Project, names: string[], opts: CompileOptions)
   const limit = semaphore(opts.jobs ?? 4);
   const results = new Map<string, Promise<CompileOutcome>>();
   const built = (o: { status: string }) => o.status === "fresh" || o.status === "compiled";
+  const pending: PendingCheck[] = [];
+  const settle = (name: string) => { const i = pending.findIndex((c) => c.node === name); if (i >= 0) pending.splice(i, 1); };
 
   const run = async (n: AilNode): Promise<CompileOutcome> => {
     const deps = n.uses.map((u) => p.nodes.get(u)).filter((d): d is AilNode => !!d && isCompilable(p, d));
@@ -438,6 +456,7 @@ export async function compile(p: Project, names: string[], opts: CompileOptions)
         catch (e) { return { node: n.name, status: "failed" as const, attempts: 0, detail: `deriving its checks failed: ${(e as Error).message}` }; }
         if (r.stop) return { node: n.name, status: "stopped" as const, attempts: 0, detail: r.stop };
         derived = true;
+        pending.push({ node: n.name, abs, before });
         log(`${n.name}: wrote ${r.file}; review it, since it now defines "correct"`);
       }
       const current = editable(p, n, opts, statuses.get(n.name));
@@ -455,7 +474,7 @@ export async function compile(p: Project, names: string[], opts: CompileOptions)
         }
         const reply = parseReply(raw);
         if (reply.stop) return { node: n.name, status: "stopped" as const, attempts: attempt, detail: reply.stop };
-        const res = submit(p, n, reply.files, opts.provider.id);
+        const res = submit(p, n, reply.files, opts.provider.id, pending);
         if (res.ok) return { node: n.name, status: "compiled" as const, attempts: attempt, detail: res.verify?.checks.map((c) => c.kind).join(", ") ?? "" };
         const failures = res.verify ? res.verify.checks.filter((c) => !c.ok).map((c) => `- ${c.kind}: ${c.detail}`).join("\n") : `- ${res.error}`;
         log(`${n.name}: attempt ${attempt} rejected\n${failures}`);
@@ -471,7 +490,8 @@ export async function compile(p: Project, names: string[], opts: CompileOptions)
       return { node: n.name, status: "failed" as const, attempts: max, detail: `no attempt passed verification: the node may be under-specified or infeasible${check ? `, or its derived check ${relative(p.root, check)} may itself be wrong (it was generated, so review it)` : ""}` };
     };
     return limit(async () => {
-      const o = await attempts();
+      let o: CompileOutcome;
+      try { o = await attempts(); } finally { settle(n.name); }
       if (derived && o.status !== "compiled") {
         if (before === null) rmSync(abs, { force: true }); else writeFileSync(abs, before);
         log(`${n.name}: took back its new check ${rel}, which would otherwise break the other nodes' checks`);

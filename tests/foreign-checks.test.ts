@@ -94,6 +94,25 @@ test("submit: a foreign check runs with checks.run, and a failing one rolls the 
   expect(plan(load(dir)).find((e) => e.node === "Add")!.status).toBe("fresh");
 });
 
+test("submit: another node's check still pending in this build is set back to what it was while this node is verified", () => {
+  // In a shared test project (one .NET test assembly) another node's new check, for code not written yet, broke
+  // this node's build: every attempt was rejected for the other node's errors.
+  const dir = project();
+  const p = load(dir);
+  const other = join(dir, "tests/Gen.Tests/OtherTests.sh");
+  mkdirSync(join(dir, "tests/Gen.Tests"), { recursive: true });
+  writeFileSync(other, "pending: does not build yet\n");
+  const seeing = `cat tests/Gen.Tests/OtherTests.sh > seen.txt\n${check}`;
+  const res = submit(p, p.nodes.get("Add")!, { [MODULE]: goodAdd, [CHECK]: seeing }, "agent", [
+    { node: "Other", abs: other, before: "before this build\n" },
+    { node: "Add", abs: join(dir, CHECK), before: null }, // its own pending check stays as it is
+  ]);
+  expect(res.ok).toBe(true);
+  expect(readFileSync(join(dir, "seen.txt"), "utf8")).toBe("before this build\n");
+  // and it is back as the other node left it
+  expect(readFileSync(other, "utf8")).toBe("pending: does not build yet\n");
+});
+
 test("verify: a foreign node without its check fails, rather than passing with nothing run", () => {
   const dir = project();
   mkdirSync(join(dir, "src"), { recursive: true });

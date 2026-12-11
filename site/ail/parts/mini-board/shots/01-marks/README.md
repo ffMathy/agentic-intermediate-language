@@ -1,6 +1,6 @@
 # MiniBoard · marks
 
-✅ **Holds.** The board shows exactly two marks: a blue X in the top-left square and a red O in the centre square. The other seven squares, including the whole bottom row, are empty. The image's accessible name is "X O". This matches "X___O____".
+✅ **Holds.** With the marks "X___O____", the board draws exactly two marks: a blue X in the top-left square (square 0) and a red O in the centre (square 4). All seven other squares, including the whole bottom row, are empty. The image's accessible name is "X O".
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 

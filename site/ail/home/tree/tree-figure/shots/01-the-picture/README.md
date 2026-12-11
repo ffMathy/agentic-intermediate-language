@@ -1,6 +1,6 @@
 # TreeFigure · the picture
 
-✅ **Holds.** The section shows an img named "The Tic-Tac-Toe spec as a tree: every node, with the path from TicTacToe through Engine down to ComputerPlayer highlighted". Its contents are TicTacToe, App, BoardKit, Engine, UiKit, PlayAGame, NewGameButton, ChooseOpponent, WatchADemo, BoardView, StatusLine, GameState, Rules, GameReducer, ComputerPlayer, Stack, Text, Button and Segmented, all of the required texts. All are visible in the drawn tree on screen.
+✅ **Holds.** In the TreeSection (heading "A tree of tasks, the same all the way down") an img named "The Tic-Tac-Toe spec as a tree: every node, with the path from TicTacToe through Engine down to ComputerPlayer highlighted" is shown. Its contents are TicTacToe, App, BoardKit, Engine, UiKit, PlayAGame, NewGameButton, ChooseOpponent, WatchADemo, BoardView, StatusLine, GameState, Rules, GameReducer, ComputerPlayer, Stack, Text, Button and Segmented: all 19 texts the scenario names. The screenshot shows the drawn tree with the root and its four children.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 
@@ -17,15 +17,12 @@ And it contains the texts "TicTacToe", "App", "PlayAGame", "NewGameButton", "Cho
 
 - nothing typed or made beyond what the steps below show
 
-**Steps** (2)
+**Steps** (1)
 
 _Each screen is the app just before the agent's action, or what it showed while the agent watched._
 
 1. before: scroll to “A tree of tasks, the same all the way d…”<br>
    <img src="step-01.png" width="320" alt="step 1: before: scroll to “A tree of tasks, the same all the way d…”">
-
-2. before: scroll to “The Tic-Tac-Toe spec as a tree: every n…”<br>
-   <img src="step-02.png" width="320" alt="step 2: before: scroll to “The Tic-Tac-Toe spec as a tree: every n…”">
 
 **The screen it ended on**
 

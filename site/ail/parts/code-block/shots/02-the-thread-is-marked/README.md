@@ -1,6 +1,6 @@
 # CodeBlock · the thread is marked
 
-✅ **Holds.** The region "Spec excerpt" shows "4. The computer never loses." and "5. New game" on separate lines. The accessibility tree has exactly one mark element, reading "never loses", and the screen shows it highlighted.
+✅ **Holds.** The region "Spec excerpt" shows "4. The computer never loses." and "5. New game". The accessibility tree has exactly one mark element, and it reads "never loses". On screen it is highlighted with an underline.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 

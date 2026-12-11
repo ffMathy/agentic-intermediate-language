@@ -9,6 +9,7 @@ import { stages as walkCaptionStages } from "./home/watch/walkthrough-player/wal
 import { stages as walkControlsStages } from "./home/watch/walkthrough-player/walk-controls/walk-controls.stage";
 import { stages as walkTimelineStages } from "./home/watch/walkthrough-player/walk-timeline/walk-timeline.stage";
 import { stages as readersTreeStages } from "./home/readers/readers-tree/readers-tree.stage";
+import { stages as scenarioReadmeStages } from "./home/review/sample-pull-request/scenario-readme/scenario-readme.stage";
 import { stages as specTreeStages } from "./home/sections/spec-browser/spec-tree/spec-tree.stage";
 import { stages as stackStages } from "./parts/stack/stack.stage";
 import { stages as sectionStages } from "./parts/section/section.stage";
@@ -29,6 +30,7 @@ const allStages: Record<string, ComponentType> = {
   ...walkControlsStages,
   ...walkTimelineStages,
   ...readersTreeStages,
+  ...scenarioReadmeStages,
   ...specTreeStages,
   ...stackStages,
   ...sectionStages,
@@ -102,6 +104,13 @@ const parts: { name: string; pages: { path: string; title: string }[] }[] = [
     name: "ReadersTree",
     pages: [
       { path: "/home/readers/readers-tree/the-stakeholder-s-level", title: "the stakeholder's level" },
+    ],
+  },
+  {
+    name: "ScenarioReadme",
+    pages: [
+      { path: "/home/review/sample-pull-request/scenario-readme/a-readme-with-its-steps", title: "a README with its steps" },
+      { path: "/home/review/sample-pull-request/scenario-readme/a-verdict-that-does-not-hold", title: "a verdict that does not hold" },
     ],
   },
   {

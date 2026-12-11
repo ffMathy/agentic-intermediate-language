@@ -1,6 +1,6 @@
 # WalkTimeline · picking a chapter
 
-✅ **Holds.** After one press on "Chapter 3: Three" the page shows a single report, "Asked for: chapter 3": the timeline asked for the third chapter, and only once.
+✅ **Holds.** After one press on "Chapter 3: Three" the page shows a single line, "Asked for: chapter 3", so the timeline asked for the third chapter exactly once.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 

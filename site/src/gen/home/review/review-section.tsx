@@ -11,7 +11,7 @@ export function ReviewSection() {
         <SectionHeading
           eyebrow="REVIEWING A CHANGE"
           text="Review the spec and the screens. That's all."
-          lead="When the spec changes, ail build writes the code and the lock, and an agent performs every scenario the change touched, screenshotting each step. In the pull request, what the build wrote is committed but collapsed. What is left to read is what the spec now says, and what the app now looks like, side by side in the same folder."
+          lead="When the spec changes, ail build writes the code and the lock, and an agent performs every scenario the change touched, screenshotting each step. In the pull request, what the build wrote is committed but collapsed, screenshots included. What is left to read is what the spec now says, and each scenario's README: what the agent did, step by step, with the screen before each step and the verdict, beside the spec."
         />
         <SamplePullRequest />
         <p

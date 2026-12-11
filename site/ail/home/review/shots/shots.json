@@ -7,14 +7,14 @@
       "file": "01-what-a-reviewer-reads/final.png",
       "doc": "01-what-a-reviewer-reads/README.md",
       "ok": true,
-      "why": "Going to /#review lands on the section showing the level 2 heading \"Review the spec and the screens. That's all.\", so the section with id \"review\" has that heading. Scrolling to \"Sample pull request\" finds that element and shows the sample pull request card (\"Let viewers watch the demo again\", the spec diff and its screens) inside that section.",
+      "why": "After going to /#review, the section shows the heading \"Review the spec and the screens. That's all.\" under \"REVIEWING A CHANGE\", with the sample pull request \"Let viewers watch the demo again\" below it. The tree I could see is cut off before this section, so I couldn't read the heading's level or the region's name in it. Scrolling to the heading by role heading and that exact name, and to the region by role region and the name \"Sample pull request\", both succeeded. The heading looks the same as the page's other level-2 section headings, but its level 2 is inferred from that, not read from the tree.",
       "steps": [
         {
-          "action": "scroll to “Review the spec and the screens. That's…”",
+          "action": "go to /#review",
           "file": "01-what-a-reviewer-reads/step-01.png"
         },
         {
-          "action": "go to /#review",
+          "action": "scroll to “Review the spec and the screens. That's…”",
           "file": "01-what-a-reviewer-reads/step-02.png"
         },
         {
@@ -22,8 +22,24 @@
           "file": "01-what-a-reviewer-reads/step-03.png"
         },
         {
-          "action": "scroll to “Sample pull request”",
+          "action": "scroll to “Review the spec and the screens. That's…”",
           "file": "01-what-a-reviewer-reads/step-04.png"
+        },
+        {
+          "action": "scroll to “Sample pull request”",
+          "file": "01-what-a-reviewer-reads/step-05.png"
+        },
+        {
+          "action": "scroll to “Review the spec and the screens. That's…”",
+          "file": "01-what-a-reviewer-reads/step-06.png"
+        },
+        {
+          "action": "scroll to “Sample pull request”",
+          "file": "01-what-a-reviewer-reads/step-07.png"
+        },
+        {
+          "action": "scroll to “Review the spec and the screens. That's…”",
+          "file": "01-what-a-reviewer-reads/step-08.png"
         }
       ]
     }

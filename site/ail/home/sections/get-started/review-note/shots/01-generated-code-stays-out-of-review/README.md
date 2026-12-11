@@ -1,6 +1,6 @@
 # ReviewNote · generated code stays out of review
 
-✅ **Holds.** Under the heading "Review the spec, not the generated code" the code block shows "# .gitattributes, at the root of the repository", then "src/gen/** linguist-generated=true", "ail.lock.json linguist-generated=true", "**/shots/** linguist-generated=true" and "**/shots/**/README.md -linguist-generated". That is the order the scenario states.
+✅ **Holds.** The note headed "Review the spec, not the generated code" shows, below its comment line "# .gitattributes, at the root of the repository", the lines "src/gen/** linguist-generated=true", "ail.lock.json linguist-generated=true", "**/shots/** linguist-generated=true" and "**/shots/**/README.md -linguist-generated", in that order.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 
@@ -16,12 +16,15 @@ Then the region named "Review the spec, not the generated code" shows the lines 
 
 - nothing typed or made beyond what the steps below show
 
-**Steps** (1)
+**Steps** (2)
 
 _Each screen is the app just before the agent's action, or what it showed while the agent watched._
 
-1. before: scroll to “Review the spec, not the generated code”<br>
-   <img src="step-01.png" width="320" alt="step 1: before: scroll to “Review the spec, not the generated code”">
+1. before: click “Get started”<br>
+   <img src="step-01.png" width="320" alt="step 1: before: click “Get started”">
+
+2. before: scroll to “Review the spec, not the generated code”<br>
+   <img src="step-02.png" width="320" alt="step 2: before: scroll to “Review the spec, not the generated code”">
 
 **The screen it ended on**
 

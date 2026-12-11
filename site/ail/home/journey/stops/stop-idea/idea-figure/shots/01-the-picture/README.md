@@ -1,6 +1,6 @@
 # IdeaFigure · the picture
 
-✅ **Holds.** Stop 1 (Idea) is shown, and the tree has an img named "A product owner says: Tic-Tac-Toe. The computer never loses.". On screen it is a speech bubble with "Tic-Tac-Toe." and "The computer never loses." above a person labelled "product owner".
+✅ **Holds.** The Idea stop (stop 1) is on screen. Inside it the accessibility tree has an img named "A product owner says: Tic-Tac-Toe. The computer never loses.", and it is visible as the speech-bubble figure saying "Tic-Tac-Toe." / "The computer never loses." above "product owner".
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 

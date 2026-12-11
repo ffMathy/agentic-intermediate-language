@@ -5,13 +5,14 @@ code and the lock, and an agent performs the scenarios the change touched,
 screenshotting every step. This repository's `.gitattributes` marks what the
 build writes as generated, so GitHub collapses it, screenshots included, and
 each scenario's README sits beside the spec.
-A reviewer reads two things: the spec, and the screens.
+A reviewer reads two things: the spec, and each touched scenario's README,
+with the screen of every step.
 
 The sample is a real change to the Tic-Tac-Toe demo: the "Watch again"
-button. Its screens are the demo's committed screenshots, from the spec
-module, so they are always the current ones.
+button. Its scenario READMEs, with every step's screen, are the demo's
+committed ones, from the spec module, so they are always the current ones.
 
-More nodes, each in a folder of its own: [`SamplePullRequest`](sample-pull-request/sample-pull-request.ail.md), [`PullRequestDiff`](sample-pull-request/pull-request-diff/pull-request-diff.ail.md).
+More nodes, each in a folder of its own: [`SamplePullRequest`](sample-pull-request/sample-pull-request.ail.md), [`PullRequestDiff`](sample-pull-request/pull-request-diff/pull-request-diff.ail.md), [`ScenarioReadme`](sample-pull-request/scenario-readme/scenario-readme.ail.md).
 
 ```ail
 node ReviewSection : view   level: 2-experience
@@ -31,7 +32,7 @@ node ReviewSection : view   level: 2-experience
   copy
     reviewing.eyebrow  "REVIEWING A CHANGE"
     reviewing.heading  "Review the spec and the screens. That's all."
-    reviewing.lead     "When the spec changes, ail build writes the code and the lock, and an agent performs every scenario the change touched, screenshotting each step. In the pull request, what the build wrote is committed but collapsed. What is left to read is what the spec now says, and what the app now looks like, side by side in the same folder."
+    reviewing.lead     "When the spec changes, ail build writes the code and the lock, and an agent performs every scenario the change touched, screenshotting each step. In the pull request, what the build wrote is committed but collapsed, screenshots included. What is left to read is what the spec now says, and each scenario's README: what the agent did, step by step, with the screen before each step and the verdict, beside the spec."
     reviewing.note     "This is how pull requests in this repository read: .gitattributes marks what ail build writes as generated, so GitHub collapses it, each scenario's README stays in the diff, and ail show checks puts every scenario, with its steps and screens, into the description. The code is still there, one click away, and the checks have already proven it does what the spec says."
   uses      Section, SectionHeading, Stack, SamplePullRequest
   children  SamplePullRequest

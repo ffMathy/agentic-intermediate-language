@@ -1,6 +1,6 @@
 # WalkthroughPlayer · arrow keys
 
-✅ **Holds.** After ArrowRight on the focused "ail build" tab, the "ail adopt" tab became selected and focused (the previous step's screen, on which ArrowLeft was then pressed). After ArrowLeft, the "ail build" tab is highlighted as selected with the focus ring on it, and the player shows the build walkthrough again (time "0:06 / 1:25", Tic-Tac-Toe spec tree).
+✅ **Holds.** After pressing the right arrow key on the focused "ail build" tab, "ail adopt" was selected and focused: it had the focus ring and the time read 0:06 / 1:38. After pressing the left arrow key, "ail build" is selected again and has the focus ring. The build walkthrough is showing ("$ ail build", the time 0:06 / 1:25, the Tic-Tac-Toe spec tree).
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 
@@ -19,21 +19,18 @@ Then the tab "ail build" is selected and has focus
 
 - nothing typed or made beyond what the steps below show
 
-**Steps** (4)
+**Steps** (3)
 
 _Each screen is the app just before the agent's action, or what it showed while the agent watched._
 
-1. before: click “Watch it work”<br>
-   <img src="step-01.png" width="320" alt="step 1: before: click “Watch it work”">
+1. before: scroll to “ail build”<br>
+   <img src="step-01.png" width="320" alt="step 1: before: scroll to “ail build”">
 
-2. before: click “ail build”<br>
-   <img src="step-02.png" width="320" alt="step 2: before: click “ail build”">
+2. before: press ArrowRight on “ail build”<br>
+   <img src="step-02.png" width="320" alt="step 2: before: press ArrowRight on “ail build”">
 
-3. before: press ArrowRight on “ail build”<br>
-   <img src="step-03.png" width="320" alt="step 3: before: press ArrowRight on “ail build”">
-
-4. before: press ArrowLeft on “ail adopt”<br>
-   <img src="step-04.png" width="320" alt="step 4: before: press ArrowLeft on “ail adopt”">
+3. before: press ArrowLeft on “ail adopt”<br>
+   <img src="step-03.png" width="320" alt="step 3: before: press ArrowLeft on “ail adopt”">
 
 **The screen it ended on**
 

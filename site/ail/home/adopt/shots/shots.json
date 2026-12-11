@@ -7,27 +7,19 @@
       "file": "01-adopting-is-explained/final.png",
       "doc": "01-adopting-is-explained/README.md",
       "ok": true,
-      "why": "Following the \"Adopt an app\" link to #adopt lands on the section whose level 2 heading is \"Already have an app? Adopt it.\". Its h3 steps read \"Why, from people and tickets\", \"What, from the running app\", \"How, from the code\", then \"Proof, on the old app\", in that order. Its command cards show \"/ail:adopt\" and \"ail adopt\".",
+      "why": "The section with the id \"adopt\" has the level 2 heading \"Already have an app? Adopt it.\" and the four step h3s \"Why, from people and tickets\", \"What, from the running app\", \"How, from the code\" and \"Proof, on the old app\", in that order (seen on the earlier screens). This screen shows the two command cards: \"In Claude Code, Cursor or Copilot\" with \"/ail:adopt\" and \"In a terminal\" with \"ail adopt\".",
       "steps": [
         {
           "action": "scroll to “Already have an app? Adopt it.”",
           "file": "01-adopting-is-explained/step-01.png"
         },
         {
-          "action": "scroll to “In a terminal”",
+          "action": "scroll to “Proof, on the old app”",
           "file": "01-adopting-is-explained/step-02.png"
         },
         {
-          "action": "scroll to “Why, from people and tickets”",
+          "action": "scroll to “To move to another technology, change t…”",
           "file": "01-adopting-is-explained/step-03.png"
-        },
-        {
-          "action": "click “Adopt an app”",
-          "file": "01-adopting-is-explained/step-04.png"
-        },
-        {
-          "action": "scroll to “Already have an app? Adopt it.”",
-          "file": "01-adopting-is-explained/step-05.png"
         }
       ]
     }

@@ -7,35 +7,45 @@
       "file": "01-copying/final.png",
       "doc": "01-copying/README.md",
       "ok": true,
-      "why": "After pressing \"Copy ail build\" the page shows \"Clipboard holds: ail build\" and the button reads \"Copied\" (screens at 0.5 s and 1 s). From the 1.5 s screen on, the button reads \"Copy\" again, and it still does now.",
+      "why": "After pressing \"Copy ail build\", the page shows \"Clipboard holds: ail build\" and the button reads \"Copied\" (screens at 0.3–1.2 s). At 1.5 s and after, the button reads \"Copy\" again.",
       "steps": [
         {
           "action": "click “Copy ail build”",
           "file": "01-copying/step-01.png"
         },
         {
-          "action": "0.5 s after click “Copy ail build”",
+          "action": "0.3 s after click “Copy ail build”",
           "file": "01-copying/step-02.png",
           "watched": true
         },
         {
-          "action": "1 s after click “Copy ail build”",
+          "action": "0.6 s after click “Copy ail build”",
           "file": "01-copying/step-03.png",
           "watched": true
         },
         {
-          "action": "1.5 s after click “Copy ail build”",
+          "action": "0.9 s after click “Copy ail build”",
           "file": "01-copying/step-04.png",
           "watched": true
         },
         {
-          "action": "2 s after click “Copy ail build”",
+          "action": "1.2 s after click “Copy ail build”",
           "file": "01-copying/step-05.png",
           "watched": true
         },
         {
-          "action": "2.5 s after click “Copy ail build”",
+          "action": "1.5 s after click “Copy ail build”",
           "file": "01-copying/step-06.png",
+          "watched": true
+        },
+        {
+          "action": "1.8 s after click “Copy ail build”",
+          "file": "01-copying/step-07.png",
+          "watched": true
+        },
+        {
+          "action": "2.1 s after click “Copy ail build”",
+          "file": "01-copying/step-08.png",
           "watched": true
         }
       ]

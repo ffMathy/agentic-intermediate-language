@@ -7,7 +7,7 @@
       "file": "01-children-keep-their-order/final.png",
       "doc": "01-children-keep-their-order/README.md",
       "ok": true,
-      "why": "The Stack shows its children \"a\", \"b\" and \"c\" in a column, in that order from top to bottom, as given."
+      "why": "The Stack shows its children \"a\", \"b\" and \"c\" in that order, top to bottom (accessibility tree: \"a b c\")."
     }
   ]
 }

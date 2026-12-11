@@ -1,6 +1,6 @@
 # SpecBrowser · following the same link twice
 
-✅ **Holds.** After picking tictactoe.ail.md and then clicking the Journey stop 3 link "Open the whole file in the spec browser ↓" (href #spec/tictactoe/app/play/play.ail.md, the same as the current address), the spec browser again shows the Tic-Tac-Toe demo with app/play/play.ail.md highlighted as picked in the file list. The editor shows its source: "# Play area" … "node PlayAGame : flow".
+✅ **Holds.** The page opened at #spec/tictactoe/app/play/play.ail.md. I picked tictactoe.ail.md, then clicked the Experience stop's 'Open the whole file in the spec browser' link to #spec/tictactoe/app/play/play.ail.md. The spec browser now highlights 'play.ail.md' under 'app/play/' in the file list, and the editor shows that file's text, starting '# Play area' and 'node PlayAGame : flow'. So app/play/play.ail.md is shown as picked again.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 

@@ -1,6 +1,6 @@
 # WalkTerminal · the caret
 
-✅ **Holds.** The "Terminal output" region shows the single line "· WatchADemo: an agent performs its scenarios in the app (http://localhost:4173)", followed directly by one yellow block caret at its end. No other caret appears anywhere in the terminal.
+✅ **Holds.** The "Terminal output" region shows the one line "· WatchADemo: an agent performs its scenarios in the app (http://localhost:4173)" followed directly by a single solid block caret. No other caret is visible.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 

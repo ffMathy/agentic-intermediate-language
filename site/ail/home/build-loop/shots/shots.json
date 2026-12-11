@@ -7,14 +7,14 @@
       "file": "01-four-steps/final.png",
       "doc": "01-four-steps/README.md",
       "ok": true,
-      "why": "The \"loop\" section (How it builds) lists the steps Write, Build, Check and Ask, in that order. Below them the STOP example box shows the note \"Example question. In the real Tic-Tac-Toe spec the answer is already written down: “New game” keeps the opponent you chose (see the GameReducer node).\", which holds both required texts.",
+      "why": "The dark \"How it builds\" band (id \"loop\") lists the numbered steps Write, Build, Check and Ask, in that order. I saw them when I scrolled to its heading. Below them, the STOP example box's note reads \"Example question. In the real Tic-Tac-Toe spec the answer is already written down: “New game” keeps the opponent you chose (see the GameReducer node).\", so both required texts are shown.",
       "steps": [
         {
           "action": "scroll to “How a spec becomes code you can trust”",
           "file": "01-four-steps/step-01.png"
         },
         {
-          "action": "scroll to “Example question.”",
+          "action": "scroll to “(see the GameReducer node)”",
           "file": "01-four-steps/step-02.png"
         }
       ]

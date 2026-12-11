@@ -1,6 +1,6 @@
 # BuildLoop · four steps
 
-✅ **Holds.** The "loop" section (How it builds) lists the steps Write, Build, Check and Ask, in that order. Below them the STOP example box shows the note "Example question. In the real Tic-Tac-Toe spec the answer is already written down: “New game” keeps the opponent you chose (see the GameReducer node).", which holds both required texts.
+✅ **Holds.** The dark "How it builds" band (id "loop") lists the numbered steps Write, Build, Check and Ask, in that order. I saw them when I scrolled to its heading. Below them, the STOP example box's note reads "Example question. In the real Tic-Tac-Toe spec the answer is already written down: “New game” keeps the opponent you chose (see the GameReducer node).", so both required texts are shown.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 
@@ -25,8 +25,8 @@ _Each screen is the app just before the agent's action, or what it showed while 
 1. before: scroll to “How a spec becomes code you can trust”<br>
    <img src="step-01.png" width="320" alt="step 1: before: scroll to “How a spec becomes code you can trust”">
 
-2. before: scroll to “Example question.”<br>
-   <img src="step-02.png" width="320" alt="step 2: before: scroll to “Example question.”">
+2. before: scroll to “(see the GameReducer node)”<br>
+   <img src="step-02.png" width="320" alt="step 2: before: scroll to “(see the GameReducer node)”">
 
 **The screen it ended on**
 

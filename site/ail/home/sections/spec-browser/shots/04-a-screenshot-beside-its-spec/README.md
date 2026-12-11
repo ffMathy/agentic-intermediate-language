@@ -1,6 +1,6 @@
 # SpecBrowser · a screenshot beside its spec
 
-✅ **Holds.** After picking board/board-view/shots/01-picking-an-empty-square/final.png, that final.png entry is highlighted as picked in the file list. The editor area shows the screenshot image itself, with the caption "BoardView · the screen at the end of the check “picking an empty square”". Scrolling to the element named "Screenshot at the end of the check “picking an empty square”" landed on this image. In the list, board/board-view/board-view.ail.md comes first, then the folder board/board-view/shots/01-picking-an-empty-square/ after it.
+✅ **Holds.** The file list highlights "final.png" under "board/board-view/shots/01-picking-an-empty-square/". The editor area shows the screenshot itself (an X in the centre square), captioned "BoardView · the screen at the end of the check “picking an empty square”". The scroll to the image named "Screenshot at the end of the check “picking an empty square”" found it. In the list, the shots folder "board/board-view/shots/01-picking-an-empty-square/" comes right after the file "board-view.ail.md" in "board/board-view/".
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 
@@ -26,11 +26,11 @@ _Each screen is the app just before the agent's action, or what it showed while 
 1. before: scroll to “Browse the specs”<br>
    <img src="step-01.png" width="320" alt="step 1: before: scroll to “Browse the specs”">
 
-2. before: scroll to “the language definition”<br>
-   <img src="step-02.png" width="320" alt="step 2: before: scroll to “the language definition”">
+2. before: scroll to “Source of tictactoe.ail.md”<br>
+   <img src="step-02.png" width="320" alt="step 2: before: scroll to “Source of tictactoe.ail.md”">
 
-3. before: scroll to “Browse the specs”<br>
-   <img src="step-03.png" width="320" alt="step 3: before: scroll to “Browse the specs”">
+3. before: scroll to “board/board-view/shots/01-picking-an-em…”<br>
+   <img src="step-03.png" width="320" alt="step 3: before: scroll to “board/board-view/shots/01-picking-an-em…”">
 
 4. before: click “board/board-view/shots/01-picking-an-em…”<br>
    <img src="step-04.png" width="320" alt="step 4: before: click “board/board-view/shots/01-picking-an-em…”">

@@ -1,6 +1,6 @@
 # WalkPicture · nodes with no spec yet
 
-✅ **Holds.** The PlayAGame box reads "the slice", and its label says "PlayAGame: the slice being adopted". The App box shows only "App" with a dotted outline and no word. The legend's first item is "no spec yet".
+✅ **Holds.** The PlayAGame box reads "the slice" under its name, and the App box shows only "App" with a dotted outline and no word. The image label says "App: no spec yet; PlayAGame: the slice being adopted". The legend list has the items "no spec yet" and "the slice being adopted".
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 

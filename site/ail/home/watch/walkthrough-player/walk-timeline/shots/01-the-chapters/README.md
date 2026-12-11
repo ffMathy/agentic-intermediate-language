@@ -1,6 +1,6 @@
 # WalkTimeline · the chapters
 
-✅ **Holds.** The list "Chapters" holds the buttons "Chapter 1: One", "Chapter 2: Two" and "Chapter 3: Three", in that order. The bars are sized 6:9:9. Only Chapter 2 is marked as current, but by its look: One's bar is fully filled, Two's is half filled, Three's is empty, and only Two's title has the distinct current-chapter colour. This tree doesn't list aria-current, so the "current step" check rests on that styling.
+✅ **Holds.** The list named "Chapters" holds three buttons in order: "Chapter 1: One", "Chapter 2: Two", "Chapter 3: Three". The tree doesn't show aria-current, so I judged the current step from the bars. Only Two's bar is part-filled (about half); One's is fully filled and Three's is empty. That fits Two being the only current chapter. Outside this scenario: Two's title looks lighter than the others, while the spec asks for weight 700 and the text color on the current title.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 

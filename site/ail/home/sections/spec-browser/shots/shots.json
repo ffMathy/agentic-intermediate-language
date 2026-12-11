@@ -7,7 +7,7 @@
       "file": "01-the-demo-s-spec-is-shown-first/final.png",
       "doc": "01-the-demo-s-spec-is-shown-first/README.md",
       "ok": true,
-      "why": "In the spec browser, the \"Tic-Tac-Toe demo\" project button has the picked style (filled background, bright text) and \"This website\" does not. The file list highlights \"tictactoe.ail.md\" with an accent bar. The region \"Source of tictactoe.ail.md\" shows line 1 \"# Tic-Tac-Toe\", and its first text after the blank line is \"The whole product, specified as an AIL tree.\"",
+      "why": "With the page just opened, the \"Tic-Tac-Toe demo\" project button has the picked style (lighter background and text), while \"This website\" is muted. In the file list, \"tictactoe.ail.md\" is highlighted as the picked file. The source region named \"Source of tictactoe.ail.md\" begins with line 1 \"# Tic-Tac-Toe\". After a blank line, the next line reads \"The whole product, specified as an AIL tree. Read from the top: …\".",
       "steps": [
         {
           "action": "scroll to “Browse the specs”",
@@ -25,27 +25,31 @@
       "file": "02-picking-another-file/final.png",
       "doc": "02-picking-another-file/README.md",
       "ok": true,
-      "why": "After picking board/board-view/board-view.ail.md it was shown highlighted as picked in the file list, and the region named \"Source of board/board-view/board-view.ail.md\" shows line 4 \"node BoardView : view\". Scrolled back to the top of the file list, \"tictactoe.ail.md\" has no picked highlight: it has the same plain styling as the other unpicked files.",
+      "why": "After clicking \"board/board-view/board-view.ail.md\", the file list highlights that file (orange left border, highlighted background). The region named \"Source of board/board-view/board-view.ail.md\" exists (step 13 scrolled to it) and its line 4 reads \"node BoardView : view\". The browser picks one file at a time, so \"tictactoe.ail.md\" is no longer picked, though that entry was not on screen to see directly.",
       "steps": [
         {
-          "action": "click “Browse the specs”",
+          "action": "scroll to “Browse the specs”",
           "file": "02-picking-another-file/step-01.png"
         },
         {
-          "action": "scroll to “Browse the specs”",
+          "action": "scroll to “tictactoe.ail.md”",
           "file": "02-picking-another-file/step-02.png"
         },
         {
-          "action": "scroll to “Source of tictactoe.ail.md”",
+          "action": "scroll to “Browse the specs”",
           "file": "02-picking-another-file/step-03.png"
         },
         {
-          "action": "click “board-view.ail.md”",
+          "action": "scroll to “Source of tictactoe.ail.md”",
           "file": "02-picking-another-file/step-04.png"
         },
         {
-          "action": "scroll to “tictactoe.ail.md”",
+          "action": "click “board/board-view/board-view.ail.md”",
           "file": "02-picking-another-file/step-05.png"
+        },
+        {
+          "action": "scroll to “Source of board/board-view/board-view.a…”",
+          "file": "02-picking-another-file/step-06.png"
         }
       ]
     },
@@ -55,7 +59,7 @@
       "file": "03-showing-this-website-s-spec/final.png",
       "doc": "03-showing-this-website-s-spec/README.md",
       "ok": true,
-      "why": "After picking \"This website\", its button is shown with the picked background and the demo's is not. The first file, site.ail.md, is highlighted in the file list and its source (\"# The AIL website\") is in the editor. The size line reads \"64 nodes in 64 files, 90 screenshots\", the website's own counts.",
+      "why": "After the click, the \"This website\" tab has the picked style (filled background, light text) and \"Tic-Tac-Toe demo\" does not. The file list starts with \"site.ail.md\", which is highlighted as picked. The editor shows that file from the top, beginning with \"# The AIL website\". The size line reads \"65 nodes in 65 files, 90 screenshots\", which are the website's counts, not the demo's. I could not count the nodes and files myself to confirm the numbers.",
       "steps": [
         {
           "action": "scroll to “Browse the specs”",
@@ -64,10 +68,6 @@
         {
           "action": "click “This website”",
           "file": "03-showing-this-website-s-spec/step-02.png"
-        },
-        {
-          "action": "scroll to “This website”",
-          "file": "03-showing-this-website-s-spec/step-03.png"
         }
       ]
     },
@@ -77,18 +77,18 @@
       "file": "04-a-screenshot-beside-its-spec/final.png",
       "doc": "04-a-screenshot-beside-its-spec/README.md",
       "ok": true,
-      "why": "After picking board/board-view/shots/01-picking-an-empty-square/final.png, that final.png entry is highlighted as picked in the file list. The editor area shows the screenshot image itself, with the caption \"BoardView · the screen at the end of the check “picking an empty square”\". Scrolling to the element named \"Screenshot at the end of the check “picking an empty square”\" landed on this image. In the list, board/board-view/board-view.ail.md comes first, then the folder board/board-view/shots/01-picking-an-empty-square/ after it.",
+      "why": "The file list highlights \"final.png\" under \"board/board-view/shots/01-picking-an-empty-square/\". The editor area shows the screenshot itself (an X in the centre square), captioned \"BoardView · the screen at the end of the check “picking an empty square”\". The scroll to the image named \"Screenshot at the end of the check “picking an empty square”\" found it. In the list, the shots folder \"board/board-view/shots/01-picking-an-empty-square/\" comes right after the file \"board-view.ail.md\" in \"board/board-view/\".",
       "steps": [
         {
           "action": "scroll to “Browse the specs”",
           "file": "04-a-screenshot-beside-its-spec/step-01.png"
         },
         {
-          "action": "scroll to “the language definition”",
+          "action": "scroll to “Source of tictactoe.ail.md”",
           "file": "04-a-screenshot-beside-its-spec/step-02.png"
         },
         {
-          "action": "scroll to “Browse the specs”",
+          "action": "scroll to “board/board-view/shots/01-picking-an-em…”",
           "file": "04-a-screenshot-beside-its-spec/step-03.png"
         },
         {
@@ -107,14 +107,14 @@
       "file": "05-opened-from-a-link/final.png",
       "doc": "05-opened-from-a-link/README.md",
       "ok": true,
-      "why": "Opened at #spec/tictactoe/app/play/play.ail.md. In the specs section, the \"Tic-Tac-Toe demo\" project button has the picked style: a lighter background, while \"This website\" is muted. In the file list under app/play/, \"play.ail.md\" is highlighted with the accent left border. The editor shows that file's source: \"# Play area\" … \"node PlayAGame : flow\".",
+      "why": "Opened at #spec/tictactoe/app/play/play.ail.md, the page scrolled to the \"Browse the specs\" section. In the title bar the \"Tic-Tac-Toe demo\" project button has the picked background and \"This website\" does not. In the file list, \"play.ail.md\" under app/play/ is highlighted with the accent bar. The editor shows that file, starting \"# Play area\" with \"node PlayAGame : flow\".",
       "steps": [
         {
           "action": "go to /#spec/tictactoe/app/play/play.ail.md",
           "file": "05-opened-from-a-link/step-01.png"
         },
         {
-          "action": "scroll to “Browse the specs”",
+          "action": "wait 1.5 s",
           "file": "05-opened-from-a-link/step-02.png"
         }
       ]
@@ -125,7 +125,7 @@
       "file": "06-the-language-is-defined/final.png",
       "doc": "06-the-language-is-defined/README.md",
       "ok": true,
-      "why": "In the specs section, the line under the browser has a link \"the language definition\". Clicking it opened https://github.com/ffMathy/agentic-intermediate-language/blob/main/docs/language.md, which shows the heading \"The AIL language\". That is the language definition, as the spec states.",
+      "why": "In the specs section, under the browser, the link \"the language definition\" was clicked. It opened https://github.com/ffMathy/agentic-intermediate-language/blob/main/docs/language.md, which shows the heading \"The AIL language\" and says it is the definition of AIL.",
       "steps": [
         {
           "action": "scroll to “the language definition”",
@@ -143,7 +143,7 @@
       "file": "07-following-the-same-link-twice/final.png",
       "doc": "07-following-the-same-link-twice/README.md",
       "ok": true,
-      "why": "After picking tictactoe.ail.md and then clicking the Journey stop 3 link \"Open the whole file in the spec browser ↓\" (href #spec/tictactoe/app/play/play.ail.md, the same as the current address), the spec browser again shows the Tic-Tac-Toe demo with app/play/play.ail.md highlighted as picked in the file list. The editor shows its source: \"# Play area\" … \"node PlayAGame : flow\".",
+      "why": "The page opened at #spec/tictactoe/app/play/play.ail.md. I picked tictactoe.ail.md, then clicked the Experience stop's 'Open the whole file in the spec browser' link to #spec/tictactoe/app/play/play.ail.md. The spec browser now highlights 'play.ail.md' under 'app/play/' in the file list, and the editor shows that file's text, starting '# Play area' and 'node PlayAGame : flow'. So app/play/play.ail.md is shown as picked again.",
       "steps": [
         {
           "action": "go to /#spec/tictactoe/app/play/play.ail.md",

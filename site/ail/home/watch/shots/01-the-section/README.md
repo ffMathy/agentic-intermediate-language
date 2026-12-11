@@ -1,6 +1,6 @@
 # WatchSection · the section
 
-✅ **Holds.** Following the "Watch it work" link (#watch) brings up the section. It shows the eyebrow "SEE IT RUN" directly above the heading "Watch AIL build, and adopt", which is styled like the page's other level 2 section headings. Below them are the lead sentence and the walkthrough player. The accessibility tree was cut off before this section, so the heading level was judged from how it looks.
+✅ **Holds.** Following the 'Watch it work' link to #watch scrolls the page straight to this section, so the section has the id "watch". It shows the eyebrow "SEE IT RUN" and directly below it the section heading "Watch AIL build, and adopt", in the same h2 style as the other section headings. Below that are the lead sentence and the walkthrough player.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 

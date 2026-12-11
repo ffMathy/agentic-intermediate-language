@@ -7,7 +7,7 @@
       "file": "01-the-result/final.png",
       "doc": "01-the-result/README.md",
       "ok": true,
-      "why": "Stop 7 shows the heading \"The result: try to beat it.\" (reached through the #stop-7 link; the other stops' headings are level 3 in the tree). Below the game, the code block shows \"4. The computer never loses.\" with \"The computer never loses.\" highlighted. The note reads \"Turns into: Every square, word and move in this game comes from the spec above. Apart from a short index.html, none of its code was written by hand.\"",
+      "why": "Stop 7 has the heading \"The result: try to beat it.\", and every stop heading is level 3, inside an article linked as #stop-7. The region \"The promise, one last time\" shows \"4. The computer never loses.\" with only \"The computer never loses.\" highlighted. The stop's 'Turns into' reads \"Every square, word and move in this game comes from the spec above. Apart from a short index.html, none of its code was written by hand.\"",
       "steps": [
         {
           "action": "scroll to “The result: try to beat it.”",
@@ -16,22 +16,6 @@
         {
           "action": "scroll to “The promise, one last time”",
           "file": "01-the-result/step-02.png"
-        },
-        {
-          "action": "scroll to “The result: try to beat it.”",
-          "file": "01-the-result/step-03.png"
-        },
-        {
-          "action": "click “7 Play”",
-          "file": "01-the-result/step-04.png"
-        },
-        {
-          "action": "scroll to “The result: try to beat it.”",
-          "file": "01-the-result/step-05.png"
-        },
-        {
-          "action": "make the window 1024 × 1600",
-          "file": "01-the-result/step-06.png"
         }
       ]
     }

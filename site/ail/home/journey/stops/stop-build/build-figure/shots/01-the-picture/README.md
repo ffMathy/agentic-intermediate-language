@@ -1,6 +1,6 @@
 # BuildFigure · the picture
 
-✅ **Holds.** Stop 5 (Build) shows an img named "The ComputerPlayer node goes into a compiler agent and comes out as a 69-line file; a reviewer reads the 27-line node". Its texts include "compiler", "agent", "27 lines" and "69 lines", all visible on screen.
+✅ **Holds.** In stop 5 (Build), an img named "The ComputerPlayer node goes into a compiler agent and comes out as a 69-line file; a reviewer reads the 27-line node" is shown, and its text includes "compiler", "agent", "27 lines" and "69 lines", visible on screen.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 

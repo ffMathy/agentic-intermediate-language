@@ -1,6 +1,6 @@
 # Journey · the thread is explained
 
-✅ **Holds.** In the Journey section (heading "Follow one sentence all the way down"), the legend under the introduction shows a yellow swatch and reads "the thread we are following", as the scenario says.
+✅ **Holds.** In the Journey section, under the introduction, the legend shows a yellow swatch with the text "the thread we are following", as the scenario requires.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 

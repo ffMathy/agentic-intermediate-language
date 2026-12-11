@@ -7,7 +7,7 @@
       "file": "01-the-stakeholder-s-level/final.png",
       "doc": "01-the-stakeholder-s-level/README.md",
       "ok": true,
-      "why": "The page shows an image named \"The Tic-Tac-Toe spec tree, with the level written for the stakeholder highlighted\". In the wide tree only \"TicTacToe\" is filled in solid green with bold light text. The other twelve nodes are pale with dashed borders and muted text. Below it is the paragraph \"Simplified: the six parts inside BoardKit and UiKit are not drawn.\""
+      "why": "The image named \"The Tic-Tac-Toe spec tree, with the level written for the stakeholder highlighted\" is shown. In the wide tree only the TicTacToe node is filled (green, bold white text); all twelve other nodes are pale with dashed borders. The paragraph \"Simplified: the six parts inside BoardKit and UiKit are not drawn.\" is shown below it."
     }
   ]
 }

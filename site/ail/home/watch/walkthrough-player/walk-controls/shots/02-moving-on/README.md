@@ -1,6 +1,6 @@
 # WalkControls · moving on
 
-✅ **Holds.** With the play button reading "Pause" on a middle chapter, pressing "Next chapter" once made the page report exactly one request: "Asked for: next chapter".
+✅ **Holds.** With the play button reading "Pause" and both Previous and Next enabled (a middle chapter), I pressed "Next chapter" once. The page reports one event, "Asked for: next chapter", with no repeat, so the controls asked for the next chapter once.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 

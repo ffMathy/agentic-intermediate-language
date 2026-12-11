@@ -43,7 +43,7 @@ export interface Config {
   /** Where `ail build` writes spec files as data, for pages that show them: a
    * path (this project's spec), or a path plus the projects to include, each
    * with a key, a display name and its spec folder (relative to this project). */
-  specModule?: string | { path: string; projects: { key: string; name: string; dir: string; shots?: boolean }[] };
+  specModule?: string | { path: string; projects: { key: string; name: string; dir: string; shots?: boolean | "steps" }[] };
   checksDir?: string;
   /** How to run the app an agent performs scenarios in, found out by the agent that adopts or builds the project:
    * "legacy" is the existing app a spec is written from, "app" the one `ail build` makes. */

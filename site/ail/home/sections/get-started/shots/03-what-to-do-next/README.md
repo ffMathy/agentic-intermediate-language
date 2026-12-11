@@ -1,6 +1,6 @@
 # GetStarted · what to do next
 
-✅ **Holds.** The heading "Start in two minutes" is followed by the lead "Install it, then describe a feature in plain words. You get a spec you can review, and code that is checked against it." Under the cards, "Read the Tic-Tac-Toe spec" comes first and opened github.com/ffMathy/agentic-intermediate-language/tree/main/examples/tictactoe, the example's spec folder. "View on GitHub ↗" comes after it and opened github.com/ffMathy/agentic-intermediate-language, the repository.
+✅ **Holds.** The heading "Start in two minutes" is followed by the lead "Install it, then describe a feature in plain words. You get a spec you can review, and code that is checked against it." Under the cards, "Read the Tic-Tac-Toe spec" comes first and opened the repo's examples/tictactoe folder. "View on GitHub ↗" comes after it and opened the repository root, github.com/ffMathy/agentic-intermediate-language, as shown now.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 
@@ -30,8 +30,8 @@ _Each screen is the app just before the agent's action, or what it showed while 
 3. before: click “Read the Tic-Tac-Toe spec”<br>
    <img src="step-03.png" width="320" alt="step 3: before: click “Read the Tic-Tac-Toe spec”">
 
-4. before: go to /<br>
-   <img src="step-04.png" width="320" alt="step 4: before: go to /">
+4. before: go to http://localhost:4175/#start<br>
+   <img src="step-04.png" width="320" alt="step 4: before: go to http://localhost:4175/#start">
 
 5. before: scroll to “Read the Tic-Tac-Toe spec”<br>
    <img src="step-05.png" width="320" alt="step 5: before: scroll to “Read the Tic-Tac-Toe spec”">

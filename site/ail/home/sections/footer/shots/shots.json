@@ -7,10 +7,10 @@
       "file": "01-the-links/final.png",
       "doc": "01-the-links/README.md",
       "ok": true,
-      "why": "Each footer link was followed from the running page. \"Shapeshifter\" opened github.com/ffMathy/Shapeshifter and \"Valafind\" opened github.com/ffMathy/valafind. \"GitHub\" opened github.com/ffMathy/agentic-intermediate-language. \"Design proposal\" opened blob/main/docs/proposal.md and \"Language definition\" opened blob/main/docs/language.md. \"Claude Code guide\" opened blob/main/docs/claude-code.md, \"Cursor guide\" opened blob/main/docs/cursor.md and \"Copilot guide\" opened blob/main/docs/copilot.md. \"This site's spec\" opened tree/main/site, which is shown now as the 'site' folder with ail/, checks/ and src/gen. These are the destinations the spec names.",
+      "why": "Each footer link opened the page its bind names. \"Shapeshifter\" opened github.com/ffMathy/Shapeshifter and \"Valafind\" opened github.com/ffMathy/valafind. \"GitHub\" opened the agentic-intermediate-language repository. \"Design proposal\", \"Language definition\", \"Claude Code guide\", \"Cursor guide\" and \"Copilot guide\" opened docs/proposal.md, docs/language.md, docs/claude-code.md, docs/cursor.md and docs/copilot.md. \"This site's spec\" opened github.com/ffMathy/agentic-intermediate-language/tree/main/site, the site folder shown now.",
       "steps": [
         {
-          "action": "scroll to “Design proposal”",
+          "action": "scroll to “This site's spec”",
           "file": "01-the-links/step-01.png"
         },
         {
@@ -18,7 +18,7 @@
           "file": "01-the-links/step-02.png"
         },
         {
-          "action": "go to http://localhost:4175/",
+          "action": "go to /",
           "file": "01-the-links/step-03.png"
         },
         {
@@ -26,11 +26,11 @@
           "file": "01-the-links/step-04.png"
         },
         {
-          "action": "go to http://localhost:4175/",
+          "action": "go to /",
           "file": "01-the-links/step-05.png"
         },
         {
-          "action": "scroll to “Design proposal”",
+          "action": "scroll to “This site's spec”",
           "file": "01-the-links/step-06.png"
         },
         {
@@ -42,7 +42,7 @@
           "file": "01-the-links/step-08.png"
         },
         {
-          "action": "scroll to “Design proposal”",
+          "action": "scroll to “This site's spec”",
           "file": "01-the-links/step-09.png"
         },
         {
@@ -54,7 +54,7 @@
           "file": "01-the-links/step-11.png"
         },
         {
-          "action": "scroll to “Language definition”",
+          "action": "scroll to “This site's spec”",
           "file": "01-the-links/step-12.png"
         },
         {
@@ -66,7 +66,7 @@
           "file": "01-the-links/step-14.png"
         },
         {
-          "action": "scroll to “Claude Code guide”",
+          "action": "scroll to “This site's spec”",
           "file": "01-the-links/step-15.png"
         },
         {
@@ -74,11 +74,11 @@
           "file": "01-the-links/step-16.png"
         },
         {
-          "action": "go to http://localhost:4175/",
+          "action": "go to /",
           "file": "01-the-links/step-17.png"
         },
         {
-          "action": "scroll to “Cursor guide”",
+          "action": "scroll to “This site's spec”",
           "file": "01-the-links/step-18.png"
         },
         {
@@ -86,11 +86,11 @@
           "file": "01-the-links/step-19.png"
         },
         {
-          "action": "go to http://localhost:4175/",
+          "action": "go to /",
           "file": "01-the-links/step-20.png"
         },
         {
-          "action": "scroll to “Copilot guide”",
+          "action": "scroll to “This site's spec”",
           "file": "01-the-links/step-21.png"
         },
         {
@@ -98,7 +98,7 @@
           "file": "01-the-links/step-22.png"
         },
         {
-          "action": "go to http://localhost:4175/",
+          "action": "go to /",
           "file": "01-the-links/step-23.png"
         },
         {

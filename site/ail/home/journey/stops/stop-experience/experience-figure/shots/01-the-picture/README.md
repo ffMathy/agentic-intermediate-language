@@ -1,6 +1,6 @@
 # ExperienceFigure · the picture
 
-✅ **Holds.** At stop 3 (Experience) the accessibility tree shows img "Three frames: an empty board, X in the center, then O answers after 300 ms". Its text is "X O X 300 ms Given: vs computer When: X picks Then: O answers X's turn", so it contains "Given:", "vs computer", "When:", "X picks", "Then:", "O answers" and "300 ms". The screenshot shows the three boards with those captions and "300 ms" between the last two.
+✅ **Holds.** In stop 3 (Experience) the tree shows img "Three frames: an empty board, X in the center, then O answers after 300 ms". Its text is "X O X 300 ms Given: vs computer When: X picks Then: O answers X's turn", which contains Given:, vs computer, When:, X picks, Then:, O answers and 300 ms. The screenshot shows the same three frames and captions.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 

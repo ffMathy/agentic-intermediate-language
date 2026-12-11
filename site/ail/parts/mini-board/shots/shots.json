@@ -7,7 +7,7 @@
       "file": "01-marks/final.png",
       "doc": "01-marks/README.md",
       "ok": true,
-      "why": "The board shows exactly two marks: a blue X in the top-left square and a red O in the centre square. The other seven squares, including the whole bottom row, are empty. The image's accessible name is \"X O\". This matches \"X___O____\".",
+      "why": "With the marks \"X___O____\", the board draws exactly two marks: a blue X in the top-left square (square 0) and a red O in the centre (square 4). All seven other squares, including the whole bottom row, are empty. The image's accessible name is \"X O\".",
       "steps": [
         {
           "action": "make the window 1024 × 1100",
@@ -21,7 +21,7 @@
       "file": "02-numbers-in-empty-squares/final.png",
       "doc": "02-numbers-in-empty-squares/README.md",
       "ok": true,
-      "why": "With marks \"XXXOO____\" and numbers shown, the board draws X, X, X in the top row and O, O in the middle row. The empty squares show 5, 6, 7 and 8, and no other numbers appear on the board (the img is named \"X X X O O 5 6 7 8\").",
+      "why": "With marks \"XXXOO____\" the board shows X X X on the top row, O O on the middle row with 5 in its last square, and 6, 7, 8 on the bottom row. The tree reads \"X X X O O 5 6 7 8\": the numbers 5, 6, 7 and 8 are drawn and no others.",
       "steps": [
         {
           "action": "make the window 1024 × 1100",

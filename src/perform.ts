@@ -56,6 +56,11 @@ export interface Performance { node: string; runs: ScenarioRun[]; stop?: string 
 
 /** At most this many actions per scenario; then it has failed. */
 export const MAX_ACTIONS = 30;
+/** The most a run spec's `actions` may raise it to. */
+export const MAX_ACTIONS_LIMIT = 100;
+/** The actions an agent has in one scenario: the run spec's `actions`, else MAX_ACTIONS. */
+export const actionsOf = (actions?: number) =>
+  Number.isInteger(actions) && actions! > 0 ? Math.min(actions!, MAX_ACTIONS_LIMIT) : MAX_ACTIONS;
 /** At most this long, and this many screens, watched after one action. */
 export const MAX_WATCH = { ms: 10000, screens: 16 };
 /** The viewport the agent sees, and the screens are saved at. */
@@ -252,7 +257,7 @@ export function performTask(p: Project, n: AilNode, task: Task, url: string, at:
 const sig = (png: Buffer) => createHash("sha256").update(png).digest("hex");
 
 /** Where to perform: a browser and the app's URL, or a desktop app's display (its app already started there). */
-export interface PerformWhere { browser?: Browser; url?: string; display?: string }
+export interface PerformWhere { browser?: Browser; url?: string; display?: string; actions?: number }
 
 /**
  * Perform one task: in a fresh browser context from the app's start page, or on the desktop app's display as the app
@@ -277,7 +282,8 @@ export async function performScenario(p: Project, n: AilNode, task: Task, opts: 
   let last: string | null = null, unread = 0;
   let watched: PerformedStep[] = [];
   try {
-    for (let turn = 0; turn < MAX_ACTIONS; turn++) {
+    const max = actionsOf(opts.actions);
+    for (let turn = 0; turn < max; turn++) {
       await surface.settle();
       const png = await surface.shot();
       const reply = await opts.provider.complete({
@@ -327,7 +333,7 @@ export async function performScenario(p: Project, n: AilNode, task: Task, opts: 
       history.push(`${label}${a.note ? ` (you noted: ${a.note})` : ""} → ${result}`);
     }
     await surface.settle();
-    return run({ ok: false, why: `not decided after ${MAX_ACTIONS} actions`, final: await surface.shot(), steps });
+    return run({ ok: false, why: `not decided after ${max} actions`, final: await surface.shot(), steps });
   } finally {
     await surface.close();
   }

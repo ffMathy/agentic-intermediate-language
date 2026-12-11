@@ -298,7 +298,9 @@ into the platform (`svg`, `hash`, `tablist`) and say what it does in words.
   README, its scripts), ail tries what it answers, tells it what went wrong
   until it starts, and saves it in `ail.config.json`.
   A scenario it can't perform without guessing is a STOP question for the
-  spec, like the compiler's.
+  spec, like the compiler's. One it has not decided after 30 actions fails;
+  `actions` in the app's `run` gives it more (at most 100), for an app whose
+  scenarios set up their data with tools or move through menus and windows.
 - A part, a node the agent verifies whose `binds` lists `props` (a button,
   a layout, a code block), is performed in the app, where its users show it,
   or, when the target has one, on the **parts site**, which can set its

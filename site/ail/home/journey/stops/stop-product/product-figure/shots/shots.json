@@ -7,7 +7,7 @@
       "file": "01-the-picture/final.png",
       "doc": "01-the-picture/README.md",
       "ok": true,
-      "why": "In stop 2 (Product), an img named \"Each of the six promises is joined to the node that keeps it; promise 4 goes to ComputerPlayer\" is shown, and it contains the texts \"4 never loses\" and \"ComputerPlayer\". Both are visible in the figure, highlighted on the screen.",
+      "why": "In stop 2 (Product), an img named \"Each of the six promises is joined to the node that keeps it; promise 4 goes to ComputerPlayer\" is visible, and it contains the texts \"4 never loses\" and \"ComputerPlayer\" (row 4 is highlighted and joined by a dashed line to ComputerPlayer).",
       "steps": [
         {
           "action": "scroll to “Each of the six promises is joined to t…”",

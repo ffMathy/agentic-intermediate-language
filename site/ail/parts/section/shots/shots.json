@@ -7,7 +7,7 @@
       "file": "01-an-anchored-band/final.png",
       "doc": "01-an-anchored-band/README.md",
       "ok": true,
-      "why": "The part renders a region (\"region 'Journey'\") containing the text \"Hello\", on the page opened at #journey with the Given's id \"journey\". The accessibility tree doesn't expose ids, so the id itself isn't directly visible; it rests on the parts site's setup and the #journey anchor.",
+      "why": "The accessibility tree shows a region element (region \"Journey\") whose content is \"Hello\", and the screen shows the band with \"Hello\". The tree does not expose element ids, so the id \"journey\" is supported only by the page loading at the #journey anchor with this region as its only one.",
       "steps": [
         {
           "action": "go to /parts/section/an-anchored-band#journey",

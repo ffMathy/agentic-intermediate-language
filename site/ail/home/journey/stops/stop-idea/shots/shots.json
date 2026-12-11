@@ -7,7 +7,7 @@
       "file": "01-the-idea/final.png",
       "doc": "01-the-idea/README.md",
       "ok": true,
-      "why": "The first stop's article (the #stop-1 target of the \"1 Idea\" link) has the level 3 heading \"It starts with what the product owner wants.\" Its region \"What the product owner asked for\" shows all eight lines: the two game lines, then requirements 1 to 6. \"4. The computer never loses.\" is a highlighted mark, shown with a yellow background on screen.",
+      "why": "The first journey article (the one the \"1 Idea\" link targets as #stop-1) has the level 3 heading \"It starts with what the product owner wants.\". Its region \"What the product owner asked for\" shows eight lines in order: \"Tic-Tac-Toe: a quick, familiar game people can finish in under a minute,\", \"alone or with a friend on the same device.\", then requirements 1 to 6. \"4. The computer never loses.\" is a mark element, highlighted yellow on screen.",
       "steps": [
         {
           "action": "scroll to “It starts with what the product owner w…”",

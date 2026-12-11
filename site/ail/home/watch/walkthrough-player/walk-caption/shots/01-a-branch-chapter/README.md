@@ -1,6 +1,6 @@
 # WalkCaption · a branch chapter
 
-✅ **Holds.** The part shows "Chapter 7 of 10 · a branch off the main path". Below it is the level 3 heading "Branch: the spec must decide", and under that the caption "Suppose only what had changed."
+✅ **Holds.** The part shows "Chapter 7 of 10 · a branch off the main path". The level 3 heading reads "Branch: the spec must decide", and the paragraph under it reads "Suppose only what had changed."
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 

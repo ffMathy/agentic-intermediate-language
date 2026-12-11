@@ -1,6 +1,6 @@
 # StopExperience · the experience level
 
-✅ **Holds.** The third stop's article is the one the "3 Experience" link (#stop-3) points to. It has the level 3 heading "Experience level: what the player sees, as scenarios anyone can test." Its region "Experience-level spec excerpt" shows all eleven lines, from "node PlayAGame : flow   level: 2-experience" to "rejected a random pause because it makes behaviour unpredictable and tests slow". Only "the computer places an O" is highlighted (a mark).
+✅ **Holds.** The third stop (reached at #stop-3) has the level 3 heading "Experience level: what the player sees, as scenarios anyone can test." The region "Experience-level spec excerpt" shows all eleven lines, from "node PlayAGame : flow   level: 2-experience" to "rejected a random pause because it makes behaviour unpredictable and tests slow". "the computer places an O" is a mark, highlighted in yellow on screen.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 
@@ -21,8 +21,8 @@ And the region named "Experience-level spec excerpt" shows its eleven lines, wit
 
 _Each screen is the app just before the agent's action, or what it showed while the agent watched._
 
-1. before: scroll to “Experience level: what the player sees,…”<br>
-   <img src="step-01.png" width="320" alt="step 1: before: scroll to “Experience level: what the player sees,…”">
+1. before: click “3 Experience”<br>
+   <img src="step-01.png" width="320" alt="step 1: before: click “3 Experience”">
 
 2. before: scroll to “Experience-level spec excerpt”<br>
    <img src="step-02.png" width="320" alt="step 2: before: scroll to “Experience-level spec excerpt”">

@@ -7,7 +7,7 @@
       "file": "01-the-links-lead-to-the-right-places/final.png",
       "doc": "01-the-links-lead-to-the-right-places/README.md",
       "ok": true,
-      "why": "The navigation \"Sections\" in the banner holds the links \"The journey\", \"Watch it work\", \"Three readers\", \"How it builds\", \"Adopt an app\", \"Browse the specs\", \"Get started\", \"GitHub ↗\", in that order. Their hrefs are #journey, #watch, #readers, #loop, #adopt, #specs, #start and https://github.com/ffMathy/agentic-intermediate-language."
+      "why": "The banner's navigation \"Sections\" holds the links \"The journey\", \"Watch it work\", \"Three readers\", \"How it builds\", \"Adopt an app\", \"Browse the specs\", \"Get started\" and \"GitHub ↗\", in that order, and they go to #journey, #watch, #readers, #loop, #adopt, #specs, #start and https://github.com/ffMathy/agentic-intermediate-language."
     }
   ]
 }

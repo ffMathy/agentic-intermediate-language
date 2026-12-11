@@ -1,6 +1,6 @@
 # WalkthroughPlayer · picking a chapter
 
-✅ **Holds.** After pressing "Chapter 5: Rejected, then tried again", the heading read "Rejected, then tried again". That step was shown as current (bold), and the terminal showed its lines starting with "· WatchADemo: attempt 1 rejected". After pressing "Chapter 10: Everything checks out", the player shows "Chapter 10 of 10" and "Everything checks out", and the Next chapter button is greyed out as disabled.
+✅ **Holds.** Pressing "Chapter 5: Rejected, then tried again" showed the heading "Rejected, then tried again", with that chapter bold as the current step in the row. The terminal showed all three of its lines, starting with "· WatchADemo: attempt 1 rejected". Pressing "Chapter 10: Everything checks out" then showed "Chapter 10 of 10" and "Everything checks out", with the Next button greyed out (disabled), while Previous and Play stay active.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 
@@ -20,21 +20,30 @@ Then the button "Next chapter" is disabled
 
 - nothing typed or made beyond what the steps below show
 
-**Steps** (4)
+**Steps** (7)
 
 _Each screen is the app just before the agent's action, or what it showed while the agent watched._
 
-1. before: scroll to “Chapter 5: Rejected, then tried again”<br>
-   <img src="step-01.png" width="320" alt="step 1: before: scroll to “Chapter 5: Rejected, then tried again”">
+1. before: click “Watch it work”<br>
+   <img src="step-01.png" width="320" alt="step 1: before: click “Watch it work”">
 
-2. before: click “Chapter 5: Rejected, then tried again”<br>
-   <img src="step-02.png" width="320" alt="step 2: before: click “Chapter 5: Rejected, then tried again”">
+2. before: scroll to “Chapter 5: Rejected, then tried again”<br>
+   <img src="step-02.png" width="320" alt="step 2: before: scroll to “Chapter 5: Rejected, then tried again”">
 
-3. before: scroll to “WatchADemo: attempt 1 rejected”<br>
-   <img src="step-03.png" width="320" alt="step 3: before: scroll to “WatchADemo: attempt 1 rejected”">
+3. before: click “Chapter 5: Rejected, then tried again”<br>
+   <img src="step-03.png" width="320" alt="step 3: before: click “Chapter 5: Rejected, then tried again”">
 
-4. before: click “Chapter 10: Everything checks out”<br>
-   <img src="step-04.png" width="320" alt="step 4: before: click “Chapter 10: Everything checks out”">
+4. before: scroll to “Walkthrough player”<br>
+   <img src="step-04.png" width="320" alt="step 4: before: scroll to “Walkthrough player”">
+
+5. before: scroll to “· WatchADemo: attempt 1 rejected”<br>
+   <img src="step-05.png" width="320" alt="step 5: before: scroll to “· WatchADemo: attempt 1 rejected”">
+
+6. before: scroll to “Chapter 5: Rejected, then tried again”<br>
+   <img src="step-06.png" width="320" alt="step 6: before: scroll to “Chapter 5: Rejected, then tried again”">
+
+7. before: click “Chapter 10: Everything checks out”<br>
+   <img src="step-07.png" width="320" alt="step 7: before: click “Chapter 10: Everything checks out”">
 
 **The screen it ended on**
 

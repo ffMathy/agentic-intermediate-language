@@ -1,6 +1,6 @@
 # SpecEditor · readable before the editor loads
 
-✅ **Holds.** The page has a region named "Source of a.ail.md". It shows line 1 as "node A : fn   level: 3-system", in the code editor with AIL colours.
+✅ **Holds.** The region named "Source of a.ail.md" shows line 1 with the text "node A : fn   level: 3-system" in the editor.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 

@@ -1,6 +1,6 @@
 # ReadersTree · the stakeholder's level
 
-✅ **Holds.** The page shows an image named "The Tic-Tac-Toe spec tree, with the level written for the stakeholder highlighted". In the wide tree only "TicTacToe" is filled in solid green with bold light text. The other twelve nodes are pale with dashed borders and muted text. Below it is the paragraph "Simplified: the six parts inside BoardKit and UiKit are not drawn."
+✅ **Holds.** The image named "The Tic-Tac-Toe spec tree, with the level written for the stakeholder highlighted" is shown. In the wide tree only the TicTacToe node is filled (green, bold white text); all twelve other nodes are pale with dashed borders. The paragraph "Simplified: the six parts inside BoardKit and UiKit are not drawn." is shown below it.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 

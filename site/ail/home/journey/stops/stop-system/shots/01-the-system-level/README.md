@@ -1,6 +1,6 @@
 # StopSystem · the system level
 
-✅ **Holds.** In the fourth stop (the one the "4 System" link at #stop-4 points to), the level 3 heading reads "System level: the promise becomes an algorithm and a proof." The region "System-level spec excerpt" shows all fifteen lines on screen, from "node ComputerPlayer : fn level: 3-system @ai" down to "and assert that no game ends in a win for X". "never loses" is highlighted in the why, how and verify lines, and "no game against choose ends in a win for the other player" is highlighted on the invariant line.
+✅ **Holds.** The fourth article in the journey list (the one the "4 System" link points to as #stop-4) has the level 3 heading "System level: the promise becomes an algorithm and a proof." The region "System-level spec excerpt" shows all fifteen lines, from "node ComputerPlayer : fn   level: 3-system   @ai" through "and assert that no game ends in a win for X". "never loses" is highlighted in yellow in the why line, the because line and the verify line. The invariant "no game against choose ends in a win for the other player" is also highlighted, both on screen and as marks in the tree.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 

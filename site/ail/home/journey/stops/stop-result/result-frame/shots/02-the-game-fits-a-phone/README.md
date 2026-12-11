@@ -1,6 +1,6 @@
 # ResultFrame · the game fits a phone
 
-✅ **Holds.** At 375px wide, the dark frame shows the whole game with nothing cut off at either side. This screen shows the Play/Watch and Friend/Computer controls, the status line "X's turn" and all three board columns inside the frame. Scrolling to the bottom of the frame earlier showed the whole board, with no side clipped.
+✅ **Holds.** At 375px wide the dark frame shows the whole game. The status line "X's turn", all three columns of the 3×3 board and the "New game" button sit fully inside the frame, with space on both sides. The Play/Watch and Friend/Computer controls are not cut off either.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 
@@ -24,23 +24,23 @@ _Each screen is the app just before the agent's action, or what it showed while 
 1. before: make the window 375 × 740<br>
    <img src="step-01.png" width="320" alt="step 1: before: make the window 375 × 740">
 
-2. before: click “7 Play”<br>
-   <img src="step-02.png" width="320" alt="step 2: before: click “7 Play”">
+2. before: click “Try to beat the computer ↓”<br>
+   <img src="step-02.png" width="320" alt="step 2: before: click “Try to beat the computer ↓”">
 
-3. before: scroll to “Pick “Computer”, then play as X”<br>
-   <img src="step-03.png" width="320" alt="step 3: before: scroll to “Pick “Computer”, then play as X”">
+3. before: scroll to “Open the game full screen ↗”<br>
+   <img src="step-03.png" width="320" alt="step 3: before: scroll to “Open the game full screen ↗”">
 
-4. before: scroll to “Open the game full screen ↗”<br>
-   <img src="step-04.png" width="320" alt="step 4: before: scroll to “Open the game full screen ↗”">
+4. before: scroll to “Pick “Computer”, then play as X”<br>
+   <img src="step-04.png" width="320" alt="step 4: before: scroll to “Pick “Computer”, then play as X”">
 
-5. before: scroll to “Pick “Computer”, then play as X”<br>
-   <img src="step-05.png" width="320" alt="step 5: before: scroll to “Pick “Computer”, then play as X”">
+5. before: scroll to “Open the game full screen ↗”<br>
+   <img src="step-05.png" width="320" alt="step 5: before: scroll to “Open the game full screen ↗”">
 
-6. before: scroll to “Open the game full screen ↗”<br>
-   <img src="step-06.png" width="320" alt="step 6: before: scroll to “Open the game full screen ↗”">
+6. before: scroll to “Pick “Computer”, then play as X”<br>
+   <img src="step-06.png" width="320" alt="step 6: before: scroll to “Pick “Computer”, then play as X”">
 
-7. before: scroll to “Pick “Computer”, then play as X”<br>
-   <img src="step-07.png" width="320" alt="step 7: before: scroll to “Pick “Computer”, then play as X”">
+7. before: make the window 375 × 1000<br>
+   <img src="step-07.png" width="320" alt="step 7: before: make the window 375 × 1000">
 
 **The screen it ended on**
 

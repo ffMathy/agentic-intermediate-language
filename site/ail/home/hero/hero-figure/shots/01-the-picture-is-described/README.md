@@ -1,6 +1,6 @@
 # HeroFigure · the picture is described
 
-✅ **Holds.** The hero shows an img named "One sentence sinks through three levels of spec and comes out as code and a game board". Its contents include "Tic-Tac-Toe.", "The computer never loses.", "Product", "Experience" and "System", and all of them appear in the picture on screen.
+✅ **Holds.** The accessibility tree shows img "One sentence sinks through three levels of spec and comes out as code and a game board", whose text includes "Tic-Tac-Toe.", "The computer never loses.", "Product", "Experience" and "System". The screenshot shows the bubble with those texts and the three colored layers.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 

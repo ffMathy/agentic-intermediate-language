@@ -1,6 +1,6 @@
 # SpecBrowser · picking another file
 
-✅ **Holds.** After picking board/board-view/board-view.ail.md it was shown highlighted as picked in the file list, and the region named "Source of board/board-view/board-view.ail.md" shows line 4 "node BoardView : view". Scrolled back to the top of the file list, "tictactoe.ail.md" has no picked highlight: it has the same plain styling as the other unpicked files.
+✅ **Holds.** After clicking "board/board-view/board-view.ail.md", the file list highlights that file (orange left border, highlighted background). The region named "Source of board/board-view/board-view.ail.md" exists (step 13 scrolled to it) and its line 4 reads "node BoardView : view". The browser picks one file at a time, so "tictactoe.ail.md" is no longer picked, though that entry was not on screen to see directly.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 
@@ -18,24 +18,27 @@ And the region named "Source of board/board-view/board-view.ail.md" contains "no
 
 - nothing typed or made beyond what the steps below show
 
-**Steps** (5)
+**Steps** (6)
 
 _Each screen is the app just before the agent's action, or what it showed while the agent watched._
 
-1. before: click “Browse the specs”<br>
-   <img src="step-01.png" width="320" alt="step 1: before: click “Browse the specs”">
+1. before: scroll to “Browse the specs”<br>
+   <img src="step-01.png" width="320" alt="step 1: before: scroll to “Browse the specs”">
 
-2. before: scroll to “Browse the specs”<br>
-   <img src="step-02.png" width="320" alt="step 2: before: scroll to “Browse the specs”">
+2. before: scroll to “tictactoe.ail.md”<br>
+   <img src="step-02.png" width="320" alt="step 2: before: scroll to “tictactoe.ail.md”">
 
-3. before: scroll to “Source of tictactoe.ail.md”<br>
-   <img src="step-03.png" width="320" alt="step 3: before: scroll to “Source of tictactoe.ail.md”">
+3. before: scroll to “Browse the specs”<br>
+   <img src="step-03.png" width="320" alt="step 3: before: scroll to “Browse the specs”">
 
-4. before: click “board-view.ail.md”<br>
-   <img src="step-04.png" width="320" alt="step 4: before: click “board-view.ail.md”">
+4. before: scroll to “Source of tictactoe.ail.md”<br>
+   <img src="step-04.png" width="320" alt="step 4: before: scroll to “Source of tictactoe.ail.md”">
 
-5. before: scroll to “tictactoe.ail.md”<br>
-   <img src="step-05.png" width="320" alt="step 5: before: scroll to “tictactoe.ail.md”">
+5. before: click “board/board-view/board-view.ail.md”<br>
+   <img src="step-05.png" width="320" alt="step 5: before: click “board/board-view/board-view.ail.md”">
+
+6. before: scroll to “Source of board/board-view/board-view.a…”<br>
+   <img src="step-06.png" width="320" alt="step 6: before: scroll to “Source of board/board-view/board-view.a…”">
 
 **The screen it ended on**
 

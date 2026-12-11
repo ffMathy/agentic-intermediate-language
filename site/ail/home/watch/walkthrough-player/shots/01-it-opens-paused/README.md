@@ -1,6 +1,6 @@
 # WalkthroughPlayer · it opens paused
 
-✅ **Holds.** The player opens paused. The "ail build" tab is highlighted as selected, and the time reads "0:06 / 1:25". The terminal shows "$ ail build", and the large "Play the walkthrough (1:25)" button is over the stage. Earlier screens of the same player showed the chapter heading "The spec changes, not code", "Chapter 1 of 10" and the "Play" button.
+✅ **Holds.** When the page opens, the player shows the "ail build" tab selected, the chapter heading "The spec changes, not code", "Chapter 1 of 10", the terminal line "$ ail build" and the time "0:06 / 1:25". The large "Play the walkthrough (1:25)" button covers the terminal, and the "Play" control button is shown. I saw all of these without pressing anything.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 

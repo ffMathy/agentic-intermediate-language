@@ -1,6 +1,6 @@
 # Section · an anchored band
 
-✅ **Holds.** The part renders a region ("region 'Journey'") containing the text "Hello", on the page opened at #journey with the Given's id "journey". The accessibility tree doesn't expose ids, so the id itself isn't directly visible; it rests on the parts site's setup and the #journey anchor.
+✅ **Holds.** The accessibility tree shows a region element (region "Journey") whose content is "Hello", and the screen shows the band with "Hello". The tree does not expose element ids, so the id "journey" is supported only by the page loading at the #journey anchor with this region as its only one.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 

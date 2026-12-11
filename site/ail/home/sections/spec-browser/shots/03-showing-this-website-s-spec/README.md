@@ -1,6 +1,6 @@
 # SpecBrowser · showing this website's spec
 
-✅ **Holds.** After picking "This website", its button is shown with the picked background and the demo's is not. The first file, site.ail.md, is highlighted in the file list and its source ("# The AIL website") is in the editor. The size line reads "64 nodes in 64 files, 90 screenshots", the website's own counts.
+✅ **Holds.** After the click, the "This website" tab has the picked style (filled background, light text) and "Tic-Tac-Toe demo" does not. The file list starts with "site.ail.md", which is highlighted as picked. The editor shows that file from the top, beginning with "# The AIL website". The size line reads "65 nodes in 65 files, 90 screenshots", which are the website's counts, not the demo's. I could not count the nodes and files myself to confirm the numbers.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 
@@ -18,7 +18,7 @@ And the size line reads the website's number of nodes and of files
 
 - nothing typed or made beyond what the steps below show
 
-**Steps** (3)
+**Steps** (2)
 
 _Each screen is the app just before the agent's action, or what it showed while the agent watched._
 
@@ -27,9 +27,6 @@ _Each screen is the app just before the agent's action, or what it showed while 
 
 2. before: click “This website”<br>
    <img src="step-02.png" width="320" alt="step 2: before: click “This website”">
-
-3. before: scroll to “This website”<br>
-   <img src="step-03.png" width="320" alt="step 3: before: scroll to “This website”">
 
 **The screen it ended on**
 

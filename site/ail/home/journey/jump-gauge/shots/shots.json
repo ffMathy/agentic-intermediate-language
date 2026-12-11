@@ -7,7 +7,7 @@
       "file": "01-every-pill-leads-to-its-stop/final.png",
       "doc": "01-every-pill-leads-to-its-stop/README.md",
       "ok": true,
-      "why": "The navigation \"Journey stops\" holds seven links in order: \"1 Idea\", \"2 Product\", \"3 Experience\", \"4 System\", \"5 Build\", \"6 Proof\" and \"7 Play\". They point to \"#stop-1\" through \"#stop-7\" in that order. The screen shows the seven pills under the journey introduction.",
+      "why": "The navigation \"Journey stops\" holds the links \"1 Idea\", \"2 Product\", \"3 Experience\", \"4 System\", \"5 Build\", \"6 Proof\" and \"7 Play\", in that order. Their hrefs are \"#stop-1\" through \"#stop-7\" in the same order. All seven pills are visible on screen.",
       "steps": [
         {
           "action": "scroll to “Journey stops”",
@@ -21,10 +21,10 @@
       "file": "02-the-gauge-shows-which-stops-are-the-spec/final.png",
       "doc": "02-the-gauge-shows-which-stops-are-the-spec/README.md",
       "ok": true,
-      "why": "In the navigation \"Journey stops\", the accessibility tree lists the link \"1 Idea\", then the text \"The spec: three levels\", then the links \"2 Product\" to \"4 System\", then the text \"What it becomes\", then the links \"5 Build\" to \"7 Play\". On screen, the label \"THE SPEC: THREE LEVELS\" (uppercased by CSS) sits above the pills 2 Product, 3 Experience and 4 System. The label \"WHAT IT BECOMES\" sits above 5 Build, 6 Proof and 7 Play.",
+      "why": "The navigation \"Journey stops\" lists \"1 Idea\", then the text \"The spec: three levels\" before \"2 Product\", and the text \"What it becomes\" before \"5 Build\". On screen the labels \"THE SPEC: THREE LEVELS\" and \"WHAT IT BECOMES\" sit above pill 2 and pill 5.",
       "steps": [
         {
-          "action": "scroll to “Journey stops”",
+          "action": "scroll to “2 Product”",
           "file": "02-the-gauge-shows-which-stops-are-the-spec/step-01.png"
         }
       ]

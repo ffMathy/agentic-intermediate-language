@@ -1,6 +1,6 @@
 # Hero · the links go to the right places
 
-✅ **Holds.** In the hero, the link "Follow the sentence ↓" has href "#journey", "Try to beat the computer ↓" has href "#stop-7", and "View on GitHub ↗" has href "https://github.com/ffMathy/agentic-intermediate-language", which is the repository the spec binds it to.
+✅ **Holds.** On the open page, the Hero's link "Follow the sentence ↓" points to "#journey", "Try to beat the computer ↓" points to "#stop-7", and "View on GitHub ↗" points to https://github.com/ffMathy/agentic-intermediate-language, the repository the spec binds.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 

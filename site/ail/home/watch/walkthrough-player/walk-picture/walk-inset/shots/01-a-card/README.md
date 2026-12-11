@@ -1,6 +1,6 @@
 # WalkInset · a card
 
-✅ **Holds.** The card shows "Compile context: WatchADemo", then "Target, design tokens, glossary" and "Why chain: TicTacToe → App" below it, each as its own paragraph on its own line.
+✅ **Holds.** The card shows "Compile context: WatchADemo" as its label. Below it are "Target, design tokens, glossary" and "Why chain: TicTacToe → App", each in its own paragraph on its own line, in that order.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 

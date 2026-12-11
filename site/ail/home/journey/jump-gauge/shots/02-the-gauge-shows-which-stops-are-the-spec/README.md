@@ -1,6 +1,6 @@
 # JumpGauge · the gauge shows which stops are the spec
 
-✅ **Holds.** In the navigation "Journey stops", the accessibility tree lists the link "1 Idea", then the text "The spec: three levels", then the links "2 Product" to "4 System", then the text "What it becomes", then the links "5 Build" to "7 Play". On screen, the label "THE SPEC: THREE LEVELS" (uppercased by CSS) sits above the pills 2 Product, 3 Experience and 4 System. The label "WHAT IT BECOMES" sits above 5 Build, 6 Proof and 7 Play.
+✅ **Holds.** The navigation "Journey stops" lists "1 Idea", then the text "The spec: three levels" before "2 Product", and the text "What it becomes" before "5 Build". On screen the labels "THE SPEC: THREE LEVELS" and "WHAT IT BECOMES" sit above pill 2 and pill 5.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 
@@ -20,8 +20,8 @@ Then the navigation named "Journey stops" shows the text "The spec: three levels
 
 _Each screen is the app just before the agent's action, or what it showed while the agent watched._
 
-1. before: scroll to “Journey stops”<br>
-   <img src="step-01.png" width="320" alt="step 1: before: scroll to “Journey stops”">
+1. before: scroll to “2 Product”<br>
+   <img src="step-01.png" width="320" alt="step 1: before: scroll to “2 Product”">
 
 **The screen it ended on**
 

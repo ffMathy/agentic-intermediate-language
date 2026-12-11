@@ -1,6 +1,6 @@
 # CodeBlock · a long line wraps under itself
 
-✅ **Holds.** The region "Spec excerpt" shows the whole line wrapped inside the panel: "because an instant" / "answer feels like" / "the player's own" / "move did nothing". No word is cut off and every row ends inside the panel, so it does not scroll sideways. Characters are about 7px wide and the text starts at 16px. "because" starts at x≈44, which is 4 characters in. The wrapped rows start at x≈72, which is 8 characters from the left edge and 4 further in than "because".
+✅ **Holds.** The region "Spec excerpt" shows the whole line over four rows: "because an instant" / "answer feels like" / "the player's own" / "move did nothing". No word is cut off and nothing runs past the panel's right edge, so there is no sideways scroll. The first row's "because" starts at x≈44, 4ch from the text edge (x≈16 plus 4×7px). The wrapped rows start at x≈72, 8ch from the left edge and 4ch further in than "because".
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 

@@ -7,7 +7,7 @@
       "file": "01-a-stale-chapter/final.png",
       "doc": "01-a-stale-chapter/README.md",
       "ok": true,
-      "why": "The img is named \"Tic-Tac-Toe spec · 16 nodes: TicTacToe: up to date; App: out of date; PlayAGame: up to date; WatchADemo: out of date; …; ComputerPlayer: up to date\", listing all 16 nodes in drawing order. The App and WatchADemo boxes read \"stale\", and the Rules box reads \"✓ fresh\"."
+      "why": "The image is named \"Tic-Tac-Toe spec · 16 nodes: TicTacToe: up to date; App: out of date; PlayAGame: up to date; WatchADemo: out of date; … ComputerPlayer: up to date\", listing all 16 nodes in the spec's drawing order. The App and WatchADemo boxes read \"stale\", and the Rules box reads \"✓ fresh\"."
     },
     {
       "test": "nodes with no spec yet",
@@ -15,7 +15,7 @@
       "file": "02-nodes-with-no-spec-yet/final.png",
       "doc": "02-nodes-with-no-spec-yet/README.md",
       "ok": true,
-      "why": "The PlayAGame box reads \"the slice\", and its label says \"PlayAGame: the slice being adopted\". The App box shows only \"App\" with a dotted outline and no word. The legend's first item is \"no spec yet\"."
+      "why": "The PlayAGame box reads \"the slice\" under its name, and the App box shows only \"App\" with a dotted outline and no word. The image label says \"App: no spec yet; PlayAGame: the slice being adopted\". The legend list has the items \"no spec yet\" and \"the slice being adopted\"."
     }
   ]
 }

@@ -1,6 +1,6 @@
 # StopProduct · the product level
 
-✅ **Holds.** The second journey stop (the article that the "2 Product" link #stop-2 points to) has the level 3 heading "Product level: each requirement becomes a promise with an owner." Its region "Product-level spec excerpt" shows all eleven lines: "node TicTacToe : system level: 1-product", "…", "what", claims 1–6 each with their refined-by, "entry App" and "children App, BoardKit, Engine, UiKit". Only "4. The computer never loses." and "refined-by: ComputerPlayer" are marked, shown highlighted in yellow.
+✅ **Holds.** The second stop's article (the target of the '2 Product' link, #stop-2) has the level 3 heading "Product level: each requirement becomes a promise with an owner." Its region "Product-level spec excerpt" shows the eleven lines, from "node TicTacToe : system level: 1-product" through "children App, BoardKit, Engine, UiKit". The only marks are "4. The computer never loses." and "refined-by: ComputerPlayer", both visibly highlighted.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 

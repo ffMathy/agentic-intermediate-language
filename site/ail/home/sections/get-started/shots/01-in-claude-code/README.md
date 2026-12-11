@@ -1,6 +1,6 @@
 # GetStarted · in Claude Code
 
-✅ **Holds.** The card "In Claude Code" shows "/plugin marketplace add ffMathy/agentic-intermediate-language" first, then "/plugin install ail@agentic-intermediate-language", each with its own Copy button. Both appear in that order under the subtitle "No API key. It runs on your Claude subscription."
+✅ **Holds.** The card "In Claude Code" shows two commands, each with its own Copy button. First is "/plugin marketplace add ffMathy/agentic-intermediate-language", then below it "/plugin install ail@agentic-intermediate-language", in that order.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 

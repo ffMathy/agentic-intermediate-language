@@ -1,6 +1,6 @@
 # SpecBrowser · the language is defined
 
-✅ **Holds.** In the specs section, the line under the browser has a link "the language definition". Clicking it opened https://github.com/ffMathy/agentic-intermediate-language/blob/main/docs/language.md, which shows the heading "The AIL language". That is the language definition, as the spec states.
+✅ **Holds.** In the specs section, under the browser, the link "the language definition" was clicked. It opened https://github.com/ffMathy/agentic-intermediate-language/blob/main/docs/language.md, which shows the heading "The AIL language" and says it is the definition of AIL.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 

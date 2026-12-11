@@ -1,6 +1,6 @@
 # Stack · children keep their order
 
-✅ **Holds.** The Stack shows its children "a", "b" and "c" in a column, in that order from top to bottom, as given.
+✅ **Holds.** The Stack shows its children "a", "b" and "c" in that order, top to bottom (accessibility tree: "a b c").
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 

@@ -1,6 +1,6 @@
 # CodeBlock · shown exactly
 
-✅ **Holds.** The region named "Sample" shows two lines, each on its own line. The first reads "a  b": 'b' sits three character widths after 'a', so both spaces are kept. The second reads "  c": 'c' starts two character widths in from 'a', so its two leading spaces are kept. Nothing else is in the region.
+✅ **Holds.** The region named "Sample" shows two lines, each on its own row. The first reads "a  b" with a wide two-space gap between a and b. The second reads "  c", indented by its two leading spaces, so c starts about two characters in, under the gap.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 

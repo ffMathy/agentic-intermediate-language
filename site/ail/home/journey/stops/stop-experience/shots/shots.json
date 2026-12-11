@@ -7,10 +7,10 @@
       "file": "01-the-experience-level/final.png",
       "doc": "01-the-experience-level/README.md",
       "ok": true,
-      "why": "The third stop's article is the one the \"3 Experience\" link (#stop-3) points to. It has the level 3 heading \"Experience level: what the player sees, as scenarios anyone can test.\" Its region \"Experience-level spec excerpt\" shows all eleven lines, from \"node PlayAGame : flow   level: 2-experience\" to \"rejected a random pause because it makes behaviour unpredictable and tests slow\". Only \"the computer places an O\" is highlighted (a mark).",
+      "why": "The third stop (reached at #stop-3) has the level 3 heading \"Experience level: what the player sees, as scenarios anyone can test.\" The region \"Experience-level spec excerpt\" shows all eleven lines, from \"node PlayAGame : flow   level: 2-experience\" to \"rejected a random pause because it makes behaviour unpredictable and tests slow\". \"the computer places an O\" is a mark, highlighted in yellow on screen.",
       "steps": [
         {
-          "action": "scroll to “Experience level: what the player sees,…”",
+          "action": "click “3 Experience”",
           "file": "01-the-experience-level/step-01.png"
         },
         {

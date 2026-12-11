@@ -1,6 +1,6 @@
 # AgentCards · in Cursor
 
-✅ **Holds.** The card "In Cursor" shows the command "git clone https://github.com/ffMathy/agentic-intermediate-language ~/.cursor/plugins/local/ail" with its own Copy button. Below it, the card says "Then run Developer: Reload Window. Teams can import the repository as a team marketplace instead."
+✅ **Holds.** The card "In Cursor" shows the command "git clone https://github.com/ffMathy/agentic-intermediate-language ~/.cursor/plugins/local/ail" (wrapped over three lines, with its own Copy button), followed by "Then run Developer: Reload Window. Teams can import the repository as a team marketplace instead. The same skill, commands and hooks as in Claude Code."
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 
@@ -17,12 +17,15 @@ And it says to reload the window afterwards, and that teams can import the repos
 
 - nothing typed or made beyond what the steps below show
 
-**Steps** (1)
+**Steps** (2)
 
 _Each screen is the app just before the agent's action, or what it showed while the agent watched._
 
-1. before: scroll to “In Cursor”<br>
-   <img src="step-01.png" width="320" alt="step 1: before: scroll to “In Cursor”">
+1. before: click “Get started”<br>
+   <img src="step-01.png" width="320" alt="step 1: before: click “Get started”">
+
+2. before: scroll to “In Cursor”<br>
+   <img src="step-02.png" width="320" alt="step 2: before: scroll to “In Cursor”">
 
 **The screen it ended on**
 

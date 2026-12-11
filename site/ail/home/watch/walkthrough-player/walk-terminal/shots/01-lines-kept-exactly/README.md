@@ -1,6 +1,6 @@
 # WalkTerminal · lines kept exactly
 
-✅ **Holds.** The "Terminal output" region shows exactly two lines, "$ ail build" and "✓ spec     no errors", each on its own line. The wide gap between "spec" and "no errors" is kept on screen. The first line's prompt "$ " is drawn in the thread colour, apart from "ail build", so it is a part of its own.
+✅ **Holds.** The region "Terminal output" shows "$ ail build" and "✓ spec     no errors" on two separate lines, with the run of spaces between "spec" and "no errors" kept on screen. The prompt "$" is shown in the thread colour and "ail build" in the plain code colour, so the prompt is a separate part of the first line.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 

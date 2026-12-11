@@ -1,6 +1,6 @@
 # AdoptFigure · the picture
 
-✅ **Holds.** In the Adopt section an image named "An existing app is described by an AIL spec, which builds a new app; the same checks pass on both" is shown. I scrolled to it by that name. Its three boxes read "Your app today", "AIL spec" and "Your app, rebuilt", joined by arrows, with "✓ the same checks pass on both" beneath.
+✅ **Holds.** The Adopt section shows the image named "An existing app is described by an AIL spec, which builds a new app; the same checks pass on both" (my scroll to it by that name worked). Its three boxes read "Your app today", "AIL spec" and "Your app, rebuilt", joined by "adopt" and "build" arrows, with "✓ the same checks pass on both" below the row.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 

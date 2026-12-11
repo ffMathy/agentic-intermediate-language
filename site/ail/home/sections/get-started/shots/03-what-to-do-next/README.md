@@ -19,26 +19,26 @@ And under the cards, the link "Read the Tic-Tac-Toe spec" leads to the example's
 
 **Steps** (6)
 
-_Each screen is the app just before the agent's action, or what it showed while the agent watched._
+_Each screen is the app after what happened before it: the agent's action, or a moment while the agent watched._
 
-1. before: scroll to “Start in two minutes”<br>
-   <img src="step-01.png" width="320" alt="step 1: before: scroll to “Start in two minutes”">
+1. at the start<br>
+   <img src="step-01.png" width="512" alt="step 1: at the start">
 
-2. before: scroll to “Read the Tic-Tac-Toe spec”<br>
-   <img src="step-02.png" width="320" alt="step 2: before: scroll to “Read the Tic-Tac-Toe spec”">
+2. after: scroll to “Start in two minutes”<br>
+   <img src="step-02.png" width="512" alt="step 2: after: scroll to “Start in two minutes”">
 
-3. before: click “Read the Tic-Tac-Toe spec”<br>
-   <img src="step-03.png" width="320" alt="step 3: before: click “Read the Tic-Tac-Toe spec”">
+3. after: scroll to “Read the Tic-Tac-Toe spec”<br>
+   <img src="step-03.png" width="512" alt="step 3: after: scroll to “Read the Tic-Tac-Toe spec”">
 
-4. before: go to http://localhost:4175/#start<br>
-   <img src="step-04.png" width="320" alt="step 4: before: go to http://localhost:4175/#start">
+4. after: click “Read the Tic-Tac-Toe spec”<br>
+   <img src="step-04.png" width="512" alt="step 4: after: click “Read the Tic-Tac-Toe spec”">
 
-5. before: scroll to “Read the Tic-Tac-Toe spec”<br>
-   <img src="step-05.png" width="320" alt="step 5: before: scroll to “Read the Tic-Tac-Toe spec”">
+5. after: go to http://localhost:4175/#start<br>
+   <img src="step-05.png" width="512" alt="step 5: after: go to http://localhost:4175/#start">
 
-6. before: click “View on GitHub ↗”<br>
-   <img src="step-06.png" width="320" alt="step 6: before: click “View on GitHub ↗”">
+6. after: scroll to “Read the Tic-Tac-Toe spec”<br>
+   <img src="step-06.png" width="512" alt="step 6: after: scroll to “Read the Tic-Tac-Toe spec”">
 
-**The screen it ended on**
+**The screen it ended on**, after: click “View on GitHub ↗”
 
-<img src="final.png" width="480" alt="what to do next: the final screen">
+<img src="final.png" width="512" alt="what to do next: the final screen">

@@ -290,7 +290,7 @@ export const specProjects: SpecProject[] = [
         "doc": "app/demo/shots/01-the-demo-starts-on-its-own/README.md",
         "steps": [
           {
-            "caption": "before: click “Watch”",
+            "caption": "at the start",
             "path": "app/demo/shots/01-the-demo-starts-on-its-own/step-01.png",
             "src": shot1
           },
@@ -316,7 +316,7 @@ export const specProjects: SpecProject[] = [
         "doc": "app/demo/shots/02-the-computer-plays-both-sides/README.md",
         "steps": [
           {
-            "caption": "before: click “Watch”",
+            "caption": "at the start",
             "path": "app/demo/shots/02-the-computer-plays-both-sides/step-01.png",
             "src": shot5
           },
@@ -362,7 +362,7 @@ export const specProjects: SpecProject[] = [
         "doc": "app/demo/shots/03-perfect-play-ends-in-a-draw/README.md",
         "steps": [
           {
-            "caption": "before: click “Watch”",
+            "caption": "at the start",
             "path": "app/demo/shots/03-perfect-play-ends-in-a-draw/step-01.png",
             "src": shot13
           },
@@ -433,17 +433,17 @@ export const specProjects: SpecProject[] = [
         "doc": "app/demo/shots/04-watch-again/README.md",
         "steps": [
           {
-            "caption": "before: click “Watch”",
+            "caption": "at the start",
             "path": "app/demo/shots/04-watch-again/step-01.png",
             "src": shot26
           },
           {
-            "caption": "before: wait 6.5 s",
+            "caption": "after: click “Watch”",
             "path": "app/demo/shots/04-watch-again/step-02.png",
             "src": shot27
           },
           {
-            "caption": "before: click “Watch again”",
+            "caption": "after: wait 6.5 s",
             "path": "app/demo/shots/04-watch-again/step-03.png",
             "src": shot28
           },
@@ -484,7 +484,7 @@ export const specProjects: SpecProject[] = [
         "doc": "app/play/choose-opponent/shots/01-switching-to-the-computer/README.md",
         "steps": [
           {
-            "caption": "before: click “Computer”",
+            "caption": "at the start",
             "path": "app/play/choose-opponent/shots/01-switching-to-the-computer/step-01.png",
             "src": shot35
           }
@@ -500,7 +500,7 @@ export const specProjects: SpecProject[] = [
         "doc": "app/play/new-game-button/shots/01-pressing-it/README.md",
         "steps": [
           {
-            "caption": "before: click “New game”",
+            "caption": "at the start",
             "path": "app/play/new-game-button/shots/01-pressing-it/step-01.png",
             "src": shot37
           }
@@ -516,7 +516,7 @@ export const specProjects: SpecProject[] = [
         "doc": "app/play/shots/01-x-always-starts/README.md",
         "steps": [
           {
-            "caption": "before: click “New game”",
+            "caption": "at the start",
             "path": "app/play/shots/01-x-always-starts/step-01.png",
             "src": shot39
           }
@@ -532,7 +532,7 @@ export const specProjects: SpecProject[] = [
         "doc": "app/play/shots/02-taking-turns/README.md",
         "steps": [
           {
-            "caption": "before: click “Row 2, column 2, empty”",
+            "caption": "at the start",
             "path": "app/play/shots/02-taking-turns/step-01.png",
             "src": shot41
           }
@@ -548,12 +548,12 @@ export const specProjects: SpecProject[] = [
         "doc": "app/play/shots/03-a-taken-square-can-t-be-picked/README.md",
         "steps": [
           {
-            "caption": "before: click “Row 2, column 2, empty”",
+            "caption": "at the start",
             "path": "app/play/shots/03-a-taken-square-can-t-be-picked/step-01.png",
             "src": shot43
           },
           {
-            "caption": "before: click “Row 2, column 2, X”",
+            "caption": "after: click “Row 2, column 2, empty”",
             "path": "app/play/shots/03-a-taken-square-can-t-be-picked/step-02.png",
             "src": shot44
           }
@@ -569,27 +569,27 @@ export const specProjects: SpecProject[] = [
         "doc": "app/play/shots/04-winning/README.md",
         "steps": [
           {
-            "caption": "before: click “Row 1, column 1, empty”",
+            "caption": "at the start",
             "path": "app/play/shots/04-winning/step-01.png",
             "src": shot46
           },
           {
-            "caption": "before: click “Row 2, column 2, empty”",
+            "caption": "after: click “Row 1, column 1, empty”",
             "path": "app/play/shots/04-winning/step-02.png",
             "src": shot47
           },
           {
-            "caption": "before: click “Row 1, column 2, empty”",
+            "caption": "after: click “Row 2, column 2, empty”",
             "path": "app/play/shots/04-winning/step-03.png",
             "src": shot48
           },
           {
-            "caption": "before: click “Row 3, column 1, empty”",
+            "caption": "after: click “Row 1, column 2, empty”",
             "path": "app/play/shots/04-winning/step-04.png",
             "src": shot49
           },
           {
-            "caption": "before: click “Row 1, column 3, empty”",
+            "caption": "after: click “Row 3, column 1, empty”",
             "path": "app/play/shots/04-winning/step-05.png",
             "src": shot50
           }
@@ -605,47 +605,47 @@ export const specProjects: SpecProject[] = [
         "doc": "app/play/shots/05-draw/README.md",
         "steps": [
           {
-            "caption": "before: click “Row 1, column 1, empty”",
+            "caption": "at the start",
             "path": "app/play/shots/05-draw/step-01.png",
             "src": shot52
           },
           {
-            "caption": "before: click “Row 1, column 2, empty”",
+            "caption": "after: click “Row 1, column 1, empty”",
             "path": "app/play/shots/05-draw/step-02.png",
             "src": shot53
           },
           {
-            "caption": "before: click “Row 1, column 3, empty”",
+            "caption": "after: click “Row 1, column 2, empty”",
             "path": "app/play/shots/05-draw/step-03.png",
             "src": shot54
           },
           {
-            "caption": "before: click “Row 2, column 2, empty”",
+            "caption": "after: click “Row 1, column 3, empty”",
             "path": "app/play/shots/05-draw/step-04.png",
             "src": shot55
           },
           {
-            "caption": "before: click “Row 2, column 1, empty”",
+            "caption": "after: click “Row 2, column 2, empty”",
             "path": "app/play/shots/05-draw/step-05.png",
             "src": shot56
           },
           {
-            "caption": "before: click “Row 2, column 3, empty”",
+            "caption": "after: click “Row 2, column 1, empty”",
             "path": "app/play/shots/05-draw/step-06.png",
             "src": shot57
           },
           {
-            "caption": "before: click “Row 3, column 2, empty”",
+            "caption": "after: click “Row 2, column 3, empty”",
             "path": "app/play/shots/05-draw/step-07.png",
             "src": shot58
           },
           {
-            "caption": "before: click “Row 3, column 1, empty”",
+            "caption": "after: click “Row 3, column 2, empty”",
             "path": "app/play/shots/05-draw/step-08.png",
             "src": shot59
           },
           {
-            "caption": "before: click “Row 3, column 3, empty”",
+            "caption": "after: click “Row 3, column 1, empty”",
             "path": "app/play/shots/05-draw/step-09.png",
             "src": shot60
           }
@@ -661,32 +661,32 @@ export const specProjects: SpecProject[] = [
         "doc": "app/play/shots/06-new-game/README.md",
         "steps": [
           {
-            "caption": "before: click “Row 1, column 1, empty”",
+            "caption": "at the start",
             "path": "app/play/shots/06-new-game/step-01.png",
             "src": shot62
           },
           {
-            "caption": "before: click “Row 2, column 1, empty”",
+            "caption": "after: click “Row 1, column 1, empty”",
             "path": "app/play/shots/06-new-game/step-02.png",
             "src": shot63
           },
           {
-            "caption": "before: click “Row 1, column 2, empty”",
+            "caption": "after: click “Row 2, column 1, empty”",
             "path": "app/play/shots/06-new-game/step-03.png",
             "src": shot64
           },
           {
-            "caption": "before: click “Row 2, column 2, empty”",
+            "caption": "after: click “Row 1, column 2, empty”",
             "path": "app/play/shots/06-new-game/step-04.png",
             "src": shot65
           },
           {
-            "caption": "before: click “Row 1, column 3, empty”",
+            "caption": "after: click “Row 2, column 2, empty”",
             "path": "app/play/shots/06-new-game/step-05.png",
             "src": shot66
           },
           {
-            "caption": "before: click “New game”",
+            "caption": "after: click “Row 1, column 3, empty”",
             "path": "app/play/shots/06-new-game/step-06.png",
             "src": shot67
           }
@@ -702,12 +702,12 @@ export const specProjects: SpecProject[] = [
         "doc": "app/play/shots/07-the-computer-answers/README.md",
         "steps": [
           {
-            "caption": "before: click “Computer”",
+            "caption": "at the start",
             "path": "app/play/shots/07-the-computer-answers/step-01.png",
             "src": shot69
           },
           {
-            "caption": "before: click “Row 2, column 2, empty”",
+            "caption": "after: click “Computer”",
             "path": "app/play/shots/07-the-computer-answers/step-02.png",
             "src": shot70
           },
@@ -753,7 +753,7 @@ export const specProjects: SpecProject[] = [
         "doc": "app/shots/01-switching-to-the-demo/README.md",
         "steps": [
           {
-            "caption": "before: click “Watch”",
+            "caption": "at the start",
             "path": "app/shots/01-switching-to-the-demo/step-01.png",
             "src": shot78
           },
@@ -784,22 +784,22 @@ export const specProjects: SpecProject[] = [
         "doc": "app/shots/02-switching-back-starts-a-new-game/README.md",
         "steps": [
           {
-            "caption": "before: click “Row 2, column 2, empty”",
+            "caption": "at the start",
             "path": "app/shots/02-switching-back-starts-a-new-game/step-01.png",
             "src": shot83
           },
           {
-            "caption": "before: click “Row 1, column 1, empty”",
+            "caption": "after: click “Row 2, column 2, empty”",
             "path": "app/shots/02-switching-back-starts-a-new-game/step-02.png",
             "src": shot84
           },
           {
-            "caption": "before: click “Watch”",
+            "caption": "after: click “Row 1, column 1, empty”",
             "path": "app/shots/02-switching-back-starts-a-new-game/step-03.png",
             "src": shot85
           },
           {
-            "caption": "before: click “Play”",
+            "caption": "after: click “Watch”",
             "path": "app/shots/02-switching-back-starts-a-new-game/step-04.png",
             "src": shot86
           }
@@ -815,7 +815,7 @@ export const specProjects: SpecProject[] = [
         "doc": "board/board-view/shots/01-picking-an-empty-square/README.md",
         "steps": [
           {
-            "caption": "before: click “Row 2, column 2, empty”",
+            "caption": "at the start",
             "path": "board/board-view/shots/01-picking-an-empty-square/step-01.png",
             "src": shot88
           }
@@ -831,7 +831,7 @@ export const specProjects: SpecProject[] = [
         "doc": "board/board-view/shots/02-a-taken-square-does-nothing/README.md",
         "steps": [
           {
-            "caption": "before: click “Row 2, column 2, X”",
+            "caption": "at the start",
             "path": "board/board-view/shots/02-a-taken-square-does-nothing/step-01.png",
             "src": shot90
           }
@@ -887,7 +887,7 @@ export const specProjects: SpecProject[] = [
         "doc": "ui/button/shots/01-pressing/README.md",
         "steps": [
           {
-            "caption": "before: click “New game”",
+            "caption": "at the start",
             "path": "ui/button/shots/01-pressing/step-01.png",
             "src": shot96
           }
@@ -903,7 +903,7 @@ export const specProjects: SpecProject[] = [
         "doc": "ui/segmented/shots/01-picking-another-option/README.md",
         "steps": [
           {
-            "caption": "before: click “Computer”",
+            "caption": "at the start",
             "path": "ui/segmented/shots/01-picking-another-option/step-01.png",
             "src": shot98
           }
@@ -1046,7 +1046,7 @@ export const specProjects: SpecProject[] = [
       },
       {
         "path": "home/review/sample-pull-request/sample-pull-request.ail.md",
-        "text": "# Sample pull request\n\n```ail\nnode SamplePullRequest : view   level: 2-experience\n  why   Make the claim concrete: one pull request, where the spec and what each touched scenario's README says are open, and everything the build wrote is folded away.   <- ReviewSection\n  what\n    a pull request for one spec change to the demo, in the shape GitHub shows it: a title, a summary of the files, then the files\n    the files to review are open: the spec file's diff (PullRequestDiff), then the README.md of each of the two scenarios the change touched (ScenarioReadme), rendered with every step the agent took and the screen before it\n    the files ail build wrote are listed after them, collapsed: the code, the lock, the screenshots index and the screenshots themselves; only their paths and that they are generated show, never their contents\n    a scenario that is missing from the spec module is left out\n    Scenario: the parts to review are open\n      Given the section is shown\n      Then the region named \"Sample pull request\" contains \"examples/tictactoe/ail/app/demo/demo.ail.md\"\n      And it contains \"+    Scenario: watch again\"\n      And it has the regions named \"examples/tictactoe/ail/app/demo/shots/03-perfect-play-ends-in-a-draw/README.md\" and \"examples/tictactoe/ail/app/demo/shots/04-watch-again/README.md\", in that order\n      And the second has the heading \"WatchADemo · watch again\", shows \"Holds.\", and shows the image named \"step 1: before: click “Watch”\" before the one named \"watch again: the final screen\"\n    Scenario: what the build wrote is collapsed\n      Given the section is shown\n      Then the region named \"Sample pull request\" contains \"examples/tictactoe/src/gen/app/demo/watch-a-demo.tsx\", \"examples/tictactoe/ail.lock.json\", \"examples/tictactoe/ail/app/demo/shots/shots.json\" and \"examples/tictactoe/ail/app/demo/shots/04-watch-again/step-01.png\"\n      And none of their contents is shown\n  look\n    window     a div with role region named by pr.label: background color.surface, a 1px solid color.border border, radius.lg, overflow hidden, box-shadow 0 12px 32px rgba(42, 26, 14, 0.10)\n    layout     stack(v, gap: 0, align: stretch) [ header, summary, files ]\n    header     a div: pad space.4 clamp(16px, 4vw, 24px), a 1px solid color.border bottom border; holding [ title, meta ]\n    title      an h3: margin 0, font.lead, weight 700, color.text\n    meta       a p: margin space.1 0 0 0, font.small, color.text.muted; the open badge first: a span, display inline-block, pad 2px space.2, radius.pill, background color.pass, color color.on.accent, font.tiny, weight 700, margin-right space.2\n    summary    a div: display flex, flex-wrap wrap, gap space.2, pad space.3 clamp(16px, 4vw, 24px), background color.surface.raised, a 1px solid color.border bottom border; holding [ toread, folded ]\n    toread     a span: pad space.1 space.3, radius.pill, font.small, weight 700, background color.accent, color color.on.accent\n    folded     a span: pad space.1 space.3, radius.pill, font.small, weight 600, background color.surface, color color.text.muted, a 1px solid color.border border\n    files      stack(v, gap: space.3, align: stretch, pad: space.3) [ PullRequestDiff, readmes, generated ]\n    readmes    stack(v, gap: space.3, align: stretch) [ ScenarioReadme, ScenarioReadme ]\n    generated  stack(v, gap: 0, align: stretch) [ row… ] inside a div with a 1px solid color.border border, radius.md, overflow hidden\n    row        a div: display flex, flex-wrap wrap, align-items center, gap space.2, pad space.2 space.3, background color.surface.raised, font.tiny; rows after the first have a 1px solid color.border top border; the path in font.mono, color color.text.muted, overflow-wrap anywhere, flex 1 1 220px; then pr.generated in color.text.muted; then pr.load: color color.accent, weight 600, underline\n    more       a row like the others whose only text is pr.more, in color.text.muted\n  copy\n    pr.label        \"Sample pull request\"\n    pr.title        \"Let viewers watch the demo again\"\n    pr.open         \"Open\"\n    pr.meta         \"wants to merge 1 commit into main · examples/tictactoe\"\n    pr.toread       \"To review: 1 spec file, 2 scenario READMEs\"\n    pr.folded       \"Collapsed: what ail build wrote, screenshots included\"\n    pr.shots.root   \"examples/tictactoe/ail/\"\n    pr.gen.1        \"examples/tictactoe/src/gen/app/demo/watch-a-demo.tsx\"\n    pr.gen.2        \"examples/tictactoe/ail.lock.json\"\n    pr.gen.3        \"examples/tictactoe/ail/app/demo/shots/shots.json\"\n    pr.more         \"and {count} more screenshots\"\n    pr.generated    \"Generated files are not rendered by default.\"\n    pr.load         \"Load diff\"\n  binds\n    header     the h3 shows pr.title; the meta p shows the badge pr.open, then pr.meta\n    data       specProjects from the spec module: of the project with key \"tictactoe\", the shots of node \"WatchADemo\" whose test is \"perfect play ends in a draw\", then the one whose test is \"watch again\"; a missing one is left out\n    readmes    one ScenarioReadme per shot, with path pr.shots.root followed by the shot's doc, node, test, ok and why the shot's, steps the shot's steps (caption and src of each), src the shot's src\n    generated  one row per path pr.gen.1 to pr.gen.3, in order; then one row per screenshot of the second shot (pr.shots.root followed by each step's path, then the shot's own path); then the more row, with {count} the number of the first shot's screenshots (its steps and its own); \"Load diff\" is plain text, not a link or button: the sample has no diff to load\n  uses     Stack, PullRequestDiff, ScenarioReadme\n  children PullRequestDiff, ScenarioReadme\n```\n"
+        "text": "# Sample pull request\n\n```ail\nnode SamplePullRequest : view   level: 2-experience\n  why   Make the claim concrete: one pull request, where the spec and what each touched scenario's README says are open, and everything the build wrote is folded away.   <- ReviewSection\n  what\n    a pull request for one spec change to the demo, in the shape GitHub shows it: a title, a summary of the files, then the files\n    the files to review are open: the spec file's diff (PullRequestDiff), then the README.md of each of the two scenarios the change touched (ScenarioReadme), rendered with every step the agent took and the screen before it\n    the files ail build wrote are listed after them, collapsed: the code, the lock, the screenshots index and the screenshots themselves; only their paths and that they are generated show, never their contents\n    a scenario that is missing from the spec module is left out\n    Scenario: the parts to review are open\n      Given the section is shown\n      Then the region named \"Sample pull request\" contains \"examples/tictactoe/ail/app/demo/demo.ail.md\"\n      And it contains \"+    Scenario: watch again\"\n      And it has the regions named \"examples/tictactoe/ail/app/demo/shots/03-perfect-play-ends-in-a-draw/README.md\" and \"examples/tictactoe/ail/app/demo/shots/04-watch-again/README.md\", in that order\n      And the second has the heading \"WatchADemo · watch again\", shows \"Holds.\", and shows the image named \"step 1: at the start\" before the one named \"watch again: the final screen\"\n    Scenario: what the build wrote is collapsed\n      Given the section is shown\n      Then the region named \"Sample pull request\" contains \"examples/tictactoe/src/gen/app/demo/watch-a-demo.tsx\", \"examples/tictactoe/ail.lock.json\", \"examples/tictactoe/ail/app/demo/shots/shots.json\" and \"examples/tictactoe/ail/app/demo/shots/04-watch-again/step-01.png\"\n      And none of their contents is shown\n  look\n    window     a div with role region named by pr.label: background color.surface, a 1px solid color.border border, radius.lg, overflow hidden, box-shadow 0 12px 32px rgba(42, 26, 14, 0.10)\n    layout     stack(v, gap: 0, align: stretch) [ header, summary, files ]\n    header     a div: pad space.4 clamp(16px, 4vw, 24px), a 1px solid color.border bottom border; holding [ title, meta ]\n    title      an h3: margin 0, font.lead, weight 700, color.text\n    meta       a p: margin space.1 0 0 0, font.small, color.text.muted; the open badge first: a span, display inline-block, pad 2px space.2, radius.pill, background color.pass, color color.on.accent, font.tiny, weight 700, margin-right space.2\n    summary    a div: display flex, flex-wrap wrap, gap space.2, pad space.3 clamp(16px, 4vw, 24px), background color.surface.raised, a 1px solid color.border bottom border; holding [ toread, folded ]\n    toread     a span: pad space.1 space.3, radius.pill, font.small, weight 700, background color.accent, color color.on.accent\n    folded     a span: pad space.1 space.3, radius.pill, font.small, weight 600, background color.surface, color color.text.muted, a 1px solid color.border border\n    files      stack(v, gap: space.3, align: stretch, pad: space.3) [ PullRequestDiff, readmes, generated ]\n    readmes    stack(v, gap: space.3, align: stretch) [ ScenarioReadme, ScenarioReadme ]\n    generated  stack(v, gap: 0, align: stretch) [ row… ] inside a div with a 1px solid color.border border, radius.md, overflow hidden\n    row        a div: display flex, flex-wrap wrap, align-items center, gap space.2, pad space.2 space.3, background color.surface.raised, font.tiny; rows after the first have a 1px solid color.border top border; the path in font.mono, color color.text.muted, overflow-wrap anywhere, flex 1 1 220px; then pr.generated in color.text.muted; then pr.load: color color.accent, weight 600, underline\n    more       a row like the others whose only text is pr.more, in color.text.muted\n  copy\n    pr.label        \"Sample pull request\"\n    pr.title        \"Let viewers watch the demo again\"\n    pr.open         \"Open\"\n    pr.meta         \"wants to merge 1 commit into main · examples/tictactoe\"\n    pr.toread       \"To review: 1 spec file, 2 scenario READMEs\"\n    pr.folded       \"Collapsed: what ail build wrote, screenshots included\"\n    pr.shots.root   \"examples/tictactoe/ail/\"\n    pr.gen.1        \"examples/tictactoe/src/gen/app/demo/watch-a-demo.tsx\"\n    pr.gen.2        \"examples/tictactoe/ail.lock.json\"\n    pr.gen.3        \"examples/tictactoe/ail/app/demo/shots/shots.json\"\n    pr.more         \"and {count} more screenshots\"\n    pr.generated    \"Generated files are not rendered by default.\"\n    pr.load         \"Load diff\"\n  binds\n    header     the h3 shows pr.title; the meta p shows the badge pr.open, then pr.meta\n    data       specProjects from the spec module: of the project with key \"tictactoe\", the shots of node \"WatchADemo\" whose test is \"perfect play ends in a draw\", then the one whose test is \"watch again\"; a missing one is left out\n    readmes    one ScenarioReadme per shot, with path pr.shots.root followed by the shot's doc, node, test, ok and why the shot's, steps the shot's steps (caption and src of each), src the shot's src\n    generated  one row per path pr.gen.1 to pr.gen.3, in order; then one row per screenshot of the second shot (pr.shots.root followed by each step's path, then the shot's own path); then the more row, with {count} the number of the first shot's screenshots (its steps and its own); \"Load diff\" is plain text, not a link or button: the sample has no diff to load\n  uses     Stack, PullRequestDiff, ScenarioReadme\n  children PullRequestDiff, ScenarioReadme\n```\n"
       },
       {
         "path": "home/review/sample-pull-request/pull-request-diff/pull-request-diff.ail.md",
@@ -1054,7 +1054,7 @@ export const specProjects: SpecProject[] = [
       },
       {
         "path": "home/review/sample-pull-request/scenario-readme/scenario-readme.ail.md",
-        "text": "# Scenario README\n\nOne scenario's README.md in the sample pull request, as GitHub renders a\nmarkdown file: the verdict, then the screen before each step the agent took,\nthen the screen it ended on. It is what `ail build` writes beside the spec for\nevery scenario an agent performs, and what a reviewer reads instead of a test.\n\n```ail\nnode ScenarioReadme : view   level: 2-experience\n  why   A reviewer checks a scenario by reading what the agent did and seeing every screen of it, so the sample shows each scenario's README with its steps, not only the screen it ended on.   <- SamplePullRequest\n  what\n    a file of the pull request: its path and a tag saying it is a README, then the README rendered\n    the rendered README has the scenario's node and name as its heading, the verdict with why it was reached, the steps numbered in order, each with its caption and the screen before it, then the screen it ended on\n    Scenario: a README with its steps\n      Given the path \"examples/tictactoe/ail/app/demo/shots/04-watch-again/README.md\", the node \"WatchADemo\", the test \"watch again\", a verdict that holds because \"The board is empty again.\", the steps \"before: click “Watch”\" and \"👁 watched, 0.2 s after click “Watch again”\" with image sources, and a final image source\n      Then the region named \"examples/tictactoe/ail/app/demo/shots/04-watch-again/README.md\" has the heading \"WatchADemo · watch again\"\n      And it shows \"Holds.\" and \"The board is empty again.\"\n      And it shows the images named \"step 1: before: click “Watch”\", \"step 2: 👁 watched, 0.2 s after click “Watch again”\" and \"watch again: the final screen\", in that order\n    Scenario: a verdict that does not hold\n      Given the same README, but with a verdict that does not hold\n      Then it shows \"Does not hold.\" and not \"Holds.\"\n  look\n    file      a section with role region named by the path: a 1px solid color.border border, radius.md, overflow hidden, background color.surface, min-width 0; holding [ filebar, body ]\n    filebar   a div: display flex, flex-wrap wrap, align-items center, gap space.2, pad space.2 space.3, background color.surface.raised, a 1px solid color.border bottom border; the path in font.mono at font.tiny, color.text, overflow-wrap anywhere, flex 1 1 200px; then the tag\n    tag       a span: pad 2px space.2, radius.pill, font.micro, weight 700, letter-spacing 0.04em, background color.step.check, color color.on.accent\n    body      a div: pad space.3 clamp(12px, 3vw, 20px) space.4, display flex, flex-direction column, gap space.3, font.small, line-height 1.6, color.text\n    heading   an h4: margin 0, pad-bottom space.2, a 1px solid color.border bottom border, font.lead, weight 700, color.text\n    verdict   a p: margin 0; the mark and its words in weight 700, color.pass when it holds and color color.player.o when it doesn't; then one space and the why\n    label     a p: margin 0, weight 700\n    steps     an ol styled directly: list-style none, margin 0, pad 0, display grid, grid-template-columns repeat(auto-fill, minmax(min(150px, 100%), 1fr)), gap space.3\n    step      an li styled directly: display flex, flex-direction column, gap space.1, min-width 0, font.tiny, color.text.muted; holding [ caption, thumb ]\n    caption   a span: overflow-wrap anywhere; the step's number, a period and one space, then its caption\n    thumb     an img: display block, width 100%, height auto, box-sizing border-box, background color.surface, a 1px solid color.border border, radius.sm\n    ending    an img: display block, width 100%, max-width 320px, height auto, box-sizing border-box, background color.surface, a 1px solid color.border border, radius.md\n  copy\n    readme.tag       \"README\"\n    readme.heading   \"{node} · {test}\"\n    readme.holds     \"✅ Holds.\"\n    readme.fails     \"❌ Does not hold.\"\n    readme.steps     \"Steps ({count})\"\n    readme.final     \"The screen it ended on\"\n    readme.step.alt  \"step {n}: {caption}\"\n    readme.final.alt \"{test}: the final screen\"\n  binds\n    props     path: text, node: text, test: text, ok: boolean, why: text, steps: list of { caption: text, src: text }, src: text\n    region    named by the path\n    heading   readme.heading with {node} and {test} filled in\n    verdict   readme.holds when ok, else readme.fails; then the why\n    steps     readme.steps with {count} the number of steps, then one li per step, numbered from 1; with no steps, neither the label nor the list is shown\n    thumb     src the step's src; alt from readme.step.alt with {n} the step's number and {caption} its caption\n    ending    readme.final as a label, then the img: src the given src; alt from readme.final.alt with {test} filled in\n```\n"
+        "text": "# Scenario README\n\nOne scenario's README.md in the sample pull request, as GitHub renders a\nmarkdown file: the verdict, then the screen before each step the agent took,\nthen the screen it ended on. It is what `ail build` writes beside the spec for\nevery scenario an agent performs, and what a reviewer reads instead of a test.\n\n```ail\nnode ScenarioReadme : view   level: 2-experience\n  why   A reviewer checks a scenario by reading what the agent did and seeing every screen of it, so the sample shows each scenario's README with its steps, not only the screen it ended on.   <- SamplePullRequest\n  what\n    a file of the pull request: its path and a tag saying it is a README, then the README rendered\n    the rendered README has the scenario's node and name as its heading, the verdict with why it was reached, the steps numbered in order, each with its caption and the screen before it, then the screen it ended on\n    Scenario: a README with its steps\n      Given the path \"examples/tictactoe/ail/app/demo/shots/04-watch-again/README.md\", the node \"WatchADemo\", the test \"watch again\", a verdict that holds because \"The board is empty again.\", the steps \"at the start\" and \"👁 watched, 0.2 s after click “Watch again”\" with image sources, and a final image source\n      Then the region named \"examples/tictactoe/ail/app/demo/shots/04-watch-again/README.md\" has the heading \"WatchADemo · watch again\"\n      And it shows \"Holds.\" and \"The board is empty again.\"\n      And it shows the images named \"step 1: at the start\", \"step 2: 👁 watched, 0.2 s after click “Watch again”\" and \"watch again: the final screen\", in that order\n    Scenario: a verdict that does not hold\n      Given the same README, but with a verdict that does not hold\n      Then it shows \"Does not hold.\" and not \"Holds.\"\n  look\n    file      a section with role region named by the path: a 1px solid color.border border, radius.md, overflow hidden, background color.surface, min-width 0; holding [ filebar, body ]\n    filebar   a div: display flex, flex-wrap wrap, align-items center, gap space.2, pad space.2 space.3, background color.surface.raised, a 1px solid color.border bottom border; the path in font.mono at font.tiny, color.text, overflow-wrap anywhere, flex 1 1 200px; then the tag\n    tag       a span: pad 2px space.2, radius.pill, font.micro, weight 700, letter-spacing 0.04em, background color.step.check, color color.on.accent\n    body      a div: pad space.3 clamp(12px, 3vw, 20px) space.4, display flex, flex-direction column, gap space.3, font.small, line-height 1.6, color.text\n    heading   an h4: margin 0, pad-bottom space.2, a 1px solid color.border bottom border, font.lead, weight 700, color.text\n    verdict   a p: margin 0; the mark and its words in weight 700, color.pass when it holds and color color.player.o when it doesn't; then one space and the why\n    label     a p: margin 0, weight 700\n    steps     an ol styled directly: list-style none, margin 0, pad 0, display grid, grid-template-columns repeat(auto-fill, minmax(min(150px, 100%), 1fr)), gap space.3\n    step      an li styled directly: display flex, flex-direction column, gap space.1, min-width 0, font.tiny, color.text.muted; holding [ caption, thumb ]\n    caption   a span: overflow-wrap anywhere; the step's number, a period and one space, then its caption\n    thumb     an img: display block, width 100%, height auto, box-sizing border-box, background color.surface, a 1px solid color.border border, radius.sm\n    ending    an img: display block, width 100%, max-width 320px, height auto, box-sizing border-box, background color.surface, a 1px solid color.border border, radius.md\n  copy\n    readme.tag       \"README\"\n    readme.heading   \"{node} · {test}\"\n    readme.holds     \"✅ Holds.\"\n    readme.fails     \"❌ Does not hold.\"\n    readme.steps     \"Steps ({count})\"\n    readme.final     \"The screen it ended on\"\n    readme.step.alt  \"step {n}: {caption}\"\n    readme.final.alt \"{test}: the final screen\"\n  binds\n    props     path: text, node: text, test: text, ok: boolean, why: text, steps: list of { caption: text, src: text }, src: text\n    region    named by the path\n    heading   readme.heading with {node} and {test} filled in\n    verdict   readme.holds when ok, else readme.fails; then the why\n    steps     readme.steps with {count} the number of steps, then one li per step, numbered from 1; with no steps, neither the label nor the list is shown\n    thumb     src the step's src; alt from readme.step.alt with {n} the step's number and {caption} its caption\n    ending    readme.final as a label, then the img: src the given src; alt from readme.final.alt with {test} filled in\n```\n"
       },
       {
         "path": "home/sections/footer/footer.ail.md",
@@ -1294,7 +1294,7 @@ export const specProjects: SpecProject[] = [
         "path": "home/journey/shots/01-seven-stops-in-order/final.png",
         "src": shot110,
         "ok": true,
-        "why": "The journey section (the \"#journey\" link lands on it) holds a list of seven stops. Each has a level 3 heading, in order: from \"It starts with what the product owner wants.\" (Idea) through Product, Experience, System, Build and Proof to \"The result: try to beat it.\" (Result). Going to #stop-1 through #stop-7 in turn brought each stop to the top in that same order, from Idea to Result, so the stops have the ids stop-1 to stop-7 in order.",
+        "why": "The journey section (#journey, \"Follow one sentence all the way down\") holds a list of seven articles. Each has a level 3 heading, in order: \"It starts with what the product owner wants.\", \"Product level: …\", \"Experience level: …\", \"System level: …\", \"Build: …\", \"Proof: …\", and \"The result: try to beat it.\" The \"Journey stops\" map links to #stop-1 … #stop-7 in that same order. Following #stop-7 scrolled to the seventh stop, whose heading \"The result: try to beat it.\" is on screen with its badge 7. The ids stop-1 to stop-6 are confirmed only by the map's links, which I did not follow.",
         "doc": "home/journey/shots/01-seven-stops-in-order/README.md",
         "steps": []
       },
@@ -1304,7 +1304,7 @@ export const specProjects: SpecProject[] = [
         "path": "home/journey/shots/02-the-thread-is-explained/final.png",
         "src": shot111,
         "ok": true,
-        "why": "In the Journey section, under the introduction, the legend shows a yellow swatch with the text \"the thread we are following\", as the scenario requires.",
+        "why": "In the journey section, the legend under the introduction shows a yellow swatch with the text \"the thread we are following\", as the scenario requires.",
         "doc": "home/journey/shots/02-the-thread-is-explained/README.md",
         "steps": []
       },
@@ -1394,7 +1394,7 @@ export const specProjects: SpecProject[] = [
         "path": "home/journey/stops/stop-proof/proof-screens/shots/01-the-screens/final.png",
         "src": shot120,
         "ok": true,
-        "why": "Stop 6 shows two figures in order: the image named \"Screenshot at the end of the check “winning”\" (caption ✓ “winning”), then the image named \"Screenshot at the end of the check “the computer answers”\" (caption ✓ “the computer answers”). Under them is the line \"Committed beside the spec, in examples/tictactoe/ail/app/play/shots/\".",
+        "why": "Stop 6 shows the img \"Screenshot at the end of the check “winning”\" and then the img \"Screenshot at the end of the check “the computer answers”\", side by side in that order, each captioned with a ✓ and the check's name. Under them a line reads \"Committed beside the spec, in examples/tictactoe/ail/app/play/shots/\".",
         "doc": "home/journey/stops/stop-proof/proof-screens/shots/01-the-screens/README.md",
         "steps": []
       },
@@ -1404,7 +1404,7 @@ export const specProjects: SpecProject[] = [
         "path": "home/journey/stops/stop-proof/shots/01-the-proof/final.png",
         "src": shot121,
         "ok": true,
-        "why": "Stop 6 (the article the \"6 Proof\" link points to with #stop-6) has the level 3 heading \"Proof: the verify line becomes a test that plays every game.\" The code region named \"Derived check excerpt\" shows seven lines in order: \"// ail-derived-from: ComputerPlayer@c3511cdd0bcb0d19\", \"test(\"never loses\", () => {\", \"…\", \"explore(Array(9).fill(null), \"X\");\", \"expect(games).toBeGreaterThan(0);\", \"expect(xWins).toBe(0);\", \"});\". \"never loses\" (and \"expect(xWins).toBe(0);\") is highlighted in yellow.",
+        "why": "Article stop-6 (\"proof PROOF\") has the level 3 heading \"Proof: the verify line becomes a test that plays every game.\" The region \"Derived check excerpt\" shows seven lines: \"// ail-derived-from: ComputerPlayer@c3511cdd0bcb0d19\", \"test(\\\"never loses\\\", () => {\", \"…\", \"explore(Array(9).fill(null), \\\"X\\\");\", \"expect(games).toBeGreaterThan(0);\", \"expect(xWins).toBe(0);\", \"});\". \"never loses\" has a yellow highlight, and so does \"expect(xWins).toBe(0);\".",
         "doc": "home/journey/stops/stop-proof/shots/01-the-proof/README.md",
         "steps": []
       },
@@ -1514,7 +1514,7 @@ export const specProjects: SpecProject[] = [
         "path": "home/review/sample-pull-request/scenario-readme/shots/01-a-readme-with-its-steps/final.png",
         "src": shot132,
         "ok": true,
-        "why": "The region named \"examples/tictactoe/ail/app/demo/shots/04-watch-again/README.md\" has the h4 \"WatchADemo · watch again\". It shows \"✅ Holds. The board is empty again.\" and the images \"step 1: before: click “Watch”\", \"step 2: 👁 watched, 0.2 s after click “Watch again”\" and \"watch again: the final screen\", in that order.",
+        "why": "The region named \"examples/tictactoe/ail/app/demo/shots/04-watch-again/README.md\" has the level-4 heading \"WatchADemo · watch again\". It shows \"✅ Holds. The board is empty again.\" The images \"step 1: at the start\", \"step 2: 👁 watched, 0.2 s after click “Watch again”\" and \"watch again: the final screen\" appear in that order.",
         "doc": "home/review/sample-pull-request/scenario-readme/shots/01-a-readme-with-its-steps/README.md",
         "steps": []
       },
@@ -1524,7 +1524,7 @@ export const specProjects: SpecProject[] = [
         "path": "home/review/sample-pull-request/scenario-readme/shots/02-a-verdict-that-does-not-hold/final.png",
         "src": shot133,
         "ok": true,
-        "why": "The README's verdict paragraph reads \"❌ Does not hold. The board is empty again.\". It shows \"Does not hold.\" and not the holding verdict \"✅ Holds.\".",
+        "why": "The README's verdict paragraph reads \"❌ Does not hold. The board is empty again.\" and the page shows no \"Holds.\" anywhere.",
         "doc": "home/review/sample-pull-request/scenario-readme/shots/02-a-verdict-that-does-not-hold/README.md",
         "steps": []
       },
@@ -1534,7 +1534,7 @@ export const specProjects: SpecProject[] = [
         "path": "home/review/sample-pull-request/shots/01-the-parts-to-review-are-open/final.png",
         "src": shot134,
         "ok": true,
-        "why": "The \"Sample pull request\" region shows the spec diff for \"examples/tictactoe/ail/app/demo/demo.ail.md\" with the added line \"+    Scenario: watch again\". After it come the README regions for \"…/03-perfect-play-ends-in-a-draw/README.md\" and then \"…/04-watch-again/README.md\". The second one has the heading \"WatchADemo · watch again\" and shows \"Holds.\". Its steps start with the image \"step 1: before: click “Watch”\", and the image \"watch again: the final screen\" appears after the steps, under \"The screen it ended on\".",
+        "why": "The 'Sample pull request' region contains the examples/tictactoe/ail/app/demo/demo.ail.md diff with the line '+    Scenario: watch again'. It then has the README regions for 03-perfect-play-ends-in-a-draw and 04-watch-again, in that order. The 04 README has the heading 'WatchADemo · watch again' and shows 'Holds.'. Its image 'step 1: at the start' comes first among the steps. The image 'watch again: the final screen' comes last, under 'The screen it ended on', after all the step images.",
         "doc": "home/review/sample-pull-request/shots/01-the-parts-to-review-are-open/README.md",
         "steps": []
       },
@@ -1544,7 +1544,7 @@ export const specProjects: SpecProject[] = [
         "path": "home/review/sample-pull-request/shots/02-what-the-build-wrote-is-collapsed/final.png",
         "src": shot135,
         "ok": true,
-        "why": "In the Sample pull request's generated list, the rows show the paths \"examples/tictactoe/src/gen/app/demo/watch-a-demo.tsx\", \"examples/tictactoe/ail.lock.json\", \"examples/tictactoe/ail/app/demo/shots/shots.json\" and \"examples/tictactoe/ail/app/demo/shots/04-watch-again/step-01.png\". Each row shows only its path, \"Generated files are not rendered by default.\" and \"Load diff\". No code, lock contents, JSON or image of these files is rendered.",
+        "why": "Inside the sample pull request, below the second scenario README, the collapsed rows list \"examples/tictactoe/src/gen/app/demo/watch-a-demo.tsx\", \"examples/tictactoe/ail.lock.json\", \"examples/tictactoe/ail/app/demo/shots/shots.json\" and \"examples/tictactoe/ail/app/demo/shots/04-watch-again/step-01.png\". Each row shows only its path, \"Generated files are not rendered by default.\" and \"Load diff\". No code, JSON or image contents appear under any of them.",
         "doc": "home/review/sample-pull-request/shots/02-what-the-build-wrote-is-collapsed/README.md",
         "steps": []
       },
@@ -1554,7 +1554,7 @@ export const specProjects: SpecProject[] = [
         "path": "home/review/shots/01-what-a-reviewer-reads/final.png",
         "src": shot136,
         "ok": true,
-        "why": "After going to /#review, the section shows the heading \"Review the spec and the screens. That's all.\" under \"REVIEWING A CHANGE\", with the sample pull request \"Let viewers watch the demo again\" below it. The tree I could see is cut off before this section, so I couldn't read the heading's level or the region's name in it. Scrolling to the heading by role heading and that exact name, and to the region by role region and the name \"Sample pull request\", both succeeded. The heading looks the same as the page's other level-2 section headings, but its level 2 is inferred from that, not read from the tree.",
+        "why": "Opening /#review lands on the section headed \"Review the spec and the screens. That's all.\", styled like the page's other level 2 section headings. Below it is the region \"Sample pull request\", which step 4 scrolled to by name, showing the PR \"Let viewers watch the demo again\". The tree was cut short before this section, so the heading's level comes from the screen, not the tree.",
         "doc": "home/review/shots/01-what-a-reviewer-reads/README.md",
         "steps": []
       },
@@ -1644,7 +1644,7 @@ export const specProjects: SpecProject[] = [
         "path": "home/sections/spec-browser/shots/01-the-demo-s-spec-is-shown-first/final.png",
         "src": shot145,
         "ok": true,
-        "why": "With the page just opened, the \"Tic-Tac-Toe demo\" project button has the picked style (lighter background and text), while \"This website\" is muted. In the file list, \"tictactoe.ail.md\" is highlighted as the picked file. The source region named \"Source of tictactoe.ail.md\" begins with line 1 \"# Tic-Tac-Toe\". After a blank line, the next line reads \"The whole product, specified as an AIL tree. Read from the top: …\".",
+        "why": "The \"Tic-Tac-Toe demo\" project button is shown as picked (raised background, bright text, while \"This website\" stays muted). \"tictactoe.ail.md\" is highlighted as picked in the file list. The region \"Source of tictactoe.ail.md\" opens with \"# Tic-Tac-Toe\" followed by \"The whole product, specified as an AIL tree.\"",
         "doc": "home/sections/spec-browser/shots/01-the-demo-s-spec-is-shown-first/README.md",
         "steps": []
       },
@@ -1654,7 +1654,7 @@ export const specProjects: SpecProject[] = [
         "path": "home/sections/spec-browser/shots/02-picking-another-file/final.png",
         "src": shot146,
         "ok": true,
-        "why": "After clicking \"board/board-view/board-view.ail.md\", the file list highlights that file (orange left border, highlighted background). The region named \"Source of board/board-view/board-view.ail.md\" exists (step 13 scrolled to it) and its line 4 reads \"node BoardView : view\". The browser picks one file at a time, so \"tictactoe.ail.md\" is no longer picked, though that entry was not on screen to see directly.",
+        "why": "After picking board/board-view/board-view.ail.md, the tree highlights 'board-view.ail.md' (under board/board-view/) as the only picked file, so tictactoe.ail.md is not picked. The region named 'Source of board/board-view/board-view.ail.md' exists (scrolling to it by that name worked) and its editor shows '# Board view' followed by 'node BoardView : view   level: 2-experience'.",
         "doc": "home/sections/spec-browser/shots/02-picking-another-file/README.md",
         "steps": []
       },
@@ -1664,7 +1664,7 @@ export const specProjects: SpecProject[] = [
         "path": "home/sections/spec-browser/shots/03-showing-this-website-s-spec/final.png",
         "src": shot147,
         "ok": true,
-        "why": "After the click, the \"This website\" tab has the picked style (filled background, light text) and \"Tic-Tac-Toe demo\" does not. The file list starts with \"site.ail.md\", which is highlighted as picked. The editor shows that file from the top, beginning with \"# The AIL website\". The size line reads \"65 nodes in 65 files, 90 screenshots\", which are the website's counts, not the demo's. I could not count the nodes and files myself to confirm the numbers.",
+        "why": "After picking \"This website\", its project button has the picked background and \"Tic-Tac-Toe demo\" does not. The file list now starts with \"site.ail.md\", which is highlighted as picked, and the editor shows \"# The AIL website\". The size line reads \"65 nodes in 65 files, 92 screenshots\", which gives the website's number of nodes and of files. I could not check that 65 and 65 are the right counts: the app is the only source of those numbers.",
         "doc": "home/sections/spec-browser/shots/03-showing-this-website-s-spec/README.md",
         "steps": []
       },
@@ -1674,7 +1674,7 @@ export const specProjects: SpecProject[] = [
         "path": "home/sections/spec-browser/shots/04-a-screenshot-beside-its-spec/final.png",
         "src": shot148,
         "ok": true,
-        "why": "The file list highlights \"final.png\" under \"board/board-view/shots/01-picking-an-empty-square/\". The editor area shows the screenshot itself (an X in the centre square), captioned \"BoardView · the screen at the end of the check “picking an empty square”\". The scroll to the image named \"Screenshot at the end of the check “picking an empty square”\" found it. In the list, the shots folder \"board/board-view/shots/01-picking-an-empty-square/\" comes right after the file \"board-view.ail.md\" in \"board/board-view/\".",
+        "why": "In the spec browser, \"final.png\" under \"board/board-view/shots/01-picking-an-empty-square/\" is highlighted as picked. Instead of an editor, the browser shows the screenshot image itself, with the caption \"BoardView · the screen at the end of the check “picking an empty square”\". The step that scrolled to the image named \"Screenshot at the end of the check “picking an empty square”\" found it in this browser. In the file list, \"board-view.ail.md\" under \"board/board-view/\" comes first, followed by the folder \"board/board-view/shots/01-picking-an-empty-square/\" and its final.png.",
         "doc": "home/sections/spec-browser/shots/04-a-screenshot-beside-its-spec/README.md",
         "steps": []
       },
@@ -1684,7 +1684,7 @@ export const specProjects: SpecProject[] = [
         "path": "home/sections/spec-browser/shots/05-opened-from-a-link/final.png",
         "src": shot149,
         "ok": true,
-        "why": "Opened at #spec/tictactoe/app/play/play.ail.md, the page scrolled to the \"Browse the specs\" section. In the title bar the \"Tic-Tac-Toe demo\" project button has the picked background and \"This website\" does not. In the file list, \"play.ail.md\" under app/play/ is highlighted with the accent bar. The editor shows that file, starting \"# Play area\" with \"node PlayAGame : flow\".",
+        "why": "Opened at /#spec/tictactoe/app/play/play.ail.md, the 'Browse the specs' section shows the 'Tic-Tac-Toe demo' project button as picked (highlighted background, 'This website' muted). The file 'play.ail.md' under app/play/ is highlighted as picked in the tree, and the editor shows its source ('# Play area', 'node PlayAGame : flow').",
         "doc": "home/sections/spec-browser/shots/05-opened-from-a-link/README.md",
         "steps": []
       },
@@ -1694,7 +1694,7 @@ export const specProjects: SpecProject[] = [
         "path": "home/sections/spec-browser/shots/06-the-language-is-defined/final.png",
         "src": shot150,
         "ok": true,
-        "why": "In the specs section, under the browser, the link \"the language definition\" was clicked. It opened https://github.com/ffMathy/agentic-intermediate-language/blob/main/docs/language.md, which shows the heading \"The AIL language\" and says it is the definition of AIL.",
+        "why": "In the specs section, reached through the \"Browse the specs\" link, the line under the browser has the link \"the language definition\". Clicking it opened https://github.com/ffMathy/agentic-intermediate-language/blob/main/docs/language.md. That page shows the heading \"The AIL language\" and begins \"This is the definition of AIL: what a spec file may contain, what each part means…\".",
         "doc": "home/sections/spec-browser/shots/06-the-language-is-defined/README.md",
         "steps": []
       },
@@ -1704,7 +1704,7 @@ export const specProjects: SpecProject[] = [
         "path": "home/sections/spec-browser/shots/07-following-the-same-link-twice/final.png",
         "src": shot151,
         "ok": true,
-        "why": "The page opened at #spec/tictactoe/app/play/play.ail.md. I picked tictactoe.ail.md, then clicked the Experience stop's 'Open the whole file in the spec browser' link to #spec/tictactoe/app/play/play.ail.md. The spec browser now highlights 'play.ail.md' under 'app/play/' in the file list, and the editor shows that file's text, starting '# Play area' and 'node PlayAGame : flow'. So app/play/play.ail.md is shown as picked again.",
+        "why": "The page opened at #spec/tictactoe/app/play/play.ail.md and play.ail.md was picked. I then picked tictactoe.ail.md and clicked the Experience stop's link \"Open the whole file in the spec browser ↓\" to #spec/tictactoe/app/play/play.ail.md, the address the page already had. The spec browser scrolled back into view with the Tic-Tac-Toe demo tab picked, app/play/play.ail.md highlighted in the file list, and its source (\"# Play area\", \"node PlayAGame : flow\") in the editor.",
         "doc": "home/sections/spec-browser/shots/07-following-the-same-link-twice/README.md",
         "steps": []
       },
@@ -1734,7 +1734,7 @@ export const specProjects: SpecProject[] = [
         "path": "home/shots/01-one-story-in-order/final.png",
         "src": shot154,
         "ok": true,
-        "why": "The level 1 heading reads \"Write one sentence. Watch it become working software.\" Scrolling down the page, the level 2 headings appear in this order: \"Between a prompt and the code, there is nothing to review.\", \"A tree of tasks, the same all the way down\", \"Follow one sentence all the way down\", \"Watch AIL build, and adopt\", \"One spec, three readers\", \"How a spec becomes code you can trust\", \"Review the spec and the screens. That's all.\", \"Already have an app? Adopt it.\", \"Browse the specs\" and \"Start in two minutes\". At the end of the page the footer shows no further level 2 heading.",
+        "why": "The level 1 heading reads \"Write one sentence. Watch it become working software.\" Scrolling down the page, the level 2 headings appear in this order: \"Between a prompt and the code, there is nothing to review.\", \"A tree of tasks, the same all the way down\", \"Follow one sentence all the way down\", \"Watch AIL build, and adopt\", \"One spec, three readers\", \"How a spec becomes code you can trust\", \"Review the spec and the screens. That's all.\", \"Already have an app? Adopt it.\", \"Browse the specs\" and \"Start in two minutes\". The last one is on screen now.",
         "doc": "home/shots/01-one-story-in-order/README.md",
         "steps": []
       },
@@ -1744,7 +1744,7 @@ export const specProjects: SpecProject[] = [
         "path": "home/shots/02-every-top-bar-link-has-a-place-to-land/final.png",
         "src": shot155,
         "ok": true,
-        "why": "I went to each fragment in turn, and the page scrolled to the matching section every time. #tree went to the tree section, #journey to \"Follow one sentence all the way down\", #watch to \"Watch AIL build, and adopt\", #readers to \"One spec, three readers\", and #loop, #review, #adopt and #specs to their sections. #start now shows \"Start in two minutes\". So the page has elements with the ids tree, journey, watch, readers, loop, review, adopt, specs and start.",
+        "why": "Going to each anchor in turn moved the page to that section: #tree to the tree section, #journey to \"Follow one sentence all the way down\", then #watch, #readers, #loop, #review, #adopt (\"Already have an app? Adopt it.\"), #specs (\"Browse the specs\") and #start (\"Start in two minutes\", shown now). So the page has elements with the ids tree, journey, watch, readers, loop, review, adopt, specs and start.",
         "doc": "home/shots/02-every-top-bar-link-has-a-place-to-land/README.md",
         "steps": []
       },
@@ -1774,7 +1774,7 @@ export const specProjects: SpecProject[] = [
         "path": "home/watch/shots/01-the-section/final.png",
         "src": shot158,
         "ok": true,
-        "why": "Following the 'Watch it work' link to #watch scrolls the page straight to this section, so the section has the id \"watch\". It shows the eyebrow \"SEE IT RUN\" and directly below it the section heading \"Watch AIL build, and adopt\", in the same h2 style as the other section headings. Below that are the lead sentence and the walkthrough player.",
+        "why": "Following the \"Watch it work\" link (#watch) brought this section to the top of the screen, so it has the id \"watch\". Its heading reads \"Watch AIL build, and adopt\", styled like the page's other level 2 headings; the tree was cut short before it, so the level comes from the styling. The eyebrow \"SEE IT RUN\" is shown directly above the heading.",
         "doc": "home/watch/shots/01-the-section/README.md",
         "steps": []
       },
@@ -1784,7 +1784,7 @@ export const specProjects: SpecProject[] = [
         "path": "home/watch/walkthrough-player/shots/01-it-opens-paused/final.png",
         "src": shot159,
         "ok": true,
-        "why": "When the page opens, the player shows the \"ail build\" tab selected, the chapter heading \"The spec changes, not code\", \"Chapter 1 of 10\", the terminal line \"$ ail build\" and the time \"0:06 / 1:25\". The large \"Play the walkthrough (1:25)\" button covers the terminal, and the \"Play\" control button is shown. I saw all of these without pressing anything.",
+        "why": "Paused on open. The \"ail build\" tab is highlighted as selected, the title bar reads \"0:06 / 1:25\" and the terminal shows \"$ ail build\". The caption reads \"Chapter 1 of 10\" with the heading \"The spec changes, not code\". The large button \"Play the walkthrough (1:25)\" is over the stage and the \"Play\" control button is shown. I saw these across scrolls: the title bar, terminal and the start of the big button on earlier screens, the caption, Play button and end of the big button on this one.",
         "doc": "home/watch/walkthrough-player/shots/01-it-opens-paused/README.md",
         "steps": []
       },
@@ -1794,7 +1794,7 @@ export const specProjects: SpecProject[] = [
         "path": "home/watch/walkthrough-player/shots/02-the-other-walkthrough/final.png",
         "src": shot160,
         "ok": true,
-        "why": "After picking \"ail adopt\", the player shows that tab highlighted as the selected one and \"ail build\" plain, not selected. The time in the title bar reads \"0:06 / 1:38\". When I scrolled to it in step 4, the chapter heading read \"An old app, no spec\".",
+        "why": "After picking \"ail adopt\", that tab is highlighted as the selected tab and \"ail build\" is not. The title bar's time reads \"0:06 / 1:38\". The chapter heading read \"An old app, no spec\" when I scrolled to it in step 3.",
         "doc": "home/watch/walkthrough-player/shots/02-the-other-walkthrough/README.md",
         "steps": []
       },
@@ -1804,7 +1804,7 @@ export const specProjects: SpecProject[] = [
         "path": "home/watch/walkthrough-player/shots/03-picking-a-chapter/final.png",
         "src": shot161,
         "ok": true,
-        "why": "Pressing \"Chapter 5: Rejected, then tried again\" showed the heading \"Rejected, then tried again\", with that chapter bold as the current step in the row. The terminal showed all three of its lines, starting with \"· WatchADemo: attempt 1 rejected\". Pressing \"Chapter 10: Everything checks out\" then showed \"Chapter 10 of 10\" and \"Everything checks out\", with the Next button greyed out (disabled), while Previous and Play stay active.",
+        "why": "Pressing \"Chapter 5: Rejected, then tried again\" showed the heading \"Rejected, then tried again\" with that step marked current. The terminal showed all three lines, starting with \"· WatchADemo: attempt 1 rejected\". After pressing \"Chapter 10: Everything checks out\", the player shows \"Chapter 10 of 10\" and the \"Next\" button is greyed out as disabled.",
         "doc": "home/watch/walkthrough-player/shots/03-picking-a-chapter/README.md",
         "steps": []
       },
@@ -1814,7 +1814,7 @@ export const specProjects: SpecProject[] = [
         "path": "home/watch/walkthrough-player/shots/04-next-and-previous/final.png",
         "src": shot162,
         "ok": true,
-        "why": "On opening, \"Previous chapter\" was disabled. After pressing \"Next chapter\" the heading read \"What is out of date\". After pressing \"Previous chapter\" it reads \"The spec changes, not code\" again, with \"Chapter 1 of 10\" shown and Previous disabled.",
+        "why": "When the page opened on chapter 1, \"Previous chapter\" was disabled (greyed out). After pressing \"Next chapter\" the heading read \"What is out of date\". After pressing \"Previous chapter\" the screen shows \"Chapter 1 of 10\" with the heading \"The spec changes, not code\", and Previous is greyed out again.",
         "doc": "home/watch/walkthrough-player/shots/04-next-and-previous/README.md",
         "steps": []
       },
@@ -1824,7 +1824,7 @@ export const specProjects: SpecProject[] = [
         "path": "home/watch/walkthrough-player/shots/05-arrow-keys/final.png",
         "src": shot163,
         "ok": true,
-        "why": "After pressing the right arrow key on the focused \"ail build\" tab, \"ail adopt\" was selected and focused: it had the focus ring and the time read 0:06 / 1:38. After pressing the left arrow key, \"ail build\" is selected again and has the focus ring. The build walkthrough is showing (\"$ ail build\", the time 0:06 / 1:25, the Tic-Tac-Toe spec tree).",
+        "why": "After ArrowRight on the focused \"ail build\" tab, \"ail adopt\" became the selected tab, showed the focus ring and the time read 1:38. After ArrowLeft, \"ail build\" is the selected tab again with the focus ring on it, and the player shows the build walkthrough (0:06 / 1:25).",
         "doc": "home/watch/walkthrough-player/shots/05-arrow-keys/README.md",
         "steps": []
       },
@@ -1834,7 +1834,7 @@ export const specProjects: SpecProject[] = [
         "path": "home/watch/walkthrough-player/shots/06-playing/final.png",
         "src": shot164,
         "ok": true,
-        "why": "After pressing \"Play\":\n- The \"Pause\" button was shown.\n- The large \"Play the walkthrough (1:25)\" button was gone.\n- The time read \"0:00 / 1:25\".\n- About 1.5 s later the watched screens showed \"0:01 / 1:25\".\n\nAfter pressing \"Pause\" the control button reads \"Play\" again. The screen now shows \"0:08 / 1:25\" on chapter 2 because the walkthrough kept playing until Pause was pressed.",
+        "why": "After pressing \"Play\", the watched screens showed the \"Pause\" button and no \"Play the walkthrough (1:25)\" button, with the time at \"0:00 / 1:25\". About 1.5 s later the time read \"0:01 / 1:25\". After pressing \"Pause\", the controls show the \"Play\" button again, and the player is paused (time now 0:09 / 1:25, chapter 2).",
         "doc": "home/watch/walkthrough-player/shots/06-playing/README.md",
         "steps": []
       },
@@ -1874,7 +1874,7 @@ export const specProjects: SpecProject[] = [
         "path": "home/watch/walkthrough-player/walk-picture/shots/01-a-stale-chapter/final.png",
         "src": shot168,
         "ok": true,
-        "why": "The image is named \"Tic-Tac-Toe spec · 16 nodes: TicTacToe: up to date; App: out of date; PlayAGame: up to date; WatchADemo: out of date; … ComputerPlayer: up to date\", listing all 16 nodes in the spec's drawing order. The App and WatchADemo boxes read \"stale\", and the Rules box reads \"✓ fresh\".",
+        "why": "An image is shown named \"Tic-Tac-Toe spec · 16 nodes: TicTacToe: up to date; App: out of date; PlayAGame: up to date; …; ComputerPlayer: up to date\". Its name lists all 16 nodes in the spec's NODES order (the tree on top, then UiKit, BoardKit and Engine). The App and WatchADemo boxes read \"stale\" with amber outlines, and the Rules box reads \"✓ fresh\".",
         "doc": "home/watch/walkthrough-player/walk-picture/shots/01-a-stale-chapter/README.md",
         "steps": []
       },
@@ -1884,7 +1884,7 @@ export const specProjects: SpecProject[] = [
         "path": "home/watch/walkthrough-player/walk-picture/shots/02-nodes-with-no-spec-yet/final.png",
         "src": shot169,
         "ok": true,
-        "why": "The PlayAGame box reads \"the slice\" under its name, and the App box shows only \"App\" with a dotted outline and no word. The image label says \"App: no spec yet; PlayAGame: the slice being adopted\". The legend list has the items \"no spec yet\" and \"the slice being adopted\".",
+        "why": "The PlayAGame box reads \"the slice\" under its name. The App box shows only \"App\" with a dotted outline and no word. The legend lists \"no spec yet\" (and \"the slice being adopted\"). The img label agrees: \"App: no spec yet; PlayAGame: the slice being adopted\".",
         "doc": "home/watch/walkthrough-player/walk-picture/shots/02-nodes-with-no-spec-yet/README.md",
         "steps": []
       },
@@ -1894,7 +1894,7 @@ export const specProjects: SpecProject[] = [
         "path": "home/watch/walkthrough-player/walk-picture/walk-inset/shots/01-a-card/final.png",
         "src": shot170,
         "ok": true,
-        "why": "The card shows \"Compile context: WatchADemo\" as its label. Below it are \"Target, design tokens, glossary\" and \"Why chain: TicTacToe → App\", each in its own paragraph on its own line, in that order.",
+        "why": "The card shows the label \"Compile context: WatchADemo\", then \"Target, design tokens, glossary\" and \"Why chain: TicTacToe → App\" below it. Each is its own paragraph on its own line, in that order.",
         "doc": "home/watch/walkthrough-player/walk-picture/walk-inset/shots/01-a-card/README.md",
         "steps": []
       },
@@ -1904,7 +1904,7 @@ export const specProjects: SpecProject[] = [
         "path": "home/watch/walkthrough-player/walk-picture/walk-inset/shots/02-a-screenshot/final.png",
         "src": shot171,
         "ok": true,
-        "why": "The image named \"Screenshot of the app at the end of the check “winning”\" is shown: a tic-tac-toe board where X took the top row. Above it the caption shows \"Your app today · localhost:3000\" and a green \"MATCHES\" pill.",
+        "why": "The figure shows the image \"Screenshot of the app at the end of the check “winning”\" (a tic-tac-toe board where X wins). Its caption above the image reads \"Your app today · localhost:3000\" followed by the green \"MATCHES\" pill.",
         "doc": "home/watch/walkthrough-player/walk-picture/walk-inset/shots/02-a-screenshot/README.md",
         "steps": []
       },
@@ -1914,7 +1914,7 @@ export const specProjects: SpecProject[] = [
         "path": "home/watch/walkthrough-player/walk-picture/walk-inset/shots/03-nothing/final.png",
         "src": shot172,
         "ok": true,
-        "why": "The parts page for an inset of kind none stays blank after waiting a second. The screenshot is an empty background and the accessibility tree is empty: no label, no lines, no image. Nothing is shown.",
+        "why": "After waiting, the parts site page for the inset of kind none is blank and its accessibility tree is empty: nothing is shown, as the scenario says.",
         "doc": "home/watch/walkthrough-player/walk-picture/walk-inset/shots/03-nothing/README.md",
         "steps": []
       },

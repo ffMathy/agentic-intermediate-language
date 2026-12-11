@@ -12,10 +12,10 @@ node ScenarioReadme : view   level: 2-experience
     a file of the pull request: its path and a tag saying it is a README, then the README rendered
     the rendered README has the scenario's node and name as its heading, the verdict with why it was reached, the steps numbered in order, each with its caption and the screen before it, then the screen it ended on
     Scenario: a README with its steps
-      Given the path "examples/tictactoe/ail/app/demo/shots/04-watch-again/README.md", the node "WatchADemo", the test "watch again", a verdict that holds because "The board is empty again.", the steps "before: click “Watch”" and "👁 watched, 0.2 s after click “Watch again”" with image sources, and a final image source
+      Given the path "examples/tictactoe/ail/app/demo/shots/04-watch-again/README.md", the node "WatchADemo", the test "watch again", a verdict that holds because "The board is empty again.", the steps "at the start" and "👁 watched, 0.2 s after click “Watch again”" with image sources, and a final image source
       Then the region named "examples/tictactoe/ail/app/demo/shots/04-watch-again/README.md" has the heading "WatchADemo · watch again"
       And it shows "Holds." and "The board is empty again."
-      And it shows the images named "step 1: before: click “Watch”", "step 2: 👁 watched, 0.2 s after click “Watch again”" and "watch again: the final screen", in that order
+      And it shows the images named "step 1: at the start", "step 2: 👁 watched, 0.2 s after click “Watch again”" and "watch again: the final screen", in that order
     Scenario: a verdict that does not hold
       Given the same README, but with a verdict that does not hold
       Then it shows "Does not hold." and not "Holds."

@@ -1,6 +1,6 @@
 # WalkthroughPlayer · the other walkthrough
 
-✅ **Holds.** After picking "ail adopt", the player shows that tab highlighted as the selected one and "ail build" plain, not selected. The time in the title bar reads "0:06 / 1:38". When I scrolled to it in step 4, the chapter heading read "An old app, no spec".
+✅ **Holds.** After picking "ail adopt", that tab is highlighted as the selected tab and "ail build" is not. The title bar's time reads "0:06 / 1:38". The chapter heading read "An old app, no spec" when I scrolled to it in step 3.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 
@@ -18,28 +18,25 @@ And the chapter heading reads "An old app, no spec" and the time reads "0:06 / 1
 
 - nothing typed or made beyond what the steps below show
 
-**Steps** (6)
+**Steps** (5)
 
-_Each screen is the app just before the agent's action, or what it showed while the agent watched._
+_Each screen is the app after what happened before it: the agent's action, or a moment while the agent watched._
 
-1. before: click “Watch it work”<br>
-   <img src="step-01.png" width="320" alt="step 1: before: click “Watch it work”">
+1. at the start<br>
+   <img src="step-01.png" width="512" alt="step 1: at the start">
 
-2. before: scroll to “Walkthrough player”<br>
-   <img src="step-02.png" width="320" alt="step 2: before: scroll to “Walkthrough player”">
+2. after: scroll to “Walkthrough player”<br>
+   <img src="step-02.png" width="512" alt="step 2: after: scroll to “Walkthrough player”">
 
-3. before: click “ail adopt”<br>
-   <img src="step-03.png" width="320" alt="step 3: before: click “ail adopt”">
+3. after: click “ail adopt”<br>
+   <img src="step-03.png" width="512" alt="step 3: after: click “ail adopt”">
 
-4. before: scroll to “An old app, no spec”<br>
-   <img src="step-04.png" width="320" alt="step 4: before: scroll to “An old app, no spec”">
+4. after: scroll to “An old app, no spec”<br>
+   <img src="step-04.png" width="512" alt="step 4: after: scroll to “An old app, no spec”">
 
-5. before: scroll to “Walkthrough player”<br>
-   <img src="step-05.png" width="320" alt="step 5: before: scroll to “Walkthrough player”">
+5. after: scroll to “Walkthrough player”<br>
+   <img src="step-05.png" width="512" alt="step 5: after: scroll to “Walkthrough player”">
 
-6. before: scroll to “ail adopt”<br>
-   <img src="step-06.png" width="320" alt="step 6: before: scroll to “ail adopt”">
+**The screen it ended on**, after: scroll to “ail adopt”
 
-**The screen it ended on**
-
-<img src="final.png" width="480" alt="the other walkthrough: the final screen">
+<img src="final.png" width="512" alt="the other walkthrough: the final screen">

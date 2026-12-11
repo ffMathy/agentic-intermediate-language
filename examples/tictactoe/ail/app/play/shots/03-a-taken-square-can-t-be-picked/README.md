@@ -19,14 +19,14 @@ Then nothing changes and the status still says "O's turn"
 
 **Steps** (2)
 
-_Each screen is the app just before the agent's action, or what it showed while the agent watched._
+_Each screen is the app after what happened before it: the agent's action, or a moment while the agent watched._
 
-1. before: click “Row 2, column 2, empty”<br>
-   <img src="step-01.png" width="320" alt="step 1: before: click “Row 2, column 2, empty”">
+1. at the start<br>
+   <img src="step-01.png" width="512" alt="step 1: at the start">
 
-2. before: click “Row 2, column 2, X”<br>
-   <img src="step-02.png" width="320" alt="step 2: before: click “Row 2, column 2, X”">
+2. after: click “Row 2, column 2, empty”<br>
+   <img src="step-02.png" width="512" alt="step 2: after: click “Row 2, column 2, empty”">
 
-**The screen it ended on**
+**The screen it ended on**, after: click “Row 2, column 2, X”
 
-<img src="final.png" width="480" alt="a taken square can't be picked: the final screen">
+<img src="final.png" width="512" alt="a taken square can't be picked: the final screen">

@@ -19,20 +19,20 @@ Then every square is empty and the status says "X's turn"
 
 **Steps** (4)
 
-_Each screen is the app just before the agent's action, or what it showed while the agent watched._
+_Each screen is the app after what happened before it: the agent's action, or a moment while the agent watched._
 
-1. before: click “Row 2, column 2, empty”<br>
-   <img src="step-01.png" width="320" alt="step 1: before: click “Row 2, column 2, empty”">
+1. at the start<br>
+   <img src="step-01.png" width="512" alt="step 1: at the start">
 
-2. before: click “Row 1, column 1, empty”<br>
-   <img src="step-02.png" width="320" alt="step 2: before: click “Row 1, column 1, empty”">
+2. after: click “Row 2, column 2, empty”<br>
+   <img src="step-02.png" width="512" alt="step 2: after: click “Row 2, column 2, empty”">
 
-3. before: click “Watch”<br>
-   <img src="step-03.png" width="320" alt="step 3: before: click “Watch”">
+3. after: click “Row 1, column 1, empty”<br>
+   <img src="step-03.png" width="512" alt="step 3: after: click “Row 1, column 1, empty”">
 
-4. before: click “Play”<br>
-   <img src="step-04.png" width="320" alt="step 4: before: click “Play”">
+4. after: click “Watch”<br>
+   <img src="step-04.png" width="512" alt="step 4: after: click “Watch”">
 
-**The screen it ended on**
+**The screen it ended on**, after: click “Play”
 
-<img src="final.png" width="480" alt="switching back starts a new game: the final screen">
+<img src="final.png" width="512" alt="switching back starts a new game: the final screen">

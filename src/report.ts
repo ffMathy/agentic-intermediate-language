@@ -193,6 +193,9 @@ export function sectionFor(project: string, checks: string, max = 30000): string
 // --- for agents: the section, from the last build, linked to the pushed commit ---
 
 /** Where a committed file can be seen on GitHub, at a commit; null when origin isn't on GitHub. `raw` links the file itself (for images). */
+/** The longest link a description gets, where it can be helped: a longer one is shown as code by some hosts. */
+export const MAX_LINK = 150;
+
 export function githubLink(p: Project, sha: string, raw = true): ((file: string) => string) | null {
   const origin = git(p.root, "remote", "get-url", "origin") ?? "";
   const m = /github\.com[:/]([^/]+)\/(.+?)(?:\.git)?\/?$/.exec(origin.replace(/^https?:\/\/[^@/]*@/, "https://"));
@@ -201,7 +204,16 @@ export function githubLink(p: Project, sha: string, raw = true): ((file: string)
   // Twelve hex digits name the commit as surely, and keep a long section's links short (some hosts refuse a
   // description with many long links).
   const at = /^[0-9a-f]{40}$/.test(sha) ? sha.slice(0, 12) : sha;
-  return (file) => `https://github.com/${m[1]}/${m[2]}/blob/${at}/${relative(top, file).split("\\").join("/")}${raw ? "?raw=true" : ""}`;
+  const url = (kind: string, path: string) => `https://github.com/${m[1]}/${m[2]}/${kind}/${at}/${path}`;
+  return (file) => {
+    const path = relative(top, file).split("\\").join("/");
+    if (raw) return `${url("blob", path)}?raw=true`;
+    const page = url("blob", path);
+    // Too long, and some hosts write the link as code instead of a link (Claude Code's GitHub writes do, from 150
+    // characters): the folder instead, which GitHub shows with its README.md (a scenario's) or lists the spec file in.
+    const folder = url("tree", path.split("/").slice(0, -1).join("/"));
+    return page.length < MAX_LINK || folder.length >= page.length ? page : folder;
+  };
 }
 
 /** The project's name in a description's markers: its folder in the repository. */

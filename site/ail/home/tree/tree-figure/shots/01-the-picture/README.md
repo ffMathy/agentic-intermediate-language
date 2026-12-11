@@ -19,11 +19,11 @@ And it contains the texts "TicTacToe", "App", "PlayAGame", "NewGameButton", "Cho
 
 **Steps** (1)
 
-_Each screen is the app just before the agent's action, or what it showed while the agent watched._
+_Each screen is the app after what happened before it: the agent's action, or a moment while the agent watched._
 
-1. before: scroll to “A tree of tasks, the same all the way d…”<br>
-   <img src="step-01.png" width="320" alt="step 1: before: scroll to “A tree of tasks, the same all the way d…”">
+1. at the start<br>
+   <img src="step-01.png" width="512" alt="step 1: at the start">
 
-**The screen it ended on**
+**The screen it ended on**, after: scroll to “A tree of tasks, the same all the way d…”
 
-<img src="final.png" width="480" alt="the picture: the final screen">
+<img src="final.png" width="512" alt="the picture: the final screen">

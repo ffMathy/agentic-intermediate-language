@@ -20,26 +20,26 @@ And the hint reads "Pick “Computer”, then play as X"
 
 **Steps** (6)
 
-_Each screen is the app just before the agent's action, or what it showed while the agent watched._
+_Each screen is the app after what happened before it: the agent's action, or a moment while the agent watched._
 
-1. before: click “7 Play”<br>
-   <img src="step-01.png" width="320" alt="step 1: before: click “7 Play”">
+1. at the start<br>
+   <img src="step-01.png" width="512" alt="step 1: at the start">
 
-2. before: scroll to “Open the game full screen ↗”<br>
-   <img src="step-02.png" width="320" alt="step 2: before: scroll to “Open the game full screen ↗”">
+2. after: click “7 Play”<br>
+   <img src="step-02.png" width="512" alt="step 2: after: click “7 Play”">
 
-3. before: scroll to “Pick “Computer”, then play as X”<br>
-   <img src="step-03.png" width="320" alt="step 3: before: scroll to “Pick “Computer”, then play as X”">
+3. after: scroll to “Open the game full screen ↗”<br>
+   <img src="step-03.png" width="512" alt="step 3: after: scroll to “Open the game full screen ↗”">
 
-4. before: scroll to “Open the game full screen ↗”<br>
-   <img src="step-04.png" width="320" alt="step 4: before: scroll to “Open the game full screen ↗”">
+4. after: scroll to “Pick “Computer”, then play as X”<br>
+   <img src="step-04.png" width="512" alt="step 4: after: scroll to “Pick “Computer”, then play as X”">
 
-5. before: scroll to “Pick “Computer”, then play as X”<br>
-   <img src="step-05.png" width="320" alt="step 5: before: scroll to “Pick “Computer”, then play as X”">
+5. after: scroll to “Open the game full screen ↗”<br>
+   <img src="step-05.png" width="512" alt="step 5: after: scroll to “Open the game full screen ↗”">
 
-6. before: click “Open the game full screen ↗”<br>
-   <img src="step-06.png" width="320" alt="step 6: before: click “Open the game full screen ↗”">
+6. after: scroll to “Pick “Computer”, then play as X”<br>
+   <img src="step-06.png" width="512" alt="step 6: after: scroll to “Pick “Computer”, then play as X”">
 
-**The screen it ended on**
+**The screen it ended on**, after: click “Open the game full screen ↗”
 
-<img src="final.png" width="480" alt="the game is embedded: the final screen">
+<img src="final.png" width="512" alt="the game is embedded: the final screen">

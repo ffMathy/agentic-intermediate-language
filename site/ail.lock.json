@@ -305,7 +305,7 @@
       "conventions": "dcf356819dfb131b270af1552b5db6d713a88852f89ac1ba58f7f47ba67a6a49"
     },
     "ReviewSection": {
-      "hash": "1fab76ea04a996400cf4481334011b3625581231462d19084706d1abef49aca9",
+      "hash": "218f99c3a356811063a79c58171b1f79f59374be97f43a1243364fc387835132",
       "files": {
         "src/gen/home/review/review-section.tsx": "2e70cb2b4bca115573cb0fe2dbb44717520b7ee4cde0692186d8ab7890124c6b"
       },
@@ -314,7 +314,7 @@
       "conventions": "9917f54e1f40d490c88ba07374db05558308a0da33c7dfc394b32090e1965567"
     },
     "SamplePullRequest": {
-      "hash": "72c02de029b18f538b79a37bdf6648fedfba66dfbc8beacc408313604d2c9aca",
+      "hash": "c74bbc02c577a2343f0de72898e0cb3d2cbf146fbc1f66f63ac6cf013176ef41",
       "files": {
         "src/gen/home/review/sample-pull-request/sample-pull-request.tsx": "f27ba1bb1ffe1c6dbf402a619c1205c6f83118d14ba5fd17dc76f2c96d6046c6"
       },
@@ -323,10 +323,10 @@
       "conventions": "d3615e828c6df0faa8fafc1e9ed20daeb1b1d72bd140a26bbcb27ef02678de93"
     },
     "ScenarioReadme": {
-      "hash": "50ea76b20763fb294dc029aa392138479bb6eb428246a5884e61265514357c99",
+      "hash": "201a1ec5c2338f43a5dd7d341db5153a9cfbc6393c224bec3456d8b149494f0d",
       "files": {
         "src/gen/home/review/sample-pull-request/scenario-readme/scenario-readme.tsx": "b106554721cfeee5030a51baa1ce73c61f2e81ccb616a780803845fde4ebea64",
-        "src/gen/home/review/sample-pull-request/scenario-readme/scenario-readme.stage.tsx": "e733dd3edf6706ff3c5144985eeaa93808521076cef20c304b35c787069b18a5"
+        "src/gen/home/review/sample-pull-request/scenario-readme/scenario-readme.stage.tsx": "f0564d68e2097aa5e36684e55cc40e4f55b23efdfe21744ee91d0a62b3be07c3"
       },
       "by": "claude-code",
       "intent": "6ab324f6a1b8e5f3429ca7aab4166e20e4d6c0de2b5c1facff92543530c1f078",
@@ -600,7 +600,7 @@
   },
   "glue": {
     "src/gen/assets.d.ts": "8b9044f3e94a4669ea033bbea49000ccc17e32622e282441d78862e4780ea0aa",
-    "src/gen/spec.ts": "c30a5870f1f16ccff0551e8457fb525a9227f9bb50a0718a5a22c10dcc29df5f",
+    "src/gen/spec.ts": "fc4c232f2d9603c4ecb618082c45012e0614608e74f18ea39ba8fe8df9f31411",
     "src/gen/tokens.css": "0d7ce51d9193dbb555ff18efca25c937126dc0ce09040740e94029cef867d9d3"
   },
   "checked": {
@@ -760,7 +760,7 @@
       ]
     },
     "HomePage": {
-      "key": "eda606a97da79e35f128a7927c91e67d8d886b085245c3b70594c4074f98792f",
+      "key": "2b05778ffe7fe9b226776a20e621f89a5f557dc4b6a4baade4d357b5ea554ae0",
       "tests": [
         "one story, in order",
         "every top bar link has a place to land"
@@ -773,7 +773,7 @@
       ]
     },
     "Journey": {
-      "key": "ab1d4fc0cf5b7262b536742a6fc1b2c03c17f443120260b034c676646dda6a03",
+      "key": "baf947df80527e729e5bbd645c4e1ebd4cba179e6304932d8851fb3e95923f8c",
       "tests": [
         "seven stops in order",
         "the thread is explained"
@@ -810,7 +810,7 @@
       ]
     },
     "ProofScreens": {
-      "key": "8e7916e8d0d4cf83b2c6297606d402fb8924965ac4132c914c27f66dcc426af8",
+      "key": "52ddf5bbf698e22b88d98606374a2774a07bb8c951d8303f19fb8eac1d6a3d38",
       "tests": [
         "the screens"
       ]
@@ -849,20 +849,20 @@
       ]
     },
     "ReviewSection": {
-      "key": "9f670eb7e5cc9b507cabf0f908f9924e8d4e6d671a54db91c3f5d431ee9a481e",
+      "key": "ad0acde3def90c1e51237ebf76efaf08810f6a236b1ad7fdaae63db0155e3b26",
       "tests": [
         "what a reviewer reads"
       ]
     },
     "SamplePullRequest": {
-      "key": "1e24daf0112ea0f842e65a3963339cd43716c539478d6cb9d0b8f52f816fd6c0",
+      "key": "04688646690106cbd672f9885768d16612f327caf06a1cb825d08d7409043fcb",
       "tests": [
         "the parts to review are open",
         "what the build wrote is collapsed"
       ]
     },
     "ScenarioReadme": {
-      "key": "04b067404590b0449885c3524e16da44114988f34f21fe93eff7100c74e24abb",
+      "key": "da520dc17b30e0de77067345e3cfeaabde316ed43e74cd51c451659893aff578",
       "tests": [
         "a README with its steps",
         "a verdict that does not hold"
@@ -882,7 +882,7 @@
       ]
     },
     "SpecBrowser": {
-      "key": "9e427795267d978a88e1712e318fccb695602d52b8733328ef8bd59d5b4a058b",
+      "key": "4603634ce113da1aea6a5be36bb4de30923784725a6e4b5d39060f2c38cc7184",
       "tests": [
         "the demo's spec is shown first",
         "picking another file",
@@ -942,7 +942,7 @@
       ]
     },
     "StopProof": {
-      "key": "290458a70618abfef8b40284e2db7496379b6a32e8a59bd2ed1bc3848ef45868",
+      "key": "b641f1be4895080540b6d5e08fe86ce60708593846e1c83463197274358541b7",
       "tests": [
         "the proof"
       ]
@@ -997,7 +997,7 @@
       ]
     },
     "WalkInset": {
-      "key": "bdde4949aee88d8aaa4f1d0921659a81620e03784b29f63bc94588a879b9b356",
+      "key": "26ffd61e5ffc1d8776805124c7ddd3aa99148dbc50255bb72a3cf34a47dcadf4",
       "tests": [
         "a card",
         "a screenshot",
@@ -1005,7 +1005,7 @@
       ]
     },
     "WalkPicture": {
-      "key": "349f814532a6619378dbc4c05a86ae2ab29308d37bc9e25ce19e609872324310",
+      "key": "f2bf595252451853980bfa826815f17fc6b86d9ca6a68582507c23c1f8fa02c9",
       "tests": [
         "a stale chapter",
         "nodes with no spec yet"
@@ -1036,7 +1036,7 @@
       ]
     },
     "WalkthroughPlayer": {
-      "key": "517ab2e5d2d7424f88d9c01d2ce0b6834d7161acba6da3c7541e806302ab4ad1",
+      "key": "a8d48b01a1a7988faeadad6bb65fa45afaafa62b926f24b45bf07bb2b781be4f",
       "tests": [
         "it opens paused",
         "the other walkthrough",
@@ -1061,7 +1061,7 @@
       ]
     },
     "WatchSection": {
-      "key": "bc26278ee006ba313873c3075c98011560bd3c3a8a7c076ff2cf4cd1116520be",
+      "key": "68976ff2f451d9731e3abda3c565aa60c2a8d45c52aac14957167d0c511f2ca8",
       "tests": [
         "the section"
       ]

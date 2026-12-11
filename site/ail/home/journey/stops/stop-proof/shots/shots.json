@@ -7,7 +7,7 @@
       "file": "01-the-proof/final.png",
       "doc": "01-the-proof/README.md",
       "ok": true,
-      "why": "Stop 6 (the article the \"6 Proof\" link points to with #stop-6) has the level 3 heading \"Proof: the verify line becomes a test that plays every game.\" The code region named \"Derived check excerpt\" shows seven lines in order: \"// ail-derived-from: ComputerPlayer@c3511cdd0bcb0d19\", \"test(\"never loses\", () => {\", \"…\", \"explore(Array(9).fill(null), \"X\");\", \"expect(games).toBeGreaterThan(0);\", \"expect(xWins).toBe(0);\", \"});\". \"never loses\" (and \"expect(xWins).toBe(0);\") is highlighted in yellow.",
+      "why": "Article stop-6 (\"proof PROOF\") has the level 3 heading \"Proof: the verify line becomes a test that plays every game.\" The region \"Derived check excerpt\" shows seven lines: \"// ail-derived-from: ComputerPlayer@c3511cdd0bcb0d19\", \"test(\\\"never loses\\\", () => {\", \"…\", \"explore(Array(9).fill(null), \\\"X\\\");\", \"expect(games).toBeGreaterThan(0);\", \"expect(xWins).toBe(0);\", \"});\". \"never loses\" has a yellow highlight, and so does \"expect(xWins).toBe(0);\".",
       "steps": [
         {
           "action": "scroll to “Proof: the verify line becomes a test t…”",

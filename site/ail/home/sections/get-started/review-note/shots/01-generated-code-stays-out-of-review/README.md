@@ -18,14 +18,14 @@ Then the region named "Review the spec, not the generated code" shows the lines 
 
 **Steps** (2)
 
-_Each screen is the app just before the agent's action, or what it showed while the agent watched._
+_Each screen is the app after what happened before it: the agent's action, or a moment while the agent watched._
 
-1. before: click “Get started”<br>
-   <img src="step-01.png" width="320" alt="step 1: before: click “Get started”">
+1. at the start<br>
+   <img src="step-01.png" width="512" alt="step 1: at the start">
 
-2. before: scroll to “Review the spec, not the generated code”<br>
-   <img src="step-02.png" width="320" alt="step 2: before: scroll to “Review the spec, not the generated code”">
+2. after: click “Get started”<br>
+   <img src="step-02.png" width="512" alt="step 2: after: click “Get started”">
 
-**The screen it ended on**
+**The screen it ended on**, after: scroll to “Review the spec, not the generated code”
 
-<img src="final.png" width="480" alt="generated code stays out of review: the final screen">
+<img src="final.png" width="512" alt="generated code stays out of review: the final screen">

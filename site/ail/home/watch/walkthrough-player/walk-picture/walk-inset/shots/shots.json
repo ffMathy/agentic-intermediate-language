@@ -7,7 +7,7 @@
       "file": "01-a-card/final.png",
       "doc": "01-a-card/README.md",
       "ok": true,
-      "why": "The card shows \"Compile context: WatchADemo\" as its label. Below it are \"Target, design tokens, glossary\" and \"Why chain: TicTacToe → App\", each in its own paragraph on its own line, in that order."
+      "why": "The card shows the label \"Compile context: WatchADemo\", then \"Target, design tokens, glossary\" and \"Why chain: TicTacToe → App\" below it. Each is its own paragraph on its own line, in that order."
     },
     {
       "test": "a screenshot",
@@ -15,7 +15,7 @@
       "file": "02-a-screenshot/final.png",
       "doc": "02-a-screenshot/README.md",
       "ok": true,
-      "why": "The image named \"Screenshot of the app at the end of the check “winning”\" is shown: a tic-tac-toe board where X took the top row. Above it the caption shows \"Your app today · localhost:3000\" and a green \"MATCHES\" pill."
+      "why": "The figure shows the image \"Screenshot of the app at the end of the check “winning”\" (a tic-tac-toe board where X wins). Its caption above the image reads \"Your app today · localhost:3000\" followed by the green \"MATCHES\" pill."
     },
     {
       "test": "nothing",
@@ -23,10 +23,10 @@
       "file": "03-nothing/final.png",
       "doc": "03-nothing/README.md",
       "ok": true,
-      "why": "The parts page for an inset of kind none stays blank after waiting a second. The screenshot is an empty background and the accessibility tree is empty: no label, no lines, no image. Nothing is shown.",
+      "why": "After waiting, the parts site page for the inset of kind none is blank and its accessibility tree is empty: nothing is shown, as the scenario says.",
       "steps": [
         {
-          "action": "wait 1 s",
+          "action": "wait 1.5 s",
           "file": "03-nothing/step-01.png"
         }
       ]

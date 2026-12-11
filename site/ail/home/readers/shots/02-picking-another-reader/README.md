@@ -20,14 +20,14 @@ And the panel shows "SYSTEM LEVEL"
 
 **Steps** (2)
 
-_Each screen is the app just before the agent's action, or what it showed while the agent watched._
+_Each screen is the app after what happened before it: the agent's action, or a moment while the agent watched._
 
-1. before: scroll to “One spec, three readers”<br>
-   <img src="step-01.png" width="320" alt="step 1: before: scroll to “One spec, three readers”">
+1. at the start<br>
+   <img src="step-01.png" width="512" alt="step 1: at the start">
 
-2. before: click “Engineer”<br>
-   <img src="step-02.png" width="320" alt="step 2: before: click “Engineer”">
+2. after: scroll to “One spec, three readers”<br>
+   <img src="step-02.png" width="512" alt="step 2: after: scroll to “One spec, three readers”">
 
-**The screen it ended on**
+**The screen it ended on**, after: click “Engineer”
 
-<img src="final.png" width="480" alt="picking another reader: the final screen">
+<img src="final.png" width="512" alt="picking another reader: the final screen">

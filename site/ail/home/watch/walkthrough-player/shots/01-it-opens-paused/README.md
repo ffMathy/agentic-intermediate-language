@@ -1,6 +1,6 @@
 # WalkthroughPlayer · it opens paused
 
-✅ **Holds.** When the page opens, the player shows the "ail build" tab selected, the chapter heading "The spec changes, not code", "Chapter 1 of 10", the terminal line "$ ail build" and the time "0:06 / 1:25". The large "Play the walkthrough (1:25)" button covers the terminal, and the "Play" control button is shown. I saw all of these without pressing anything.
+✅ **Holds.** Paused on open. The "ail build" tab is highlighted as selected, the title bar reads "0:06 / 1:25" and the terminal shows "$ ail build". The caption reads "Chapter 1 of 10" with the heading "The spec changes, not code". The large button "Play the walkthrough (1:25)" is over the stage and the "Play" control button is shown. I saw these across scrolls: the title bar, terminal and the start of the big button on earlier screens, the caption, Play button and end of the big button on this one.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 
@@ -18,25 +18,31 @@ And the buttons "Play the walkthrough (1:25)" and "Play" are shown
 
 - nothing typed or made beyond what the steps below show
 
-**Steps** (5)
+**Steps** (7)
 
-_Each screen is the app just before the agent's action, or what it showed while the agent watched._
+_Each screen is the app after what happened before it: the agent's action, or a moment while the agent watched._
 
-1. before: click “Watch it work”<br>
-   <img src="step-01.png" width="320" alt="step 1: before: click “Watch it work”">
+1. at the start<br>
+   <img src="step-01.png" width="512" alt="step 1: at the start">
 
-2. before: scroll to “Walkthrough player”<br>
-   <img src="step-02.png" width="320" alt="step 2: before: scroll to “Walkthrough player”">
+2. after: click “Watch it work”<br>
+   <img src="step-02.png" width="512" alt="step 2: after: click “Watch it work”">
 
-3. before: scroll to “The spec changes, not code”<br>
-   <img src="step-03.png" width="320" alt="step 3: before: scroll to “The spec changes, not code”">
+3. after: scroll to “Walkthrough player”<br>
+   <img src="step-03.png" width="512" alt="step 3: after: scroll to “Walkthrough player”">
 
-4. before: scroll to “ail build”<br>
-   <img src="step-04.png" width="320" alt="step 4: before: scroll to “ail build”">
+4. after: scroll to “The spec changes, not code”<br>
+   <img src="step-04.png" width="512" alt="step 4: after: scroll to “The spec changes, not code”">
 
-5. before: scroll to “Play the walkthrough (1:25)”<br>
-   <img src="step-05.png" width="320" alt="step 5: before: scroll to “Play the walkthrough (1:25)”">
+5. after: scroll to “ail build”<br>
+   <img src="step-05.png" width="512" alt="step 5: after: scroll to “ail build”">
 
-**The screen it ended on**
+6. after: scroll to “Play”<br>
+   <img src="step-06.png" width="512" alt="step 6: after: scroll to “Play”">
 
-<img src="final.png" width="480" alt="it opens paused: the final screen">
+7. after: scroll to “ail build”<br>
+   <img src="step-07.png" width="512" alt="step 7: after: scroll to “ail build”">
+
+**The screen it ended on**, after: scroll to “Chapter 1 of 10”
+
+<img src="final.png" width="512" alt="it opens paused: the final screen">

@@ -7,7 +7,7 @@
       "file": "01-the-section/final.png",
       "doc": "01-the-section/README.md",
       "ok": true,
-      "why": "Following the 'Watch it work' link to #watch scrolls the page straight to this section, so the section has the id \"watch\". It shows the eyebrow \"SEE IT RUN\" and directly below it the section heading \"Watch AIL build, and adopt\", in the same h2 style as the other section headings. Below that are the lead sentence and the walkthrough player.",
+      "why": "Following the \"Watch it work\" link (#watch) brought this section to the top of the screen, so it has the id \"watch\". Its heading reads \"Watch AIL build, and adopt\", styled like the page's other level 2 headings; the tree was cut short before it, so the level comes from the styling. The eyebrow \"SEE IT RUN\" is shown directly above the heading.",
       "steps": [
         {
           "action": "click “Watch it work”",

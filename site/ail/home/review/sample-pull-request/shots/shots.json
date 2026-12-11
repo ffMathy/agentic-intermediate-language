@@ -7,14 +7,14 @@
       "file": "01-the-parts-to-review-are-open/final.png",
       "doc": "01-the-parts-to-review-are-open/README.md",
       "ok": true,
-      "why": "The \"Sample pull request\" region shows the spec diff for \"examples/tictactoe/ail/app/demo/demo.ail.md\" with the added line \"+    Scenario: watch again\". After it come the README regions for \"…/03-perfect-play-ends-in-a-draw/README.md\" and then \"…/04-watch-again/README.md\". The second one has the heading \"WatchADemo · watch again\" and shows \"Holds.\". Its steps start with the image \"step 1: before: click “Watch”\", and the image \"watch again: the final screen\" appears after the steps, under \"The screen it ended on\".",
+      "why": "The 'Sample pull request' region contains the examples/tictactoe/ail/app/demo/demo.ail.md diff with the line '+    Scenario: watch again'. It then has the README regions for 03-perfect-play-ends-in-a-draw and 04-watch-again, in that order. The 04 README has the heading 'WatchADemo · watch again' and shows 'Holds.'. Its image 'step 1: at the start' comes first among the steps. The image 'watch again: the final screen' comes last, under 'The screen it ended on', after all the step images.",
       "steps": [
         {
-          "action": "go to /#review",
+          "action": "scroll to “Sample pull request”",
           "file": "01-the-parts-to-review-are-open/step-01.png"
         },
         {
-          "action": "scroll to “Sample pull request”",
+          "action": "scroll to “examples/tictactoe/ail/app/demo/shots/0…”",
           "file": "01-the-parts-to-review-are-open/step-02.png"
         },
         {
@@ -26,8 +26,16 @@
           "file": "01-the-parts-to-review-are-open/step-04.png"
         },
         {
-          "action": "hover over “watch again: the final screen”",
+          "action": "scroll to “examples/tictactoe/ail/app/demo/demo.ai…”",
           "file": "01-the-parts-to-review-are-open/step-05.png"
+        },
+        {
+          "action": "scroll to “WatchADemo · watch again”",
+          "file": "01-the-parts-to-review-are-open/step-06.png"
+        },
+        {
+          "action": "scroll to “watch again: the final screen”",
+          "file": "01-the-parts-to-review-are-open/step-07.png"
         }
       ]
     },
@@ -37,19 +45,15 @@
       "file": "02-what-the-build-wrote-is-collapsed/final.png",
       "doc": "02-what-the-build-wrote-is-collapsed/README.md",
       "ok": true,
-      "why": "In the Sample pull request's generated list, the rows show the paths \"examples/tictactoe/src/gen/app/demo/watch-a-demo.tsx\", \"examples/tictactoe/ail.lock.json\", \"examples/tictactoe/ail/app/demo/shots/shots.json\" and \"examples/tictactoe/ail/app/demo/shots/04-watch-again/step-01.png\". Each row shows only its path, \"Generated files are not rendered by default.\" and \"Load diff\". No code, lock contents, JSON or image of these files is rendered.",
+      "why": "Inside the sample pull request, below the second scenario README, the collapsed rows list \"examples/tictactoe/src/gen/app/demo/watch-a-demo.tsx\", \"examples/tictactoe/ail.lock.json\", \"examples/tictactoe/ail/app/demo/shots/shots.json\" and \"examples/tictactoe/ail/app/demo/shots/04-watch-again/step-01.png\". Each row shows only its path, \"Generated files are not rendered by default.\" and \"Load diff\". No code, JSON or image contents appear under any of them.",
       "steps": [
         {
-          "action": "go to /#review",
+          "action": "scroll to “Sample pull request”",
           "file": "02-what-the-build-wrote-is-collapsed/step-01.png"
         },
         {
-          "action": "scroll to “Sample pull request”",
-          "file": "02-what-the-build-wrote-is-collapsed/step-02.png"
-        },
-        {
           "action": "scroll to “examples/tictactoe/ail.lock.json”",
-          "file": "02-what-the-build-wrote-is-collapsed/step-03.png"
+          "file": "02-what-the-build-wrote-is-collapsed/step-02.png"
         }
       ]
     }

@@ -1,6 +1,6 @@
 # SamplePullRequest · what the build wrote is collapsed
 
-✅ **Holds.** In the Sample pull request's generated list, the rows show the paths "examples/tictactoe/src/gen/app/demo/watch-a-demo.tsx", "examples/tictactoe/ail.lock.json", "examples/tictactoe/ail/app/demo/shots/shots.json" and "examples/tictactoe/ail/app/demo/shots/04-watch-again/step-01.png". Each row shows only its path, "Generated files are not rendered by default." and "Load diff". No code, lock contents, JSON or image of these files is rendered.
+✅ **Holds.** Inside the sample pull request, below the second scenario README, the collapsed rows list "examples/tictactoe/src/gen/app/demo/watch-a-demo.tsx", "examples/tictactoe/ail.lock.json", "examples/tictactoe/ail/app/demo/shots/shots.json" and "examples/tictactoe/ail/app/demo/shots/04-watch-again/step-01.png". Each row shows only its path, "Generated files are not rendered by default." and "Load diff". No code, JSON or image contents appear under any of them.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 
@@ -17,19 +17,16 @@ And none of their contents is shown
 
 - nothing typed or made beyond what the steps below show
 
-**Steps** (3)
+**Steps** (2)
 
-_Each screen is the app just before the agent's action, or what it showed while the agent watched._
+_Each screen is the app after what happened before it: the agent's action, or a moment while the agent watched._
 
-1. before: go to /#review<br>
-   <img src="step-01.png" width="320" alt="step 1: before: go to /#review">
+1. at the start<br>
+   <img src="step-01.png" width="512" alt="step 1: at the start">
 
-2. before: scroll to “Sample pull request”<br>
-   <img src="step-02.png" width="320" alt="step 2: before: scroll to “Sample pull request”">
+2. after: scroll to “Sample pull request”<br>
+   <img src="step-02.png" width="512" alt="step 2: after: scroll to “Sample pull request”">
 
-3. before: scroll to “examples/tictactoe/ail.lock.json”<br>
-   <img src="step-03.png" width="320" alt="step 3: before: scroll to “examples/tictactoe/ail.lock.json”">
+**The screen it ended on**, after: scroll to “examples/tictactoe/ail.lock.json”
 
-**The screen it ended on**
-
-<img src="final.png" width="480" alt="what the build wrote is collapsed: the final screen">
+<img src="final.png" width="512" alt="what the build wrote is collapsed: the final screen">

@@ -19,14 +19,14 @@ And the region named "Experience-level spec excerpt" shows its eleven lines, wit
 
 **Steps** (2)
 
-_Each screen is the app just before the agent's action, or what it showed while the agent watched._
+_Each screen is the app after what happened before it: the agent's action, or a moment while the agent watched._
 
-1. before: click “3 Experience”<br>
-   <img src="step-01.png" width="320" alt="step 1: before: click “3 Experience”">
+1. at the start<br>
+   <img src="step-01.png" width="512" alt="step 1: at the start">
 
-2. before: scroll to “Experience-level spec excerpt”<br>
-   <img src="step-02.png" width="320" alt="step 2: before: scroll to “Experience-level spec excerpt”">
+2. after: click “3 Experience”<br>
+   <img src="step-02.png" width="512" alt="step 2: after: click “3 Experience”">
 
-**The screen it ended on**
+**The screen it ended on**, after: scroll to “Experience-level spec excerpt”
 
-<img src="final.png" width="480" alt="the experience level: the final screen">
+<img src="final.png" width="512" alt="the experience level: the final screen">

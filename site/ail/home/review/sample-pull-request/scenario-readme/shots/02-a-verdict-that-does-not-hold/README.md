@@ -1,6 +1,6 @@
 # ScenarioReadme · a verdict that does not hold
 
-✅ **Holds.** The README's verdict paragraph reads "❌ Does not hold. The board is empty again.". It shows "Does not hold." and not the holding verdict "✅ Holds.".
+✅ **Holds.** The README's verdict paragraph reads "❌ Does not hold. The board is empty again." and the page shows no "Holds." anywhere.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 
@@ -22,4 +22,4 @@ The agent took no action: it judged the screen the app opened on.
 
 **The screen it ended on**
 
-<img src="final.png" width="480" alt="a verdict that does not hold: the final screen">
+<img src="final.png" width="512" alt="a verdict that does not hold: the final screen">

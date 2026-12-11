@@ -72,7 +72,7 @@ test("each scenario with screens is a block of its own: its README.md, its image
   expect(md).toContain("<details><summary>✅ paying · 1 step(s)</summary>");
   expect(md).toContain("<details><summary>✅ paying &lt;3</summary>");
   expect(md).toContain("**Steps** (1)");
-  expect(md).toContain("1. before: click “Pay”<br>");
+  expect(md).toContain("1. at the start<br>");
   // The committed screenshots, copied where they are published.
   expect(md).toContain(`<img src="https://x.test/s/a/receipt/shots/01-paying/step-01.png"`);
   expect(md).toContain(`<img src="https://x.test/s/a/receipt/shots/01-paying/final.png"`);
@@ -210,7 +210,7 @@ test("too long with every step's screen, a scenario lists its steps and links it
   const { p } = receipt();
   const md = renderChecks(p, report(), { link: (f) => `https://x/raw/${f.split("/").slice(-2).join("/")}`, doc: (f) => `https://x/blob/${f.split("/").slice(-2).join("/")}` });
   expect(md).toContain("[Every step with its screen](https://x/blob/01-paying/README.md)");
-  expect(md).toContain("1. before: click “Pay”\n");
+  expect(md).toContain("1. at the start\n");
   expect(md).not.toContain("step-01.png");
   expect(md).toContain('<img src="https://x/raw/01-paying/final.png"');
 });
@@ -236,4 +236,18 @@ test("in its shortest form, a failure no README tells is one line, and every che
   expect(line!.length).toBeLessThan(320);
   expect(line).toEndWith("…");
   expect(sectionFor("x", md)).not.toContain("Cut short");
+});
+
+test("a page link too long for a description links its folder instead, which GitHub shows with its README", () => {
+  const p = loadProject(KATA);
+  const link = githubLink(p, "0123456789abcdef0123456789abcdef01234567", false);
+  if (!link) return; // a checkout without a GitHub origin
+  const short = link(join(KATA, "ail/ui/text/shots/01-x/README.md"));
+  expect(short).toContain("/blob/0123456789ab/");
+  expect(short).toEndWith("/README.md");
+  const deep = link(join(KATA, `ail/ui/${"deeper/".repeat(8)}shots/01-${"a-long-scenario-name-".repeat(2)}/README.md`));
+  expect(deep).toContain("/tree/0123456789ab/");
+  expect(deep).not.toEndWith("README.md");
+  // images are files, not pages: they keep their own link
+  expect(githubLink(p, "abc123")!(join(KATA, "a.png"))).toEndWith("a.png?raw=true");
 });

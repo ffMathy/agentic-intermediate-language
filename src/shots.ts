@@ -14,10 +14,11 @@ import { tmpdir } from "node:os";
 import { basename, dirname, join, relative, sep } from "node:path";
 import type { AilNode } from "./parse.ts";
 import { agentVerified, kebab, SHOTS, type Project } from "./project.ts";
+import { afterCaptions, shownWidth } from "./captions.ts";
 import { scenarioDoc, tasksOf, writeScreens, type Performance, type WrittenScenario } from "./perform.ts";
 import { checksDir } from "./verify.ts";
 
-/** A screen on the way to a test's final one: what the page showed just before the agent took `action`. */
+/** A screen on the way to a test's final one: taken just before the agent took `action`, so it shows the app after the action before it. */
 export interface Step { action: string; file: string; watched?: boolean }
 /**
  * A scenario's final screen, with the steps that led to it, whether it held and why, and the test data the agent
@@ -34,7 +35,8 @@ const indexEntry = (dir: string, s: Shot) => ({
 });
 
 /** A test name as a file name: lower case, each run of other characters one "-", at most 60 characters. */
-export const slugOf = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60) || "test";
+/** A scenario's folder name: short, so the links to it in a pull request's description stay short too. */
+export const slugOf = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40).replace(/-$/, "") || "test";
 
 // Every node an agent verifies keeps the screens of its proof beside its spec
 // file, in its folder's shots/, with a shots.json index: a spec file holds one
@@ -217,12 +219,13 @@ export function renderShots(shots: Shot[], outDir: string, base = outDir): strin
   return out.join("\n") + "\n";
 }
 
-/** The steps that led to a final screen, as a collapsed block: each screen, captioned with the action the test took on it next. */
+/** The steps that led to a final screen, as a collapsed block: each screen, captioned with what happened before it. */
 export function stepsBlock(steps: Step[], link: (file: string) => string | null, indent = ""): string {
   const esc = (x: string) => x.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const captions = afterCaptions(steps);
   const shown = steps.flatMap((t, k) => {
     const url = link(t.file);
-    return url ? [`${indent}${k + 1}. before ${esc(t.action)}<br><img src="${url}" width="320" alt="step ${k + 1}: before ${esc(t.action).replace(/"/g, "&quot;")}">`] : [];
+    return url ? [`${indent}${k + 1}. ${esc(captions[k]!)}<br><img src="${url}" width="${shownWidth(t.file)}" alt="step ${k + 1}: ${esc(captions[k]!).replace(/"/g, "&quot;")}">`] : [];
   });
   if (!shown.length) return "";
   return [`${indent}<details><summary>How it got there: ${shown.length} step(s)</summary>`, "", ...shown, "", `${indent}</details>`].join("\n");
@@ -253,7 +256,7 @@ export function scenarioBlock(s: Omit<Shot, "node">, link: (file: string) => str
       }).trim();
   } else {
     const url = link(s.file);
-    body = [url ? `<img src="${url}" width="480" alt="${escHtml(s.test).replace(/"/g, "&quot;")}">` : "", s.steps?.length ? stepsBlock(s.steps, link) : ""].filter(Boolean).join("\n\n");
+    body = [url ? `<img src="${url}" width="${shownWidth(s.file)}" alt="${escHtml(s.test).replace(/"/g, "&quot;")}">` : "", s.steps?.length ? stepsBlock(s.steps, link) : ""].filter(Boolean).join("\n\n");
   }
   const lines = body.split("\n").map((l) => (l ? indent + l : l));
   return [summary, "", ...lines, "", `${indent}</details>`].join("\n");

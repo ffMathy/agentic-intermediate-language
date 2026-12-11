@@ -22,32 +22,32 @@ Then the button reads "Copy" again
 
 **Steps** (8)
 
-_Each screen is the app just before the agent's action, or what it showed while the agent watched._
+_Each screen is the app after what happened before it: the agent's action, or a moment while the agent watched._
 
-1. before: click “Copy ail build”<br>
-   <img src="step-01.png" width="320" alt="step 1: before: click “Copy ail build”">
+1. at the start<br>
+   <img src="step-01.png" width="512" alt="step 1: at the start">
 
 2. 👁 watched, 0.3 s after click “Copy ail build”<br>
-   <img src="step-02.png" width="320" alt="step 2: 👁 watched, 0.3 s after click “Copy ail build”">
+   <img src="step-02.png" width="512" alt="step 2: 👁 watched, 0.3 s after click “Copy ail build”">
 
 3. 👁 watched, 0.6 s after click “Copy ail build”<br>
-   <img src="step-03.png" width="320" alt="step 3: 👁 watched, 0.6 s after click “Copy ail build”">
+   <img src="step-03.png" width="512" alt="step 3: 👁 watched, 0.6 s after click “Copy ail build”">
 
 4. 👁 watched, 0.9 s after click “Copy ail build”<br>
-   <img src="step-04.png" width="320" alt="step 4: 👁 watched, 0.9 s after click “Copy ail build”">
+   <img src="step-04.png" width="512" alt="step 4: 👁 watched, 0.9 s after click “Copy ail build”">
 
 5. 👁 watched, 1.2 s after click “Copy ail build”<br>
-   <img src="step-05.png" width="320" alt="step 5: 👁 watched, 1.2 s after click “Copy ail build”">
+   <img src="step-05.png" width="512" alt="step 5: 👁 watched, 1.2 s after click “Copy ail build”">
 
 6. 👁 watched, 1.5 s after click “Copy ail build”<br>
-   <img src="step-06.png" width="320" alt="step 6: 👁 watched, 1.5 s after click “Copy ail build”">
+   <img src="step-06.png" width="512" alt="step 6: 👁 watched, 1.5 s after click “Copy ail build”">
 
 7. 👁 watched, 1.8 s after click “Copy ail build”<br>
-   <img src="step-07.png" width="320" alt="step 7: 👁 watched, 1.8 s after click “Copy ail build”">
+   <img src="step-07.png" width="512" alt="step 7: 👁 watched, 1.8 s after click “Copy ail build”">
 
 8. 👁 watched, 2.1 s after click “Copy ail build”<br>
-   <img src="step-08.png" width="320" alt="step 8: 👁 watched, 2.1 s after click “Copy ail build”">
+   <img src="step-08.png" width="512" alt="step 8: 👁 watched, 2.1 s after click “Copy ail build”">
 
-**The screen it ended on**
+**The screen it ended on**, after: click “Copy ail build”
 
-<img src="final.png" width="480" alt="copying: the final screen">
+<img src="final.png" width="512" alt="copying: the final screen">

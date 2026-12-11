@@ -21,32 +21,32 @@ And it shows the commands "git clone https://github.com/ffMathy/agentic-intermed
 
 **Steps** (8)
 
-_Each screen is the app just before the agent's action, or what it showed while the agent watched._
+_Each screen is the app after what happened before it: the agent's action, or a moment while the agent watched._
 
-1. before: scroll to “In a terminal”<br>
-   <img src="step-01.png" width="320" alt="step 1: before: scroll to “In a terminal”">
+1. at the start<br>
+   <img src="step-01.png" width="512" alt="step 1: at the start">
 
-2. before: click “Get started”<br>
-   <img src="step-02.png" width="320" alt="step 2: before: click “Get started”">
+2. after: scroll to “In a terminal”<br>
+   <img src="step-02.png" width="512" alt="step 2: after: scroll to “In a terminal”">
 
-3. before: scroll to “In a terminal”<br>
-   <img src="step-03.png" width="320" alt="step 3: before: scroll to “In a terminal”">
+3. after: click “Get started”<br>
+   <img src="step-03.png" width="512" alt="step 3: after: click “Get started”">
 
-4. before: scroll to “Start in two minutes”<br>
-   <img src="step-04.png" width="320" alt="step 4: before: scroll to “Start in two minutes”">
+4. after: scroll to “In a terminal”<br>
+   <img src="step-04.png" width="512" alt="step 4: after: scroll to “In a terminal”">
 
-5. before: scroll to “Needs Bun 1.2 or later.”<br>
-   <img src="step-05.png" width="320" alt="step 5: before: scroll to “Needs Bun 1.2 or later.”">
+5. after: scroll to “Start in two minutes”<br>
+   <img src="step-05.png" width="512" alt="step 5: after: scroll to “Start in two minutes”">
 
-6. before: scroll to “That's the whole tool: three commands.”<br>
-   <img src="step-06.png" width="320" alt="step 6: before: scroll to “That's the whole tool: three commands.”">
+6. after: scroll to “Needs Bun 1.2 or later.”<br>
+   <img src="step-06.png" width="512" alt="step 6: after: scroll to “Needs Bun 1.2 or later.”">
 
-7. before: scroll to “Read the Tic-Tac-Toe spec”<br>
-   <img src="step-07.png" width="320" alt="step 7: before: scroll to “Read the Tic-Tac-Toe spec”">
+7. after: scroll to “That's the whole tool: three commands.”<br>
+   <img src="step-07.png" width="512" alt="step 7: after: scroll to “That's the whole tool: three commands.”">
 
-8. before: scroll to “Run these inside a project, meaning any…”<br>
-   <img src="step-08.png" width="320" alt="step 8: before: scroll to “Run these inside a project, meaning any…”">
+8. after: scroll to “Read the Tic-Tac-Toe spec”<br>
+   <img src="step-08.png" width="512" alt="step 8: after: scroll to “Read the Tic-Tac-Toe spec”">
 
-**The screen it ended on**
+**The screen it ended on**, after: scroll to “Run these inside a project, meaning any…”
 
-<img src="final.png" width="480" alt="in a terminal: the final screen">
+<img src="final.png" width="512" alt="in a terminal: the final screen">

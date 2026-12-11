@@ -1,6 +1,6 @@
 # WatchSection · the section
 
-✅ **Holds.** Following the 'Watch it work' link to #watch scrolls the page straight to this section, so the section has the id "watch". It shows the eyebrow "SEE IT RUN" and directly below it the section heading "Watch AIL build, and adopt", in the same h2 style as the other section headings. Below that are the lead sentence and the walkthrough player.
+✅ **Holds.** Following the "Watch it work" link (#watch) brought this section to the top of the screen, so it has the id "watch". Its heading reads "Watch AIL build, and adopt", styled like the page's other level 2 headings; the tree was cut short before it, so the level comes from the styling. The eyebrow "SEE IT RUN" is shown directly above the heading.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 
@@ -19,14 +19,14 @@ And "SEE IT RUN" is shown above the heading
 
 **Steps** (2)
 
-_Each screen is the app just before the agent's action, or what it showed while the agent watched._
+_Each screen is the app after what happened before it: the agent's action, or a moment while the agent watched._
 
-1. before: click “Watch it work”<br>
-   <img src="step-01.png" width="320" alt="step 1: before: click “Watch it work”">
+1. at the start<br>
+   <img src="step-01.png" width="512" alt="step 1: at the start">
 
-2. before: scroll to “Watch AIL build, and adopt”<br>
-   <img src="step-02.png" width="320" alt="step 2: before: scroll to “Watch AIL build, and adopt”">
+2. after: click “Watch it work”<br>
+   <img src="step-02.png" width="512" alt="step 2: after: click “Watch it work”">
 
-**The screen it ended on**
+**The screen it ended on**, after: scroll to “Watch AIL build, and adopt”
 
-<img src="final.png" width="480" alt="the section: the final screen">
+<img src="final.png" width="512" alt="the section: the final screen">

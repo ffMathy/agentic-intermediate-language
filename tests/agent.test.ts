@@ -99,9 +99,10 @@ test("each scenario gets a folder of its own beside the spec: its steps, its fin
   expect(doc).toContain("✅ **Holds.** It is shown.");
   expect(doc).toContain("Then the receipt is shown");
   expect(doc).toContain("**Test data**\n\n- typed “Ada” into “Name”");
-  expect(doc).toContain('1. before: click “Pay”<br>\n   <img src="step-01.png"');
+  expect(doc).toContain('1. at the start<br>\n   <img src="step-01.png"');
   expect(doc).toContain("2. 👁 watched, 0.5 s after click “Pay”");
-  expect(doc).toContain('<img src="final.png" width="480"');
+  expect(doc).toContain("**The screen it ended on**, after: click “Pay”");
+  expect(doc).toMatch(/<img src="final.png" width="\d+"/);
   expect(readFileSync(join(dir, "02-paying-twice", "README.md"), "utf8")).toContain("❌ **Does not hold.** Two receipts.");
 
   const idx = readShotsIndex(dir)!;

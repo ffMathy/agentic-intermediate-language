@@ -10,6 +10,7 @@
 import { partPages } from "./parts.ts";
 import { createHash } from "node:crypto";
 import { mkdirSync, writeFileSync } from "node:fs";
+import { afterCaptions, lastAction, shownWidth } from "./captions.ts";
 import { basename, join } from "node:path";
 import { specText, type AilNode } from "./parse.ts";
 import { ancestors, type Project } from "./project.ts";
@@ -321,7 +322,7 @@ const escMd = (x: string) => x.replace(/&/g, "&amp;").replace(/</g, "&lt;").repl
  * same text with each link pointed at the commit (report.ts).
  */
 export function scenarioDoc(w: Omit<WrittenScenario, "doc">): string {
-  const img = (f: string, alt: string, width: number) => `<img src="${basename(f)}" width="${width}" alt="${escMd(alt).replace(/"/g, "&quot;")}">`;
+  const img = (f: string, alt: string) => `<img src="${basename(f)}" width="${shownWidth(f)}" alt="${escMd(alt).replace(/"/g, "&quot;")}">`;
   const out = [`# ${w.node} · ${w.test}`, "", `${w.ok ? "✅ **Holds.**" : "❌ **Does not hold.**"} ${escMd(w.why)}`, ""];
   out.push("_An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._", "");
   if (w.text) out.push("**The scenario**", "", "```gherkin", w.text.trim(), "```", "");
@@ -332,11 +333,10 @@ export function scenarioDoc(w: Omit<WrittenScenario, "doc">): string {
   const steps = w.steps ?? [];
   out.push(`**Steps** (${steps.length})`, "");
   if (!steps.length) out.push("The agent took no action: it judged the screen the app opened on.", "");
-  if (steps.length) out.push("_Each screen is the app just before the agent's action, or what it showed while the agent watched._", "");
-  steps.forEach((t, k) => {
-    const caption = t.watched ? `👁 watched, ${t.action}` : `before: ${t.action}`;
-    out.push(`${k + 1}. ${escMd(caption)}<br>`, `   ${img(t.file, `step ${k + 1}: ${caption}`, 320)}`, "");
-  });
-  out.push("**The screen it ended on**", "", img(w.file, `${w.test}: the final screen`, 480), "");
+  if (steps.length) out.push("_Each screen is the app after what happened before it: the agent's action, or a moment while the agent watched._", "");
+  const captions = afterCaptions(steps);
+  steps.forEach((t, k) => out.push(`${k + 1}. ${escMd(captions[k]!)}<br>`, `   ${img(t.file, `step ${k + 1}: ${captions[k]}`)}`, ""));
+  const last = lastAction(steps);
+  out.push(`**The screen it ended on**${last ? `, after: ${escMd(last)}` : ""}`, "", img(w.file, `${w.test}: the final screen`), "");
   return out.join("\n");
 }

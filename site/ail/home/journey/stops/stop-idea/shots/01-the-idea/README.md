@@ -19,14 +19,14 @@ And the region named "What the product owner asked for" shows its eight lines: t
 
 **Steps** (2)
 
-_Each screen is the app just before the agent's action, or what it showed while the agent watched._
+_Each screen is the app after what happened before it: the agent's action, or a moment while the agent watched._
 
-1. before: scroll to “It starts with what the product owner w…”<br>
-   <img src="step-01.png" width="320" alt="step 1: before: scroll to “It starts with what the product owner w…”">
+1. at the start<br>
+   <img src="step-01.png" width="512" alt="step 1: at the start">
 
-2. before: scroll to “What the product owner asked for”<br>
-   <img src="step-02.png" width="320" alt="step 2: before: scroll to “What the product owner asked for”">
+2. after: scroll to “It starts with what the product owner w…”<br>
+   <img src="step-02.png" width="512" alt="step 2: after: scroll to “It starts with what the product owner w…”">
 
-**The screen it ended on**
+**The screen it ended on**, after: scroll to “What the product owner asked for”
 
-<img src="final.png" width="480" alt="the idea: the final screen">
+<img src="final.png" width="512" alt="the idea: the final screen">

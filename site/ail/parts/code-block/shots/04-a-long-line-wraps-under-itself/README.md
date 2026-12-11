@@ -23,4 +23,4 @@ The agent took no action: it judged the screen the app opened on.
 
 **The screen it ended on**
 
-<img src="final.png" width="480" alt="a long line wraps under itself: the final screen">
+<img src="final.png" width="512" alt="a long line wraps under itself: the final screen">

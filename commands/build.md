@@ -33,19 +33,22 @@ failed build, never a warning to weigh against how long the checks take or what
 they need (a model, a display, a device). Never report such a build as passing,
 and never propose skipping them; never run checks nothing changed for either.
 
-If the result says no agent could perform the scenarios because there is no
-`run.app`, find out how the app this project builds is started, along with what it
+When `ail.config.json` has no `run.app`, the build has a model work out how to
+start the app from the project, and saves what starts it. If the result says
+it could not, find out how the app this project builds is started, along with what it
 depends on (a backend, a database). Look at the target, its package scripts
 and its build files. Then record it in `ail.config.json` under `run.app`:
 `start`, `cwd`, `ready`, `env`, its `services`, and a `seed` for the baseline
 data every scenario needs, created through the app's own API, never directly
-in its database, as `/ail:adopt` describes, and the URL the agent opens it at
-(`ready`, or `url`). Data for a single scenario comes from its Given, and the
+in its database, as `/ail:adopt` describes, and, for a web app, the URL the
+agent opens it at (`ready`, or `url`); an app with no URL is a desktop app,
+performed on an X display (`display`, or one ail starts). Data for a single scenario comes from its Given, and the
 agent creates it through the app. If it can't run locally yet, make it possible. Then
 build again. For an adopted app that ail
 hasn't rebuilt yet, `run.app` is the same as `run.legacy` (`ail_adopt` records
-it). Parts (nodes that take props) are performed on the parts site instead: if
-there is no `run.parts`, record how to serve the parts site's entry (the
-target's `path.parts`, which the build writes) at every path, the same way. If starting it needs something this machine lacks, such as a simulator or
+it). Parts (nodes that take props) are performed in the app, or on the parts
+site when the target has `path.stage` and `path.parts`: if then there is no
+`run.parts` and a model can't work it out, record how to serve the parts
+site's entry (which the build writes) at every path, the same way. If starting it needs something this machine lacks, such as a simulator or
 a device, install it if you can; otherwise the build has failed, and say
 exactly what is missing.

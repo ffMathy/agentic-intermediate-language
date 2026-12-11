@@ -6,11 +6,14 @@ import { spawn } from "node:child_process";
 import { resolve } from "node:path";
 import type { Project, RunSpec } from "./project.ts";
 
-/** Which app to run: the given name, else "legacy" while adopting, else "app". */
-export function runSpecName(p: Project, name?: string): string | null {
+/**
+ * Which app to adopt: the given name, else "legacy", else "app" when only it is in the config. With none, "legacy":
+ * a model works out how to start it (launch.ts).
+ */
+export function runSpecName(p: Project, name?: string): string {
   const run = p.config.run ?? {};
-  if (name) { if (!run[name]) throw new Error(`no run.${name} in ail.config.json (known: ${Object.keys(run).join(", ") || "none"})`); return name; }
-  return run.legacy ? "legacy" : run.app ? "app" : null;
+  if (name) return name;
+  return run.legacy || !run.app ? "legacy" : "app";
 }
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -23,7 +26,7 @@ async function isReady(ready: string, cwd: string): Promise<boolean> {
 }
 
 /** Start one process as `spec` says and wait until it is ready. stop() ends it and everything it started. */
-async function startOne(p: Project, what: string, spec: RunSpec, env: Record<string, string>, log: (s: string) => void): Promise<() => void> {
+async function startOne(p: Project, what: string, spec: RunSpec, env: Record<string, string>, log: (s: string) => void, readyElse?: () => boolean): Promise<() => void> {
   const cwd = resolve(p.root, spec.cwd ?? ".");
   let child: ReturnType<typeof spawn> | null = null;
   let output = "";
@@ -41,11 +44,12 @@ async function startOne(p: Project, what: string, spec: RunSpec, env: Record<str
   }
   const stop = () => { if (child?.pid) try { process.kill(-child.pid, "SIGTERM"); } catch { /* already gone */ } };
   const tail = () => (output ? `:\n${output.trim().split("\n").slice(-10).join("\n")}` : "");
-  if (spec.ready) {
+  const ready = spec.ready ? () => isReady(spec.ready!, cwd) : readyElse ? async () => readyElse() : null;
+  if (ready) {
     const until = Date.now() + (spec.timeout ?? 120) * 1000;
-    while (!(await isReady(spec.ready, cwd))) {
+    while (!(await ready())) {
       if (child && child.exitCode !== null) { stop(); throw new Error(`${what} exited (${child.exitCode}) before it was ready${tail()}`); }
-      if (Date.now() > until) { stop(); throw new Error(`${what} was not ready after ${spec.timeout ?? 120}s (waiting for ${spec.ready})${tail()}`); }
+      if (Date.now() > until) { stop(); throw new Error(`${what} was not ready after ${spec.timeout ?? 120}s (waiting for ${spec.ready ?? "a window"})${tail()}`); }
       await sleep(500);
     }
   }
@@ -55,16 +59,18 @@ async function startOne(p: Project, what: string, spec: RunSpec, env: Record<str
 /**
  * Start what the app needs (its services, in order), then the app, wait until
  * each is ready, and create the seed data through the app's own interface.
- * stop() ends them all, the app first.
+ * stop() ends them all, the app first. `more.env` is added to every process's
+ * env (a desktop app's DISPLAY), and `more.ready` tells that the app is ready
+ * when its spec gives no `ready` (a desktop app shows a window).
  */
-export async function startApp(p: Project, spec: RunSpec, log: (s: string) => void = () => {}, what = "the app"): Promise<{ stop: () => void }> {
+export async function startApp(p: Project, spec: RunSpec, log: (s: string) => void = () => {}, what = "the app", more: { env?: Record<string, string>; ready?: () => boolean } = {}): Promise<{ stop: () => void }> {
   const stops: (() => void)[] = [];
   const stopAll = () => { for (const s of [...stops].reverse()) s(); };
   // Every service's env reaches the app and the seed (e.g. where the backend listens).
-  const env = { ...Object.assign({}, ...Object.values(spec.services ?? {}).map((s) => s.env ?? {})), ...(spec.env ?? {}) } as Record<string, string>;
+  const env = { ...runEnv(spec), ...(more.env ?? {}) };
   try {
     for (const [name, service] of Object.entries(spec.services ?? {})) stops.push(await startOne(p, `the service ${name}`, service, env, log));
-    stops.push(await startOne(p, what, spec, env, log));
+    stops.push(await startOne(p, what, spec, env, log, more.ready));
     if (spec.seed) {
       log(`seeding through the app: ${spec.seed}`);
       const r = Bun.spawnSync(["sh", "-c", spec.seed], { cwd: resolve(p.root, spec.cwd ?? "."), env: { ...process.env, ...env }, stdout: "pipe", stderr: "pipe", timeout: (spec.seedTimeout ?? 120) * 1000 });

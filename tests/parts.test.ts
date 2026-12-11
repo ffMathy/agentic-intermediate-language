@@ -1,5 +1,6 @@
-// A part (a node that takes props) is performed on the parts site: a separate app the compiler writes, that shows each
-// part alone, one page per scenario, at /<its spec folder>/<the scenario's slug>.
+// A part (a node that takes props) is performed on the parts site when the target has one: a separate app the compiler
+// writes, that shows each part alone, one page per scenario, at /<its spec folder>/<the scenario's slug>. Without one,
+// it is performed in the app, where its users show it.
 import { afterAll, beforeAll, expect, test } from "bun:test";
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -39,9 +40,16 @@ test("a node an agent verifies that takes props is a part, with a page per scena
   expect(partsEntryPath(p, p.nodes.get("Shop")!)).toBe("src/gen/parts.tsx");
 });
 
-test("a project with parts and no parts site fails lint", () => {
-  expect(lint(project(false).p).filter((d) => d.code === "no-parts-site")).toHaveLength(1);
+test("a parts site is optional, but half of one fails lint", () => {
+  // No parts site: the part is performed in the app, where its users show it.
+  expect(lint(project(false).p).filter((d) => d.code === "no-parts-site")).toEqual([]);
   expect(lint(project().p).filter((d) => d.code === "no-parts-site")).toEqual([]);
+  const { dir } = project();
+  const root = join(dir, "root.ail.md");
+  writeFileSync(root, readFileSync(root, "utf8").replace(/\n  path\.parts .*/, ""));
+  const half = lint(load(dir)).filter((d) => d.code === "no-parts-site");
+  expect(half).toHaveLength(1);
+  expect(half[0]!.message).toContain("`path.parts`");
 });
 
 test("a part's compile writes its stage too, and the root's lists every page; both are recorded in the lock", () => {

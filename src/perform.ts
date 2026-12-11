@@ -4,7 +4,9 @@
 // sets up what each scenario's Given describes through the app itself, does
 // what its When says, and decides whether its Then holds. It sees the screen
 // and the page's accessibility tree, and answers with one action at a time,
-// which ail carries out with Playwright. The screen before each action is a
+// which ail carries out with Playwright. A desktop app, one with no URL, is
+// worked the same way on its X display: the agent sees the whole screen and
+// the windows open, and points at what it acts on (desktop.ts). The screen before each action is a
 // step, and the screen the agent decides on is the final one: both are saved,
 // so the proof shows how the agent got the app there, not only where it ended.
 import { partPages } from "./parts.ts";
@@ -15,14 +17,17 @@ import { specText, type AilNode } from "./parse.ts";
 import { ancestors, type Project } from "./project.ts";
 import type { Provider } from "./providers/index.ts";
 import { loadPrompt } from "./verify.ts";
+import { desktopSurface } from "./desktop.ts";
 
 /** What a node's agent must prove: each scenario, and each verify item. */
 export interface Task { title: string; text: string }
 
 /** One action of the agent, as it answers. */
 export interface Action {
-  do: "click" | "fill" | "press" | "select" | "hover" | "scroll" | "goto" | "wait" | "resize" | "done" | "stop";
+  do: "click" | "fill" | "type" | "press" | "select" | "hover" | "scroll" | "drag" | "goto" | "wait" | "resize" | "done" | "stop";
   role?: string; name?: string; text?: string; nth?: number;
+  /** On a desktop: the point acted on, in pixels of the screenshot from its top left; a drag's end; the mouse button; a double click; how far to scroll (+ down). */
+  x?: number; y?: number; toX?: number; toY?: number; button?: "left" | "right" | "middle"; double?: boolean; dy?: number;
   value?: string; key?: string; path?: string; ms?: number; width?: number; height?: number;
   pass?: boolean; why?: string; question?: string; note?: string;
   /** With done: the test data the agent made in the app to set the scenario up (records, accounts, moves), one line each. */
@@ -82,14 +87,15 @@ const quote = (s: string) => `“${s.length > 40 ? s.slice(0, 39) + "…" : s}�
 /** An action as a person would say it: what a step's screen is captioned with. */
 export function describe(a: Action): string {
   const what = a.name ?? a.text;
-  const on = what ? ` ${quote(what)}` : "";
+  const on = what ? ` ${quote(what)}` : a.x !== undefined && a.y !== undefined ? ` at ${Math.round(a.x)},${Math.round(a.y)}` : "";
   switch (a.do) {
-    case "click": return `click${on}`;
-    case "fill": return `type ${quote(a.value ?? "")}${what ? ` into${on}` : ""}`;
+    case "click": return `${a.button === "right" ? "right-click" : a.double ? "double-click" : "click"}${on}`;
+    case "fill": case "type": return `type ${quote(a.value ?? "")}${what ? ` into${on}` : on}`;
+    case "drag": return `drag from ${Math.round(a.x ?? 0)},${Math.round(a.y ?? 0)} to ${Math.round(a.toX ?? 0)},${Math.round(a.toY ?? 0)}`;
     case "press": return `press ${a.key ?? "a key"}${what ? ` on${on}` : ""}`;
     case "select": return `choose ${quote(a.value ?? "")}${what ? ` in${on}` : ""}`;
     case "hover": return `hover over${on}`;
-    case "scroll": return `scroll to${on}`;
+    case "scroll": return a.dy !== undefined ? `scroll ${a.dy < 0 ? "up" : "down"}${on}` : `scroll to${on}`;
     case "goto": return `go to ${a.path ?? "/"}`;
     case "wait": return `wait ${secs(a.ms ?? 1000)}`;
     case "resize": return `make the window ${a.width ?? VIEWPORT.width} × ${a.height ?? VIEWPORT.height}`;
@@ -119,6 +125,7 @@ async function locate(page: Page, a: Action) {
 /** Carry out one action. Errors (nothing matches, a control that can't take it) are the agent's to read. */
 export async function act(page: Page, a: Action, baseUrl: string): Promise<string> {
   const t = { timeout: 5000 };
+  if (a.do === "type") a = { ...a, do: "fill" };
   switch (a.do) {
     case "goto": await page.goto(new URL(a.path ?? "/", baseUrl).toString(), { waitUntil: "load" }); return "done";
     case "wait": await page.waitForTimeout(Math.min(Math.max(a.ms ?? 1000, 0), 15000)); return "done";
@@ -159,8 +166,44 @@ async function tree(page: Page): Promise<string> {
   return t.length > 15000 ? t.slice(0, 15000) + "\n… (cut short: scroll to what you need)" : t;
 }
 
+/**
+ * Where an agent performs a scenario: a page in a browser, or a desktop app's display. Each gives the screen, what
+ * the agent reads beside it, and carries out its actions.
+ */
+export interface Surface {
+  /** Where the agent is now: the page's address, or the display. */
+  where(): string;
+  shot(): Promise<Buffer>;
+  settle(): Promise<void>;
+  /** What the agent reads beside the screen: the page's accessibility tree, or the windows open. */
+  read(): Promise<string>;
+  act(a: Action): Promise<string>;
+  wait(ms: number): Promise<void>;
+  close(): Promise<void>;
+  /** For a desktop app: its display and the screen's size, which the agent points in. */
+  desktop?: { display: string; width: number; height: number };
+}
+
+/** A fresh browser context on `start`, the app at `url`. */
+export async function browserSurface(browser: Browser, url: string, start: string): Promise<Surface> {
+  // A person's browser lets a page they act in write to the clipboard; a headless one only does when it is granted.
+  const context = await browser.newContext({ viewport: VIEWPORT, deviceScaleFactor: 1, permissions: ["clipboard-read", "clipboard-write"] });
+  const page = await context.newPage();
+  try { await page.goto(start, { waitUntil: "load", timeout: 30000 }); }
+  catch (e) { await context.close(); throw e; }
+  return {
+    where: () => page.url(),
+    shot: () => page.screenshot({ animations: "disabled" }),
+    settle: () => settle(page),
+    read: () => tree(page),
+    act: (a) => act(page, a, url),
+    wait: (ms) => page.waitForTimeout(ms),
+    close: () => context.close(),
+  };
+}
+
 /** The text that tells the agent what to prove, where, and what it did so far. */
-export function performTask(p: Project, n: AilNode, task: Task, url: string, at: string, history: string[], aria: string, page?: string): string {
+export function performTask(p: Project, n: AilNode, task: Task, url: string, at: string, history: string[], aria: string, page?: string, desktop?: Surface["desktop"]): string {
   const chain = ancestors(p, n.name).map((a) => a.name);
   const users = p.ordered.filter((u) => u.uses.includes(n.name) || u.children.includes(n.name)).map((u) => u.name);
   return [
@@ -180,6 +223,9 @@ export function performTask(p: Project, n: AilNode, task: Task, url: string, at:
     ...(page ? [
       "## The parts site",
       `${n.name} is a part: the parts site shows it alone, set up as this scenario's Given says, at ${page}. It runs at ${url}; the page now open is ${at}. Do what the When says to the part, and judge the Then by what it shows there. The page may also show what the part reported through its events, such as "Asked for: …".`,
+    ] : desktop ? [
+      `## The app`,
+      `It is a desktop app, on X display ${desktop.display}: the screenshot is that whole screen, ${desktop.width} × ${desktop.height} pixels. Point at what you act on by its x and y in the screenshot, from its top left. The app was started once for all of this node's scenarios, so it may still show what an earlier one left: set the Given up from there.`,
     ] : [
       `## The app`,
       `It runs at ${url}. The page now open is ${at}.`,
@@ -188,9 +234,15 @@ export function performTask(p: Project, n: AilNode, task: Task, url: string, at:
     "## What you did so far",
     ...(history.length ? history.map((h, i) => `${i + 1}. ${h}`) : [page ? "Nothing yet: the scenario's page has just opened." : "Nothing yet: the app has just opened."]),
     "",
-    "## The page now",
-    "The screenshot attached above shows the screen. Its accessibility tree:",
-    "```", aria || "(empty)", "```",
+    ...(desktop ? [
+      "## The screen now",
+      "The screenshot attached above shows the screen. The windows open on it:",
+      aria || "(none)",
+    ] : [
+      "## The page now",
+      "The screenshot attached above shows the screen. Its accessibility tree:",
+      "```", aria || "(empty)", "```",
+    ]),
     "",
     "Reply with your next action, as one JSON object on the last line.",
   ].join("\n");
@@ -198,13 +250,21 @@ export function performTask(p: Project, n: AilNode, task: Task, url: string, at:
 
 const sig = (png: Buffer) => createHash("sha256").update(png).digest("hex");
 
-/** Perform one task in a fresh browser context, from the app's start page. */
-export async function performScenario(p: Project, n: AilNode, task: Task, opts: { provider: Provider; browser: Browser; url: string; page?: string; log?: (s: string) => void }): Promise<ScenarioRun & { stop?: string }> {
+/** Where to perform: a browser and the app's URL, or a desktop app's display (its app already started there). */
+export interface PerformWhere { browser?: Browser; url?: string; display?: string }
+
+/**
+ * Perform one task: in a fresh browser context from the app's start page, or on the desktop app's display as the app
+ * shows it now.
+ */
+export async function performScenario(p: Project, n: AilNode, task: Task, opts: PerformWhere & { provider: Provider; page?: string; log?: (s: string) => void }): Promise<ScenarioRun & { stop?: string }> {
+  const url = opts.url ?? "";
   // A part starts on its scenario's page of the parts site; anything else on the app's start page.
-  const start = opts.page ? new URL(opts.page.replace(/^\//, ""), opts.url.endsWith("/") ? opts.url : `${opts.url}/`).toString() : opts.url;
-  // A person's browser lets a page they act in write to the clipboard; a headless one only does when it is granted.
-  const context = await opts.browser.newContext({ viewport: VIEWPORT, deviceScaleFactor: 1, permissions: ["clipboard-read", "clipboard-write"] });
-  const page = await context.newPage();
+  const start = opts.page ? new URL(opts.page.replace(/^\//, ""), url.endsWith("/") ? url : `${url}/`).toString() : url;
+  const surface = opts.display ? desktopSurface(opts.display)
+    : opts.browser && opts.url ? await browserSurface(opts.browser, url, start)
+    : null;
+  if (!surface) throw new Error("nowhere to perform: give a browser and the app's URL, or a desktop app's display");
   const history: string[] = [];
   const steps: PerformedStep[] = [];
   const typed: string[] = [];
@@ -212,16 +272,16 @@ export async function performScenario(p: Project, n: AilNode, task: Task, opts: 
     const data = [...new Set([...typed, ...(r.data ?? [])])];
     return { ...r, title: task.title, text: task.text, ...(data.length ? { data } : {}) };
   };
+  const system = loadPrompt("perform-scenario") + (surface.desktop ? `\n\n${loadPrompt("perform-desktop")}` : "");
   let last: string | null = null, unread = 0;
   let watched: PerformedStep[] = [];
   try {
-    await page.goto(start, { waitUntil: "load", timeout: 30000 });
     for (let turn = 0; turn < MAX_ACTIONS; turn++) {
-      await settle(page);
-      const png = await page.screenshot({ animations: "disabled" });
+      await surface.settle();
+      const png = await surface.shot();
       const reply = await opts.provider.complete({
-        system: loadPrompt("perform-scenario"),
-        prompt: performTask(p, n, task, opts.url, page.url(), history, await tree(page), opts.page && start),
+        system,
+        prompt: performTask(p, n, task, url, surface.where(), history, await surface.read(), opts.page && start, surface.desktop),
         images: [
           ...watched.map((w) => ({ label: `While you watched: ${w.action}`, mediaType: "image/png" as const, data: w.png.toString("base64") })),
           { label: "The screen now", mediaType: "image/png", data: png.toString("base64") },
@@ -241,20 +301,21 @@ export async function performScenario(p: Project, n: AilNode, task: Task, opts: 
         return run({ ok: a.pass === true, why: a.why ?? (a.pass ? "its Then holds" : "its Then does not hold"), final: png, steps, data: made });
       }
       const label = describe(a);
-      if ((a.do === "fill" || a.do === "select") && a.value) typed.push(`${a.do === "fill" ? "typed" : "chose"} ${quote(a.value)}${a.name ?? a.text ? ` ${a.do === "fill" ? "into" : "in"} ${quote((a.name ?? a.text)!)}` : ""}`);
+      const into = a.name ?? a.text;
+      if ((a.do === "fill" || a.do === "type" || a.do === "select") && a.value) typed.push(`${a.do === "select" ? "chose" : "typed"} ${quote(a.value)}${into ? ` ${a.do === "select" ? "in" : "into"} ${quote(into)}` : ""}`);
       // The screen before this action is a step, unless it is the one the last step shows.
       const s = sig(png);
       if (s !== last) { steps.push({ action: label, png }); last = s; }
       else if (steps.length) steps.at(-1)!.action = label;
       let result: string;
-      try { result = await act(page, a, opts.url); }
+      try { result = await surface.act(a); }
       catch (e) { result = `failed: ${(e as Error).message.split("\n")[0]}`; }
       if (a.watch && a.watch > 0 && !result.startsWith("failed")) {
         const total = Math.min(a.watch, MAX_WATCH.ms), every = Math.max(200, a.every ?? 500);
         const t0 = Date.now();
         for (let k = 1; k <= MAX_WATCH.screens && k * every <= total; k++) {
-          await page.waitForTimeout(Math.max(0, t0 + k * every - Date.now()));
-          const frame = await page.screenshot({ animations: "disabled" });
+          await surface.wait(Math.max(0, t0 + k * every - Date.now()));
+          const frame = await surface.shot();
           watched.push({ action: `${secs(Date.now() - t0)} after ${label}`, png: frame, watched: true });
         }
         steps.push(...watched);
@@ -264,15 +325,15 @@ export async function performScenario(p: Project, n: AilNode, task: Task, opts: 
       opts.log?.(`  ${n.name} · ${task.title}: ${label} (${result})`);
       history.push(`${label}${a.note ? ` (you noted: ${a.note})` : ""} → ${result}`);
     }
-    await settle(page);
-    return run({ ok: false, why: `not decided after ${MAX_ACTIONS} actions`, final: await page.screenshot({ animations: "disabled" }), steps });
+    await surface.settle();
+    return run({ ok: false, why: `not decided after ${MAX_ACTIONS} actions`, final: await surface.shot(), steps });
   } finally {
-    await context.close();
+    await surface.close();
   }
 }
 
 /** Perform every task of a node, one after the other. A STOP ends the node: the spec must answer it first. */
-export async function performNode(p: Project, n: AilNode, opts: { provider: Provider; browser: Browser; url: string; parts?: boolean; log?: (s: string) => void }): Promise<Performance> {
+export async function performNode(p: Project, n: AilNode, opts: PerformWhere & { provider: Provider; parts?: boolean; log?: (s: string) => void }): Promise<Performance> {
   const runs: ScenarioRun[] = [];
   const pages = opts.parts ? partPages(n) : [];
   for (const [i, task] of tasksOf(n).entries()) {

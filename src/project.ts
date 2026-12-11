@@ -8,7 +8,10 @@ export const AIL_HOME = resolve(import.meta.dir, "..");
 /** The folder, in each spec folder, that holds its nodes' proof screenshots (so no spec folder may have this name). */
 export const SHOTS = "shots";
 
-/** How to start an app and tell that it is ready. Any platform: a web server, a simulator, a CLI. */
+/**
+ * How to start an app and tell that it is ready. Any platform: a web server, a desktop app, a simulator, a CLI. An
+ * agent works it out from the project when ail.config.json has none (launch.ts), and it is saved there once it works.
+ */
 export interface RunSpec {
   /** Shell command that starts the app, from `cwd`. Omit when the app is already running. */
   start?: string;
@@ -18,6 +21,12 @@ export interface RunSpec {
   ready?: string;
   /** Where an agent opens the app in a browser to perform scenarios (default: `ready`, when it is a URL). */
   url?: string;
+  /**
+   * The X display a desktop app shows its windows on (e.g. ":97"), for an app with no URL: an agent performs scenarios
+   * there with screenshots, the mouse and the keyboard (desktop.ts). ail starts a virtual one (Xvfb) when none runs
+   * there, and gives the app DISPLAY.
+   */
+  display?: string;
   /** Seconds to wait for ready (default 120). */
   timeout?: number;
   /** Passed to the app and its seed (e.g. AIL_APP_URL, where a backend listens). */
@@ -45,8 +54,9 @@ export interface Config {
    * with a key, a display name and its spec folder (relative to this project). */
   specModule?: string | { path: string; projects: { key: string; name: string; dir: string; shots?: boolean | "steps" }[] };
   checksDir?: string;
-  /** How to run the app an agent performs scenarios in, found out by the agent that adopts or builds the project:
-   * "legacy" is the existing app a spec is written from, "app" the one `ail build` makes. */
+  /** How to run the app an agent performs scenarios in: "legacy" is the existing app a spec is written from, "app" the
+   * one `ail build` makes, "parts" the parts site. Optional: when one is missing, or has neither a `start` nor a way
+   * to see the app, a model works it out from the project and it is saved here once it works (launch.ts). */
   run?: Record<string, RunSpec>;
   lockFile?: string;
   models?: string[];

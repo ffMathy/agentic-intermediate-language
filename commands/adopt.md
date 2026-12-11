@@ -16,14 +16,18 @@ Follow the `ail` skill for how nodes are written. On top of it:
    (web, mobile, desktop, CLI or API) and how it starts. Look in its README,
    package scripts, Makefile, Dockerfile and compose files, CI config, and
    Xcode or Gradle projects. Start it and see it run. Then record that in
-   `ail.config.json` under `run.legacy`:
+   `ail.config.json` under `run.legacy` (when you don't, `ail_adopt` has a
+   model work it out the same way, and saves what starts it):
    - `start`: the shell command
    - `cwd`: where to run it, relative to the AIL project
    - `ready`: a URL that answers, or a shell command that exits 0 once the app
      is up
-   - `url`: where the agent opens the app in a browser to perform scenarios
-     (when `ready` is not that URL). The agent drives web pages: an app it
-     can't open in a browser can't be verified yet, so say so
+   - `url`: for a web app, where the agent opens it in a browser to perform
+     scenarios (when `ready` is not that URL). An app with no URL is a
+     desktop app: the agent works its windows on an X display, by pointing,
+     clicking and typing. ail starts a virtual one (Xvfb) and gives the app
+     `DISPLAY`, unless `display` names one that already runs; the app is
+     ready once it shows a window, unless `ready` says otherwise
    - `timeout`: how long to wait, in seconds
    - `env`: what the app and its seed need, such as where its backend listens
 
@@ -88,7 +92,8 @@ Follow the `ail` skill for how nodes are written. On top of it:
    starts the app's services and the app as `run.legacy` says (give the URL
    it answers at as `ready`, or `url`), runs its baseline seed, and has an
    agent perform the scenarios of every node with a `look`, every flow and
-   the root in it, in a browser: it finds each node where the app shows it,
+   the root in it (in a browser, or on the desktop app's display): it finds
+   each node where the app shows it,
    sets up each Given through the app, does the When, and judges each Then,
    saving a screenshot of every step beside the node's spec, in `shots/`.
    Then it stops the app. A scenario that fails means the spec is wrong about

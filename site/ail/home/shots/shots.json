@@ -7,7 +7,7 @@
       "file": "01-one-story-in-order/final.png",
       "doc": "01-one-story-in-order/README.md",
       "ok": true,
-      "why": "The h1 reads \"Write one sentence. Watch it become working software.\" Scrolling down the page, the h2s appear in this order: \"Between a prompt and the code, there is nothing to review.\", \"A tree of tasks, the same all the way down\", \"Follow one sentence all the way down\", \"Watch AIL build, and adopt\", \"One spec, three readers\", \"How a spec becomes code you can trust\", \"Review the spec and the screens. That's all.\", \"Already have an app? Adopt it.\", \"Browse the specs\" and \"Start in two minutes\", which is the last one, now on screen.",
+      "why": "The level 1 heading reads \"Write one sentence. Watch it become working software.\" Scrolling down the page showed the level 2 headings in this order: \"Between a prompt and the code, there is nothing to review.\", \"A tree of tasks, the same all the way down\", \"Follow one sentence all the way down\", \"Watch AIL build, and adopt\", \"One spec, three readers\", \"How a spec becomes code you can trust\", \"Review the spec and the screens. That's all.\", \"Already have an app? Adopt it.\", \"Browse the specs\" and finally \"Start in two minutes\", which is on screen now.",
       "steps": [
         {
           "action": "scroll to “Watch AIL build, and adopt”",
@@ -45,7 +45,7 @@
       "file": "02-every-top-bar-link-has-a-place-to-land/final.png",
       "doc": "02-every-top-bar-link-has-a-place-to-land/README.md",
       "ok": true,
-      "why": "I went to each anchor in turn and the page scrolled to a matching section every time. #tree landed on the tree section, #journey on \"Follow one sentence all the way down\", and #watch on \"Watch AIL build, and adopt\" (reached through the top bar link). #readers landed on \"One spec, three readers\", #loop on \"How a spec becomes code you can trust\", #review on \"Review the spec and the screens\", #adopt on \"Already have an app? Adopt it.\", #specs on \"Browse the specs\", and #start on \"Start in two minutes\", which is shown now. So the page has elements with all nine ids.",
+      "why": "Going to each anchor in turn (#tree, #journey, #watch, #readers, #loop, #review, #adopt, #specs, #start) scrolled the page to its own section: 'A tree of tasks', the journey, the watch section, 'One spec, three readers', 'How a spec becomes code', the review section, 'Already have an app? Adopt it.', 'Browse the specs', and now 'Start in two minutes' at the top. So the page has an element with each of the nine ids.",
       "steps": [
         {
           "action": "go to /#tree",
@@ -60,31 +60,31 @@
           "file": "02-every-top-bar-link-has-a-place-to-land/step-03.png"
         },
         {
-          "action": "click “Watch it work”",
+          "action": "wait 1 s",
           "file": "02-every-top-bar-link-has-a-place-to-land/step-04.png"
         },
         {
-          "action": "wait 1.5 s",
+          "action": "go to /#readers",
           "file": "02-every-top-bar-link-has-a-place-to-land/step-05.png"
         },
         {
-          "action": "go to /#readers",
+          "action": "wait 1 s",
           "file": "02-every-top-bar-link-has-a-place-to-land/step-06.png"
         },
         {
-          "action": "wait 1.2 s",
+          "action": "go to /#loop",
           "file": "02-every-top-bar-link-has-a-place-to-land/step-07.png"
         },
         {
-          "action": "go to /#loop",
+          "action": "go to /#review",
           "file": "02-every-top-bar-link-has-a-place-to-land/step-08.png"
         },
         {
-          "action": "go to /#review",
+          "action": "go to /#adopt",
           "file": "02-every-top-bar-link-has-a-place-to-land/step-09.png"
         },
         {
-          "action": "go to /#adopt",
+          "action": "wait 1 s",
           "file": "02-every-top-bar-link-has-a-place-to-land/step-10.png"
         },
         {
@@ -92,12 +92,16 @@
           "file": "02-every-top-bar-link-has-a-place-to-land/step-11.png"
         },
         {
-          "action": "wait 1.5 s",
+          "action": "wait 1 s",
           "file": "02-every-top-bar-link-has-a-place-to-land/step-12.png"
         },
         {
           "action": "go to /#start",
           "file": "02-every-top-bar-link-has-a-place-to-land/step-13.png"
+        },
+        {
+          "action": "wait 1 s",
+          "file": "02-every-top-bar-link-has-a-place-to-land/step-14.png"
         }
       ]
     }

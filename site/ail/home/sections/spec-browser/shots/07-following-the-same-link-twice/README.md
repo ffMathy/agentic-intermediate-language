@@ -1,6 +1,6 @@
 # SpecBrowser · following the same link twice
 
-✅ **Holds.** The page opened at #spec/tictactoe/app/play/play.ail.md. I then picked "tictactoe.ail.md" and clicked the journey's stop-3 link "Open the whole file in the spec browser ↓", which points to #spec/tictactoe/app/play/play.ail.md. Afterwards the spec browser shows "Tic-Tac-Toe demo" as the picked project. In the file list, app/play/play.ail.md is highlighted as picked. The editor shows its source, starting "# Play area" and "Two people, or one person and the computer, play a game."
+✅ **Holds.** After picking tictactoe.ail.md and then clicking the Journey stop 3 link "Open the whole file in the spec browser ↓" (href #spec/tictactoe/app/play/play.ail.md, the same as the current address), the spec browser again shows the Tic-Tac-Toe demo with app/play/play.ail.md highlighted as picked in the file list. The editor shows its source: "# Play area" … "node PlayAGame : flow".
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 

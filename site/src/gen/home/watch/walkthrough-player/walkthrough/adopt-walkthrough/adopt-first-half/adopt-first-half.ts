@@ -24,7 +24,7 @@ export const ADOPT_FIRST_HALF: Beat[] = [
     branch: false,
     title: "Find out how it starts",
     caption:
-      "The agent works out how the app starts from its README, scripts, compose files and CI, and writes run.legacy. Services start first; each test makes its own data through the app.",
+      "The agent works out how the app starts from its README, scripts, compose files and CI, and writes run.legacy. Services start first; each scenario makes its own data through the app.",
     lines: [
       "  \"legacy\": {",
       "    \"cwd\": \"../legacy-tictactoe\",",
@@ -32,7 +32,7 @@ export const ADOPT_FIRST_HALF: Beat[] = [
       "    \"ready\": \"http://localhost:3000\",",
       "    \"env\": { \"AIL_APP_URL\": \"http://localhost:3000\" },",
       "    \"services\": { \"api\": { \"cwd\": \"../legacy-tictactoe\", \"start\": \"npm run api\", \"ready\": \"http://localhost:3001/health\", \"env\": { \"AIL_API_URL\": \"http://localhost:3001\" } } },",
-      "    \"seed\": \"bun ../tictactoe-ail/checks/e2e/data.ts seed\"",
+      "    \"seed\": \"bun ./seed.ts\"",
       "  }",
     ],
     states: { PlayAGame: "slice" },
@@ -42,8 +42,8 @@ export const ADOPT_FIRST_HALF: Beat[] = [
       lines: [
         "service: api, ready when /health answers",
         "the app, ready when :3000 answers",
-        "each test makes its own data through the app",
-        "seed: only what every test needs",
+        "each scenario makes its own data through the app",
+        "seed: only what every scenario needs",
         "never straight into the database",
       ],
     },

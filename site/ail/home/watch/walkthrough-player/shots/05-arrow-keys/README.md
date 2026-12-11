@@ -1,6 +1,6 @@
 # WalkthroughPlayer · arrow keys
 
-✅ **Holds.** Pressing the right arrow on the focused "ail build" tab selected and focused "ail adopt". Pressing the left arrow then brought selection and focus back to "ail build": it now shows the selected style with a focus ring, and the time reads "0:06 / 1:25", the build walkthrough.
+✅ **Holds.** After ArrowRight on the focused "ail build" tab, the "ail adopt" tab became selected and focused (the previous step's screen, on which ArrowLeft was then pressed). After ArrowLeft, the "ail build" tab is highlighted as selected with the focus ring on it, and the player shows the build walkthrough again (time "0:06 / 1:25", Tic-Tac-Toe spec tree).
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 

@@ -184,7 +184,7 @@ const rowLoadStyle: CSSProperties = {
 
 const generatedPaths = [
   "examples/tictactoe/src/gen/app/demo/watch-a-demo.tsx",
-  "examples/tictactoe/checks/app/demo/watch-a-demo.test.tsx",
+  "examples/tictactoe/ail/app/demo/shots/shots.json",
   "examples/tictactoe/ail.lock.json",
 ];
 

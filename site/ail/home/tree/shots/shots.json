@@ -7,15 +7,19 @@
       "file": "01-the-tree-is-explained/final.png",
       "doc": "01-the-tree-is-explained/README.md",
       "ok": true,
-      "why": "Opening /#tree lands on the \"RECURSIVE BY DESIGN\" section. Its level 2 heading is \"A tree of tasks, the same all the way down\". Its level 3 headings, in order, are \"One shape at every level\", \"Built one node at a time\" and \"Checked node by node\". The link \"Read the paper (arXiv:2512.24601) ↗\" is visible and points to https://arxiv.org/abs/2512.24601.",
+      "why": "Opening /#tree jumped to the section headed (h2) \"A tree of tasks, the same all the way down\". After the tree figure come the h3 headings \"One shape at every level\", \"Built one node at a time\" and \"Checked node by node\", in that order. The cite block's link \"Read the paper (arXiv:2512.24601) ↗\" has the URL https://arxiv.org/abs/2512.24601, and it is visible on the screen now.",
       "steps": [
         {
           "action": "go to /#tree",
           "file": "01-the-tree-is-explained/step-01.png"
         },
         {
-          "action": "scroll to “Read the paper (arXiv:2512.24601) ↗”",
+          "action": "wait 1.5 s",
           "file": "01-the-tree-is-explained/step-02.png"
+        },
+        {
+          "action": "scroll to “Read the paper (arXiv:2512.24601) ↗”",
+          "file": "01-the-tree-is-explained/step-03.png"
         }
       ]
     }

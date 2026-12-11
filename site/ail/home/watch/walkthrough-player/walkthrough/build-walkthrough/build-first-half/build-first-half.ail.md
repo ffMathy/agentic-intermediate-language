@@ -15,35 +15,28 @@ node BuildFirstHalf : data   level: 3-system
           lines: [],
           states: { "WatchADemo": "stale", "App": "stale" },
           inset: { kind: "card", label: "A node's compile hash covers", lines: ["its own spec, but its why", "the contract (what + binds) of each node it uses", "the target settings it uses", "the tokens and glossary terms it uses"] } },
-        { id: "derive", seconds: 9, branch: false, title: "Checks written once, then pinned",
-          caption: "The scenarios changed, so a model turns each into a test stamped with the spec's hash. You review and commit it, and from then on it defines what is correct.",
-          lines: [
-            "· App: deriving checks from its scenarios",
-            "· WatchADemo: deriving checks from its scenarios",
-            "· WatchADemo: wrote checks/app/demo/watch-a-demo.test.tsx; review it, since it now defines \"correct\"",
-            "· App: wrote checks/app/app.test.tsx; review it, since it now defines \"correct\""],
+        { id: "scenarios", seconds: 9, branch: false, title: "No test code to write",
+          caption: "Four scenarios changed, and no test file is written for them. WatchADemo is a flow with a look, so its scenarios are the test: after the build, an agent performs them in the running app.",
+          lines: [],
           states: { "WatchADemo": "stale", "App": "stale" },
-          inset: { kind: "card", label: "checks/app/demo/watch-a-demo.test.tsx", lines: ["// ail-derived-from: WatchADemo@<16 hex>", "the demo starts on its own → test(…)", "the computer plays both sides → test(…)", "perfect play ends in a draw → test(…)", "watch again → test(…)"] } },
+          inset: { kind: "card", label: "ail/app/demo/demo.ail.md: its scenarios", lines: ["the demo starts on its own", "the computer plays both sides", "perfect play ends in a draw", "watch again", "no test file: an agent performs each one, as a person would"] } },
         { id: "isolate", seconds: 9, branch: false, title: "Each node sees only its slice",
           caption: "WatchADemo is compiled alone. The model gets the target settings, tokens and terms it uses, its parents' why, its full spec and only the contracts of what it uses. It may write one file.",
           lines: ["· WatchADemo: attempt 1 with claude-code"],
           states: { "WatchADemo": "compiling", "App": "stale", "StatusLine": "contract", "BoardView": "contract", "GameState": "contract", "GameReducer": "contract", "ComputerPlayer": "contract", "Stack": "contract", "Button": "contract" },
           inset: { kind: "card", label: "Compile context: WatchADemo", lines: ["The target settings, tokens and terms it uses", "Why chain: TicTacToe → App", "The node to implement: WatchADemo, full spec", "Contracts only: StatusLine, BoardView, GameState, GameReducer, ComputerPlayer, Stack, Button", "Never sent: other nodes' how, src/gen files", "The only file it may write: src/gen/app/demo/watch-a-demo.tsx"] } },
         { id: "verify", seconds: 10, branch: false, title: "Rejected, then tried again",
-          caption: "The new file is checked: it exists, imports only what uses allows, and passes its pinned tests. If not, the old file returns and the model retries with the failures.",
+          caption: "The new file is checked before anything runs: it exists, imports only what uses allows, and typechecks. If not, the old file returns and the model retries with the errors.",
           lines: [
             "· WatchADemo: attempt 1 rejected",
-            "- tests: ✗ the computer plays both sides [612.00ms]",
-            "error: expect(received).toBe(expected)",
-            "Expected: \"O\"",
-            "Received: \"\"",
+            "- typecheck: src/gen/app/demo/watch-a-demo.tsx(38,22): error TS2345: Argument of type 'number' is not assignable to parameter of type 'Square'.",
             "· WatchADemo: attempt 2 with claude-code"],
           states: { "WatchADemo": "rejected", "App": "stale" },
-          inset: { kind: "card", label: "WatchADemo, attempt 1 of 3", lines: ["✓ exists", "✓ imports", "✗ tests", "previous version restored", "attempt 2 of 3 gets the failures and the earlier reply"] } }
+          inset: { kind: "card", label: "WatchADemo, attempt 1 of 3", lines: ["✓ exists", "✓ imports", "✗ typecheck", "previous version restored", "attempt 2 of 3 gets the errors and the earlier reply"] } }
       ]
     examples
       BUILD_FIRST_HALF.length => 5
       BUILD_FIRST_HALF[4].id => "verify"
-      BUILD_FIRST_HALF[4].lines.length => 6
+      BUILD_FIRST_HALF[4].lines.length => 3
   uses  Walkthrough
 ```

@@ -7,11 +7,15 @@
       "file": "01-the-proof/final.png",
       "doc": "01-the-proof/README.md",
       "ok": true,
-      "why": "Stop 6 (\"proof\", \"PROOF\") is an article, reached through the \"6 Proof\" link to #stop-6, and has the level 3 heading \"Proof: the verify line becomes a test that plays every game.\" Its region \"Derived check excerpt\" shows all seven lines: \"// ail-derived-from: ComputerPlayer@0c990bfbddc62e20\", \"test(\"never loses\", () => {\", \"…\", \"explore(Array(9).fill(null), \"X\");\", \"expect(games).toBeGreaterThan(0);\", \"expect(xWins).toBe(0);\" and \"});\". \"never loses\" is highlighted in yellow.",
+      "why": "In the sixth stop (the PROOF article that the Journey nav's '6 Proof' link points to as #stop-6) there is a level 3 heading \"Proof: the verify line becomes a test that plays every game.\" The \"Derived check excerpt\" region, which I scrolled to by name, shows all seven lines: \"// ail-derived-from: ComputerPlayer@c3511cdd0bcb0d19\", \"test(\"never loses\", () => {\", \"…\", \"explore(Array(9).fill(null), \"X\");\", \"expect(games).toBeGreaterThan(0);\", \"expect(xWins).toBe(0);\", \"});\". \"never loses\" is highlighted in yellow, and so is \"expect(xWins).toBe(0);\".",
       "steps": [
         {
-          "action": "scroll to “Derived check excerpt”",
+          "action": "scroll to “Proof: the verify line becomes a test t…”",
           "file": "01-the-proof/step-01.png"
+        },
+        {
+          "action": "scroll to “Derived check excerpt”",
+          "file": "01-the-proof/step-02.png"
         }
       ]
     }

@@ -33,7 +33,7 @@ node StopExperience : view   level: 2-experience
     experience.line.10   "      because an instant answer feels like the player's own move didn't count"
     experience.line.11   "      rejected a random pause because it makes behaviour unpredictable and tests slow"
     experience.mark      "the computer places an O"
-    experience.turns     "A test that plays X and waits for the computer's O, and a 300 ms timer in the play screen."
+    experience.turns     "A scenario an agent performs in the running app, playing X and waiting for the computer's O, and a 300 ms timer in the play screen."
   binds
     stop     JourneyStop with depth experience.depth, chip experience.chip, reader experience.reader, headline experience.headline, explanation experience.body, lines experience.line.1 to experience.line.11, label experience.label, file experience.file, highlight [experience.mark], turnsInto experience.turns
   uses      JourneyStop, ExperienceFigure

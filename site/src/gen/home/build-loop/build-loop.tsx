@@ -17,7 +17,7 @@ const steps: { n: string; title: string; text: string; color: string }[] = [
   {
     n: "3",
     title: "Check",
-    text: "Every build ends by checking: it lints the spec, confirms every file was built from it, runs every example, scenario and verify line as a test, and has a model compare each screen with its look.",
+    text: "Every build ends by checking what changed: it lints the spec, confirms every file was built from it, runs the examples as tests, and has an agent perform the scenarios in the running app, screenshotting each step for a model to compare with the look.",
     color: "var(--color-dot-green)",
   },
   {

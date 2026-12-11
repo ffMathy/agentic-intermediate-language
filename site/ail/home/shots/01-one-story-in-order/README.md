@@ -1,6 +1,6 @@
 # HomePage · one story, in order
 
-✅ **Holds.** The h1 reads "Write one sentence. Watch it become working software." Scrolling down the page, the h2s appear in this order: "Between a prompt and the code, there is nothing to review.", "A tree of tasks, the same all the way down", "Follow one sentence all the way down", "Watch AIL build, and adopt", "One spec, three readers", "How a spec becomes code you can trust", "Review the spec and the screens. That's all.", "Already have an app? Adopt it.", "Browse the specs" and "Start in two minutes", which is the last one, now on screen.
+✅ **Holds.** The level 1 heading reads "Write one sentence. Watch it become working software." Scrolling down the page showed the level 2 headings in this order: "Between a prompt and the code, there is nothing to review.", "A tree of tasks, the same all the way down", "Follow one sentence all the way down", "Watch AIL build, and adopt", "One spec, three readers", "How a spec becomes code you can trust", "Review the spec and the screens. That's all.", "Already have an app? Adopt it.", "Browse the specs" and finally "Start in two minutes", which is on screen now.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 

@@ -1,6 +1,6 @@
 # WalkTerminal · the caret
 
-✅ **Holds.** The "Terminal output" region shows the one line "· App: deriving checks from its scenarios". Exactly one yellow block caret appears on the screen, straight after the end of that line. No other caret is visible.
+✅ **Holds.** The "Terminal output" region shows the single line "· WatchADemo: an agent performs its scenarios in the app (http://localhost:4173)", followed directly by one yellow block caret at its end. No other caret appears anywhere in the terminal.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 
@@ -8,7 +8,7 @@ _An agent performed this in the running app: it read the spec, set the scenario 
 
 ```gherkin
 Scenario: the caret
-Given the lines "· App: deriving checks from its scenarios" and a caret
+Given the lines "· WatchADemo: an agent performs its scenarios in the app (http://localhost:4173)" and a caret
 Then exactly one caret is shown, after that line
 ```
 

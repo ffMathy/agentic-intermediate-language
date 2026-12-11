@@ -40,7 +40,7 @@ node TreeSection : view   level: 2-experience
     tree.2.title      "Built one node at a time"
     tree.2.text       "ail build compiles each node with a fresh call that sees only that node, its why chain and the contracts of the nodes it uses. ComputerPlayer is built from its own 27-line node, not from the whole spec."
     tree.3.title      "Checked node by node"
-    tree.3.text       "Each node's examples and scenarios run as tests against its own code, so every branch is checked on its own, and together they keep the promise at the top."
+    tree.3.text       "Each node's examples run as tests against its own code, and an agent performs its scenarios in the running app, so every branch is checked on its own, and together they keep the promise at the top."
     tree.cite.eyebrow "WHERE THE IDEA COMES FROM"
     tree.cite.title   "Inspired by Recursive Language Models"
     tree.cite.text    "Alex L. Zhang, Tim Kraska and Omar Khattab at MIT CSAIL let a model keep a long prompt outside itself and call itself, recursively, on just the parts it needs. AIL applies the same idea to building software: the spec is the environment, and each node is compiled by a fresh call that sees only its part."

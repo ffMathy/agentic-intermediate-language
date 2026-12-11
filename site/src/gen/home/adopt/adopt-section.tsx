@@ -27,7 +27,7 @@ const steps: { n: string; title: string; text: string; color: string }[] = [
   {
     n: "4",
     title: "Proof, on the old app",
-    text: "Every flow gets an end-to-end check that plays its scenarios on any platform. ail adopt starts the old app, runs them, and records the app as built, so the first build only builds what changes. Then each node with a look gets a derived check that renders the old app's own code and screenshots the screen each scenario ends on.",
+    text: "No test code is written. ail adopt starts the old app, and an agent performs every scenario in it, as a person would, screenshotting each step, while a model compares the screens with each node's look. Then it records the app as built, so the first build only builds what changes.",
     color: "var(--color-pass)",
   },
 ];
@@ -41,7 +41,7 @@ const cards: { title: string; cmd: string; text: string }[] = [
   {
     title: "In a terminal",
     cmd: "ail adopt",
-    text: "Starts the app as ail.config.json says, runs every end-to-end check against it, and stops it.",
+    text: "Starts the app as ail.config.json says, has an agent perform every scenario in it, and stops it.",
   },
 ];
 
@@ -161,7 +161,7 @@ export function AdoptSection() {
           ))}
         </div>
         <p style={noteStyle}>
-          To move to another technology, change the spec's target and build. Every build then runs the same end-to-end checks against the new app, so it is proven to behave like the old one.
+          To move to another technology, change the spec's target and build. An agent then performs the same scenarios in the new app, so it is proven to behave like the old one.
         </p>
       </Stack>
     </Section>

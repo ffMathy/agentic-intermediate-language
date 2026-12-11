@@ -1,6 +1,6 @@
 # WalkTerminal · nothing printed
 
-✅ **Holds.** With no lines given, the region "Terminal output" shows only the text "Nothing is printed in this chapter." under the header "terminal · examples/tictactoe".
+✅ **Holds.** With no lines given, the region "Terminal output" shows "Nothing is printed in this chapter." in italic muted text under the header "terminal · examples/tictactoe".
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 

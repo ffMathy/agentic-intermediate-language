@@ -23,9 +23,9 @@ node WalkthroughPlayer : flow   level: 2-experience
       And the chapter heading reads "An old app, no spec" and the time reads "0:06 / 1:38"
     Scenario: picking a chapter
       Given the page is open
-      When the visitor presses the button "Chapter 3: Checks written once, then pinned"
-      Then the chapter heading reads "Checks written once, then pinned" and that button is the current step
-      And the terminal shows all four of its lines, the first being "· App: deriving checks from its scenarios"
+      When the visitor presses the button "Chapter 5: Rejected, then tried again"
+      Then the chapter heading reads "Rejected, then tried again" and that button is the current step
+      And the terminal shows all three of its lines, the first being "· WatchADemo: attempt 1 rejected"
       When the visitor presses the button "Chapter 10: Everything checks out"
       Then the button "Next chapter" is disabled
     Scenario: next and previous

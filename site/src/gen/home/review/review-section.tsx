@@ -11,7 +11,7 @@ export function ReviewSection() {
         <SectionHeading
           eyebrow="REVIEWING A CHANGE"
           text="Review the spec and the screens. That's all."
-          lead="When the spec changes, ail build writes the code, the checks and the lock, and retakes every screen the change touched. In the pull request, what the build wrote is committed but collapsed. What is left to read is what the spec now says, and what the app now looks like, side by side in the same folder."
+          lead="When the spec changes, ail build writes the code and the lock, and an agent performs every scenario the change touched, screenshotting each step. In the pull request, what the build wrote is committed but collapsed. What is left to read is what the spec now says, and what the app now looks like, side by side in the same folder."
         />
         <SamplePullRequest />
         <p
@@ -23,7 +23,7 @@ export function ReviewSection() {
             margin: 0,
           }}
         >
-          This is how pull requests in this repository read: .gitattributes marks what ail build writes as generated, so GitHub collapses it, and ail show checks puts every test, with the screen it ends on, into the description. The code is still there, one click away, and the checks have already proven it does what the spec says.
+          {"This is how pull requests in this repository read: .gitattributes marks what ail build writes as generated, so GitHub collapses it, each scenario's README stays in the diff, and ail show checks puts every scenario, with its steps and screens, into the description. The code is still there, one click away, and the checks have already proven it does what the spec says."}
         </p>
       </Stack>
     </Section>

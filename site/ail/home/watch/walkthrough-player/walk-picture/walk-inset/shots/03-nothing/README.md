@@ -1,6 +1,6 @@
 # WalkInset · nothing
 
-✅ **Holds.** The parts page for an inset of kind none shows nothing: the screen is blank and the accessibility tree is empty, which is what "Then nothing is shown" asks for.
+✅ **Holds.** On the parts site's 'nothing' page the part renders nothing: the screen is blank and the accessibility tree is empty. The same site rendered the card scenario, so the blank page is not a loading failure.
 
 _An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._
 
@@ -16,12 +16,15 @@ Then nothing is shown
 
 - nothing typed or made beyond what the steps below show
 
-**Steps** (1)
+**Steps** (2)
 
 _Each screen is the app just before the agent's action, or what it showed while the agent watched._
 
-1. before: wait 1 s<br>
-   <img src="step-01.png" width="320" alt="step 1: before: wait 1 s">
+1. before: go to /home/watch/walkthrough-player/walk-picture/walk-inset/a-card<br>
+   <img src="step-01.png" width="320" alt="step 1: before: go to /home/watch/walkthrough-player/walk-picture/walk-inset/a-card">
+
+2. before: go to /home/watch/walkthrough-player/walk-picture/walk-inset/nothing<br>
+   <img src="step-02.png" width="320" alt="step 2: before: go to /home/watch/walkthrough-player/walk-picture/walk-inset/nothing">
 
 **The screen it ended on**
 

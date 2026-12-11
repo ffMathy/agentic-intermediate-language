@@ -48,14 +48,14 @@ node AdoptSection : view   level: 2-experience
     adopt.3.title     "How, from the code"
     adopt.3.text      "The code tells what the screen can't: data shapes, rules, edge cases and timing. Real inputs and outputs become examples, and every claim records where it came from."
     adopt.4.title     "Proof, on the old app"
-    adopt.4.text      "Every flow gets an end-to-end check that plays its scenarios on any platform. ail adopt starts the old app, runs them, and records the app as built, so the first build only builds what changes. Then each node with a look gets a derived check that renders the old app's own code and screenshots the screen each scenario ends on."
+    adopt.4.text      "No test code is written. ail adopt starts the old app, and an agent performs every scenario in it, as a person would, screenshotting each step, while a model compares the screens with each node's look. Then it records the app as built, so the first build only builds what changes."
     adopt.claude.title  "In Claude Code, Cursor or Copilot"
     adopt.claude.cmd    "/ail:adopt"
     adopt.claude.text   "The agent writes the spec for the whole app, unless you name a part, one slice at a time: a screen, a flow or a rule. It asks you what only the owners know. In Cursor and Copilot, pick adopt from the / menu."
     adopt.cli.title     "In a terminal"
     adopt.cli.cmd       "ail adopt"
-    adopt.cli.text      "Starts the app as ail.config.json says, runs every end-to-end check against it, and stops it."
-    adopt.note        "To move to another technology, change the spec's target and build. Every build then runs the same end-to-end checks against the new app, so it is proven to behave like the old one."
+    adopt.cli.text      "Starts the app as ail.config.json says, has an agent perform every scenario in it, and stops it."
+    adopt.note        "To move to another technology, change the spec's target and build. An agent then performs the same scenarios in the new app, so it is proven to behave like the old one."
   binds
     claude   a card with an h3 from adopt.claude.title, CopyCommand with adopt.claude.cmd, then a p from adopt.claude.text
     cli      a card with an h3 from adopt.cli.title, CopyCommand with adopt.cli.cmd, then a p from adopt.cli.text

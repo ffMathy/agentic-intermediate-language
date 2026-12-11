@@ -31,7 +31,7 @@ node ScenarioReadme : view   level: 2-experience
     step      an li styled directly: display flex, flex-direction column, gap space.1, min-width 0, font.tiny, color.text.muted; holding [ caption, thumb ]
     caption   a span: overflow-wrap anywhere; the step's number, a period and one space, then its caption
     thumb     an img: display block, width 100%, height auto, box-sizing border-box, background color.surface, a 1px solid color.border border, radius.sm
-    final     an img: display block, width 100%, max-width 320px, height auto, box-sizing border-box, background color.surface, a 1px solid color.border border, radius.md
+    ending    an img: display block, width 100%, max-width 320px, height auto, box-sizing border-box, background color.surface, a 1px solid color.border border, radius.md
   copy
     readme.tag       "README"
     readme.heading   "{node} · {test}"
@@ -48,5 +48,5 @@ node ScenarioReadme : view   level: 2-experience
     verdict   readme.holds when ok, else readme.fails; then the why
     steps     readme.steps with {count} the number of steps, then one li per step, numbered from 1; with no steps, neither the label nor the list is shown
     thumb     src the step's src; alt from readme.step.alt with {n} the step's number and {caption} its caption
-    final     readme.final as a label, then the img: src the given src; alt from readme.final.alt with {test} filled in
+    ending    readme.final as a label, then the img: src the given src; alt from readme.final.alt with {test} filled in
 ```

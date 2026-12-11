@@ -33,7 +33,10 @@
   description alone. Paste each exactly as it comes, the map's graph and links
   and the checks' screenshot images included: never shorten or summarize them.
   You write it (the `pull-request` skill): as soon as the pull request exists,
-  even while checks still fail or run, and again after every push. No CI job
+  even while checks still fail or run, and again after every push; never a
+  "pending" line in its place. When the description is too long for the host,
+  the checks link each scenario's `README.md` instead of embedding it
+  (`ail show checks --links`). No CI job
   writes it; the screenshots are the committed files in each spec folder's
   `shots/`.
 

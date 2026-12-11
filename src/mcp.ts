@@ -16,9 +16,9 @@ const obj = (properties: Json, required: string[] = []) => ({ type: "object", pr
 export const TOOLS: Tool[] = [
   {
     name: "ail_show",
-    description: 'Look at the AIL spec. target: "" for the tree with each node\'s build status, a node name for its source and who uses it, "changes" (optional since: git ref) for a review of what changed, "map" (optional since: git ref) for the nodes that changed as a section for a pull request\'s description (a graph and a table of where each changed node sits in the tree, what it uses, who uses it and how far a contract change reaches, each node linked to its file at the pushed commit), or "checks" for the last build\'s checks as a section for a pull request\'s description (one collapsible section per check with screens or a failure, each test with ✅ or ❌ and the screen it ended on as an image; one line for the checks that passed without screens), between markers that say where it goes. Put either in the description exactly as returned, every image included: never shorten or summarize it.',
-    inputSchema: obj({ target: str, since: str }),
-    run: (p, a) => ({ text: show(p, (a.target as string) ?? "", { since: a.since as string | undefined }) }),
+    description: 'Look at the AIL spec. target: "" for the tree with each node\'s build status, a node name for its source and who uses it, "changes" (optional since: git ref) for a review of what changed, "map" (optional since: git ref) for the nodes that changed as a section for a pull request\'s description (a graph and a table of where each changed node sits in the tree, what it uses, who uses it and how far a contract change reaches, each node linked to its file at the pushed commit), or "checks" for the last build\'s checks as a section for a pull request\'s description (one collapsible section per check with screens or a failure, each test with ✅ or ❌ and the screen it ended on as an image; one line for the checks that passed without screens), between markers that say where it goes; with links: true (when the host refuses the description as too long or with too many links or images), each scenario is one line linking its README.md, which holds its steps, screens and failure. Put either in the description exactly as returned, every image included: never shorten or summarize it.',
+    inputSchema: obj({ target: str, since: str, links: { type: "boolean" } }),
+    run: (p, a) => ({ text: show(p, (a.target as string) ?? "", { since: a.since as string | undefined, links: a.links === true }) }),
   },
   {
     name: "ail_build",

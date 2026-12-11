@@ -13,12 +13,12 @@ export function defaultBase(p: Project): string {
   return r.exitCode === 0 ? "origin/main" : "HEAD";
 }
 
-export function show(p: Project, target = "", opts: { since?: string; at?: string } = {}): string {
+export function show(p: Project, target = "", opts: { since?: string; at?: string; links?: boolean } = {}): string {
   const status = new Map(plan(p).map((e) => [e.node, e.status as string]));
   if (!target || target === "tree") return renderTree(p, status);
   if (target === "changes") return renderReview(p, opts.since ?? defaultBase(p));
   if (target === "map") return mapSection(p, opts.since ?? defaultBase(p), { at: opts.at });
-  if (target === "checks") return prSection(p);
+  if (target === "checks") return prSection(p, { links: opts.links });
   const n = p.nodes.get(target);
   if (n) return renderNode(p, n, status.get(n.name));
   throw new Error(`nothing called "${target}". Show the tree (no argument), changes, map, checks, or a node: ${[...p.nodes.keys()].join(", ")}`);

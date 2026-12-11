@@ -175,9 +175,26 @@ test("screens link to the commit that holds the build's own screenshots, and onl
   sh("add", "-A"); sh("-c", "user.email=a@b", "-c", "user.name=a", "commit", "-qm", "shots");
   const withShots = sh("rev-parse", "HEAD");
   expect(screensCommit(p, ran.head!)).toBe(withShots);
-  // anything else committed since means the screens may not be the ones checked: keep the commit the build ran on
+  // a spec change committed after them leaves the links where the screenshots are, not at the commit the build ran
+  // on, which doesn't hold them
   writeFileSync(join(dir, "a", "a.ail.md"), readFileSync(join(dir, "a", "a.ail.md"), "utf8") + "\n");
   sh("-c", "user.email=a@b", "-c", "user.name=a", "commit", "-qam", "spec change");
+  expect(screensCommit(p, ran.head!)).toBe(withShots);
+});
+
+test("screens of a build whose output was committed together with other changes link to the commit the build ran on", async () => {
+  const { screensCommit, buildHead } = await import("../src/report.ts");
+  const { nodeShotsDir } = await import("../src/shots.ts");
+  const dir = tempProject("areas");
+  const sh = (...a: string[]) => Bun.spawnSync(["git", ...a], { cwd: dir, stdout: "pipe" }).stdout.toString().trim();
+  sh("init", "-q"); sh("add", "-A"); sh("-c", "user.email=a@b", "-c", "user.name=a", "commit", "-qm", "spec");
+  const p = load(dir);
+  const ran = buildHead(p);
+  const shots = nodeShotsDir(p, p.nodes.get("Price")!);
+  mkdirSync(shots, { recursive: true });
+  writeFileSync(join(shots, "paying.png"), "png");
+  writeFileSync(join(dir, "a", "a.ail.md"), readFileSync(join(dir, "a", "a.ail.md"), "utf8") + "\n");
+  sh("add", "-A"); sh("-c", "user.email=a@b", "-c", "user.name=a", "commit", "-qm", "shots and a spec change");
   expect(screensCommit(p, ran.head!)).toBe(ran.head!);
 });
 
@@ -203,5 +220,20 @@ test("too long even so, each scenario is one line that links its README, the pro
   const md = renderChecks(p, report(), { link: (f) => `https://x/raw/${f.split("/").slice(-2).join("/")}`, doc: (f) => `https://x/blob/${f.split("/").slice(-2).join("/")}`, readmes: true });
   expect(md).toContain("[paying](https://x/blob/01-paying/README.md) · 1 step(s)");
   expect(md).not.toContain("<img");
-  expect(md).not.toContain("<details><summary>✅ paying");
+  expect(md).not.toContain("<details>");
+  expect(md).not.toContain("```");
+});
+
+test("in its shortest form, a failure no README tells is one line, and every check is kept", () => {
+  const { p } = receipt();
+  const r = report();
+  const res = r.check!.verify.results[0]!;
+  res.ok = false;
+  res.checks.push({ kind: "tests", ok: false, severity: "error", detail: "STOP: " + "the scenario needs a window. ".repeat(40) } as never);
+  const md = renderChecks(p, r, { link: () => null, doc: () => null, readmes: true });
+  const line = md.split("\n").find((l) => l.startsWith("> ❌ tests: STOP"));
+  expect(line).toBeDefined();
+  expect(line!.length).toBeLessThan(320);
+  expect(line).toEndWith("…");
+  expect(sectionFor("x", md)).not.toContain("Cut short");
 });

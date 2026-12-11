@@ -46,6 +46,8 @@ export function writeReport(file: string, r: BuildReport) {
 export const readReport = (file: string): BuildReport => JSON.parse(readFileSync(file, "utf8"));
 
 const OK = "✅", FAIL = "❌", WARN = "⚠️";
+/** A failure in one line, cut short: for the shortest form of the checks, where each scenario's README.md tells it whole. */
+const oneLine = (s: string, max = 300) => { const t = s.trim().replace(/\s+/g, " "); return t.length > max ? t.slice(0, max - 1) + "…" : t; };
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const attr = (s: string) => esc(s).replace(/"/g, "&quot;");
 
@@ -123,18 +125,26 @@ export function renderChecks(p: Project, r: BuildReport, opts: { shots?: Shot[];
   for (const s of sections.filter((x) => !plain(x))) {
     const ran = s.tests.length ? ` — ${s.tests.filter((t) => t.ok).length}/${s.tests.length} passed` : "";
     const pics = s.shots.length ? ` · ${s.shots.length} screen(s)` : "";
-    out.push(`<details><summary>${s.ok ? OK : FAIL} <b>${esc(s.title)}</b>${ran}${pics}</summary>`, "");
+    // With `readmes`, a check is a line and a list of links: the README.md of each scenario tells its failure, so
+    // nothing is embedded, and no HTML block, so every check fits and none is cut.
+    const gap = opts.readmes ? [] : [""];
+    if (opts.readmes) out.push(`**${s.ok ? OK : FAIL} ${esc(s.title)}**${ran}${pics}`, "");
+    else out.push(`<details><summary>${s.ok ? OK : FAIL} <b>${esc(s.title)}</b>${ran}${pics}</summary>`, "");
     if (s.note) out.push(`<sub>${esc(s.note)}</sub>`, "");
-    for (const x of s.problems) out.push("```", x.trim(), "```", "");
+    const told = opts.readmes && s.shots.some((x) => readme(x));
+    for (const x of s.problems) {
+      if (!opts.readmes) out.push("```", x.trim(), "```", "");
+      else if (!told) out.push(`> ${esc(oneLine(x))}`, "");
+    }
     const shown = new Set<string>();
     for (const t of s.tests) {
       const shot = s.shots.find((x) => x.test === t.name);
-      if (shot && (link(shot.file) || readme(shot))) { shown.add(shot.test); out.push(block({ ...shot, ok: t.ok }), ""); }
-      else out.push(`- ${t.ok ? OK : FAIL} ${esc(t.name)}`, "");
+      if (shot && (link(shot.file) || readme(shot))) { shown.add(shot.test); out.push(block({ ...shot, ok: t.ok }), ...gap); }
+      else out.push(`- ${t.ok ? OK : FAIL} ${esc(t.name)}`, ...gap);
     }
     // Screens whose test is not in this run's results (say, the tests didn't run): still worth seeing.
-    for (const shot of s.shots.filter((x) => !shown.has(x.test))) if (link(shot.file)) out.push(block(shot), "");
-    out.push("", "</details>");
+    for (const shot of s.shots.filter((x) => !shown.has(x.test))) if (link(shot.file) || readme(shot)) out.push(block(shot), ...gap);
+    out.push("", ...(opts.readmes ? [] : ["</details>"]));
   }
   const rest = sections.filter(plain);
   if (rest.length) out.push("", `${OK} Also passed, with no screens: ${rest.map((s) => `${esc(s.title)}${s.tests.length ? ` ${s.tests.length}/${s.tests.length}` : ""}`).join(" · ")}`);
@@ -188,7 +198,10 @@ export function githubLink(p: Project, sha: string, raw = true): ((file: string)
   const m = /github\.com[:/]([^/]+)\/(.+?)(?:\.git)?\/?$/.exec(origin.replace(/^https?:\/\/[^@/]*@/, "https://"));
   const top = git(p.root, "rev-parse", "--show-toplevel");
   if (!m || !top) return null;
-  return (file) => `https://github.com/${m[1]}/${m[2]}/blob/${sha}/${relative(top, file).split("\\").join("/")}${raw ? "?raw=true" : ""}`;
+  // Twelve hex digits name the commit as surely, and keep a long section's links short (some hosts refuse a
+  // description with many long links).
+  const at = /^[0-9a-f]{40}$/.test(sha) ? sha.slice(0, 12) : sha;
+  return (file) => `https://github.com/${m[1]}/${m[2]}/blob/${at}/${relative(top, file).split("\\").join("/")}${raw ? "?raw=true" : ""}`;
 }
 
 /** The project's name in a description's markers: its folder in the repository. */
@@ -214,15 +227,22 @@ function isBuildOutput(p: Project, file: string): boolean {
 }
 
 /**
- * The commit that holds the screenshots of a build that ran on `head`: HEAD itself once the only commits since `head`
- * are the build's own output, committed as the skill says, else `head`.
+ * The commit that holds the screenshots of a build that ran on `head`: the last of the commits right after `head` that
+ * hold only the build's own output (committed as the skill says), else `head`. Commits after those (a spec change, say)
+ * don't move it back to `head`, which may not hold the screenshots at all: the links would lead nowhere.
  */
 export function screensCommit(p: Project, head: string): string {
   const now = git(p.root, "rev-parse", "HEAD");
   if (!now || now === head || git(p.root, "merge-base", "--is-ancestor", head, now) === null) return head;
-  const changed = git(p.root, "diff", "--name-only", "--relative", head, now, "--", ".");
-  if (changed === null) return head;
-  return changed.split("\n").filter(Boolean).every((f) => isBuildOutput(p, f)) ? now : head;
+  const after = git(p.root, "rev-list", "--reverse", "--first-parent", `${head}..${now}`);
+  if (!after) return head;
+  let at = head;
+  for (const c of after.split("\n").filter(Boolean)) {
+    const changed = git(p.root, "diff", "--name-only", "--relative", at, c, "--", ".");
+    if (changed === null || !changed.split("\n").filter(Boolean).every((f) => isBuildOutput(p, f))) break;
+    at = c;
+  }
+  return at;
 }
 
 /** Whether any of the build's own output is not committed yet. */
@@ -242,7 +262,9 @@ function uncommittedOutputs(p: Project): boolean {
   return paths.filter(Boolean).some((f) => isBuildOutput(p, base && f.startsWith(base + "/") ? f.slice(base.length + 1) : f));
 }
 
-export function prSection(p: Project): string {
+const page0 = (p: Project, at?: string) => (at ? githubLink(p, at, false) : null);
+
+export function prSection(p: Project, opts: { links?: boolean } = {}): string {
   const file = lastReportPath(p);
   if (!existsSync(file)) throw new Error("no build to show: run `ail build` first (`/ail:build`); its results are what this shows");
   const r = readReport(file);
@@ -255,11 +277,12 @@ export function prSection(p: Project): string {
   else if (r.head && uncommittedOutputs(p)) notes.push("the screenshots the build took are not committed: commit and push them, or their links won't show");
   else if (at && !git(p.root, "branch", "-r", "--contains", at)) notes.push(`commit ${at.slice(0, 12)} is not pushed yet: push it, or its screens won't show`);
   const key = projectKey(p);
-  let body = renderChecks(p, r, { link: link ?? (() => null) });
+  // `links`: the shortest form at once, for a host that refuses a long description or one with many links or images.
+  let body = renderChecks(p, r, { link: link ?? (() => null), ...(opts.links && page0(p, at) ? { doc: page0(p, at)!, readmes: true } : {}) });
   // Too long for a description with every step's screen: each scenario lists its steps and links its README for them.
-  const page = at ? githubLink(p, at, false) : null;
+  const page = page0(p, at);
   const fits = (b: string) => sectionFor(key, b) === `### AIL checks · \`${key}\`\n\n${b.trim()}`;
-  if (!fits(body) && page) body = renderChecks(p, r, { link: link ?? (() => null), doc: page });
+  if (!opts.links && !fits(body) && page) body = renderChecks(p, r, { link: link ?? (() => null), doc: page });
   // Still too long: each scenario is a link to its README.md, the proof with its steps and screens.
   if (!fits(body) && page) body = renderChecks(p, r, { link: link ?? (() => null), doc: page, readmes: true });
   const section = upsertSection("", key, sectionFor(key, body)).trim();

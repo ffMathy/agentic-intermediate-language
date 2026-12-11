@@ -205,7 +205,10 @@ The only outputs that need no model are the design-token CSS, written straight
 from the catalog, and, when a project sets `specModule`, a data module holding
 spec files (of this project, or of several listed projects). The website uses
 it for its spec browser, which opens the site's own spec and the Tic-Tac-Toe
-spec in a read-only Monaco editor, so it can never go stale; `ail build` fails its check if either output is
+spec in a read-only Monaco editor, so it can never go stale. A listed project
+with `shots: true` brings its proof screenshots too, each with its scenario's
+verdict and README.md path; with `shots: "steps"`, also the screen before each
+step, as the README shows them. `ail build` fails its check if either output is
 out of date. Everything else, the entry point and the components
 included, is a node compiled like any other.
 

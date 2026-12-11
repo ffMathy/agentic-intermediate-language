@@ -43,7 +43,7 @@ const HELP = `ail — write the spec, let agents build the code.
                         with a look, flow and the root in it, and stops it.
                         --app NAME    another entry of run
                         --model M     the model the agent runs on
-  ail show [what]       The tree (default), a <Node>, changes [--since <ref>], map, or checks.
+  ail show [what]       The tree (default), a <Node>, changes [--since <ref>], map, or checks [--links].
                         map [--since <ref>] [--at <sha>]: the nodes that changed, where each
                         sits in the tree, what it uses and who uses it, as a graph and a
                         table linked to each node's file at the pushed commit, for a pull
@@ -64,7 +64,7 @@ interface Args { _: string[]; flags: Record<string, string[]> }
 
 function parseArgs(argv: string[]): Args {
   const out: Args = { _: [], flags: {} };
-  const boolean = new Set(["json", "force", "help", "no-look"]);
+  const boolean = new Set(["json", "force", "help", "no-look", "links"]);
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i]!;
     if (a === "-h") { out.flags.help = ["true"]; continue; }
@@ -132,7 +132,7 @@ async function main(argv: string[]): Promise<number> {
     case "show": {
       const target = rest[0] ?? "";
       const since = flag(a, "since") ?? defaultBase(p);
-      let text = show(p, target, { since, at: flag(a, "at") });
+      let text = show(p, target, { since, at: flag(a, "at"), links: flag(a, "links") === "true" });
       const dir = flag(a, "shots");
       let shots: Shot[] = [];
       if (dir) {

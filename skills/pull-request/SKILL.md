@@ -13,7 +13,8 @@ description links them at the pushed commit and GitHub shows them.
 ## When
 
 - Right after you open the pull request, in the same turn. Never open one and
-  leave its sections empty to "fill in later".
+  leave its sections empty to "fill in later". A line saying the checks are
+  "pending" or "will follow" in place of a section is an empty section.
 - After every later push to it, so the sections show the pushed head.
 - Also while checks still fail or are still running: put in what the build
   has. A ❌ with its screen and its failure is something to review; an empty
@@ -49,8 +50,9 @@ description links them at the pushed commit and GitHub shows them.
    checks that passed without screens. When that would make the description
    too long for GitHub, it shrinks by itself: first each scenario lists its
    steps without their screens and links its `README.md` for them, then each
-   scenario is one line linking its `README.md`, which holds the whole proof.
-   Paste it as it comes either way.
+   scenario is one line linking its `README.md`, which holds the whole proof
+   (its steps, screens and why it failed), with nothing embedded and every
+   check kept. Paste it as it comes either way.
 5. Lines either returns that start with `!` say something is off (the commit
    is not pushed, the screenshots are not committed). Fix that and call it
    again. Never put those lines in the description.
@@ -62,8 +64,16 @@ description links them at the pushed commit and GitHub shows them.
    description as it is now, change only those blocks, and write it back
    whole: with your host's tool for pull requests, or with
    `gh api -X PATCH repos/<owner>/<repo>/pulls/<number> -F body=@<file>`.
-7. Read the description back and check that every `<img>` tag of the checks
-   is there.
+7. If the host refuses the description (too long, or more links or images
+   than it takes in one field), call `ail_show` with `checks` and `links: true`
+   (`ail show checks --links`): the shortest form at once, each scenario one
+   line linking its `README.md`. Refused even so, put the map in a comment of
+   its own on the pull request (updated with the description), keep the checks
+   in the description, and say there where the map is. Never write a
+   placeholder instead.
+8. Read the description back and check that every `<img>` tag of the checks
+   is there, and that every scenario of the checks is listed (each `README.md`
+   link opens: it is linked at the commit that holds it).
 
 Copy both sections whole: every line, the map's graph and links, and every
 `<img>` tag, each scenario's steps and test data included. Never shorten, summarize, redraw or rewrite them, and never

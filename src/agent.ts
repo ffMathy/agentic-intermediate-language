@@ -88,7 +88,7 @@ export async function verifyByAgent(p: Project, nodes: AilNode[], opts: {
     const where = site.app.url ?? `display ${site.app.display}`;
     log(`${n.name}: an agent performs its scenarios ${parts ? "on the parts site" : "in the app"} (${where})`);
     let perf: Performance;
-    try { perf = await performNode(p, n, { provider: opts.provider, ...(site.app.url ? { browser: browser!, url: site.app.url } : { display: site.app.display }), parts, log }); }
+    try { perf = await performNode(p, n, { provider: opts.provider, ...(site.app.url ? { browser: browser!, url: site.app.url } : { display: site.app.display }), actions: site.app.spec.actions, parts, log }); }
     catch (e) { run.verdicts.set(n.name, { kind: "tests", ok: false, severity: "error", detail: `the agent could not perform its scenarios: ${(e as Error).message}` }); return; }
     const shots = writeScreens(n, perf, join(stage, n.name), slugOf);
     // A STOP leaves the node's screens as they were: its scenarios were not all performed.

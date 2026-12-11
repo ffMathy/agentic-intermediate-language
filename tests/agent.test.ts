@@ -4,7 +4,7 @@ import { afterAll, beforeAll, expect, test } from "bun:test";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { verdictOf } from "../src/agent.ts";
-import { describe as say, parseAction, performScenario, tasksOf, type Performance } from "../src/perform.ts";
+import { actionsOf, describe as say, parseAction, performScenario, tasksOf, type Performance } from "../src/perform.ts";
 import { agentVerified } from "../src/project.ts";
 import { getProvider } from "../src/providers/index.ts";
 import { nodeShotsDir, readShotsIndex, saveScreens, scenarioBlock, upgradeShots } from "../src/shots.ts";
@@ -67,6 +67,18 @@ test("the agent performs a scenario: the screen before each action is a step, wh
   expect(run.steps.filter((s) => s.watched).length).toBe(2);
   expect(run.data).toEqual(["typed “Ada” into “Name”", "a cart with one book"]);
   expect(run.final?.length).toBeGreaterThan(0);
+});
+
+test("a scenario not decided within its actions fails, after the run spec's actions when it gives them (30 otherwise, at most 100)", async () => {
+  const { dir, p, n } = project();
+  const provider = getProvider(`mock:${mockFile(dir, { "Receipt#perform": ['{"do": "wait", "ms": 1}'] })}`);
+  const run = await performScenario(p, n, tasksOf(n)[0]!, { provider, browser, url: `http://localhost:${server.port}/`, actions: 3 });
+  expect(run.ok).toBe(false);
+  expect(run.why).toBe("not decided after 3 actions");
+  expect(actionsOf(undefined)).toBe(30);
+  expect(actionsOf(60)).toBe(60);
+  expect(actionsOf(500)).toBe(100);
+  expect(actionsOf(0)).toBe(30);
 });
 
 test("a scenario the agent can't set up through the app is a STOP for the spec, and a failed one says why", async () => {

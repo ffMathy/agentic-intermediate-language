@@ -29,6 +29,9 @@ export interface RunSpec {
   display?: string;
   /** Seconds to wait for ready (default 120). */
   timeout?: number;
+  /** Most actions an agent takes in one scenario before it counts as not decided (default 30, at most 100). A desktop
+   * whose scenarios start by making their files with tools, or that moves through menus and windows, may need more. */
+  actions?: number;
   /** Passed to the app and its seed (e.g. AIL_APP_URL, where a backend listens). */
   env?: Record<string, string>;
   /** What the app needs running first, started in order and stopped after it: a backend, a database, a

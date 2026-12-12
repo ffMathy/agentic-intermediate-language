@@ -103,13 +103,20 @@ export function describe(a: Action): string {
     case "hover": return `hover over${on}`;
     case "scroll": return a.dy !== undefined ? `scroll ${a.dy < 0 ? "up" : "down"}${on}` : `scroll to${on}`;
     case "goto": return `go to ${a.path ?? "/"}`;
-    case "wait": return `wait ${secs(a.ms ?? 1000)}`;
+    case "wait": return waitOf(a.ms) < (a.ms ?? 1000)
+      ? `wait ${secs(waitOf(a.ms))}, not the ${secs(a.ms!)} asked for: a wait is at most ${secs(MAX_WAIT)}, so a longer one takes several`
+      : `wait ${secs(waitOf(a.ms))}`;
     case "resize": return `make the window ${a.width ?? VIEWPORT.width} × ${a.height ?? VIEWPORT.height}`;
     default: return a.do;
   }
 }
 
 const secs = (ms: number) => `${Math.round(ms / 100) / 10} s`;
+
+/** The longest one wait action lasts. */
+export const MAX_WAIT = 15000;
+/** How long a wait action of `ms` lasts. */
+export const waitOf = (ms?: number) => Math.min(Math.max(ms ?? 1000, 0), MAX_WAIT);
 
 type Page = import("playwright").Page;
 type Browser = import("playwright").Browser;
@@ -134,7 +141,7 @@ export async function act(page: Page, a: Action, baseUrl: string): Promise<strin
   if (a.do === "type") a = { ...a, do: "fill" };
   switch (a.do) {
     case "goto": await page.goto(new URL(a.path ?? "/", baseUrl).toString(), { waitUntil: "load" }); return "done";
-    case "wait": await page.waitForTimeout(Math.min(Math.max(a.ms ?? 1000, 0), 15000)); return "done";
+    case "wait": await page.waitForTimeout(waitOf(a.ms)); return "done";
     case "resize": {
       const clamp = (v: number | undefined, d: number) => Math.min(Math.max(Math.round(v ?? d), 240), 2560);
       await page.setViewportSize({ width: clamp(a.width, VIEWPORT.width), height: clamp(a.height, VIEWPORT.height) });

@@ -51,6 +51,9 @@ test("each scenario and verify item is a task, and an action is read from the la
   expect(parseAction("no action")).toBeNull();
   expect(say({ do: "fill", role: "textbox", name: "Name", value: "Ada" })).toBe("type “Ada” into “Name”");
   expect(say({ do: "resize", width: 375, height: 740 })).toBe("make the window 375 × 740");
+  // A wait is at most 15 s: the history says so, or the agent counts a minute that never passed.
+  expect(say({ do: "wait", ms: 2000 })).toBe("wait 2 s");
+  expect(say({ do: "wait", ms: 60000 })).toBe("wait 15 s, not the 60 s asked for: a wait is at most 15 s, so a longer one takes several");
 });
 
 test("the agent performs a scenario: the screen before each action is a step, what it watched too, and what it typed is test data", async () => {

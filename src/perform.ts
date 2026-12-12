@@ -33,6 +33,8 @@ export interface Action {
   pass?: boolean; why?: string; question?: string; note?: string;
   /** With done: the test data the agent made in the app to set the scenario up (records, accounts, moves), one line each. */
   data?: string[];
+  /** With done: the watched screen the verdict was decided on (1 is the first shown), for what was gone by the screen now. */
+  screen?: number;
   /**
    * With any action: keep watching for this many ms after it, a screen every `every` ms (500 by default), for what
    * changes faster than the agent can look again (a timer, an animation, a demo). It sees those screens next turn.
@@ -297,11 +299,12 @@ export async function performScenario(p: Project, n: AilNode, task: Task, opts: 
         system,
         prompt: performTask(p, n, task, url, surface.where(), history, await surface.read(), opts.page && start, surface.desktop),
         images: [
-          ...watched.map((w) => ({ label: `While you watched: ${w.action}`, mediaType: "image/png" as const, data: w.png.toString("base64") })),
+          ...watched.map((w, k) => ({ label: `Watched screen ${k + 1}: ${w.action}`, mediaType: "image/png" as const, data: w.png.toString("base64") })),
           { label: "The screen now", mediaType: "image/png", data: png.toString("base64") },
         ],
         meta: { node: n.name, purpose: "perform" },
       });
+      const shown = watched;
       watched = [];
       const a = parseAction(reply);
       if (!a) {
@@ -312,7 +315,9 @@ export async function performScenario(p: Project, n: AilNode, task: Task, opts: 
       if (a.do === "stop") return { ...run({ ok: false, why: a.question ?? "the agent stopped", final: png, steps }), stop: a.question ?? "the agent could not perform this" };
       if (a.do === "done") {
         const made = (Array.isArray(a.data) ? a.data : []).filter((x): x is string => typeof x === "string" && !!x.trim()).map((x) => x.trim());
-        return run({ ok: a.pass === true, why: a.why ?? (a.pass ? "its Then holds" : "its Then does not hold"), final: png, steps, data: made });
+        // A Then seen only while watching (a notification that has since gone) ends on the watched screen it was seen on.
+        const on = typeof a.screen === "number" && Number.isInteger(a.screen) ? shown[a.screen - 1] : undefined;
+        return run({ ok: a.pass === true, why: a.why ?? (a.pass ? "its Then holds" : "its Then does not hold"), final: on ? on.png : png, steps, data: made });
       }
       const label = describe(a);
       const into = a.name ?? a.text;

@@ -72,6 +72,20 @@ test("the agent performs a scenario: the screen before each action is a step, wh
   expect(run.final?.length).toBeGreaterThan(0);
 });
 
+test("a verdict decided on a watched screen ends on it, for a Then that is gone from the screen now", async () => {
+  const { dir, p, n } = project();
+  const provider = getProvider(`mock:${mockFile(dir, { "Receipt#perform": [
+    '{"do": "click", "role": "button", "name": "Pay", "watch": 800, "every": 200}',
+    '{"do": "done", "pass": true, "why": "Decided on the first watched screen.", "screen": 1}',
+  ] })}`);
+  const run = await performScenario(p, n, tasksOf(n)[0]!, { provider, browser, url: `http://localhost:${server.port}/` });
+  const watched = run.steps.filter((s) => s.watched);
+  // The receipt shows 300 ms after the click: the first watched screen, at 200 ms, is not the screen now.
+  expect(watched.length).toBe(4);
+  expect(run.final?.equals(watched[0]!.png)).toBe(true);
+  expect(run.final?.equals(watched.at(-1)!.png)).toBe(false);
+});
+
 test("a scenario not decided within its actions fails, after the run spec's actions when it gives them (30 otherwise, at most 100)", async () => {
   const { dir, p, n } = project();
   const provider = getProvider(`mock:${mockFile(dir, { "Receipt#perform": ['{"do": "wait", "ms": 1}'] })}`);

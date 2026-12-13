@@ -64,7 +64,10 @@ what you saw. A Then that fails is `pass: false`, quoting what the app shows
 and what the spec says. `data` lists the test data you made in the app to set
 the scenario up, one short line each: the records, accounts or moves the Given
 needed, as a reviewer should know them. What you typed and chose is recorded
-for you; leave `data` out when you made nothing.
+for you; leave `data` out when you made nothing. When the Then showed only on a
+screen you watched and is gone from the screen now (a notification that came and
+went), add `"screen": k`, the number of that watched screen: the proof ends on
+it, and the look is judged on it.
 
 `stop` is for a scenario that can't be performed without guessing: the app
 never shows the node, a Given can't be set up through the app, or the spec is

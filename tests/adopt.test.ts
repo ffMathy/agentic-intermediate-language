@@ -60,7 +60,8 @@ test("without a run entry, a model works out how to start the app, then the agen
   expect(r.ok).toBe(true);
   expect(r.app).toBe("run.legacy");
   expect(JSON.parse(readFileSync(join(dir, "ail.config.json"), "utf8")).run.legacy).toMatchObject({ start, ready: `http://127.0.0.1:${port}/` });
-});
+  // It starts the app and a browser, as the test after it does: 5 s, the default, ran out on CI.
+}, 60_000);
 
 test("when a model says the app can't be started here, adopt says why", async () => {
   const dir = tempProject("areas");

@@ -6,7 +6,7 @@
 // screens are taken with ImageMagick's `import`.
 import { spawn } from "node:child_process";
 import { existsSync } from "node:fs";
-import type { Action } from "./perform.ts";
+import { waitOf, type Action } from "./perform.ts";
 
 /** The size of a virtual screen ail starts: the screens are saved at it, as a browser's are at its viewport. */
 export const SCREEN = { width: 1024, height: 768 };
@@ -148,7 +148,7 @@ export function windowList(display: string): string {
 
 /** Carry out one action on `display`. Errors (an action that lacks its point, a failed xdotool) are the agent's to read. */
 export async function actOnDesktop(display: string, a: Action, screen = SCREEN): Promise<string> {
-  if (a.do === "wait") { await sleep(Math.min(Math.max(a.ms ?? 1000, 0), 15000)); return "done"; }
+  if (a.do === "wait") { await sleep(waitOf(a.ms)); return "done"; }
   for (const args of xdoCommands(a, screen)) xdotool(display, args);
   return "done";
 }

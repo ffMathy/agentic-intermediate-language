@@ -24,7 +24,12 @@
   README.md of each scenario in the spec folders' `shots/`. A build in which a check that had
   to run didn't has failed: install what it needs, or say what is missing.
   Never present skipping checks as an option, and never run checks that
-  nothing changed for: no CI job or test task runs them all.
+  nothing changed for: no CI job or test task runs them all. CI runs
+  `ail owed` instead, which needs no model: it fails when a node isn't built
+  from its spec or its checks haven't passed for what it is now (say, after a
+  merge brought in a change no build checked). A build with `--since` lists
+  what is owed beyond what the change affects (`! owed`): say so, and build
+  without `--since` to run it.
 - The one scenario that is not performed is one this machine can't perform at
   all: it needs another platform, a system feature, hardware or a service the
   machine lacks. The agent decides that, and says what it needs. It doesn't

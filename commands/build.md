@@ -32,6 +32,9 @@ every check that had to run ran and passed. Checks that could not run are a
 failed build, never a warning to weigh against how long the checks take or what
 they need (a model, a display, a device). Never report such a build as passing,
 and never propose skipping them; never run checks nothing changed for either.
+A `! owed` line lists nodes outside what this change affects whose checks are
+owed (never passed, or changed since): tell the user, and run `ail build`
+without `--since` to check them.
 The exception is a scenario the agent found this machine can't perform at all
 (`· elsewhere` in the output: it needs another platform, a system feature,
 hardware or a service): it doesn't fail the build, but say which scenarios

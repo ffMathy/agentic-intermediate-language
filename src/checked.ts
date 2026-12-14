@@ -135,3 +135,35 @@ export function upgradeChecked(p: Project, keys: Map<string, string>): string[] 
   if (upgraded.length) writeLock(p, lock);
   return upgraded.map(([node]) => node);
 }
+
+/** A node whose checks have not passed for what it is now. */
+export interface Owed { node: string; why: "never checked" | "changed since its checks passed" }
+
+/**
+ * The nodes whose checks are owed: never passed, or not for what the node is now (its spec, code, checks, or what it
+ * reaches changed since). Reads only: a key an earlier ail recorded counts as current, as `upgradeChecked` makes it.
+ * Scenarios left for another platform are not owed here: they are listed with the lock's `elsewhere`.
+ */
+export function owedChecks(p: Project, keys: Map<string, string> | null = checkKeys(p)): Owed[] | null {
+  if (!keys) return null;
+  const checked = readLock(p).checked ?? {};
+  let earlier: Map<string, string> | null | undefined;
+  const owed: Owed[] = [];
+  for (const [node, key] of keys) {
+    const e = checked[node];
+    if (!e) { owed.push({ node, why: "never checked" }); continue; }
+    if (e.key === key) continue;
+    earlier ??= checkKeys(p, specHashV2);
+    if (e.key !== earlier?.get(node)) owed.push({ node, why: "changed since its checks passed" });
+  }
+  return owed;
+}
+
+/** The owed nodes as lines, with how to run them. */
+export function formatOwedChecks(owed: Owed[], { outside = false } = {}): string {
+  if (!owed.length) return "";
+  return [
+    `! owed     ${owed.length} node(s)${outside ? " outside what this change affects" : ""} have checks that haven't passed for what they are now; \`ail build\`${outside ? " without --since" : ""} runs them`,
+    ...owed.map((o) => `    ${o.node}: ${o.why}`),
+  ].join("\n");
+}

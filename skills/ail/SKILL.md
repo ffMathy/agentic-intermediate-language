@@ -129,7 +129,11 @@ missing tool, or no model for the agent) fails the build:
 install what it needs or say exactly what is missing. Never call such a build
 passing, and never offer to skip checks because they are slow or need setup.
 Never run checks that nothing changed for, in CI or anywhere: a CI job of its
-own that runs every check, or a test task that runs them all, is wrong.
+own that runs every check, or a test task that runs them all, is wrong. CI
+runs `ail owed` (no model): it fails when a node isn't built from its spec or
+its checks are owed, for instance after a merge brought in a change no build
+checked. A build with `--since` lists checks owed beyond what the change
+affects (`! owed`); `ail build` without `--since` runs them.
 
 **A scenario performed elsewhere.** The agent is told which machine it is on.
 A scenario this machine can't perform at all (it needs another platform, a

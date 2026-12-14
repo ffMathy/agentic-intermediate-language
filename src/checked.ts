@@ -14,10 +14,10 @@
 // The lock is committed, so a clone, a teammate and CI agree on what is checked.
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync, statSync } from "node:fs";
-import { join } from "node:path";
+import { join, relative } from "node:path";
 import { nodeFiles, reachesNoNode } from "./affected.ts";
 import { checkSpecHash, specHash, specHashV2 } from "./hash.ts";
-import { readLock, writeLock, type Lock } from "./lock.ts";
+import { lockPath, readLock, writeLock, type Lock } from "./lock.ts";
 import type { AilNode } from "./parse.ts";
 import { agentVerified, dependencies, type Project } from "./project.ts";
 
@@ -157,6 +157,35 @@ export function owedChecks(p: Project, keys: Map<string, string> | null = checkK
     if (e.key !== earlier?.get(node)) owed.push({ node, why: "changed since its checks passed" });
   }
   return owed;
+}
+
+/**
+ * The nodes this change checked: their checks pass now, for what they are now, where the lock at `ref` held no pass
+ * for what they are now (they changed since, or their checks were owed there). A build for the change reports them
+ * though the change may not reach them: checking a node again changes only the lock and its screenshots, which no
+ * node owns. Read from the two locks, so it holds across builds: a branch checked over several builds reports every
+ * node it checked, and never one whose pass the lock doesn't hold. Empty when `ref` is not a commit.
+ */
+export function recheckedSince(p: Project, ref: string, keys: Map<string, string> | null = checkKeys(p)): string[] {
+  if (!keys) return [];
+  const verify = Bun.spawnSync(["git", "rev-parse", "--verify", "--quiet", `${ref}^{commit}`], { cwd: p.root, stdout: "pipe", stderr: "pipe" });
+  if (verify.exitCode !== 0) return [];
+  const rel = relative(p.root, lockPath(p)).split("\\").join("/");
+  const shown = Bun.spawnSync(["git", "show", `${ref}:./${rel}`], { cwd: p.root, stdout: "pipe", stderr: "pipe" });
+  let base: Lock["checked"] = {};
+  if (shown.exitCode === 0) { try { base = (JSON.parse(shown.stdout.toString()) as Lock).checked ?? {}; } catch { base = {}; } }
+  const now = readLock(p).checked ?? {};
+  let earlier: Map<string, string> | null | undefined;
+  const out: string[] = [];
+  for (const [node, key] of keys) {
+    const e = now[node];
+    if (!e) continue;
+    earlier ??= checkKeys(p, specHashV2);
+    const current = (k: string | undefined) => k !== undefined && (k === key || k === earlier?.get(node));
+    if (!current(e.key)) continue;
+    if (!current(base?.[node]?.key)) out.push(node);
+  }
+  return out;
 }
 
 /** The owed nodes as lines, with how to run them. */

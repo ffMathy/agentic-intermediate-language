@@ -47,7 +47,11 @@
   between its `<!-- ail-map:<project> -->` markers and `ail show checks`
   (`ail_show` with `checks`) between its `<!-- ail-checks:<project> -->`
   markers, or add them at the end, map first, and leave the rest of the
-  description alone. Paste each exactly as it comes, the map's graph and links
+  description alone. Nodes an earlier build of the change checked count too,
+  though the change doesn't reach them (a recheck changes only the lock and
+  screenshots): the checks list every node whose pass the lock gained since
+  the base, so one last `--since` build after several reports them all.
+  Paste each exactly as it comes, the map's graph and links
   and the checks' screenshot images included: never shorten or summarize them.
   `ail show pr <number> --since <base branch>` (`ail_show` with `pr`) does
   that in one step where `gh` works.

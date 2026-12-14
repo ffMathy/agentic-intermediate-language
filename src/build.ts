@@ -16,7 +16,7 @@ import { getProvider, modelUnavailable, resolveModels } from "./providers/index.
 import { relocateShots, orphanShots, clearShots, upgradeShots } from "./shots.ts";
 import { formatReview, reviewAttributes } from "./adopt.ts";
 import { readLock, writeLock } from "./lock.ts";
-import { changedSinceChecked, checkKeys, formatOwedChecks, mergeChecked, owedChecks, platformName, upgradeChecked, type CheckedEntry } from "./checked.ts";
+import { changedSinceChecked, checkKeys, formatOwedChecks, mergeChecked, owedChecks, platformName, recheckedSince, upgradeChecked, type CheckedEntry } from "./checked.ts";
 import { foreignChecks, unverified, type AgentVerdicts } from "./verify.ts";
 import { buildHead, lastReportPath, writeReport, type BuildReport } from "./report.ts";
 import { affectedNodes, formatAffected } from "./affected.ts";
@@ -118,7 +118,14 @@ export async function build(p: Project, o: BuildOptions = {}): Promise<BuildResu
   const shown = (affected ? affected.nodes : p.ordered.map((n) => n.name)).filter((n) => !names.length || names.includes(n));
   const scope = shown.filter((n) => changed.has(n));
   // Affected, but checked already for what it is now: its last passing results stand, and are reported.
-  const carried = affected ? shown.filter((n) => !changed.has(n) && lockNow.checked?.[n]).map((n) => ({ node: n, ...lockNow.checked![n]! })) : [];
+  const carried: NonNullable<BuildReport["carried"]> = affected ? shown.filter((n) => !changed.has(n) && lockNow.checked?.[n]).map((n) => ({ node: n, ...lockNow.checked![n]! })) : [];
+  // Not affected, but checked by an earlier build of this change (a recheck changes only the lock and screenshots,
+  // which no node owns): what passed then stands, and the change's report says so.
+  if (affected && keysBefore) {
+    const inShown = new Set(shown);
+    for (const n of recheckedSince(p, affected.since, keysBefore))
+      if (!inShown.has(n) && !changed.has(n) && (!names.length || names.includes(n))) carried.push({ node: n, ...lockNow.checked![n]!, earlier: true });
+  }
 
   // The nodes an agent verifies: it performs their scenarios in the app this build made, and a model compares the
   // screens with their look. One it finds wrong is rebuilt with what it found, and performed again.

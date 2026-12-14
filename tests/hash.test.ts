@@ -40,3 +40,24 @@ test("settings about the checks change no node's compile hash", () => {
   writeFileSync(root, readFileSync(root, "utf8").replace(/target\n/, "target\n  naming  camelCase\n"));
   expect(compileHash(load(dir), load(dir).nodes.get("Price")!)).not.toBe(compileHash(before, before.nodes.get("Price")!));
 });
+
+test("the reasons for a node's decisions and its level are intent: changing them rebuilds and rechecks nothing", async () => {
+  const { checkSpecHash, intentHash, oracleHash, specHash, withoutReasons } = await import("../src/hash.ts");
+  const dir = tempProject();
+  const before = load(dir);
+  const n0 = before.nodes.get("Add")!;
+  const add = join(dir, "add/add.ail.md");
+  writeFileSync(add, readFileSync(add, "utf8")
+    .replace("level: 3-system", "level: 2-experience")
+    .replace("rejected a lookup table because it is silly", "rejected a lookup table because it would need\n        a row for every pair, which is no table at all"));
+  const after = load(dir);
+  const n1 = after.nodes.get("Add")!;
+  expect(n1.level).not.toBe(n0.level);
+  for (const h of [compileHash, specHash, checkSpecHash, oracleHash]) expect(h(after, n1)).toBe(h(before, n0));
+  // A build says the intent changed, as for a `why`.
+  expect(intentHash(after, n1)).not.toBe(intentHash(before, n0));
+  // What a decision does still counts.
+  writeFileSync(add, readFileSync(add, "utf8").replace("rejected a lookup table", "rejected a loop"));
+  expect(compileHash(load(dir), load(dir).nodes.get("Add")!)).not.toBe(compileHash(before, n0));
+  expect(withoutReasons("how\n  decide x\n    because y\n      and z\n    rejected w because v\n  decide u")).toBe("how\n  decide x\n    rejected w\n  decide u");
+});

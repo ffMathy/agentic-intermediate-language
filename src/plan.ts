@@ -1,5 +1,5 @@
 // `ail plan`: which nodes are fresh, stale, missing or drifted.
-import { compileHash, conventionsHash, intentHash, legacyCompileHash, legacySpecHash, specHash } from "./hash.ts";
+import { compileHash, conventionsHash, earlierCompileHashes, earlierSpecHashes, intentHash, intentHashV1, specHash } from "./hash.ts";
 import { fileHash, readLock, writeLock, type LockEntry } from "./lock.ts";
 import type { AilNode } from "./parse.ts";
 import { isCompilable, modulePath, topoByUses, type Project } from "./project.ts";
@@ -12,10 +12,10 @@ import { isCompilable, modulePath, topoByUses, type Project } from "./project.ts
  * whatever the target says: the target's conventions are for generated code.
  */
 export const adoptedFresh = (p: Project, n: AilNode, e: LockEntry | undefined): boolean =>
-  !!e?.adopted && (builtFrom(p, n, e.hash) || (p.config.migrate === "node-by-node" && !!e.spec && (e.spec === specHash(p, n) || e.spec === legacySpecHash(p, n))));
+  !!e?.adopted && (builtFrom(p, n, e.hash) || (p.config.migrate === "node-by-node" && !!e.spec && (e.spec === specHash(p, n) || earlierSpecHashes(p, n).includes(e.spec))));
 
 /** Was a node built from its spec as it is now? Its recorded hash is its compile hash, or what an earlier ail recorded for it. */
-export const builtFrom = (p: Project, n: AilNode, hash: string): boolean => hash === compileHash(p, n) || hash === legacyCompileHash(p, n);
+export const builtFrom = (p: Project, n: AilNode, hash: string): boolean => hash === compileHash(p, n) || earlierCompileHashes(p, n).includes(hash);
 
 /**
  * Bring the lock written by an earlier ail up to date: a node recorded with its earlier compile hash was built from
@@ -30,13 +30,15 @@ export function upgradeLock(p: Project): string[] {
   for (const [name, e] of Object.entries(lock.nodes)) {
     const n = p.nodes.get(name);
     if (!n) continue;
-    const hash = compileHash(p, n), legacy = legacyCompileHash(p, n);
-    if (e.hash !== hash && e.hash === legacy) {
+    const hash = compileHash(p, n);
+    if (e.hash !== hash && earlierCompileHashes(p, n).includes(e.hash)) {
       e.hash = hash;
       upgraded.push(name);
       wrote = true;
     }
-    if (e.adopted && e.spec && e.spec !== specHash(p, n) && e.spec === legacySpecHash(p, n)) { e.spec = specHash(p, n); wrote = true; }
+    if (e.adopted && e.spec && e.spec !== specHash(p, n) && earlierSpecHashes(p, n).includes(e.spec)) { e.spec = specHash(p, n); wrote = true; }
+    // An intent an earlier ail recorded, for the intent as it is now: brought up to date, not reported as changed.
+    if (e.intent && e.intent === intentHashV1(p, n) && e.hash === hash) { e.intent = intentHash(p, n); wrote = true; }
     if (!e.intent && e.hash === hash) { e.intent = intentHash(p, n); wrote = true; }
     if (!e.adopted && !e.conventions && e.hash === hash) { e.conventions = conventionsHash(p, n); wrote = true; }
   }
@@ -86,7 +88,7 @@ export function plan(p: Project): PlanEntry[] {
     if (entry && !entry.files[path]) return { node: n.name, status: "stale" as const, hash, path, reason: `moved from ${Object.keys(entry.files).join(", ")}` };
     if (!entry || actual === null) return { node: n.name, status: "missing" as const, hash, path, reason: entry ? "file deleted" : "never compiled" };
     if (entry.files[path] !== actual) return { node: n.name, status: "drifted" as const, hash, path, reason: "generated file was edited by hand" };
-    if (entry.hash !== hash && entry.hash === legacyCompileHash(p, n)) return { node: n.name, status: "fresh" as const, hash, path, reason: "built by an earlier ail; ail build brings its lock entry up to date" };
+    if (entry.hash !== hash && earlierCompileHashes(p, n).includes(entry.hash)) return { node: n.name, status: "fresh" as const, hash, path, reason: "built by an earlier ail; ail build brings its lock entry up to date" };
     if (entry.hash !== hash) return { node: n.name, status: "stale" as const, hash, path, reason: "its spec, a dependency's contract, or a target setting, token or term it uses changed" };
     return { node: n.name, status: "fresh" as const, hash, path, reason: "" };
   })];

@@ -4,10 +4,10 @@
 // context → model → verify → retry with failures → lock. A model can only
 // write the files its node owns, and nothing is accepted unless verify passes.
 import { existsSync, mkdirSync, readFileSync, writeFileSync, rmSync } from "node:fs";
-import { dirname, join, relative, resolve } from "node:path";
+import { basename, dirname, join, relative, resolve } from "node:path";
 import { afterCaptions } from "./captions.ts";
 import { buildContext, checkImports } from "./context.ts";
-import { compileHash, conventionsHash, intentHash, oracleHash, sha256 } from "./hash.ts";
+import { compileHash, conventionsHash, intentHash, oracleHash, oraclePinned, sha256 } from "./hash.ts";
 import { fileHash, readLock, writeLock } from "./lock.ts";
 import { parseFile, type AilNode } from "./parse.ts";
 import { ownFiles, partsEntryPath, siteParts, stagePath, partPages } from "./parts.ts";
@@ -518,7 +518,7 @@ export function checkBuildErrors(output: string, rel: string, abs: string): stri
   return lines.length ? [...new Set(lines)].join("\n") : null;
 }
 
-export async function derive(p: Project, n: AilNode, provider: Provider, retry?: { errors: string; previous: string }): Promise<{ file: string; stop?: string }> {
+export async function derive(p: Project, n: AilNode, provider: Provider, retry?: { errors: string; previous: string }, missing?: string): Promise<{ file: string; stop?: string }> {
   if (!needsDerivedCheck(n, p)) throw new Error(`${n.name} has no scenarios or verify section to derive checks from`);
   const rel = checkPath(p, n);
   const header = checkHeader(p, n);
@@ -534,13 +534,21 @@ export async function derive(p: Project, n: AilNode, provider: Provider, retry?:
       `=== FILE: ${rel} ===`, "<complete file contents>", "=== END ===",
       "If a scenario cannot be checked without guessing, reply instead with: STOP: <question>",
       ...(retry ? ["", "## Your previous check does not build", retry.errors, "", "Fix only what keeps it from building; test the same things.", "Previous check:", retry.previous] : []),
+      ...(missing ? ["", "## Your previous reply had no file block for this check", missing, `Reply with the one block \`=== FILE: ${rel} ===\` … \`=== END ===\`, at exactly that path, and nothing else.`] : []),
     ].join("\n"),
     meta: { node: n.name, purpose: "derive" },
   });
   const reply = parseReply(raw);
   if (reply.stop) return { file: rel, stop: reply.stop };
-  const body = reply.files[rel];
-  if (!body) throw new Error(`model did not return ${rel}`);
+  // A single block at another path, of the same file name, is this check, misplaced: it goes where it belongs.
+  const given = Object.keys(reply.files);
+  const body = reply.files[rel] ?? (given.length === 1 && basename(given[0]!) === basename(rel) ? reply.files[given[0]!] : undefined);
+  if (!body) {
+    const what = given.length ? `It had blocks for ${given.join(", ")}, not ${rel}.` : `It had no \`=== FILE: … ===\` block at all.`;
+    // Asked again once, narrowly: most often the block was malformed, or at another path.
+    if (missing === undefined) return derive(p, n, provider, retry, what);
+    throw new Error(`model did not return ${rel}, asked twice (${what})`);
+  }
   const old = derivedCheckFile(p, n).file;
   if (old && relative(p.root, old) !== rel) rmSync(old);
   mkdirSync(dirname(join(p.root, rel)), { recursive: true });
@@ -556,6 +564,6 @@ export function checksToDerive(p: Project, nodes: AilNode[]): AilNode[] {
     // An adopted node has no generated module to test: the agent-verified nodes that use it prove it.
     if (adoptedFresh(p, n, lock.nodes[n.name])) return false;
     const { file, pinned } = derivedCheckFile(p, n);
-    return !file || pinned !== oracleHash(p, n).slice(0, 16);
+    return !file || !oraclePinned(p, n, pinned);
   });
 }

@@ -21,6 +21,7 @@ import { agentVerified, dependencies, modulePath, specModulePath, type Project }
 import { isShotFile, legacyShotsDir } from "./shots.ts";
 import { importSpecifier } from "./context.ts";
 import { derivedCheckFile } from "./verify.ts";
+import { replayOf } from "./replay-path.ts";
 import { ownFiles } from "./parts.ts";
 import { existsSync, readFileSync } from "node:fs";
 
@@ -86,6 +87,9 @@ export function nodeFiles(p: Project): Map<string, string[]> {
     // The spec module (glue, written from the spec files) belongs to the nodes whose code imports it.
     if (sm && importsSpecModule(p, modulePath(p, n), sm)) own(sm, n.name);
     own(derivedCheckFile(p, n).file, n.name);
+    // A replay is the node's own, once there is one: before, nothing of it reaches the node's key.
+    const replay = replayOf(p, n)?.path;
+    if (replay && existsSync(`${p.root}/${replay}`)) own(replay, n.name);
     for (const f of sourceFiles(n)) own(f, n.name);
   }
   return owners;

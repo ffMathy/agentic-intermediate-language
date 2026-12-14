@@ -19,12 +19,20 @@
   works it out when the config doesn't say), or, for a part (a node that
   takes props) in a target with a parts site, there (`run.parts`), which
   shows each part alone, one page per scenario,
-  screenshotting every step: nobody writes test code for them.
+  screenshotting every step: nobody writes test code for them. In a browser,
+  a passing scenario's steps become a generated replay in the target's
+  language, which the next build runs first; the agent performs only what the
+  replay no longer shows.
   Commit `ail.lock.json`, which records each pass, and the screenshots and
   README.md of each scenario in the spec folders' `shots/`. A build in which a check that had
   to run didn't has failed: install what it needs, or say what is missing.
   Never present skipping checks as an option, and never run checks that
-  nothing changed for: no CI job or test task runs them all.
+  nothing changed for: no CI job or test task runs them all. CI runs
+  `ail owed` instead, which needs no model: it fails when a node isn't built
+  from its spec or its checks haven't passed for what it is now (say, after a
+  merge brought in a change no build checked). A build with `--since` lists
+  what is owed beyond what the change affects (`! owed`): say so, and build
+  without `--since` to run it.
 - The one scenario that is not performed is one this machine can't perform at
   all: it needs another platform, a system feature, hardware or a service the
   machine lacks. The agent decides that, and says what it needs. It doesn't
@@ -41,6 +49,8 @@
   markers, or add them at the end, map first, and leave the rest of the
   description alone. Paste each exactly as it comes, the map's graph and links
   and the checks' screenshot images included: never shorten or summarize them.
+  `ail show pr <number> --since <base branch>` (`ail_show` with `pr`) does
+  that in one step where `gh` works.
   You write it (the `pull-request` skill): as soon as the pull request exists,
   even while checks still fail or run, and again after every push; never a
   "pending" line in its place. When the description is too long for the host,

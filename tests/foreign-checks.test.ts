@@ -220,3 +220,23 @@ test("checkBuildErrors finds the check's own build errors, not a test failure's 
   expect(checkBuildErrors(`${abs}(72,87): error CS0200: read only [x.csproj]\n  at AddTests.Example1() in ${abs}:line 9`, "tests/AddTests.cs", abs)).toBe(`${abs}(72,87): error CS0200: read only [x.csproj]`);
   expect(checkBuildErrors(`Assert.Equal() Failure\n  at AddTests.Example1() in ${abs}:line 9`, "tests/AddTests.cs", abs)).toBeNull();
 });
+
+test("a derived check the model didn't return is asked for once more, narrowly; one at another path of the same name is taken", async () => {
+  const dir = project();
+  const provider = getProvider(`mock:${mockFile(dir, { "Add#derive": ["Here is the check, as asked.", reply(CHECK, check)], Add: [reply(MODULE, goodAdd)] })}`);
+  const [o] = await compile(load(dir), ["Add"], { provider, derive: true });
+  expect(o).toMatchObject({ node: "Add", status: "compiled" });
+  expect(readFileSync(join(dir, CHECK), "utf8")).toContain('[ "$(add 1 2)" = 3 ] ||');
+
+  const dir2 = project();
+  const elsewhere = `other/${CHECK.split("/").pop()}`;
+  const p2 = getProvider(`mock:${mockFile(dir2, { "Add#derive": [reply(elsewhere, check)], Add: [reply(MODULE, goodAdd)] })}`);
+  const [o2] = await compile(load(dir2), ["Add"], { provider: p2, derive: true });
+  expect(o2).toMatchObject({ node: "Add", status: "compiled" });
+  expect(existsSync(join(dir2, CHECK))).toBe(true);
+
+  const dir3 = project();
+  const p3 = getProvider(`mock:${mockFile(dir3, { "Add#derive": ["no block", "still none"], Add: [reply(MODULE, goodAdd)] })}`);
+  const [o3] = await compile(load(dir3), ["Add"], { provider: p3, derive: true });
+  expect(o3!.detail).toContain("asked twice");
+});

@@ -9,7 +9,7 @@ import { agentVerified } from "../src/project.ts";
 import { getProvider } from "../src/providers/index.ts";
 import { nodeShotsDir, readShotsIndex, saveScreens, scenarioBlock, upgradeShots } from "../src/shots.ts";
 import { needsDerivedCheck } from "../src/verify.ts";
-import { load, mockFile, specFile, tempProject } from "./helpers.ts";
+import { load, mockFile, reply, specFile, tempProject } from "./helpers.ts";
 
 const RECEIPT = "```ail\nnode Receipt : view   level: 2-experience\n  why   People see what they paid.   <- AreaA\n  what\n    Scenario: paying\n      Given a cart with one book\n      When the person pays\n      Then the receipt is shown\n    Scenario: paying twice\n      Then one receipt is shown\n  look\n    layout    a card with the total\n```\n";
 
@@ -239,4 +239,91 @@ test("an agent is told which machine it is on, so it knows what it can perform",
   expect(platformName("win32")).toBe("Windows");
   expect(platformName("darwin")).toBe("macOS");
   expect(platformName("aix")).toBe("aix");
+});
+
+test("a scenario the spec tags with another platform is left for it without asking a model; its tag isn't part of its name", async () => {
+  const { dir, n: _n } = project();
+  const other = process.platform === "win32" ? "linux" : "windows";
+  const spec = join(dir, "a/receipt/receipt.ail.md");
+  writeFileSync(spec, readFileSync(spec, "utf8").replace("Scenario: paying\n", `Scenario: paying  @${other}\n`));
+  const p = load(dir);
+  const n = p.nodes.get("Receipt")!;
+  expect(n.scenarios[0]).toMatchObject({ title: "paying", on: [other === "linux" ? "linux" : "win32"] });
+  // Only the second scenario asks the model.
+  const provider = getProvider(`mock:${mockFile(dir, { "Receipt#perform": ['{"do": "done", "pass": true, "why": "One receipt."}'] })}`);
+  const { performNode } = await import("../src/perform.ts");
+  const perf = await performNode(p, n, { provider, browser, url: `http://localhost:${server.port}/` });
+  expect(perf.runs[0]).toMatchObject({ title: "paying", elsewhere: other === "linux" ? "Linux" : "Windows", steps: [] });
+  expect(perf.runs[1]).toMatchObject({ title: "paying twice", ok: true });
+});
+
+test("a passing scenario's steps become a replay in the target's language; the next build replays it, and a model judges only its screens", async () => {
+  const { symlinkSync } = await import("node:fs");
+  const { performNode } = await import("../src/perform.ts");
+  const { refreshReplay, replayNode, replayOf } = await import("../src/replay.ts");
+  const { dir, p, n } = project();
+  symlinkSync(join(import.meta.dir, "..", "node_modules"), join(dir, "node_modules"));
+  const url = `http://localhost:${server.port}/`;
+  const provider = getProvider(`mock:${mockFile(dir, {
+    "Receipt#perform": [
+      '{"do": "fill", "role": "textbox", "name": "Name", "value": "Ada"}',
+      '{"do": "click", "role": "button", "name": "Pay", "watch": 600, "every": 300}',
+      '{"do": "done", "pass": true, "why": "The receipt for Ada is shown."}',
+      '{"do": "done", "pass": true, "why": "One receipt."}',
+    ],
+    "Receipt#judge-replay": ['{"pass": true, "why": "The receipt for Ada is on the screen."}'],
+  })}`);
+  const perf = await performNode(p, n, { provider, browser, url });
+  expect(perf.runs[0]!.trace).toEqual([
+    { do: "fill", role: "textbox", name: "Name", value: "Ada" },
+    { do: "click", role: "button", name: "Pay", watch: 600, every: 300 },
+  ]);
+  saveScreens(p, n, perf);
+  expect(JSON.parse(readFileSync(join(nodeShotsDir(p, n), "01-paying", "actions.json"), "utf8"))).toEqual(perf.runs[0]!.trace);
+
+  // A TypeScript target's replay is ail's own rendering: no model writes it, and it is run once to see it replays.
+  const said = await refreshReplay(p, n, perf.runs, url, null);
+  expect(said).toBe(`wrote ${replayOf(p, n)!.path}, which replays 1 scenario(s)`);
+  const file = readFileSync(join(dir, replayOf(p, n)!.path), "utf8");
+  expect(file).toMatch(/^\/\/ ail-replay-of: Receipt@[0-9a-f]{16}\n/);
+  expect(file).toContain('test.skipIf(!URL_)("paying", () => replay(1, [{"do":"fill","role":"textbox","name":"Name","value":"Ada"}');
+  // Steps it already replays write nothing again.
+  expect(await refreshReplay(p, n, perf.runs, url, null)).toBeNull();
+
+  const logs: string[] = [];
+  const replayed = await replayNode(p, n, url, provider, (s) => logs.push(s));
+  const r = replayed.get("paying")!;
+  expect(r).toMatchObject({ ok: true, replayed: true, why: "The receipt for Ada is on the screen." });
+  expect(r.steps.map((s) => s.action)).toEqual(["type “Ada” into “Name”", "click “Pay”", "0.3 s after click “Pay”", "0.6 s after click “Pay”"]);
+  expect(logs).toContain("Receipt · paying: holds (replayed, 2 step(s))");
+  // "paying twice" has no steps yet: an agent performs it.
+  expect(replayed.has("paying twice")).toBe(false);
+
+  // The app changed under the replay: it breaks, and the agent performs the scenario again.
+  const moved = Bun.serve({ port: 0, fetch: () => new Response("<!doctype html><p>Closed</p>", { headers: { "content-type": "text/html" } }) });
+  try {
+    const broke: string[] = [];
+    expect((await replayNode(p, n, `http://localhost:${moved.port}/`, provider, (s) => broke.push(s))).size).toBe(0);
+    expect(broke[0]).toContain("Receipt · paying: the replay broke (step 1: nothing on the page matches");
+  } finally { moved.stop(true); }
+}, 120_000);
+
+test("for a target in another language, a model translates the replay into it, where `replay.path` says, pinned to its steps", async () => {
+  const { writeReplay, replayCurrent, replayOf, replayable } = await import("../src/replay.ts");
+  const { dir } = project();
+  const root = join(dir, "root.ail.md");
+  writeFileSync(root, readFileSync(root, "utf8").replace(/target\n/, "target\n  replay.path  tests/Replays/{name}ReplayTests.cs\n  replay.run   dotnet test tests/Replays --filter {name}ReplayTests\n"));
+  const p = load(dir);
+  const n = p.nodes.get("Receipt")!;
+  expect(replayOf(p, n)).toEqual({ path: "tests/Replays/ReceiptReplayTests.cs", run: "dotnet test tests/Replays --filter ReceiptReplayTests" });
+  const scenarios = replayable(n, new Map([["paying", [{ do: "click" as const, role: "button", name: "Pay" }]]]));
+  const asked: string[] = [];
+  const provider = { id: "spy", complete: async (r: { prompt: string; meta?: { purpose?: string } }) => { asked.push(r.prompt); return reply("tests/Replays/ReceiptReplayTests.cs", "// ail-replay-of: Receipt@0000\npublic class ReceiptReplayTests { }"); } };
+  const w = await writeReplay(p, n, scenarios, provider as never);
+  expect(w).toEqual({ file: "tests/Replays/ReceiptReplayTests.cs" });
+  expect(asked[0]).toContain("It is run with `dotnet test tests/Replays --filter ReceiptReplayTests`");
+  expect(asked[0]).toContain('test.skipIf(!URL_)("paying", () => replay(1, [{"do":"click","role":"button","name":"Pay"}])');
+  // The header is ail's, whatever the model wrote: the file is current for these steps, and not for others.
+  expect(replayCurrent(p, n, scenarios)).toBe(true);
+  expect(replayCurrent(p, n, replayable(n, new Map([["paying", [{ do: "click" as const, role: "button", name: "Pay twice" }]]])))).toBe(false);
 });

@@ -258,3 +258,38 @@ test("scenarios left for elsewhere add up across platforms: a platform not yet t
   expect(mergeChecked(both, { key: "k2", tests: ["plain text"], elsewhere: [{ test: "keeps formats", needs: "Windows" }] }, "linux"))
     .toEqual({ key: "k2", tests: ["plain text"], elsewhere: [{ test: "keeps formats", needs: "Windows" }], on: ["linux"] });
 });
+
+test("owed checks: a node never checked, or changed since its checks passed; `ail owed` fails on them, without a model", async () => {
+  const { owedChecks } = await import("../src/checked.ts");
+  const dir = repo();
+  const p = loadProject(dir);
+  allChecked(p);
+  expect(owedChecks(loadProject(dir))).toEqual([]);
+  const lock = readLock(p);
+  delete lock.checked!.Rules;
+  writeLock(p, lock);
+  appendFileSync(join(dir, "checks/engine/computer-player/computer-player.test.ts"), "\n// a new case\n");
+  const owed = owedChecks(loadProject(dir))!;
+  expect(owed).toContainEqual({ node: "Rules", why: "never checked" });
+  expect(owed).toContainEqual({ node: "ComputerPlayer", why: "changed since its checks passed" });
+  expect(owed.some((o) => o.node === "Text")).toBe(false);
+
+  const { main } = await import("../src/cli.ts");
+  const out: string[] = [];
+  const log = console.log;
+  console.log = (s: string) => out.push(s);
+  try { expect(await main(["owed", "--root", dir])).toBe(1); } finally { console.log = log; }
+  expect(out.join("\n")).toContain("Rules: never checked");
+});
+
+test("a build for a change says which checks are owed beyond what the change affects", async () => {
+  const dir = repo();
+  const p = loadProject(dir);
+  allChecked(p);
+  const lock = readLock(p);
+  delete lock.checked!.Rules;
+  writeLock(p, lock);
+  const r = await build(loadProject(dir), { since: "HEAD", models: [`mock:${mockFile(mkdtempSync(join(tmpdir(), "ail-mock-")), {})}`] });
+  expect(r.text).toContain("! owed     1 node(s) outside what this change affects have checks that haven't passed for what they are now; `ail build` without --since runs them");
+  expect(r.text).toContain("    Rules: never checked");
+}, 300_000);

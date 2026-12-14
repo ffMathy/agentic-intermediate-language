@@ -12,7 +12,8 @@ import { hasLook, judgeShots } from "./look.ts";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { performNode, writeScreens, type Performance } from "./perform.ts";
+import { performNode, writeScreens, type Performance, type ScenarioRun } from "./perform.ts";
+import { refreshReplay, replayNode } from "./replay.ts";
 import { saveScreens, slugOf } from "./shots.ts";
 import type { AgentVerdicts, Check } from "./verify.ts";
 import { mapLimit } from "./compile.ts";
@@ -57,6 +58,8 @@ export function verdictOf(perf: Performance, look?: { ok: boolean; problems: str
  */
 export async function verifyByAgent(p: Project, nodes: AilNode[], opts: {
   app: string; provider: Provider; look?: boolean; jobs?: number; log?: (s: string) => void;
+  /** Replay scenarios from their earlier steps before an agent performs them (default true). */
+  replay?: boolean;
 }): Promise<AgentRun> {
   const log = opts.log ?? (() => {});
   const run: AgentRun = { verdicts: new Map(), stops: new Map(), failures: new Map() };
@@ -95,8 +98,20 @@ export async function verifyByAgent(p: Project, nodes: AilNode[], opts: {
     const where = site.app.url ?? `display ${site.app.display}`;
     log(`${n.name}: an agent performs its scenarios ${parts ? "on the parts site" : "in the app"} (${where})`);
     let perf: Performance;
-    try { perf = await performNode(p, n, { provider: opts.provider, ...(site.app.url ? { browser: browser!, url: site.app.url } : { display: site.app.display }), actions: site.app.spec.actions, parts, log }); }
+    // In a browser, scenarios with steps from an earlier pass are replayed first: a model judges only their screens.
+    const replays = site.app.url && !parts && opts.replay !== false;
+    let replayed = new Map<string, ScenarioRun>();
+    if (replays) {
+      try { replayed = await replayNode(p, n, site.app.url!, opts.provider, log); }
+      catch (e) { log(`${n.name}: its replay could not run (${(e as Error).message}); an agent performs its scenarios`); }
+    }
+    try { perf = await performNode(p, n, { provider: opts.provider, ...(site.app.url ? { browser: browser!, url: site.app.url } : { display: site.app.display }), actions: site.app.spec.actions, parts, log, replayed }); }
     catch (e) { run.verdicts.set(n.name, { kind: "tests", ok: false, severity: "error", detail: `the agent could not perform its scenarios: ${(e as Error).message}` }); return; }
+    // Steps an agent took that passed write the replay again, so the next build replays them.
+    if (replays && !perf.stop && perf.runs.some((r) => r.ok && r.trace?.length && !r.replayed)) {
+      try { const said = await refreshReplay(p, n, perf.runs, site.app.url!, opts.provider); if (said) log(`${n.name}: ${said}`); }
+      catch (e) { log(`${n.name}: no replay (${(e as Error).message})`); }
+    }
     const shots = writeScreens(n, perf, join(stage, n.name), slugOf);
     // A STOP leaves the node's screens as they were: its scenarios were not all performed.
     if (!perf.stop) done.push(perf);

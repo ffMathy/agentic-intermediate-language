@@ -16,7 +16,7 @@ import { getProvider, modelUnavailable, resolveModels } from "./providers/index.
 import { relocateShots, orphanShots, clearShots, upgradeShots } from "./shots.ts";
 import { formatReview, reviewAttributes } from "./adopt.ts";
 import { readLock, writeLock } from "./lock.ts";
-import { changedSinceChecked, checkKeys, mergeChecked, platformName, type CheckedEntry } from "./checked.ts";
+import { changedSinceChecked, checkKeys, formatOwedChecks, mergeChecked, owedChecks, platformName, upgradeChecked, type CheckedEntry } from "./checked.ts";
 import { foreignChecks, unverified, type AgentVerdicts } from "./verify.ts";
 import { buildHead, lastReportPath, writeReport, type BuildReport } from "./report.ts";
 import { affectedNodes, formatAffected } from "./affected.ts";
@@ -111,6 +111,8 @@ export async function build(p: Project, o: BuildOptions = {}): Promise<BuildResu
   // Then the check: spec and build in full; the checks of what changed since they last passed; anything asked for on top.
   const affected = o.since ? affectedNodes(p, o.since) : undefined;
   const keysBefore = checkKeys(p);
+  const upgradedChecks = keysBefore ? upgradeChecked(p, keysBefore) : [];
+  if (upgradedChecks.length) log(`lock: ${upgradedChecks.length} node(s) checked by an earlier ail stand as checked; their keys are brought up to date`);
   const lockNow = readLock(p);
   const changed = new Set(o.force || !keysBefore ? p.ordered.map((n) => n.name) : changedSinceChecked(keysBefore, lockNow));
   const shown = (affected ? affected.nodes : p.ordered.map((n) => n.name)).filter((n) => !names.length || names.includes(n));
@@ -185,6 +187,13 @@ export async function build(p: Project, o: BuildOptions = {}): Promise<BuildResu
   if (isStopped) sections.push("The spec doesn't decide the questions above. Answer them in the .ail.md files, then build again.");
   // What passed is recorded, so its checks run again only once something they test changes.
   if (keys) recordChecked(p, keys, scope, report, out, unjudged);
+  // A build for a change checks what the change affects; what is owed beyond that is said, never left to look green.
+  if (keys && affected) {
+    const inScope = new Set(shown);
+    const beyond = (owedChecks(p, keys) ?? []).filter((o) => !inScope.has(o.node) && (!names.length || names.includes(o.node)));
+    const line = formatOwedChecks(beyond, { outside: true });
+    if (line) sections.push(line);
+  }
   const owed = formatOwed(p);
   if (owed) sections.push(owed);
   const text = sections.filter(Boolean).join("\n\n");

@@ -8,8 +8,11 @@ import { dirname, relative } from "node:path";
 import { levelLabel, specText, type AilNode } from "./parse.ts";
 import { ancestors, isExisting, modulePath, specModulePath, type Project } from "./project.ts";
 import { checkHeader, checkPath, derivedCheckFile, foreignChecks, loadPrompt, needsDerivedCheck } from "./verify.ts";
-import { oracleHash } from "./hash.ts";
+import { oracleHash, oraclePinned } from "./hash.ts";
 import { compileInputs, whatOnly } from "./inputs.ts";
+import { sourceFiles } from "./affected.ts";
+import { readLock } from "./lock.ts";
+import { publicSurface } from "./surface.ts";
 export { whatOnly } from "./inputs.ts";
 
 function importSpecifier(fromPath: string, toPath: string): string {
@@ -69,6 +72,16 @@ export function buildContext(p: Project, n: AilNode): string {
   out.push(`\n## The node to implement`);
   out.push(fence(specText(n)));
 
+  // Hand-written code: what it is called and takes, which no contract says. Its bodies stay hidden.
+  const lock = readLock(p);
+  const handWritten = (d: AilNode) => isExisting(d) || !!lock.nodes[d.name]?.adopted;
+  const own = handWritten(n) ? publicSurface(p.root, sourceFiles(n)) : "";
+  if (own) {
+    out.push(`\n## The code this node replaces (written by hand; its public surface now)`);
+    out.push(`Other code calls these. Keep their names and signatures unless the spec says otherwise.`);
+    out.push(fence(own, ""));
+  }
+
   const deps = n.uses.map((u) => p.nodes.get(u)).filter(Boolean) as AilNode[];
   if (deps.length) {
     out.push(`\n## Dependencies (contract only — their implementation is hidden on purpose)`);
@@ -79,11 +92,13 @@ export function buildContext(p: Project, n: AilNode): string {
         : dp && path ? ` — built at ${dp}, ${foreignChecks(p) ? "and reached the way the target's conventions say" : `so import from "${importSpecifier(path, dp)}"`}` : "";
       out.push(`\n### ${d.name}${where}`);
       out.push(fence(whatOnly(d)));
+      const surface = handWritten(d) ? publicSurface(p.root, sourceFiles(d)) : "";
+      if (surface) out.push(`Its code is written by hand; its public surface (the files its \`sources\` names), as it is now:\n${fence(surface, "")}`);
     }
   }
   if (needsDerivedCheck(n, p)) {
     const { file, pinned } = derivedCheckFile(p, n);
-    if (!file || pinned !== oracleHash(p, n).slice(0, 16)) {
+    if (!file || !oraclePinned(p, n, pinned)) {
       const rel = checkPath(p, n);
       out.push(`\n## Derived check needed`);
       out.push(`This node's ${foreignChecks(p) ? "examples / " : ""}scenarios / verify items have no current derived check. Write ${rel} as well, and submit it together with the module. ${checkImports(p, n, rel)} It starts with the line:\n${checkHeader(p, n)}\n\n${loadPrompt("derive-checks")}`);

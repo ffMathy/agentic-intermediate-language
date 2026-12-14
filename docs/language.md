@@ -62,6 +62,12 @@ in another language names its own `[checks-incomplete]`:
   render the UI toolkit's views
 - any other `checks.` setting, such as `checks.harness`: what the checks
   are given to work with, e.g. a harness that runs the app's views
+- `replay.path` and `replay.run`, optionally: where a node's replay goes and
+  the command that runs it (see the agent below), e.g.
+  `tests/App.Replays/{dir}/{name}ReplayTests.cs` and
+  `dotnet test --project tests/App.Replays -- --filter-class "*.{name}ReplayTests"`,
+  in a test project that references Playwright for its language. A target
+  in TypeScript needs neither: its replays are bun tests beside its checks.
 
 A `checks.` setting describes the checks only: changing it rebuilds no
 module, and checks are re-derived only when their node's spec changes.
@@ -137,7 +143,16 @@ A node has these sections and no others `[unknown-section]`.
 | `entry` | the node a `system` starts with | |
 | `sources` | where the claims came from: tickets, interviews, screens, code | provenance: never compiled or judged; the code files it names by path are the node's own, so a change to one runs only its checks again (and those of the nodes that use it) |
 
-A node sees only the `what` of the nodes it `uses`, never their `how`.
+A node sees only the `what` of the nodes it `uses`, never their `how`. For a
+node written by hand (`@existing`, or adopted from an existing app), it also
+sees the public surface of the code its `sources` names: each declaration,
+without its body, so the names and signatures it calls are not guessed.
+
+A node's `why`, its level and the reasons for its decisions (each `because`,
+and a `rejected` alternative's `because`) are intent: changing them rebuilds
+nothing and runs no check again, since the code still does what the spec
+says. A build says once which nodes' intent changed; `ail build <Node>
+--force` rebuilds one with it.
 
 ## 4. `what`
 
@@ -305,9 +320,22 @@ into the platform (`svg`, `hash`, `tablist`) and say what it does in words.
   and the lock records it as owed, with the platforms that tried. The build
   output and the pull request's checks list it (⏭️), and a build on a
   platform not yet tried performs it; what held on any platform at the same
-  spec counts as held. One it has not decided after 30 actions fails;
+  spec counts as held. A scenario whose title ends with platform tags
+  (`Scenario: files copied over Remote Desktop are kept  @windows`; also
+  `@macos`, `@linux`) is performed only there, and left for elsewhere on any
+  other machine without asking a model; the tags are not part of its name.
+  One it has not decided after 30 actions fails;
   `actions` in the app's `run` gives it more (at most 100), for an app whose
   scenarios set up their data with tools or move through menus and windows.
+  In a browser, the steps of a scenario that passed (kept beside its screens
+  as `actions.json`) become the node's **replay**: a test generated in the
+  target's language (written by ail for TypeScript, translated by a model
+  for another language with Playwright's binding for it), pinned to those
+  steps. The next build runs it first, with the target's runner, and a model
+  judges each scenario's Then on the screens it saved: one call, not one per
+  action. A scenario whose replay breaks, or whose Then doesn't show on its
+  screens, is performed by an agent again, and its new steps write the
+  replay again. Its README says which did it.
 - A part, a node the agent verifies whose `binds` lists `props` (a button,
   a layout, a code block), is performed in the app, where its users show it,
   or, when the target has one, on the **parts site**, which can set its

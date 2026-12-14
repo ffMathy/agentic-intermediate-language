@@ -129,7 +129,11 @@ missing tool, or no model for the agent) fails the build:
 install what it needs or say exactly what is missing. Never call such a build
 passing, and never offer to skip checks because they are slow or need setup.
 Never run checks that nothing changed for, in CI or anywhere: a CI job of its
-own that runs every check, or a test task that runs them all, is wrong.
+own that runs every check, or a test task that runs them all, is wrong. CI
+runs `ail owed` (no model): it fails when a node isn't built from its spec or
+its checks are owed, for instance after a merge brought in a change no build
+checked. A build with `--since` lists checks owed beyond what the change
+affects (`! owed`); `ail build` without `--since` runs them.
 
 **A scenario performed elsewhere.** The agent is told which machine it is on.
 A scenario this machine can't perform at all (it needs another platform, a
@@ -165,6 +169,11 @@ before each click, typing or wait (`step-<kk>.png`), the screen it ended on
 and its verdict, so a reviewer sees how the agent got the app there. A model compares the final screens with the node's `look` and `copy`. A
 scenario the agent can't perform without guessing comes back as a STOP
 question: answer it in the spec. Never write a test file for such a node.
+In a browser, the steps of each scenario that passed become the node's
+replay, generated in the target's language (`replay.path` and `replay.run`
+for a target not in TypeScript): the next build runs it first and a model
+judges only its screens, so the agent performs only what the replay no longer
+shows. The replay is generated: never edit it.
 The app can be anything with a screen: a web app opens in a browser at the
 URL its `run` gives, and an app with no URL is a desktop app, which the agent
 works on an X display ail starts for it, by pointing, clicking and typing.

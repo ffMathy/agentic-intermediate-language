@@ -16,8 +16,8 @@ import { createHash } from "node:crypto";
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { nodeFiles, reachesNoNode } from "./affected.ts";
-import { checkSpecHash } from "./hash.ts";
-import type { Lock } from "./lock.ts";
+import { checkSpecHash, specHash, specHashV2 } from "./hash.ts";
+import { readLock, writeLock, type Lock } from "./lock.ts";
 import type { AilNode } from "./parse.ts";
 import { agentVerified, dependencies, type Project } from "./project.ts";
 
@@ -62,7 +62,7 @@ const contents = (p: Project, rel: string): Buffer | string => {
  * Every node's key, or null when there is no way to know what changed (not a git repository): then every check runs,
  * and none is recorded.
  */
-export function checkKeys(p: Project): Map<string, string> | null {
+export function checkKeys(p: Project, spec: (p: Project, n: AilNode) => string = specHash): Map<string, string> | null {
   const files = projectFiles(p);
   if (!files) return null;
   const owned = nodeFiles(p);
@@ -85,7 +85,7 @@ export function checkKeys(p: Project): Map<string, string> | null {
     visiting.add(name);
     const mine = (own.get(name) ?? []).sort().flatMap((f) => [f, contents(p, f)]);
     const deps = agentVerified(n) ? [...dependencies(p, name)].sort().map((u) => `${u}=${keyOf(u)}`) : [];
-    const key = hashOf([everything, checkSpecHash(p, n), ...mine, ...deps]);
+    const key = hashOf([everything, checkSpecHash(p, n, spec), ...mine, ...deps]);
     visiting.delete(name);
     keys.set(name, key);
     return key;
@@ -115,4 +115,55 @@ export function mergeChecked(before: CheckedEntry | undefined, now: CheckedEntry
   const owed = (now.elsewhere ?? []).filter((e) => !tests.includes(e.test));
   const on = owed.length ? [...new Set([...(same ? before!.on ?? [] : []), platform])].sort() : [];
   return { key: now.key, ...(tests.length ? { tests } : {}), ...(owed.length ? { elsewhere: owed, on } : {}) };
+}
+
+/**
+ * Bring the keys an earlier ail recorded for checks that passed up to date: a node whose recorded key is its key as an
+ * earlier ail computed it (the reasons and level counted as behaviour then) passed for what it is now. Upgrading ail
+ * runs no check again. Returns the nodes brought up to date.
+ */
+export function upgradeChecked(p: Project, keys: Map<string, string>): string[] {
+  const lock = readLock(p);
+  const checked = lock.checked;
+  if (!checked) return [];
+  const stale = [...keys].filter(([node, key]) => checked[node] && checked[node]!.key !== key);
+  if (!stale.length) return [];
+  const earlier = checkKeys(p, specHashV2);
+  if (!earlier) return [];
+  const upgraded = stale.filter(([node]) => checked[node]!.key === earlier.get(node));
+  for (const [node, key] of upgraded) checked[node]!.key = key;
+  if (upgraded.length) writeLock(p, lock);
+  return upgraded.map(([node]) => node);
+}
+
+/** A node whose checks have not passed for what it is now. */
+export interface Owed { node: string; why: "never checked" | "changed since its checks passed" }
+
+/**
+ * The nodes whose checks are owed: never passed, or not for what the node is now (its spec, code, checks, or what it
+ * reaches changed since). Reads only: a key an earlier ail recorded counts as current, as `upgradeChecked` makes it.
+ * Scenarios left for another platform are not owed here: they are listed with the lock's `elsewhere`.
+ */
+export function owedChecks(p: Project, keys: Map<string, string> | null = checkKeys(p)): Owed[] | null {
+  if (!keys) return null;
+  const checked = readLock(p).checked ?? {};
+  let earlier: Map<string, string> | null | undefined;
+  const owed: Owed[] = [];
+  for (const [node, key] of keys) {
+    const e = checked[node];
+    if (!e) { owed.push({ node, why: "never checked" }); continue; }
+    if (e.key === key) continue;
+    earlier ??= checkKeys(p, specHashV2);
+    if (e.key !== earlier?.get(node)) owed.push({ node, why: "changed since its checks passed" });
+  }
+  return owed;
+}
+
+/** The owed nodes as lines, with how to run them. */
+export function formatOwedChecks(owed: Owed[], { outside = false } = {}): string {
+  if (!owed.length) return "";
+  return [
+    `! owed     ${owed.length} node(s)${outside ? " outside what this change affects" : ""} have checks that haven't passed for what they are now; \`ail build\`${outside ? " without --since" : ""} runs them`,
+    ...owed.map((o) => `    ${o.node}: ${o.why}`),
+  ].join("\n");
 }

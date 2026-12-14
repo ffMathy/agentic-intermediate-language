@@ -22,7 +22,7 @@ import { desktopSurface } from "./desktop.ts";
 import { platformName } from "./checked.ts";
 
 /** What a node's agent must prove: each scenario, and each verify item. */
-export interface Task { title: string; text: string }
+export interface Task { title: string; text: string; /** The platforms (`process.platform`) it is performed on; any when unset. */ on?: string[] }
 
 /** One action of the agent, as it answers. */
 export interface Action {
@@ -63,6 +63,13 @@ export interface ScenarioRun {
    * performs it (checked.ts).
    */
   elsewhere?: string;
+  /**
+   * The actions that worked, in order, as the agent gave them: what a replay does again (replay.ts). Kept for a run on a
+   * page only, since a desktop's actions point at pixels.
+   */
+  trace?: Action[];
+  /** Set when a replay of the trace performed it, not an agent: a model judged only the screens it ended on. */
+  replayed?: boolean;
 }
 
 export interface Performance { node: string; runs: ScenarioRun[]; stop?: string }
@@ -81,7 +88,7 @@ export const VIEWPORT = { width: 1024, height: 768 };
 
 /** A node's scenarios and verify items, each as a task for the agent. */
 export function tasksOf(n: AilNode): Task[] {
-  const scenarios = n.scenarios.map((s) => ({ title: s.title, text: [`Scenario: ${s.title}`, ...s.steps].join("\n") }));
+  const scenarios = n.scenarios.map((s) => ({ title: s.title, text: [`Scenario: ${s.title}`, ...s.steps].join("\n"), ...(s.on ? { on: s.on } : {}) }));
   const verify = n.sections.filter((s) => s.key === "verify").flatMap((s) => [s.inline, ...s.body])
     .map((l) => l.replace(/^\s*[-*]\s*/, "").trim()).filter(Boolean).map((l) => ({ title: l, text: `Check: ${l}` }));
   return [...scenarios, ...verify];
@@ -297,9 +304,10 @@ export async function performScenario(p: Project, n: AilNode, task: Task, opts: 
   const history: string[] = [];
   const steps: PerformedStep[] = [];
   const typed: string[] = [];
+  const trace: Action[] = [];
   const run = (r: Omit<ScenarioRun, "title" | "text">) => {
     const data = [...new Set([...typed, ...(r.data ?? [])])];
-    return { ...r, title: task.title, text: task.text, ...(data.length ? { data } : {}) };
+    return { ...r, title: task.title, text: task.text, ...(data.length ? { data } : {}), ...(trace.length && !surface.desktop ? { trace } : {}) };
   };
   const system = loadPrompt("perform-scenario") + (surface.desktop ? `\n\n${loadPrompt("perform-desktop")}` : "");
   let last: string | null = null, unread = 0;
@@ -349,6 +357,8 @@ export async function performScenario(p: Project, n: AilNode, task: Task, opts: 
       let result: string;
       try { result = await surface.act(a); }
       catch (e) { result = `failed: ${(e as Error).message.split("\n")[0]}`; }
+      // What worked is what a replay does again; what failed changed nothing.
+      if (!result.startsWith("failed")) { const { note: _n, why: _w, ...done } = a; trace.push(done); }
       if (a.watch && a.watch > 0 && !result.startsWith("failed")) {
         const total = Math.min(a.watch, MAX_WATCH.ms), every = Math.max(200, a.every ?? 500);
         const t0 = Date.now();
@@ -372,11 +382,17 @@ export async function performScenario(p: Project, n: AilNode, task: Task, opts: 
 }
 
 /** Perform every task of a node, one after the other. A STOP ends the node: the spec must answer it first. */
-export async function performNode(p: Project, n: AilNode, opts: PerformWhere & { provider: Provider; parts?: boolean; log?: (s: string) => void }): Promise<Performance> {
+export async function performNode(p: Project, n: AilNode, opts: PerformWhere & { provider: Provider; parts?: boolean; log?: (s: string) => void; replayed?: Map<string, ScenarioRun> }): Promise<Performance> {
   const runs: ScenarioRun[] = [];
   const pages = opts.parts ? partPages(n) : [];
   for (const [i, task] of tasksOf(n).entries()) {
-    const r = await performScenario(p, n, task, { ...opts, page: pages[i]?.path });
+    // A scenario the spec says runs on another platform is left for it without asking a model.
+    // A scenario a replay showed holds needs no agent (replay.ts).
+    const replayed = opts.replayed?.get(task.title);
+    if (replayed) { runs.push(replayed); continue; }
+    const r = task.on && !task.on.includes(process.platform)
+      ? { title: task.title, text: task.text, ok: false, why: `the spec performs it on ${task.on.map((x) => platformName(x)).join(" or ")}; this machine is ${platformName()}`, final: null, steps: [], elsewhere: task.on.map((x) => platformName(x)).join(" or ") }
+      : await performScenario(p, n, task, { ...opts, page: pages[i]?.path });
     opts.log?.(`${n.name} · ${task.title}: ${r.ok ? "holds" : r.stop ? `STOP: ${r.stop}` : r.elsewhere ? `not performed here: needs ${r.elsewhere} (${r.why})` : `fails: ${r.why}`}`);
     if (r.stop) return { node: n.name, runs: [...runs, r], stop: r.stop };
     runs.push(r);
@@ -388,6 +404,8 @@ export async function performNode(p: Project, n: AilNode, opts: PerformWhere & {
 export interface WrittenScenario {
   node: string; test: string; text?: string; dir: string; file: string; doc: string;
   ok: boolean; why: string; data?: string[]; steps?: { action: string; file: string; watched?: boolean }[];
+  /** Performed by a replay of an agent's earlier steps, not by an agent. */
+  replayed?: boolean;
 }
 
 /**
@@ -407,8 +425,10 @@ export function writeScreens(n: AilNode, perf: Performance, dir: string, slug: (
     });
     const file = join(at, "final.png");
     writeFileSync(file, r.final!);
+    // The actions a replay does again: a passing scenario's, from the agent, or carried over from the replay itself.
+    if (r.ok && r.trace?.length) writeFileSync(join(at, "actions.json"), JSON.stringify(r.trace, null, 1) + "\n");
     const doc = join(at, "README.md");
-    const w: WrittenScenario = { node: n.name, test: r.title, ...(r.text ? { text: r.text } : {}), dir: at, file, doc, ok: r.ok, why: r.why, ...(r.data?.length ? { data: r.data } : {}), ...(steps.length ? { steps } : {}) };
+    const w: WrittenScenario = { node: n.name, test: r.title, ...(r.text ? { text: r.text } : {}), dir: at, file, doc, ok: r.ok, why: r.why, ...(r.data?.length ? { data: r.data } : {}), ...(steps.length ? { steps } : {}), ...(r.replayed ? { replayed: true } : {}) };
     writeFileSync(doc, scenarioDoc(w));
     return w;
   });
@@ -424,7 +444,9 @@ const escMd = (x: string) => x.replace(/&/g, "&amp;").replace(/</g, "&lt;").repl
 export function scenarioDoc(w: Omit<WrittenScenario, "doc">): string {
   const img = (f: string, alt: string) => `<img src="${basename(f)}" width="${shownWidth(f)}" alt="${escMd(alt).replace(/"/g, "&quot;")}">`;
   const out = [`# ${w.node} · ${w.test}`, "", `${w.ok ? "✅ **Holds.**" : "❌ **Does not hold.**"} ${escMd(w.why)}`, ""];
-  out.push("_An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._", "");
+  out.push(w.replayed
+    ? "_A replay of the steps an agent took when it last performed this did them again in the running app, and a model judged the screen it ended on. The replay was generated from those steps: nobody wrote a test for it._"
+    : "_An agent performed this in the running app: it read the spec, set the scenario up through the app, and judged the screen it ended on. Nobody wrote a test for it._", "");
   if (w.text) out.push("**The scenario**", "", "```gherkin", w.text.trim(), "```", "");
   out.push("**Test data**", "");
   if (w.data?.length) for (const d of w.data) out.push(`- ${escMd(d)}`);

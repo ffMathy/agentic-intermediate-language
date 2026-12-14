@@ -36,6 +36,13 @@ description links them at the pushed commit and GitHub shows them.
    `ail_show` with `checks` shows the last build's results meanwhile.
 2. Commit what it wrote, `ail.lock.json` and every spec folder's `shots/`
    included, and push. Images that are not pushed do not show.
+
+   Where `gh` works, steps 3 to 8 are one: call `ail_show` with target `pr`,
+   `pr` set to the pull request's number and the same `since` (`ail show pr
+   <number> --since origin/main`). It writes the map and the checks between
+   their markers, takes the shortest form of the checks when the description
+   would be too long, reads it back, and refuses while something is off (not
+   pushed, screenshots not committed): fix that and call it again. Otherwise:
 3. Call `ail_show` with `map` and the same `since` (`ail show map --since
    origin/main`). It returns the map: a callout for each contract change and
    every node it reaches, a Mermaid graph of the changed nodes with their

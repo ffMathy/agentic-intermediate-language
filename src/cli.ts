@@ -48,6 +48,8 @@ const HELP = `ail — write the spec, let agents build the code.
                         Exits 1 when any is owed: for CI, which runs no check itself but
                         fails when one is owed (say, after a merge brought in a change).
   ail show [what]       The tree (default), a <Node>, changes [--since <ref>], map, or checks [--links].
+                        pr <number> [--since <ref>]: write the map and the checks into
+                        that pull request's description (with gh), and read it back.
                         map [--since <ref>] [--at <sha>]: the nodes that changed, where each
                         sits in the tree, what it uses and who uses it, as a graph and a
                         table linked to each node's file at the pushed commit, for a pull
@@ -152,6 +154,7 @@ async function main(argv: string[]): Promise<number> {
 
     case "show": {
       const target = rest[0] ?? "";
+      if (target === "pr") { process.stdout.write(show(p, "pr", { pr: Number(rest[1]), since: flag(a, "since") ?? defaultBase(p) })); return 0; }
       const since = flag(a, "since") ?? defaultBase(p);
       let text = show(p, target, { since, at: flag(a, "at"), links: flag(a, "links") === "true" });
       const dir = flag(a, "shots");

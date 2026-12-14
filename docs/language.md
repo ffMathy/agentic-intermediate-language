@@ -314,7 +314,11 @@ into the platform (`svg`, `hash`, `tablist`) and say what it does in words.
   and the lock records it as owed, with the platforms that tried. The build
   output and the pull request's checks list it (⏭️), and a build on a
   platform not yet tried performs it; what held on any platform at the same
-  spec counts as held. One it has not decided after 30 actions fails;
+  spec counts as held. A scenario whose title ends with platform tags
+  (`Scenario: files copied over Remote Desktop are kept  @windows`; also
+  `@macos`, `@linux`) is performed only there, and left for elsewhere on any
+  other machine without asking a model; the tags are not part of its name.
+  One it has not decided after 30 actions fails;
   `actions` in the app's `run` gives it more (at most 100), for an app whose
   scenarios set up their data with tools or move through menus and windows.
 - A part, a node the agent verifies whose `binds` lists `props` (a button,

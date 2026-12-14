@@ -240,3 +240,19 @@ test("an agent is told which machine it is on, so it knows what it can perform",
   expect(platformName("darwin")).toBe("macOS");
   expect(platformName("aix")).toBe("aix");
 });
+
+test("a scenario the spec tags with another platform is left for it without asking a model; its tag isn't part of its name", async () => {
+  const { dir, n: _n } = project();
+  const other = process.platform === "win32" ? "linux" : "windows";
+  const spec = join(dir, "a/receipt/receipt.ail.md");
+  writeFileSync(spec, readFileSync(spec, "utf8").replace("Scenario: paying\n", `Scenario: paying  @${other}\n`));
+  const p = load(dir);
+  const n = p.nodes.get("Receipt")!;
+  expect(n.scenarios[0]).toMatchObject({ title: "paying", on: [other === "linux" ? "linux" : "win32"] });
+  // Only the second scenario asks the model.
+  const provider = getProvider(`mock:${mockFile(dir, { "Receipt#perform": ['{"do": "done", "pass": true, "why": "One receipt."}'] })}`);
+  const { performNode } = await import("../src/perform.ts");
+  const perf = await performNode(p, n, { provider, browser, url: `http://localhost:${server.port}/` });
+  expect(perf.runs[0]).toMatchObject({ title: "paying", elsewhere: other === "linux" ? "Linux" : "Windows", steps: [] });
+  expect(perf.runs[1]).toMatchObject({ title: "paying twice", ok: true });
+});

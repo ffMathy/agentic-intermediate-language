@@ -22,7 +22,7 @@ import { desktopSurface } from "./desktop.ts";
 import { platformName } from "./checked.ts";
 
 /** What a node's agent must prove: each scenario, and each verify item. */
-export interface Task { title: string; text: string }
+export interface Task { title: string; text: string; /** The platforms (`process.platform`) it is performed on; any when unset. */ on?: string[] }
 
 /** One action of the agent, as it answers. */
 export interface Action {
@@ -81,7 +81,7 @@ export const VIEWPORT = { width: 1024, height: 768 };
 
 /** A node's scenarios and verify items, each as a task for the agent. */
 export function tasksOf(n: AilNode): Task[] {
-  const scenarios = n.scenarios.map((s) => ({ title: s.title, text: [`Scenario: ${s.title}`, ...s.steps].join("\n") }));
+  const scenarios = n.scenarios.map((s) => ({ title: s.title, text: [`Scenario: ${s.title}`, ...s.steps].join("\n"), ...(s.on ? { on: s.on } : {}) }));
   const verify = n.sections.filter((s) => s.key === "verify").flatMap((s) => [s.inline, ...s.body])
     .map((l) => l.replace(/^\s*[-*]\s*/, "").trim()).filter(Boolean).map((l) => ({ title: l, text: `Check: ${l}` }));
   return [...scenarios, ...verify];
@@ -376,7 +376,10 @@ export async function performNode(p: Project, n: AilNode, opts: PerformWhere & {
   const runs: ScenarioRun[] = [];
   const pages = opts.parts ? partPages(n) : [];
   for (const [i, task] of tasksOf(n).entries()) {
-    const r = await performScenario(p, n, task, { ...opts, page: pages[i]?.path });
+    // A scenario the spec says runs on another platform is left for it without asking a model.
+    const r = task.on && !task.on.includes(process.platform)
+      ? { title: task.title, text: task.text, ok: false, why: `the spec performs it on ${task.on.map((x) => platformName(x)).join(" or ")}; this machine is ${platformName()}`, final: null, steps: [], elsewhere: task.on.map((x) => platformName(x)).join(" or ") }
+      : await performScenario(p, n, task, { ...opts, page: pages[i]?.path });
     opts.log?.(`${n.name} · ${task.title}: ${r.ok ? "holds" : r.stop ? `STOP: ${r.stop}` : r.elsewhere ? `not performed here: needs ${r.elsewhere} (${r.why})` : `fails: ${r.why}`}`);
     if (r.stop) return { node: n.name, runs: [...runs, r], stop: r.stop };
     runs.push(r);

@@ -46,6 +46,8 @@
   markers, or add them at the end, map first, and leave the rest of the
   description alone. Paste each exactly as it comes, the map's graph and links
   and the checks' screenshot images included: never shorten or summarize them.
+  `ail show pr <number> --since <base branch>` (`ail_show` with `pr`) does
+  that in one step where `gh` works.
   You write it (the `pull-request` skill): as soon as the pull request exists,
   even while checks still fail or run, and again after every push; never a
   "pending" line in its place. When the description is too long for the host,

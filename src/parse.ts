@@ -34,7 +34,14 @@ export interface Item {
   line: number;
 }
 
-export interface Scenario { title: string; steps: string[]; line: number }
+/**
+ * A scenario. `on` holds the platforms its trailing tags name (`@windows`, `@macos`, `@linux`): it is performed only
+ * there, and left for elsewhere on any other machine without asking a model.
+ */
+export interface Scenario { title: string; steps: string[]; line: number; on?: string[] }
+
+/** The platforms a scenario's title can name, as tags, and the `process.platform` of each. */
+export const PLATFORM_TAGS: Record<string, string> = { windows: "win32", macos: "darwin", linux: "linux", freebsd: "freebsd" };
 export interface Example { expr: string; expected: string; line: number }
 export interface Claim { text: string; refs: string[]; line: number }
 export interface Rejected { alternative: string; because: string }
@@ -199,7 +206,14 @@ function parseNode(header: string, sections: Section[], file: string, line: numb
   if (what) {
     for (const it of itemsOf(sectionLines(what), what.line + 1)) {
       const sc = /^Scenario:\s*(.*)$/.exec(it.head);
-      if (sc) { node.scenarios.push({ title: sc[1]!, steps: it.children.map((c) => c.trim()), line: it.line }); continue; }
+      if (sc) {
+        // Trailing platform tags are not part of the title: adding one keeps the scenario's name, and its results.
+        let title = sc[1]!.trim();
+        const on: string[] = [];
+        for (let m; (m = /\s+@(\w+)$/.exec(title)) && PLATFORM_TAGS[m[1]!.toLowerCase()];) { on.unshift(PLATFORM_TAGS[m[1]!.toLowerCase()]!); title = title.slice(0, m.index).trimEnd(); }
+        node.scenarios.push({ title, steps: it.children.map((c) => c.trim()), line: it.line, ...(on.length ? { on } : {}) });
+        continue;
+      }
       if (it.head === "examples") {
         it.children.filter((c) => indentOf(c) === 0).forEach((c, i) => {
           const at = c.lastIndexOf(" => ");

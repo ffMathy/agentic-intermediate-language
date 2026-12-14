@@ -33,23 +33,47 @@ export function canonicalSection(s: Section): string {
   return `${s.key}\n${lines.join("\n")}`;
 }
 
-export function canonicalNode(n: AilNode, only?: string[], skip: string[] = []): string {
+export function canonicalNode(n: AilNode, only?: string[], skip: string[] = [], opts: { reasons?: boolean } = {}): string {
+  const reasons = opts.reasons ?? true;
   const sections = n.sections
     .filter((s) => !PROVENANCE.has(s.key) && (!only || only.includes(s.key)) && !skip.includes(s.key))
-    .map(canonicalSection)
+    .map((s) => reasons ? canonicalSection(s) : withoutReasons(canonicalSection(s)))
     .sort();
-  return [`node ${n.name} : ${n.kind} level:${n.level ?? "-"} ${[...n.tags].sort().map((t) => "@" + t).join(" ")}`.trim(), ...sections].join("\n");
+  const level = reasons ? ` level:${n.level ?? "-"}` : "";
+  return [`node ${n.name} : ${n.kind}${level} ${[...n.tags].sort().map((t) => "@" + t).join(" ")}`.trim(), ...sections].join("\n");
+}
+
+/**
+ * A canonical section without the reasons for its decisions: each `because` line and the lines that continue it, and
+ * the `because …` of a `rejected` alternative. A reason, like a `why`, is intent: the code does the same with another.
+ */
+export function withoutReasons(section: string): string {
+  const out: string[] = [];
+  let skipDeeper = -1;
+  for (const line of section.split("\n")) {
+    const depth = line.length - line.trimStart().length;
+    const text = line.trimStart();
+    if (skipDeeper >= 0 && depth > skipDeeper) continue;
+    skipDeeper = -1;
+    if (text.startsWith("because ") || text === "because") { skipDeeper = depth; continue; }
+    if (text.startsWith("rejected ")) {
+      const at = text.indexOf(" because ");
+      if (at >= 0) { out.push(line.slice(0, depth) + text.slice(0, at)); skipDeeper = depth; continue; }
+    }
+    out.push(line);
+  }
+  return out.join("\n");
 }
 
 /** The public contract of a node: what dependants are allowed to see — its
  * observable behaviour, and (for views and flows) the props it binds. */
-export const contractOf = (n: AilNode) => canonicalNode(n, ["what", "binds"]);
+export const contractOf = (n: AilNode) => canonicalNode(n, ["what", "binds"], [], { reasons: false });
 
 /**
  * What a node is, without its `why`: everything its code is built from. A `why` is intent, for tie-breaking: changing
  * one rebuilds nothing, and a build says which nodes it was not rebuilt for (intentHash).
  */
-export const behaviourOf = (n: AilNode) => canonicalNode(n, undefined, ["why"]);
+export const behaviourOf = (n: AilNode) => canonicalNode(n, undefined, ["why"], { reasons: false });
 
 /** Target settings that describe the checks only (`checks.path`, `checks.run`, `checks.harness`, …): no module depends on them. */
 export const isCheckSetting = (key: string) => key.startsWith("checks.");
@@ -71,7 +95,7 @@ export function conventionsHash(p: Project, n: AilNode): string {
 export function compileHash(p: Project, n: AilNode): string {
   const i = compileInputs(p, n);
   return sha256([
-    "ail-compile-v3",
+    "ail-compile-v4",
     JSON.stringify(i.settings),
     JSON.stringify(i.tokens),
     terms(i),
@@ -88,7 +112,7 @@ export function compileHash(p: Project, n: AilNode): string {
 
 /** The intent a node was built with: its own `why` and those above it. Changing it rebuilds nothing; a build reports it. */
 export function intentHash(p: Project, n: AilNode): string {
-  return sha256(["ail-intent-v1", ...ancestors(p, n.name).map((a) => canonicalNode(a, ["why"])), canonicalNode(n, ["why"])].join("\n---\n"));
+  return sha256(["ail-intent-v2", ...ancestors(p, n.name).map((a) => canonicalNode(a, ["why"])), canonicalNode(n, ["why"]), reasonsOf(n)].join("\n---\n"));
 }
 
 /**
@@ -98,16 +122,19 @@ export function intentHash(p: Project, n: AilNode): string {
  */
 export function specHash(p: Project, n: AilNode): string {
   return sha256([
-    "ail-spec-v2",
+    "ail-spec-v3",
     terms(compileInputs(p, n)),
     behaviourOf(n),
     ...deps(p, n).map(contractOf).sort(),
   ].join("\n---\n"));
 }
 
+/** What a node's spec says beyond its behaviour: its level and the reasons for its decisions. */
+const reasonsOf = (n: AilNode) => `level:${n.level ?? "-"}\n${n.decisions.map((d) => [d.because, ...d.rejected.map((r) => r.because)].join("\n")).join("\n")}`;
+
 /** What a node's checks test of the spec: its spec, with the values of the tokens it uses and how checks run. */
-export function checkSpecHash(p: Project, n: AilNode): string {
-  return sha256(["ail-check-spec-v1", specHash(p, n), checkInputs(p, n)].join("\n---\n"));
+export function checkSpecHash(p: Project, n: AilNode, spec: (p: Project, n: AilNode) => string = specHash): string {
+  return sha256(["ail-check-spec-v1", spec(p, n), checkInputs(p, n)].join("\n---\n"));
 }
 
 // --- earlier versions --------------------------------------------------------
@@ -122,6 +149,42 @@ function legacyTargetHash(p: Project): string {
     tokens: Object.entries(p.tokens).sort(),
   }));
 }
+
+// ail-compile-v3 and ail-spec-v2 hashed the reasons for decisions and the level as behaviour.
+const behaviourV3 = (n: AilNode) => canonicalNode(n, undefined, ["why"]);
+const contractV3 = (n: AilNode) => canonicalNode(n, ["what", "binds"]);
+
+/** The compile hash an earlier ail recorded (ail-compile-v3): the reasons and the level counted as behaviour. */
+export function compileHashV3(p: Project, n: AilNode): string {
+  const i = compileInputs(p, n);
+  return sha256([
+    "ail-compile-v3",
+    JSON.stringify(i.settings),
+    JSON.stringify(i.tokens),
+    terms(i),
+    behaviourV3(n),
+    `at ${modulePath(p, n) ?? "-"}`,
+    ...(stagePath(p, n) ? [`stage at ${stagePath(p, n)}`] : []),
+    ...(partsEntryPath(p, n) ? [`parts at ${partsEntryPath(p, n)}`, ...siteParts(p).map((x) => `${x.node.name} ${x.stage} ${x.pages.map((g) => g.path).join(" ")}`)] : []),
+    ...(specModulePath(p) ? [`spec module at ${specModulePath(p)}`] : []),
+    ...deps(p, n).map((d) => `${contractV3(d)}\nat ${modulePath(p, d) ?? "-"}`).sort(),
+  ].join("\n---\n"));
+}
+
+/** The spec hash an earlier ail recorded for an adopted node (ail-spec-v2). */
+export function specHashV2(p: Project, n: AilNode): string {
+  return sha256(["ail-spec-v2", terms(compileInputs(p, n)), behaviourV3(n), ...deps(p, n).map(contractV3).sort()].join("\n---\n"));
+}
+
+/** The intent an earlier ail recorded (ail-intent-v1): the `why`s alone. */
+export function intentHashV1(p: Project, n: AilNode): string {
+  return sha256(["ail-intent-v1", ...ancestors(p, n.name).map((a) => canonicalNode(a, ["why"])), canonicalNode(n, ["why"])].join("\n---\n"));
+}
+
+/** Every compile hash an earlier ail may have recorded for a node as it is now. */
+export const earlierCompileHashes = (p: Project, n: AilNode) => [compileHashV3(p, n), legacyCompileHash(p, n)];
+/** Every spec hash an earlier ail may have recorded for an adopted node as it is now. */
+export const earlierSpecHashes = (p: Project, n: AilNode) => [specHashV2(p, n), legacySpecHash(p, n)];
 
 /** The compile hash an earlier ail recorded (ail-compile-v2): the whole target, every token and term, the `why`s. */
 export function legacyCompileHash(p: Project, n: AilNode): string {
@@ -151,8 +214,21 @@ export function legacySpecHash(p: Project, n: AilNode): string {
 /** Hash of what a node's derived checks were generated from. */
 export function oracleHash(p: Project, n: AilNode): string {
   return sha256([
-    "ail-oracle-v1",
-    canonicalNode(n, ["what", "look", "copy", "binds", "verify"]),
+    "ail-oracle-v2",
+    canonicalNode(n, ["what", "look", "copy", "binds", "verify"], [], { reasons: false }),
     ...deps(p, n).map(contractOf).sort(),
   ].join("\n---\n"));
 }
+
+/** The oracle hash an earlier ail pinned in a derived check (ail-oracle-v1): the reasons and the level counted. */
+export function oracleHashV1(p: Project, n: AilNode): string {
+  return sha256([
+    "ail-oracle-v1",
+    canonicalNode(n, ["what", "look", "copy", "binds", "verify"]),
+    ...deps(p, n).map(contractV3).sort(),
+  ].join("\n---\n"));
+}
+
+/** Whether a derived check's pinned hash is what it would be derived from now, by this ail or an earlier one. */
+export const oraclePinned = (p: Project, n: AilNode, pinned: string | null | undefined) =>
+  !!pinned && (pinned === oracleHash(p, n).slice(0, 16) || pinned === oracleHashV1(p, n).slice(0, 16));

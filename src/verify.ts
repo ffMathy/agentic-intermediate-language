@@ -19,7 +19,7 @@
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, normalize, relative, resolve } from "node:path";
-import { oracleHash } from "./hash.ts";
+import { oracleHash, oraclePinned } from "./hash.ts";
 
 import { fileHash, readLock } from "./lock.ts";
 import type { AilNode } from "./parse.ts";
@@ -286,7 +286,7 @@ export function verifyNode(p: Project, n: AilNode, opts: { checkDrift?: boolean;
     const { file, pinned } = derivedCheckFile(p, n);
     const want = oracleHash(p, n).slice(0, 16);
     if (!file) checks.push(fail("derived", `${foreign ? "examples/" : ""}scenarios/verify have no derived check; \`ail build\` derives it`, foreign ? "error" : "warning"));
-    else if (pinned !== want) checks.push(fail("derived", `${file.slice(p.root.length + 1)} was derived from an older spec (${pinned} ≠ ${want}); re-derive and review`));
+    else if (!oraclePinned(p, n, pinned)) checks.push(fail("derived", `${file.slice(p.root.length + 1)} was derived from an older spec (${pinned} ≠ ${want}); re-derive and review`));
     else testFiles.push(file);
   }
   if (testFiles.length && foreign) {

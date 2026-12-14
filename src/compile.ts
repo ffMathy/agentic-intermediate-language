@@ -7,7 +7,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync, rmSync } from "node
 import { dirname, join, relative, resolve } from "node:path";
 import { afterCaptions } from "./captions.ts";
 import { buildContext, checkImports } from "./context.ts";
-import { compileHash, conventionsHash, intentHash, oracleHash, sha256 } from "./hash.ts";
+import { compileHash, conventionsHash, intentHash, oracleHash, oraclePinned, sha256 } from "./hash.ts";
 import { fileHash, readLock, writeLock } from "./lock.ts";
 import { parseFile, type AilNode } from "./parse.ts";
 import { ownFiles, partsEntryPath, siteParts, stagePath, partPages } from "./parts.ts";
@@ -556,6 +556,6 @@ export function checksToDerive(p: Project, nodes: AilNode[]): AilNode[] {
     // An adopted node has no generated module to test: the agent-verified nodes that use it prove it.
     if (adoptedFresh(p, n, lock.nodes[n.name])) return false;
     const { file, pinned } = derivedCheckFile(p, n);
-    return !file || pinned !== oracleHash(p, n).slice(0, 16);
+    return !file || !oraclePinned(p, n, pinned);
   });
 }

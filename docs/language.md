@@ -139,6 +139,12 @@ A node has these sections and no others `[unknown-section]`.
 
 A node sees only the `what` of the nodes it `uses`, never their `how`.
 
+A node's `why`, its level and the reasons for its decisions (each `because`,
+and a `rejected` alternative's `because`) are intent: changing them rebuilds
+nothing and runs no check again, since the code still does what the spec
+says. A build says once which nodes' intent changed; `ail build <Node>
+--force` rebuilds one with it.
+
 ## 4. `what`
 
 `what` is a list of items. An item is a line at the section's indent plus

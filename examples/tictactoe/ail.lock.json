@@ -2,156 +2,156 @@
   "version": 1,
   "nodes": {
     "App": {
-      "hash": "3c0122a3ffa0f648faeeff05f2f172bcd7ea57af13459745910660417c699073",
+      "hash": "7a1d6020aa532ffaf1dafed8be250a28fa76612b7998214c04fddfb7af6d4e8b",
       "files": {
         "src/gen/app/app.tsx": "c427114fe1020d6d9ee2348a0c2561d59911fe228750b42902f4d42ba5270836"
       },
       "by": "claude-code",
-      "intent": "d9e696be831619d47a14db27e5d62417545acc33b473d098d912cf3a57e54116",
+      "intent": "778638ad2fa7ace800d87f2c1968f43c0bcd8006277ee1b013930c2edbc4f34f",
       "conventions": "5400dd217d8c2d72e5c6208449b8e8e3e468a1be3473fb9426ca10db95c84628"
     },
     "BoardView": {
-      "hash": "cdead3b3464ad6e375d7448428d322b34fc7efe1c75ac4d5cf6b6df365d90ce0",
+      "hash": "414450d29126f7dc3dec8e0af296cd2d8ad9290acf93d163b32a65a673c6dddf",
       "files": {
         "src/gen/board/board-view/board-view.tsx": "e51fa421e371c7b03a9cfaedcd90f3a3d29d9838be0c7b2c2e5fee4ff9c99cf2",
         "src/gen/board/board-view/board-view.stage.tsx": "0a24232d188a9fdb5c003ae3c9750e2a1cdd0e9453214e678979fc8738859b9b"
       },
       "by": "claude-code",
-      "intent": "f39d1abee7338012f6bc6d35d686e27cbe368c521a5769e34226a7e9e60325d2",
+      "intent": "7839545bd035a019bdbe5e199d0d7fc6d7372cfaa1ab16e7f4c9fc4fe5bcccaf",
       "conventions": "0e4d21fba192017f16b742c609738434e93a214d328c3b39e97e7ef96a327bca"
     },
     "Button": {
-      "hash": "25fbb1636a7a586d349d1a10ce3f5f1c493f9df21d04927b91245cd9803a4214",
+      "hash": "dd1e3dbf74b5edcc8afa4bde21676a2b5ab68d76570f7a654db17fce57682038",
       "files": {
         "src/gen/ui/button/button.tsx": "40f266e5ab6a9f5dae0e3c010c084d01e0f0a88715f6dbb4eb13c5db4e420840",
         "src/gen/ui/button/button.stage.tsx": "fafb0937104d1adb3cbf64c6ab206c861d1415409647be8543ea67b879f810ed"
       },
       "by": "claude-code",
-      "intent": "2cb090350bc85f646bd0dddac4d3cbb27006404e652fafb26c9f75c63aad3b87",
+      "intent": "f1246d96aaca02580eeca98a2ee3b7c960f840d19f198953b85463ee516a992b",
       "conventions": "d7b9b8717efb471a6e55d352a9ab302fd0d166669a618cc17d594828c97b6ce2"
     },
     "ChooseOpponent": {
-      "hash": "4374207f876ea9fab9d94a35dd5be884bd39c45da6f45698ae8102893b93f9d0",
+      "hash": "aec98eea8e776cbafad7f2981867f326614b11a6d5f8be4f1bd04e2765997c75",
       "files": {
         "src/gen/app/play/choose-opponent/choose-opponent.tsx": "3ddab7af2049e36395e7946fec2a4c1382b59bc3860bc7d9a4d535fee1c413b4",
         "src/gen/app/play/choose-opponent/choose-opponent.stage.tsx": "536aa6449f40cba788f14f4ae30ebc9b02fd0fdd1899db48cbbc263c57c00545"
       },
       "by": "claude-code",
-      "intent": "43835278230548ba42a1b63a8d5fbc0a6e0cba76c1ab56eeb694268e4324590f",
+      "intent": "f36ed0ef94268bebce93f4e156def125894787d8d66cd44dbbd51e8810e45da0",
       "conventions": "712c10e52aebec95f6bd81bce6f08251ad13bf4453bd0909f1810e697b4ad8e1"
     },
     "ComputerPlayer": {
-      "hash": "ad969f209d2022014970acf62a9e0b9918c75f353ebd9cc09215b1075596392f",
+      "hash": "579917b892dc379e9695b2a600921c4a81672231cc224b05ed1068ee867e1c28",
       "files": {
         "src/gen/engine/computer-player/computer-player.ts": "910fbd907a02d7a44f4f7777b2cc78fe2cf6554456d819b6617faf89d7d51d2a"
       },
       "by": "claude-code",
-      "intent": "2b2932e3206bcd6f8bbe395f5d11da076e62c18d3b220658ca39ee13ff08a9bb",
+      "intent": "d3c5cccd97c322da41f604089a0663570a4913f5dfc06b5ce48e74a87a82d61c",
       "conventions": "9d2a123133e53d6550d14c6bd59eb52e98ad669c323babdccf577fda6f42dae0"
     },
     "GameReducer": {
-      "hash": "b973c42c50056c1cbb7922e8c67b0a0222f275b2027e620a2d4ad88ebbb441c8",
+      "hash": "b43e3ed56004778b6f8d5b93e64e554dea39030876d33b4897c1bf4dc781971b",
       "files": {
         "src/gen/engine/game-reducer/game-reducer.ts": "c7abd18a819db32f56a62db7bfad14ce8403adb5ce33a82ec10133dcd070dcd6"
       },
       "by": "claude-code",
-      "intent": "a847eacc38d1a96d46e2d27086b452f075943390d69a171c0673528a5a666865",
+      "intent": "7e88bc863dc6dcbc842a77ff38300305765e2d77de5b2b783f373e33e8c94e5c",
       "conventions": "9d2a123133e53d6550d14c6bd59eb52e98ad669c323babdccf577fda6f42dae0"
     },
     "GameState": {
-      "hash": "34bf5d764181488b8446476aa197c439b23574c707007258c515be8c3d1a2db4",
+      "hash": "9480721a57870c1e3c379559ed00a02558459cb0b7d95f18d49f63921d3dea0a",
       "files": {
         "src/gen/engine/game-state/game-state.ts": "7628ce14add11a26216b64092077394e7f603514a799193a2349f9cac4166ec0"
       },
       "by": "claude-code",
-      "intent": "46ca9a44f9bd688404b6ac43afb176dc6931e45e67ad372b12aa48b5d8ca937b",
+      "intent": "f7d030bd6144d5b9f7cb4cc3f1e9a71f3e83b54bed2e377f4b3bdf6700f4084b",
       "conventions": "9d2a123133e53d6550d14c6bd59eb52e98ad669c323babdccf577fda6f42dae0"
     },
     "NewGameButton": {
-      "hash": "a51dca1a67705b8751d3565fff20cc02be69f5f32ddf601773940b0e19c66d79",
+      "hash": "9aa215c877a068fa1b9c5f7d921f8e25bf6b2b8fe7542b5d577b3c999eb8b5cb",
       "files": {
         "src/gen/app/play/new-game-button/new-game-button.tsx": "2a2d7aefdbcb9374d6c8ce5366fab4c47855a6704dada84e5771ccb8d39ba22a",
         "src/gen/app/play/new-game-button/new-game-button.stage.tsx": "bfe4916b133ab8c77cb3a76d4d90607d87fd9316c7d45f27b5f15e2fe1b134eb"
       },
       "by": "claude-code",
-      "intent": "bf0d1937a369f22ae70e6bc142f03dcbe9fe913fa38627aa065cbacfa009cc65",
+      "intent": "9dcc33647e78b19ab0ff5c41d3648728a3e2a7529b1c6874a68f786b947715a4",
       "conventions": "712c10e52aebec95f6bd81bce6f08251ad13bf4453bd0909f1810e697b4ad8e1"
     },
     "PlayAGame": {
-      "hash": "66d196cce8c8bb26abeff8e01a6fc253ab490e057022b240db8a776542869493",
+      "hash": "251d65136b7d74e9aa154361f08c8f8c69bd153f7e3f24faf51177d3faafb2a0",
       "files": {
         "src/gen/app/play/play-a-game.tsx": "c6c70a0bc82d6191084df1b640d7555b3a033bba7953bba3742e6cf879228ee6"
       },
       "by": "claude-code",
-      "intent": "241cae56890f99364c404ab8fdd892d127de8ee2beb8a2a1544698b62d928bc4",
+      "intent": "5db43d635037c82171f288958fcf11ce9f4163c6c6ceae9d78055b40d2d48bc6",
       "conventions": "39f8775e5778cd83b31296bc1334e24a82372d4e50f86d8d20dceeb77ed77936"
     },
     "Rules": {
-      "hash": "e7eb12c6d4f6351248cb2dbecb1367ead9bdc0e1d7f39e80a39322bfc1524c7d",
+      "hash": "214d460f800059977a9753f77fe868fb061846d67fef8f3a8150681be7965cb3",
       "files": {
         "src/gen/engine/rules/rules.ts": "f0d1fbc5392e047d471a017261f36e755c42d40bcf88cb64bc6d071e9fe1f3a2"
       },
       "by": "claude-code",
-      "intent": "1f83c85c70d21a81aaa59091436b8e0b938b6681c51374c486657473d7949025",
+      "intent": "c0f4b3c07c7b8514f6c8b9401f3bd1c4cfa8a39e1122040f51057997f5c4ea61",
       "conventions": "9d2a123133e53d6550d14c6bd59eb52e98ad669c323babdccf577fda6f42dae0"
     },
     "Segmented": {
-      "hash": "fe4b823e90da5fd9f8f6ad0eb00b20bf393c58f315cc05d7bd2da7d076aafad1",
+      "hash": "3a424475357c29dda3a109152d731ce0be8fc450906bef8953c93f01dfce744f",
       "files": {
         "src/gen/ui/segmented/segmented.tsx": "c9c7977930679016f5d2a165a016f47803a8f2e8c8c7ab910fffa75833c3b708",
         "src/gen/ui/segmented/segmented.stage.tsx": "a92c1da3730743b15b85d7f1bea993c8f9113f69b8821b3e75a82dbe4412b7fb"
       },
       "by": "claude-code",
-      "intent": "d21bfe737df96be603618819b4cadc04d9f3345ebdf0124a22ffac170722f497",
+      "intent": "84a906dc0516c74cf161fe0c814620a81fe548b7225e3803187ed9a7361ef434",
       "conventions": "2201f3e56fa5ac7197e8851662d0b182e5f0869e5fc8531afe44187f5470a3bf"
     },
     "Stack": {
-      "hash": "fdf71240c68f78c23d399d438cb82e95b837d4885706d955740803bfc4cf6008",
+      "hash": "6fd8ddaa900fae8f9cc2f5b88047bf4d5c820155d4dc888f0d9e9156ead43b9a",
       "files": {
         "src/gen/ui/stack/stack.tsx": "e6c9569ba3accf0a11b9bb0c1d2a261e1c08e806885f05674e4cc6fdb4696e44",
         "src/gen/ui/stack/stack.stage.tsx": "8797940708a2b9af3e4190e88e18f7a3da77dd53194cd44b515dba6123149b32"
       },
       "by": "claude-code",
-      "intent": "4588b831370fe364575928aa3b5d847df7509808e1691bcb160823a73e6d0910",
+      "intent": "80e4fdc6677aa6483e33022666626a9b99210fa9a97c041f7f7c68c55674d3ee",
       "conventions": "712c10e52aebec95f6bd81bce6f08251ad13bf4453bd0909f1810e697b4ad8e1"
     },
     "StatusLine": {
-      "hash": "a10ee9d648334efdf2c78fca897fbd39ecd9abd0b58b2a08d8b50f6e3a62c8c1",
+      "hash": "42ef942820eac10663bd2b7e5f7245b07726076a11c439538c7d95ba908a3b30",
       "files": {
         "src/gen/board/status-line/status-line.tsx": "6025e07f32c6838c2dec6b8bf4a0cfd884558576ba3f7867a045dac451dfeb2d",
         "src/gen/board/status-line/status-line.stage.tsx": "86eeb145d0d271296894c17f0b3410dc9106a9e982b60e55a4c6a631baa4255f"
       },
       "by": "claude-code",
-      "intent": "13a6ea5c014f892b55873aefdd8aca1655650bc43dda90af34efaf94fd00feef",
+      "intent": "0b3ea836c48d6e2920fdad98205cb246f31feec994bfc562fae73ba08f7f8ea1",
       "conventions": "7edc8a9f48df99f0577ca0790590c58ac215cb9410a63a0ccfe718951e3d85fa"
     },
     "Text": {
-      "hash": "75a90675d8db6be3750dd9f6cf6530c06effe67aa2602dd2fbfd041621927bcd",
+      "hash": "830f4991ba68bf02c90d8ae7bd9e1499751dc4fa81eda40ed9ff5052a4ee62ad",
       "files": {
         "src/gen/ui/text/text.tsx": "2020145f2b99075f332a96284365fee4975576655cffdbf4e82765c2af069012",
         "src/gen/ui/text/text.stage.tsx": "0a141edc61170b6bd837517d8d92710a7ebea2d2ff76fec5c95356473b2359b9"
       },
       "by": "claude-code",
-      "intent": "f714a3470b09943580a951c6f3b3e5fa29afbad3acb62ee4744c8741966bcf7e",
+      "intent": "852562e6b886caca602b9c4934beebbf25c9b04255b4f367ce5fe4599ff93d9f",
       "conventions": "71f72c16577c8510c1b174c851744e6797bf41fd2d721b2635bc32b157976308"
     },
     "TicTacToe": {
-      "hash": "6ace7b5e72340f045ce1d625c91bee46d85f2ec1ebc48d5bba10bce8b6379877",
+      "hash": "46e11aca9abc1d6662b0a564b7b1810b4850cd892e2ada20d8ebb0cc4e530c84",
       "files": {
         "src/gen/main.tsx": "190c5035a4b1b23fb708f5747c0d25907283c5cb7cc14792e003b0c2c1b18894",
         "src/gen/parts.tsx": "144bf9d584ce38640331f111657eb87c0ce920011867a4d31239522bd0d85483"
       },
       "by": "claude-code",
-      "intent": "b93a26ed062393f765bacfdbaffe0b1ad09fc5b361bec31d9f81dc4f75bc8d05",
+      "intent": "365488fc28730af41b2b5ca66227195338d7eaa3e5fdce9b37aa2409704cbbe8",
       "conventions": "85bbecd71cb700af828f3f490a4df95bc54208d0d5e6ed4df9e9d67816488bb2"
     },
     "WatchADemo": {
-      "hash": "3d6ccd93b5ea47be087d6f4c64d8866f230566342c83db1c9eea93bab4cd6fa3",
+      "hash": "94f1575997e4ee59de0b15018c7427a552b1ec8ca3112a3fda0ad65d092f688b",
       "files": {
         "src/gen/app/demo/watch-a-demo.tsx": "63378422ef1e75dccf7fc9c3d3b57e0eee7fb9f9046b70c9d1db96f93cc545e9"
       },
       "by": "claude-code",
-      "intent": "7ae5b49d8027e6e7cb063f127268f50419fe6a1c871f2af02dc05e5b5bfd703e",
+      "intent": "a3a0b893de5021744ed6af5fd1c7a787f799ec2643c984dfa1ff3a874eb27454",
       "conventions": "39f8775e5778cd83b31296bc1334e24a82372d4e50f86d8d20dceeb77ed77936"
     }
   },
@@ -160,17 +160,17 @@
   },
   "checked": {
     "App": {
-      "key": "fbea1316d4b1b6cadb35a55b1ca101121ae0e5a40d153f0a1c12034db851259d",
+      "key": "0b99cea987df617cadcbb525e7498df7ff80d9bfd9345d2c2f08549e8d8734fc",
       "tests": [
         "switching to the demo",
         "switching back starts a new game"
       ]
     },
     "BoardKit": {
-      "key": "619ffd7b906bf50d06dbd1daed6bde006a52120f6bda6bd49f8419940713ccbf"
+      "key": "267bea6fd6813b65b74c4e910c84e608d0fca4b9d8a246657ba637e55408fb8f"
     },
     "BoardView": {
-      "key": "4cd2f4bf2074bc454dc7c843a2f4e2701342ec81b5dbb53ef57d6dc3c570fcaf",
+      "key": "04becf2eb75f13a9e5a350d8d4f1165fd6f4f0768aad06d795a9cf23a28d29b1",
       "tests": [
         "picking an empty square",
         "a taken square does nothing",
@@ -178,19 +178,19 @@
       ]
     },
     "Button": {
-      "key": "4797e603bca6fd89edc3ca31615e1573f75b9f383cc4dae8983feaf44beb7aa9",
+      "key": "162b442a24884fa9d3b72cafe0b06d30c82b5532003c99afb7740c832cd057de",
       "tests": [
         "pressing"
       ]
     },
     "ChooseOpponent": {
-      "key": "800dd6d3fdedcb493e062a3292c31128f58048e321b3148c9817107d61a1d8fc",
+      "key": "91b9be85e6e5d71be79ef8f75c2256c76b97472c1e4408b39b475757e919ffd2",
       "tests": [
         "switching to the computer"
       ]
     },
     "ComputerPlayer": {
-      "key": "58710fc803b1ccccdb3e4d100109c4584c87d4f2a2d42d6b3c129f1b67d00064",
+      "key": "40707dc6d880abf67b8dae35c85bb0eb7c52607d97d937d5d0275f9e0dd26feb",
       "tests": [
         "ComputerPlayer example 1: choose(boardFrom(\"XX_/O__/___\")) => 2",
         "ComputerPlayer example 2: choose(boardFrom(\"OO_/XX_/X__\")) => 2",
@@ -200,10 +200,10 @@
       ]
     },
     "Engine": {
-      "key": "de8e2da5a6915bbd4e88e5e37e8dfe875e1cb96a72e9aad6cb56838abcff866f"
+      "key": "5659f89df22cbd74a234aef80f0e9269a35e176aa6f4ff02941777738177dcd6"
     },
     "GameReducer": {
-      "key": "76fabdcd9c75308c9188461e718c10c40028d4ebe72f2fb23c23e433a62bf799",
+      "key": "8466a1e64b6688647e7fee3a0b9898c8914581f9a96c15f8d172510976009228",
       "tests": [
         "GameReducer example 1: play([4]).board[4] => \"X\"",
         "GameReducer example 2: play([4]).next => \"O\"",
@@ -217,7 +217,7 @@
       ]
     },
     "GameState": {
-      "key": "30b70228047473d70bb38e8b07a273c977da80d41da9fa53ca08027ba72ffe3c",
+      "key": "79c3670a30d9575c7ee35558dd5e8f6f3adcc97efb5db91fc35cbae0f4e205b0",
       "tests": [
         "GameState example 1: initial() => { board: [nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing], next: \"X\", status: { kind: \"playing\" }, opponent: \"friend\" }",
         "GameState example 2: initial(\"computer\").opponent => \"computer\"",
@@ -227,13 +227,13 @@
       ]
     },
     "NewGameButton": {
-      "key": "49b0f8eb6c24ea4a5b32c58abb7221bc4be814e6ae6a722626caeb3207e9737d",
+      "key": "d47777274d88ea03acc246259fd76576b2ee43fd5aa504bfe52b05438f53ca57",
       "tests": [
         "pressing it"
       ]
     },
     "PlayAGame": {
-      "key": "a0dd8e2361dbc37358101f2f275b91c8ef84e06dd0189d914edab3d2727ee4fe",
+      "key": "7bbee4e6e08480c8faea74c8d793066ea722d3e19364b1f458e3db0f07016e58",
       "tests": [
         "X always starts",
         "taking turns",
@@ -245,7 +245,7 @@
       ]
     },
     "Rules": {
-      "key": "47e77015f89acedafce8156fcc1a05e1ce5fe78ec48280c067983f1147a9438e",
+      "key": "e7327821c535b616d06ab951779932e9fb8aeb63aef67d02b2a4428b96d2dd41",
       "tests": [
         "Rules example 1: evaluate(boardFrom(\"XXX/OO_/___\")) => ({ kind: \"won\", mark: \"X\", line: [0, 1, 2] })",
         "Rules example 2: evaluate(boardFrom(\"O__/_O_/__O\")) => ({ kind: \"won\", mark: \"O\", line: [0, 4, 8] })",
@@ -256,19 +256,19 @@
       ]
     },
     "Segmented": {
-      "key": "424730fdc14d32f20d88f8739dea9b52f8ebe30a60805236bf78a9918d6ae032",
+      "key": "673e5f3d9ac0a1ccad7025126dddde20a9bf9e472cbfb8e08ecb9fcde53f6c69",
       "tests": [
         "picking another option"
       ]
     },
     "Stack": {
-      "key": "cf162f9558090ef1e7603b3da5a3ecef290d56eda414f7a558bb77484d1472e2",
+      "key": "f20e5702af0ee114c3cfbac870a21e18f0bbcf80517f9a56262538d30f05b9be",
       "tests": [
         "children keep their order"
       ]
     },
     "StatusLine": {
-      "key": "ebbc02b011857defebad15d84984038f9e46118680e170e61b4dbf1519c0e1e6",
+      "key": "eec19f6ed707a1ef375249ecf51ae2b7a1811974fa13cdc8d850fb21fe59ae19",
       "tests": [
         "whose turn",
         "a win",
@@ -276,19 +276,19 @@
       ]
     },
     "Text": {
-      "key": "8fb1f649200bcf7bc80941128206a62a701e40f6db3981e83ddcf488088c1b21",
+      "key": "02935687dd46bf9126945d0d1a4869b6d564ff8cbfc56fb2818ea1e77bab16ce",
       "tests": [
         "content is shown"
       ]
     },
     "TicTacToe": {
-      "key": "75453a3f131690d64d06449b456a9dfaaac1c6d89b0a04592239a13698417ee9"
+      "key": "00f870ca6cb14a122d471c2eed7fba870bbb135c6786d0c9ec4fe9a8875a3421"
     },
     "UiKit": {
-      "key": "3d97774b10208e7433e63ebceadfbeb25b5bd92faf5d9463593e2ca0ab216548"
+      "key": "30fec3e43d52cf9f227281bebfed832e7263dcdbb6242c701b49565b1b8a2ea1"
     },
     "WatchADemo": {
-      "key": "7da5c038d4e1a33d4e3256b3e27c48b55e063ed6e4274ac6d9ca5a307ae89321",
+      "key": "697f6dfbdf9385d79d7bba1bea62d088e9f5a53d0b07f7967e609f4c30b9d88a",
       "tests": [
         "the demo starts on its own",
         "the computer plays both sides",

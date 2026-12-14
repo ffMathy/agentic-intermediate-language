@@ -8,7 +8,7 @@ import { dirname, relative } from "node:path";
 import { levelLabel, specText, type AilNode } from "./parse.ts";
 import { ancestors, isExisting, modulePath, specModulePath, type Project } from "./project.ts";
 import { checkHeader, checkPath, derivedCheckFile, foreignChecks, loadPrompt, needsDerivedCheck } from "./verify.ts";
-import { oracleHash } from "./hash.ts";
+import { oracleHash, oraclePinned } from "./hash.ts";
 import { compileInputs, whatOnly } from "./inputs.ts";
 export { whatOnly } from "./inputs.ts";
 
@@ -83,7 +83,7 @@ export function buildContext(p: Project, n: AilNode): string {
   }
   if (needsDerivedCheck(n, p)) {
     const { file, pinned } = derivedCheckFile(p, n);
-    if (!file || pinned !== oracleHash(p, n).slice(0, 16)) {
+    if (!file || !oraclePinned(p, n, pinned)) {
       const rel = checkPath(p, n);
       out.push(`\n## Derived check needed`);
       out.push(`This node's ${foreignChecks(p) ? "examples / " : ""}scenarios / verify items have no current derived check. Write ${rel} as well, and submit it together with the module. ${checkImports(p, n, rel)} It starts with the line:\n${checkHeader(p, n)}\n\n${loadPrompt("derive-checks")}`);

@@ -10,6 +10,9 @@ import { ancestors, isExisting, modulePath, specModulePath, type Project } from 
 import { checkHeader, checkPath, derivedCheckFile, foreignChecks, loadPrompt, needsDerivedCheck } from "./verify.ts";
 import { oracleHash, oraclePinned } from "./hash.ts";
 import { compileInputs, whatOnly } from "./inputs.ts";
+import { sourceFiles } from "./affected.ts";
+import { readLock } from "./lock.ts";
+import { publicSurface } from "./surface.ts";
 export { whatOnly } from "./inputs.ts";
 
 function importSpecifier(fromPath: string, toPath: string): string {
@@ -69,6 +72,16 @@ export function buildContext(p: Project, n: AilNode): string {
   out.push(`\n## The node to implement`);
   out.push(fence(specText(n)));
 
+  // Hand-written code: what it is called and takes, which no contract says. Its bodies stay hidden.
+  const lock = readLock(p);
+  const handWritten = (d: AilNode) => isExisting(d) || !!lock.nodes[d.name]?.adopted;
+  const own = handWritten(n) ? publicSurface(p.root, sourceFiles(n)) : "";
+  if (own) {
+    out.push(`\n## The code this node replaces (written by hand; its public surface now)`);
+    out.push(`Other code calls these. Keep their names and signatures unless the spec says otherwise.`);
+    out.push(fence(own, ""));
+  }
+
   const deps = n.uses.map((u) => p.nodes.get(u)).filter(Boolean) as AilNode[];
   if (deps.length) {
     out.push(`\n## Dependencies (contract only — their implementation is hidden on purpose)`);
@@ -79,6 +92,8 @@ export function buildContext(p: Project, n: AilNode): string {
         : dp && path ? ` — built at ${dp}, ${foreignChecks(p) ? "and reached the way the target's conventions say" : `so import from "${importSpecifier(path, dp)}"`}` : "";
       out.push(`\n### ${d.name}${where}`);
       out.push(fence(whatOnly(d)));
+      const surface = handWritten(d) ? publicSurface(p.root, sourceFiles(d)) : "";
+      if (surface) out.push(`Its code is written by hand; its public surface (the files its \`sources\` names), as it is now:\n${fence(surface, "")}`);
     }
   }
   if (needsDerivedCheck(n, p)) {

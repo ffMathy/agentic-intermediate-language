@@ -53,3 +53,20 @@ test("of what the project shares, a node sees only what it uses: so changing the
 test("context is deterministic", () => {
   expect(ctx("BoardView")).toBe(buildContext(loadProject(KATA), loadProject(KATA).nodes.get("BoardView")!));
 });
+
+test("a dependency written by hand shows its public surface, from the files its sources names; a generated one doesn't", async () => {
+  const { mkdirSync, readFileSync, writeFileSync } = await import("node:fs");
+  const { join } = await import("node:path");
+  const { tempProject, load } = await import("./helpers.ts");
+  const dir = tempProject();
+  const add = join(dir, "add/add.ail.md");
+  writeFileSync(add, readFileSync(add, "utf8").replace("node Add : fn   level: 3-system", "node Add : fn   level: 3-system   @existing").replace("```\n", "  sources\n    src/legacy/add.ts\n```\n"));
+  mkdirSync(join(dir, "src/legacy"), { recursive: true });
+  writeFileSync(join(dir, "src/legacy/add.ts"), "export function addNumbers(a: number, b: number): number {\n  return a + b; // the body stays hidden\n}\n");
+  const q = load(dir);
+  const c = buildContext(q, q.nodes.get("Pick")!);
+  expect(c).toContain("Its code is written by hand; its public surface");
+  expect(c).toContain("// src/legacy/add.ts\nexport function addNumbers(a: number, b: number): number");
+  expect(c).not.toContain("the body stays hidden");
+  expect(ctx("GameReducer")).not.toContain("public surface");
+});

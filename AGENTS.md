@@ -25,6 +25,13 @@
   to run didn't has failed: install what it needs, or say what is missing.
   Never present skipping checks as an option, and never run checks that
   nothing changed for: no CI job or test task runs them all.
+- The one scenario that is not performed is one this machine can't perform at
+  all: it needs another platform, a system feature, hardware or a service the
+  machine lacks. The agent decides that, and says what it needs. It doesn't
+  fail the build: the node's other scenarios run, the lock records it as owed
+  with the platforms that tried, the build output and the pull request's
+  checks list it (⏭️), and a build on a platform not yet tried performs it.
+  Something merely hard or slow to set up is never that.
 - A pull request for a change to an AIL project carries the map of the nodes
   it changes and the build's checks in its description, for what the change
   affects only: build with `--since <base branch>` (`ail_build` with `since`),

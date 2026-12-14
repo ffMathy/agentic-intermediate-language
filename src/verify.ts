@@ -30,7 +30,11 @@ export interface Check {
   kind: string; ok: boolean; severity: "error" | "warning"; detail: string;
   /** For `tests`: every test that ran, passed or failed. */
   tests?: TestResult[];
+  /** For `tests` an agent performed: the scenarios this machine can't perform, and what each needs (perform.ts). */
+  elsewhere?: Elsewhere[];
 }
+/** A scenario left for a machine that can perform it, and what it needs. */
+export interface Elsewhere { test: string; needs: string }
 export interface VerifyResult { node: string; ok: boolean; checks: Check[] }
 
 export const pass = (kind: string, detail = ""): Check => ({ kind, ok: true, severity: "error", detail });

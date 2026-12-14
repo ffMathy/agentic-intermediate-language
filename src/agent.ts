@@ -31,17 +31,24 @@ export interface AgentRun {
   error?: string;
 }
 
-/** What an agent's performance (and the look's verdict) mean for a node: its `tests` check. */
+/**
+ * What an agent's performance (and the look's verdict) mean for a node: its `tests` check. A scenario this machine
+ * can't perform neither holds nor fails: the check stands on the others, and lists it with what it needs.
+ */
 export function verdictOf(perf: Performance, look?: { ok: boolean; problems: string[] }, parts = false): Check {
-  const tests = perf.runs.map((r) => ({ name: r.title, ok: r.ok }));
-  const failed = perf.runs.filter((r) => !r.ok);
+  const performed = perf.runs.filter((r) => !r.elsewhere);
+  const elsewhere = perf.runs.filter((r) => r.elsewhere).map((r) => ({ test: r.title, needs: r.elsewhere! }));
+  const tests = performed.map((r) => ({ name: r.title, ok: r.ok }));
+  const failed = performed.filter((r) => !r.ok);
+  const away = elsewhere.length ? { elsewhere } : {};
   const problems = [
     ...(perf.stop ? [`STOP: ${perf.stop}`] : []),
     ...failed.filter((r) => !perf.stop || r.title !== perf.runs.at(-1)?.title).map((r) => `✗ ${r.title}: ${r.why}`),
     ...(look && !look.ok ? look.problems.map((x) => `✗ look: ${x}`) : []),
   ];
-  if (problems.length) return { kind: "tests", ok: false, severity: "error", detail: problems.join("\n"), tests };
-  return { kind: "tests", ok: true, severity: "error", detail: `${tests.length} scenario(s) hold, performed by an agent ${parts ? "on the parts site" : "in the app"}${look ? "; its screens match its look" : ""}`, tests };
+  if (problems.length) return { kind: "tests", ok: false, severity: "error", detail: problems.join("\n"), tests, ...away };
+  const left = elsewhere.length ? `; ${elsewhere.length} not performed here: ${elsewhere.map((e) => `${e.test} (needs ${e.needs})`).join(", ")}` : "";
+  return { kind: "tests", ok: true, severity: "error", detail: `${tests.length} scenario(s) hold, performed by an agent ${parts ? "on the parts site" : "in the app"}${look ? "; its screens match its look" : ""}${left}`, tests, ...away };
 }
 
 /**
@@ -94,7 +101,7 @@ export async function verifyByAgent(p: Project, nodes: AilNode[], opts: {
     // A STOP leaves the node's screens as they were: its scenarios were not all performed.
     if (!perf.stop) done.push(perf);
     let look: { ok: boolean; problems: string[] } | undefined;
-    if (opts.look !== false && hasLook(n) && !perf.stop && perf.runs.every((r) => r.ok) && shots.length) {
+    if (opts.look !== false && hasLook(n) && !perf.stop && perf.runs.every((r) => r.ok || r.elsewhere) && shots.length) {
       try { look = await judgeShots(p, n, shots, opts.provider, log); }
       catch (e) { look = { ok: false, problems: [`its screens were not compared with its look: ${(e as Error).message}`] }; }
       log(`${n.name}: ${look.ok ? `${shots.length} screen(s) match its look` : "its screens don't match its look"}`);

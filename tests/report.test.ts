@@ -257,3 +257,18 @@ test("a page link too long for a description links its folder instead, which Git
   // images are files, not pages: they keep their own link
   expect(githubLink(p, "abc123")!(join(KATA, "a.png"))).toEndWith("a.png?raw=true");
 });
+
+test("a scenario no machine could perform yet is listed in the checks with what it needs, and the build output too", async () => {
+  const { p } = receipt();
+  const { readLock, writeLock } = await import("../src/lock.ts");
+  const lock = readLock(p);
+  lock.checked = { ...lock.checked, Receipt: { key: "k", tests: ["paying"], elsewhere: [{ test: "paying <3", needs: "Windows" }], on: ["linux"] } };
+  writeLock(p, lock);
+  const r = report();
+  r.check!.verify.results[0]!.checks[1]!.elsewhere = [{ test: "paying <3", needs: "Windows" }];
+  const md = renderChecks(p, r);
+  expect(md).toContain("⏭️ **1 scenario(s) not performed**");
+  expect(md).toContain("- ⏭️ paying &lt;3 — not performed: needs Windows (tried on Linux)");
+  const { formatOwed } = await import("../src/build.ts");
+  expect(formatOwed(p)).toContain("    Receipt · paying <3: needs Windows (tried on Linux)");
+});

@@ -19,18 +19,21 @@ import { ancestors, type Project } from "./project.ts";
 import type { Provider } from "./providers/index.ts";
 import { loadPrompt } from "./verify.ts";
 import { desktopSurface } from "./desktop.ts";
+import { platformName } from "./checked.ts";
 
 /** What a node's agent must prove: each scenario, and each verify item. */
 export interface Task { title: string; text: string }
 
 /** One action of the agent, as it answers. */
 export interface Action {
-  do: "click" | "fill" | "type" | "press" | "select" | "hover" | "scroll" | "drag" | "goto" | "wait" | "resize" | "done" | "stop";
+  do: "click" | "fill" | "type" | "press" | "select" | "hover" | "scroll" | "drag" | "goto" | "wait" | "resize" | "done" | "stop" | "elsewhere";
   role?: string; name?: string; text?: string; nth?: number;
   /** On a desktop: the point acted on, in pixels of the screenshot from its top left; a drag's end; the mouse button; a double click; how far to scroll (+ down). */
   x?: number; y?: number; toX?: number; toY?: number; button?: "left" | "right" | "middle"; double?: boolean; dy?: number;
   value?: string; key?: string; path?: string; ms?: number; width?: number; height?: number;
   pass?: boolean; why?: string; question?: string; note?: string;
+  /** With elsewhere: the platform, system feature, hardware or service the scenario needs that this machine lacks. */
+  needs?: string;
   /** With done: the test data the agent made in the app to set the scenario up (records, accounts, moves), one line each. */
   data?: string[];
   /** With done: the watched screen the verdict was decided on (1 is the first shown), for what was gone by the screen now. */
@@ -52,7 +55,15 @@ export interface PerformedStep { action: string; png: Buffer; watched?: boolean 
  * How one scenario went: whether its Then holds, why, the screens, and the test data the agent used: what it typed or
  * chose, and what it says it made in the app to set the scenario up.
  */
-export interface ScenarioRun { title: string; text?: string; ok: boolean; why: string; final: Buffer | null; steps: PerformedStep[]; data?: string[] }
+export interface ScenarioRun {
+  title: string; text?: string; ok: boolean; why: string; final: Buffer | null; steps: PerformedStep[]; data?: string[];
+  /**
+   * Set when the scenario can't be performed on this machine at all: what it needs (a platform, a system feature,
+   * hardware, a service) that this machine lacks. It neither holds nor fails here; a build where it can be performed
+   * performs it (checked.ts).
+   */
+  elsewhere?: string;
+}
 
 export interface Performance { node: string; runs: ScenarioRun[]; stop?: string }
 
@@ -246,6 +257,9 @@ export function performTask(p: Project, n: AilNode, task: Task, url: string, at:
       `It runs at ${url}. The page now open is ${at}.`,
     ]),
     "",
+    "## This machine",
+    `${platformName()} (${process.arch}). A scenario that needs another platform, or a system feature, hardware or service this machine lacks, is answered with \`elsewhere\`.`,
+    "",
     "## What you did so far",
     ...(history.length ? history.map((h, i) => `${i + 1}. ${h}`) : [page ? "Nothing yet: the scenario's page has just opened." : "Nothing yet: the app has just opened."]),
     "",
@@ -313,6 +327,12 @@ export async function performScenario(p: Project, n: AilNode, task: Task, opts: 
         continue;
       }
       if (a.do === "stop") return { ...run({ ok: false, why: a.question ?? "the agent stopped", final: png, steps }), stop: a.question ?? "the agent could not perform this" };
+      // Not something to ask the spec: this machine can't perform it, and one that can will. Nothing here proves it, so
+      // no screens are kept.
+      if (a.do === "elsewhere") {
+        const needs = (a.needs ?? "").trim() || "another platform";
+        return run({ ok: false, why: a.why ?? `needs ${needs}`, final: null, steps: [], elsewhere: needs });
+      }
       if (a.do === "done") {
         const made = (Array.isArray(a.data) ? a.data : []).filter((x): x is string => typeof x === "string" && !!x.trim()).map((x) => x.trim());
         // A Then seen only while watching (a notification that has since gone) ends on the watched screen it was seen on.
@@ -357,7 +377,7 @@ export async function performNode(p: Project, n: AilNode, opts: PerformWhere & {
   const pages = opts.parts ? partPages(n) : [];
   for (const [i, task] of tasksOf(n).entries()) {
     const r = await performScenario(p, n, task, { ...opts, page: pages[i]?.path });
-    opts.log?.(`${n.name} · ${task.title}: ${r.ok ? "holds" : r.stop ? `STOP: ${r.stop}` : `fails: ${r.why}`}`);
+    opts.log?.(`${n.name} · ${task.title}: ${r.ok ? "holds" : r.stop ? `STOP: ${r.stop}` : r.elsewhere ? `not performed here: needs ${r.elsewhere} (${r.why})` : `fails: ${r.why}`}`);
     if (r.stop) return { node: n.name, runs: [...runs, r], stop: r.stop };
     runs.push(r);
   }
@@ -376,7 +396,8 @@ export interface WrittenScenario {
  */
 export function writeScreens(n: AilNode, perf: Performance, dir: string, slug: (s: string) => string): WrittenScenario[] {
   mkdirSync(dir, { recursive: true });
-  return perf.runs.filter((r) => r.final).map((r, i) => {
+  // Numbered by the scenario's place in the node, so one performed elsewhere leaves its number to it (saveScreens).
+  return perf.runs.map((r, i) => ({ r, i })).filter(({ r }) => r.final).map(({ r, i }) => {
     const at = join(dir, `${String(i + 1).padStart(2, "0")}-${slug(r.title)}`);
     mkdirSync(at, { recursive: true });
     const steps = r.steps.map((st, k) => {

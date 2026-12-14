@@ -16,7 +16,7 @@ import { getProvider, modelUnavailable, resolveModels } from "./providers/index.
 import { relocateShots, orphanShots, clearShots, upgradeShots } from "./shots.ts";
 import { formatReview, reviewAttributes } from "./adopt.ts";
 import { readLock, writeLock } from "./lock.ts";
-import { changedSinceChecked, checkKeys, type CheckedEntry } from "./checked.ts";
+import { changedSinceChecked, checkKeys, mergeChecked, platformName, type CheckedEntry } from "./checked.ts";
 import { foreignChecks, unverified, type AgentVerdicts } from "./verify.ts";
 import { buildHead, lastReportPath, writeReport, type BuildReport } from "./report.ts";
 import { affectedNodes, formatAffected } from "./affected.ts";
@@ -183,13 +183,29 @@ export async function build(p: Project, o: BuildOptions = {}): Promise<BuildResu
   if (firstBuild) { const tip = formatReview(reviewAttributes(p)); if (tip) sections.push(tip.trimStart()); }
   const isStopped = out.some((x) => x.status === "stopped");
   if (isStopped) sections.push("The spec doesn't decide the questions above. Answer them in the .ail.md files, then build again.");
-  const text = sections.filter(Boolean).join("\n\n");
   // What passed is recorded, so its checks run again only once something they test changes.
   if (keys) recordChecked(p, keys, scope, report, out, unjudged);
+  const owed = formatOwed(p);
+  if (owed) sections.push(owed);
+  const text = sections.filter(Boolean).join("\n\n");
   // Saved for `ail show checks`, which puts them in a pull request's description.
   const saved: BuildReport = { ok, check: report, text, affected, carried, ...head };
   writeReport(lastReportPath(p), saved);
   return { ok, text, outcomes: out, check: report, stopped: isStopped, report: saved };
+}
+
+/**
+ * The scenarios no machine has performed yet, because each needs something the machines that tried lack: they don't
+ * fail the build, but they are owed, and a build where they can be performed performs them.
+ */
+export function formatOwed(p: Project): string {
+  const lock = readLock(p);
+  const owed = p.ordered.flatMap((n) => (lock.checked?.[n.name]?.elsewhere ?? []).map((e) => ({ node: n.name, ...e, on: lock.checked![n.name]!.on ?? [] })));
+  if (!owed.length) return "";
+  return [
+    `· elsewhere ${owed.length} scenario(s) not performed: no machine that built them could. A build on a platform not yet tried performs them`,
+    ...owed.map((o) => `    ${o.node} · ${o.test}: needs ${o.needs}${o.on.length ? ` (tried on ${o.on.map((x) => platformName(x)).join(", ")})` : ""}`),
+  ].join("\n");
 }
 
 /** One line on how many nodes' checks ran, and how many were unchanged since they last passed. */
@@ -216,7 +232,9 @@ export function recordChecked(p: Project, keys: Map<string, string>, ran: string
     const entry: CheckedEntry = { key: keys.get(node)! };
     const tests = v?.checks.filter((c) => c.kind === "tests").flatMap((c) => c.tests ?? []).map((t) => t.name);
     if (tests?.length) entry.tests = tests;
-    checked[node] = entry;
+    const elsewhere = v?.checks.flatMap((c) => c.elsewhere ?? []);
+    if (elsewhere?.length) entry.elsewhere = elsewhere;
+    checked[node] = mergeChecked(checked[node], entry);
     wrote = true;
   }
   // Nodes no longer in the spec are forgotten.

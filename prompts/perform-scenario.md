@@ -49,6 +49,7 @@ visible `text`. `note` is a short reminder to yourself, shown next turn.
     {"do": "done", "pass": true, "why": "The status says \"X wins!\" and the top row is highlighted.", "data": ["a game where X took the top row while O took the middle left and the centre"]}
     {"do": "done", "pass": false, "why": "After the click the status still says \"X's turn\"; the scenario says \"O's turn\"."}
     {"do": "stop", "question": "The app never shows a disabled button, so \"Given a disabled button\" can't be set up: which screen shows one?"}
+    {"do": "elsewhere", "needs": "Windows, in a Remote Desktop session", "why": "The Given copies files in a Remote Desktop session, which only Windows has; this machine is Linux."}
 
 `resize` sets the window's size, for a Given about a screen size (a phone is
 375 wide); the screens after it are that size.
@@ -73,6 +74,17 @@ it, and the look is judged on it.
 never shows the node, a Given can't be set up through the app, or the spec is
 ambiguous about what to check. Ask the question the spec must answer. Never
 pass a scenario you could not perform.
+
+`elsewhere` is for a scenario this machine can't perform at all, however it is
+tried: it needs another platform (another operating system, a phone, a
+browser this machine lacks), or a system feature, hardware or service that
+isn't here (a Remote Desktop session, a camera, a printer, a store's
+purchase). "This machine" says what it is. `needs` names what the scenario
+needs, briefly, as a person would set it up; `why` says what showed you. The
+scenario is then performed where that is, and the node's other scenarios go
+on here. It is never for a scenario that is hard or slow to set up, that the
+app gets wrong, or that the spec leaves unclear: those are `done` with
+`pass: false`, or `stop`.
 
 An action that fails (nothing matches, a control that can't take it) is
 reported back to you: read the tree again and try another way.

@@ -7,9 +7,9 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from
 import { dirname, join, relative } from "node:path";
 import type { Affected } from "./affected.ts";
 import type { CheckReport } from "./check.ts";
-import type { CheckedEntry } from "./checked.ts";
+import { platformName, type CheckedEntry } from "./checked.ts";
 import type { Project } from "./project.ts";
-import { lockPath } from "./lock.ts";
+import { lockPath, readLock } from "./lock.ts";
 import { isShotFile, legacyShotsDir, nodeShotsDir, readShotsIndex, scenarioBlock, type Shot } from "./shots.ts";
 import type { TestResult } from "./verify.ts";
 
@@ -45,13 +45,17 @@ export function writeReport(file: string, r: BuildReport) {
 
 export const readReport = (file: string): BuildReport => JSON.parse(readFileSync(file, "utf8"));
 
-const OK = "✅", FAIL = "❌", WARN = "⚠️";
+const OK = "✅", FAIL = "❌", WARN = "⚠️", AWAY = "⏭️";
 /** A failure in one line, cut short: for the shortest form of the checks, where each scenario's README.md tells it whole. */
 const oneLine = (s: string, max = 300) => { const t = s.trim().replace(/\s+/g, " "); return t.length > max ? t.slice(0, max - 1) + "…" : t; };
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const attr = (s: string) => esc(s).replace(/"/g, "&quot;");
 
-interface Section { title: string; ok: boolean; tests: TestResult[]; problems: string[]; shots: Omit<Shot, "node">[]; note?: string }
+interface Section {
+  title: string; ok: boolean; tests: TestResult[]; problems: string[]; shots: Omit<Shot, "node">[]; note?: string;
+  /** Scenarios no machine that built it could perform yet, what each needs, and the platforms that tried (the lock). */
+  owed?: { test: string; needs: string }[]; on?: string[];
+}
 
 /**
  * Markdown for every check of a build. Screens are those just taken (`shots`,
@@ -81,21 +85,27 @@ export function renderChecks(p: Project, r: BuildReport, opts: { shots?: Shot[];
 
   const sections: Section[] = [];
   let quiet = 0;
+  // What is still owed comes from the lock, which adds up what every platform proved at the node's key.
+  const lock = readLock(p);
+  const owedOf = (node: string) => {
+    const e = lock.checked?.[node];
+    return e?.elsewhere?.length ? { owed: e.elsewhere, on: e.on ?? [] } : {};
+  };
   for (const res of r.check?.verify.results ?? []) {
     const tests = res.checks.find((c) => c.kind === "tests");
     const problems = res.checks.filter((c) => !c.ok).map((c) => `${c.severity === "warning" ? WARN : FAIL} ${c.kind}: ${c.detail}`);
     if (!tests && !problems.length) { quiet++; continue; }
     const now = fresh(res.node);
     const shots = [...now, ...committed(res.node).filter((c) => !now.some((x) => x.test === c.test))];
-    sections.push({ title: res.node, ok: res.ok, tests: tests?.tests ?? [], problems, shots });
+    sections.push({ title: res.node, ok: res.ok, tests: tests?.tests ?? [], problems, shots, ...owedOf(res.node) });
   }
   // Checked before, for what they are now: their last passing results, with their committed screens.
   const before = "passed when last run; nothing it tests changed since, so it did not run again";
   for (const c of r.carried ?? []) {
     // Only a block with screens says so; one without stays on the line of checks that passed with no screens.
     const shots = committed(c.node);
-    if (c.tests?.length || shots.length)
-      sections.push({ title: c.node, ok: true, tests: (c.tests ?? []).map((name) => ({ name, ok: true })), problems: [], shots, note: shots.length ? before : undefined });
+    if (c.tests?.length || shots.length || c.elsewhere?.length)
+      sections.push({ title: c.node, ok: true, tests: (c.tests ?? []).map((name) => ({ name, ok: true })), problems: [], shots, note: shots.length ? before : undefined, ...owedOf(c.node) });
   }
 
   // Each scenario that has screens is a block of its own: its README.md, with the steps, the test data and the screens.
@@ -110,8 +120,10 @@ export function renderChecks(p: Project, r: BuildReport, opts: { shots?: Shot[];
   const out: string[] = [];
   const all = sections.flatMap((s) => s.tests);
   const passed = all.filter((t) => t.ok).length;
+  const owed = sections.flatMap((s) => s.owed ?? []).length;
   const head = r.check ? `${passed} of ${all.length} test(s) passed in ${sections.length} check(s)` : "the spec has errors, so nothing was checked";
   out.push(`${r.ok ? OK : FAIL} **${head}**`, "");
+  if (owed) out.push(`${AWAY} **${owed} scenario(s) not performed**: they need something no machine that built them has, such as another platform. They are listed under their checks, with what each needs; a build where that is performs them.`, "");
   const a = r.affected;
   if (a) out.push(a.everything
     ? `<sub>Every node is affected: since \`${esc(a.since)}\`, files no one node owns changed (${a.everything.slice(0, 3).map((f) => `\`${esc(f)}\``).join(", ")}${a.everything.length > 3 ? ", …" : ""}).</sub>`
@@ -121,10 +133,10 @@ export function renderChecks(p: Project, r: BuildReport, opts: { shots?: Shot[];
   if (!r.check) out.push("```", r.text.trim(), "```", "");
   // A check that passed with nothing to look at needs no block of its own: those are named on one line, so the
   // section stays short enough to paste whole, screens included.
-  const plain = (s: Section) => s.ok && !s.shots.length && !s.problems.length && !s.note;
+  const plain = (s: Section) => s.ok && !s.shots.length && !s.problems.length && !s.note && !s.owed?.length;
   for (const s of sections.filter((x) => !plain(x))) {
     const ran = s.tests.length ? ` — ${s.tests.filter((t) => t.ok).length}/${s.tests.length} passed` : "";
-    const pics = s.shots.length ? ` · ${s.shots.length} screen(s)` : "";
+    const pics = `${s.shots.length ? ` · ${s.shots.length} screen(s)` : ""}${s.owed?.length ? ` · ${s.owed.length} not performed` : ""}`;
     // With `readmes`, a check is a line and a list of links: the README.md of each scenario tells its failure, so
     // nothing is embedded, and no HTML block, so every check fits and none is cut.
     const gap = opts.readmes ? [] : [""];
@@ -142,8 +154,11 @@ export function renderChecks(p: Project, r: BuildReport, opts: { shots?: Shot[];
       if (shot && (link(shot.file) || readme(shot))) { shown.add(shot.test); out.push(block({ ...shot, ok: t.ok }), ...gap); }
       else out.push(`- ${t.ok ? OK : FAIL} ${esc(t.name)}`, ...gap);
     }
-    // Screens whose test is not in this run's results (say, the tests didn't run): still worth seeing.
+    // Screens whose test is not in this run's results (say, the tests didn't run, or it held on another platform):
+    // still worth seeing.
     for (const shot of s.shots.filter((x) => !shown.has(x.test))) if (link(shot.file) || readme(shot)) out.push(block(shot), ...gap);
+    const tried = s.on?.length ? ` (tried on ${s.on.map((x) => platformName(x)).join(", ")})` : "";
+    for (const o of s.owed ?? []) out.push(`- ${AWAY} ${esc(o.test)} — not performed: needs ${esc(o.needs)}${tried}`, ...gap);
     out.push("", ...(opts.readmes ? [] : ["</details>"]));
   }
   const rest = sections.filter(plain);

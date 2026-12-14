@@ -18,7 +18,7 @@ export interface BuildReport {
   /** When the build reported only what a change affects (`--since`): what that was. */
   affected?: Affected;
   /** Affected nodes whose checks were not run again, since nothing they test changed since they last passed. */
-  carried?: ({ node: string } & CheckedEntry)[];
+  carried?: ({ node: string; /** Not affected, but checked by an earlier build of the change (`recheckedSince`). */ earlier?: boolean } & CheckedEntry)[];
   /** The commit the build ran on, and whether files were changed on top of it. */
   head?: string; dirty?: boolean;
 }
@@ -101,11 +101,12 @@ export function renderChecks(p: Project, r: BuildReport, opts: { shots?: Shot[];
   }
   // Checked before, for what they are now: their last passing results, with their committed screens.
   const before = "passed when last run; nothing it tests changed since, so it did not run again";
+  const earlier = "passed in an earlier build of this change; nothing it tests changed since, so it did not run again";
   for (const c of r.carried ?? []) {
     // Only a block with screens says so; one without stays on the line of checks that passed with no screens.
     const shots = committed(c.node);
     if (c.tests?.length || shots.length || c.elsewhere?.length)
-      sections.push({ title: c.node, ok: true, tests: (c.tests ?? []).map((name) => ({ name, ok: true })), problems: [], shots, note: shots.length ? before : undefined, ...owedOf(c.node) });
+      sections.push({ title: c.node, ok: true, tests: (c.tests ?? []).map((name) => ({ name, ok: true })), problems: [], shots, note: shots.length ? (c.earlier ? earlier : before) : undefined, ...owedOf(c.node) });
   }
 
   // Each scenario that has screens is a block of its own: its README.md, with the steps, the test data and the screens.
@@ -129,7 +130,9 @@ export function renderChecks(p: Project, r: BuildReport, opts: { shots?: Shot[];
     ? `<sub>Every node is affected: since \`${esc(a.since)}\`, files no one node owns changed (${a.everything.slice(0, 3).map((f) => `\`${esc(f)}\``).join(", ")}${a.everything.length > 3 ? ", …" : ""}).</sub>`
     : a.nodes.length ? `<sub>Only what changed since \`${esc(a.since)}\` and what uses it: ${a.nodes.length} node(s).</sub>`
     : `<sub>Nothing changed since \`${esc(a.since)}\` reaches a node, so no tests ran; the spec and the build were still checked.</sub>`, "");
-  if (r.carried?.length) out.push(`<sub>${r.carried.length} of them did not run again: nothing they test changed since their checks last passed, so those results stand.</sub>`, "");
+  const stood = (r.carried ?? []).filter((c) => !c.earlier).length, rechecked = (r.carried ?? []).filter((c) => c.earlier).length;
+  if (stood) out.push(`<sub>${stood} of them did not run again: nothing they test changed since their checks last passed, so those results stand.</sub>`, "");
+  if (rechecked) out.push(`<sub>${rechecked} more were checked by an earlier build of this change, which the change itself doesn't reach (checking a node again changes only the lock and its screenshots): their results stand, since nothing they test changed since.</sub>`, "");
   if (!r.check) out.push("```", r.text.trim(), "```", "");
   // A check that passed with nothing to look at needs no block of its own: those are named on one line, so the
   // section stays short enough to paste whole, screens included.

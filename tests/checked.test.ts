@@ -293,3 +293,39 @@ test("a build for a change says which checks are owed beyond what the change aff
   expect(r.text).toContain("! owed     1 node(s) outside what this change affects have checks that haven't passed for what they are now; `ail build` without --since runs them");
   expect(r.text).toContain("    Rules: never checked");
 }, 300_000);
+
+test("a build for a change reports the nodes an earlier build of the change checked, though the change doesn't reach them", async () => {
+  const dir = repo();
+  const git = (...a: string[]) => Bun.spawnSync(["git", ...a], { cwd: dir, stdout: "pipe", stderr: "pipe" });
+  const commit = (m: string) => { git("add", "-A"); git("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", m); };
+  // The base: every node checked but ComputerPlayer, whose checks are owed there.
+  const p = loadProject(dir);
+  const keys = allChecked(p);
+  const lock = readLock(p);
+  delete lock.checked!.ComputerPlayer;
+  writeLock(p, lock);
+  commit("base");
+  // An earlier build of the change checked ComputerPlayer: only the lock changed.
+  const again = readLock(loadProject(dir));
+  again.checked!.ComputerPlayer = { key: keys.get("ComputerPlayer")!, tests: ["a case"] };
+  writeLock(loadProject(dir), again);
+  commit("check ComputerPlayer");
+
+  const { recheckedSince } = await import("../src/checked.ts");
+  expect(recheckedSince(loadProject(dir), "HEAD~1")).toEqual(["ComputerPlayer"]);
+  expect(recheckedSince(loadProject(dir), "no-such-ref")).toEqual([]);
+
+  // The last build of the change ran nothing (nothing it reaches changed), and still reports ComputerPlayer.
+  const r = await build(loadProject(dir), { since: "HEAD~1", models: [`mock:${mockFile(mkdtempSync(join(tmpdir(), "ail-mock-")), {})}`] });
+  expect(r.report!.affected?.nodes).toEqual([]);
+  expect(r.report!.check?.verify.results).toEqual([]);
+  expect(r.report!.carried).toEqual([{ node: "ComputerPlayer", key: keys.get("ComputerPlayer")!, tests: ["a case"], earlier: true }]);
+  const { renderChecks } = await import("../src/report.ts");
+  const out = renderChecks(loadProject(dir), r.report!);
+  expect(out).toContain("1 of 1 test(s) passed in 1 check(s)");
+  expect(out).toContain("1 more were checked by an earlier build of this change");
+
+  // Changed since that build: its pass no longer stands, so it isn't reported, and it is owed.
+  appendFileSync(join(dir, "checks/engine/computer-player/computer-player.test.ts"), "\n// a new case\n");
+  expect(recheckedSince(loadProject(dir), "HEAD~1")).toEqual([]);
+}, 300_000);

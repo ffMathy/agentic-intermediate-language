@@ -19,7 +19,10 @@
   works it out when the config doesn't say), or, for a part (a node that
   takes props) in a target with a parts site, there (`run.parts`), which
   shows each part alone, one page per scenario,
-  screenshotting every step: nobody writes test code for them.
+  screenshotting every step: nobody writes test code for them. In a browser,
+  a passing scenario's steps become a generated replay in the target's
+  language, which the next build runs first; the agent performs only what the
+  replay no longer shows.
   Commit `ail.lock.json`, which records each pass, and the screenshots and
   README.md of each scenario in the spec folders' `shots/`. A build in which a check that had
   to run didn't has failed: install what it needs, or say what is missing.

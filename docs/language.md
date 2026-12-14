@@ -62,6 +62,12 @@ in another language names its own `[checks-incomplete]`:
   render the UI toolkit's views
 - any other `checks.` setting, such as `checks.harness`: what the checks
   are given to work with, e.g. a harness that runs the app's views
+- `replay.path` and `replay.run`, optionally: where a node's replay goes and
+  the command that runs it (see the agent below), e.g.
+  `tests/App.Replays/{dir}/{name}ReplayTests.cs` and
+  `dotnet test --project tests/App.Replays -- --filter-class "*.{name}ReplayTests"`,
+  in a test project that references Playwright for its language. A target
+  in TypeScript needs neither: its replays are bun tests beside its checks.
 
 A `checks.` setting describes the checks only: changing it rebuilds no
 module, and checks are re-derived only when their node's spec changes.
@@ -321,6 +327,15 @@ into the platform (`svg`, `hash`, `tablist`) and say what it does in words.
   One it has not decided after 30 actions fails;
   `actions` in the app's `run` gives it more (at most 100), for an app whose
   scenarios set up their data with tools or move through menus and windows.
+  In a browser, the steps of a scenario that passed (kept beside its screens
+  as `actions.json`) become the node's **replay**: a test generated in the
+  target's language (written by ail for TypeScript, translated by a model
+  for another language with Playwright's binding for it), pinned to those
+  steps. The next build runs it first, with the target's runner, and a model
+  judges each scenario's Then on the screens it saved: one call, not one per
+  action. A scenario whose replay breaks, or whose Then doesn't show on its
+  screens, is performed by an agent again, and its new steps write the
+  replay again. Its README says which did it.
 - A part, a node the agent verifies whose `binds` lists `props` (a button,
   a layout, a code block), is performed in the app, where its users show it,
   or, when the target has one, on the **parts site**, which can set its

@@ -169,6 +169,11 @@ before each click, typing or wait (`step-<kk>.png`), the screen it ended on
 and its verdict, so a reviewer sees how the agent got the app there. A model compares the final screens with the node's `look` and `copy`. A
 scenario the agent can't perform without guessing comes back as a STOP
 question: answer it in the spec. Never write a test file for such a node.
+In a browser, the steps of each scenario that passed become the node's
+replay, generated in the target's language (`replay.path` and `replay.run`
+for a target not in TypeScript): the next build runs it first and a model
+judges only its screens, so the agent performs only what the replay no longer
+shows. The replay is generated: never edit it.
 The app can be anything with a screen: a web app opens in a browser at the
 URL its `run` gives, and an app with no URL is a desktop app, which the agent
 works on an X display ail starts for it, by pointing, clicking and typing.

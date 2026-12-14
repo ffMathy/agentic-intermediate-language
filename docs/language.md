@@ -298,7 +298,14 @@ into the platform (`svg`, `hash`, `tablist`) and say what it does in words.
   README, its scripts), ail tries what it answers, tells it what went wrong
   until it starts, and saves it in `ail.config.json`.
   A scenario it can't perform without guessing is a STOP question for the
-  spec, like the compiler's. One it has not decided after 30 actions fails;
+  spec, like the compiler's. A scenario this machine can't perform at all
+  (it needs another platform, a system feature, hardware or a service the
+  machine lacks; the agent is told which machine it is on) is left for
+  elsewhere: the node's other scenarios run, the build doesn't fail on it,
+  and the lock records it as owed, with the platforms that tried. The build
+  output and the pull request's checks list it (⏭️), and a build on a
+  platform not yet tried performs it; what held on any platform at the same
+  spec counts as held. One it has not decided after 30 actions fails;
   `actions` in the app's `run` gives it more (at most 100), for an app whose
   scenarios set up their data with tools or move through menus and windows.
 - A part, a node the agent verifies whose `binds` lists `props` (a button,

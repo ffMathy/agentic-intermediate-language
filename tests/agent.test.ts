@@ -180,3 +180,63 @@ test("compiling a node an agent verifies checks what it can without the app: the
   const { p, n } = project();
   expect(verifyNode(p, n, { agentLater: true }).checks.some((c) => c.kind === "tests")).toBe(false);
 });
+
+test("a scenario this machine can't perform at all is left for elsewhere: no screens, and the node's other scenarios still run", async () => {
+  const { dir, p, n } = project();
+  const provider = getProvider(`mock:${mockFile(dir, { "Receipt#perform": [
+    '{"do": "elsewhere", "needs": "Windows, in a Remote Desktop session", "why": "This machine is Linux."}',
+    '{"do": "done", "pass": true, "why": "One receipt."}',
+  ] })}`);
+  const { performNode } = await import("../src/perform.ts");
+  const logged: string[] = [];
+  const perf = await performNode(p, n, { provider, browser, url: `http://localhost:${server.port}/`, log: (s) => logged.push(s) });
+  expect(perf.stop).toBeUndefined();
+  expect(perf.runs.map((r) => [r.title, r.elsewhere ?? null, r.final ? "screen" : null])).toEqual([
+    ["paying", "Windows, in a Remote Desktop session", null], ["paying twice", null, "screen"],
+  ]);
+  expect(logged[0]).toBe("Receipt · paying: not performed here: needs Windows, in a Remote Desktop session (This machine is Linux.)");
+
+  // The verdict stands on what was performed, and names what was left.
+  const v = verdictOf(perf);
+  expect(v.ok).toBe(true);
+  expect(v.tests).toEqual([{ name: "paying twice", ok: true }]);
+  expect(v.elsewhere).toEqual([{ test: "paying", needs: "Windows, in a Remote Desktop session" }]);
+  expect(v.detail).toContain("1 not performed here: paying (needs Windows, in a Remote Desktop session)");
+  // A scenario that was performed and failed still fails the node.
+  const failed = verdictOf({ ...perf, runs: [perf.runs[0]!, { ...perf.runs[1]!, ok: false, why: "two" }] });
+  expect(failed.ok).toBe(false);
+  expect(failed.detail).toBe("✗ paying twice: two");
+});
+
+test("the screens another machine committed for a scenario this one left for elsewhere stay, in the node's order", () => {
+  const { p, n } = project();
+  saveScreens(p, n, perf());
+  const dir = nodeShotsDir(p, n);
+  // Linux can perform "paying twice" but not "paying": the screens Windows committed for "paying" stay.
+  saveScreens(p, n, { node: "Receipt", runs: [
+    { title: "paying", ok: false, why: "needs Windows", final: null, steps: [], elsewhere: "Windows" },
+    { title: "paying twice", ok: true, why: "One receipt.", final: png("again"), steps: [] },
+  ] });
+  expect(readdirSync(dir).sort()).toEqual(["01-paying", "02-paying-twice", "shots.json"]);
+  expect(readdirSync(join(dir, "01-paying")).sort()).toEqual(["README.md", "final.png", "step-01.png", "step-02.png"]);
+  const idx = readShotsIndex(dir)!;
+  expect(idx.shots.map((s) => [s.test, s.ok])).toEqual([["paying", true], ["paying twice", true]]);
+  expect(readFileSync(join(dir, "02-paying-twice", "final.png"), "utf8")).toBe("again");
+  // A scenario only left for elsewhere keeps its screens, and the ones no longer in the run go.
+  saveScreens(p, n, { node: "Receipt", runs: [{ title: "paying twice", ok: false, why: "x", final: null, steps: [], elsewhere: "macOS" }] });
+  expect(readdirSync(dir).sort()).toEqual(["02-paying-twice", "shots.json"]);
+  // Nothing committed for it: nothing is kept, and no folder is made.
+  saveScreens(p, n, { node: "Receipt", runs: [{ title: "paying", ok: false, why: "x", final: null, steps: [], elsewhere: "macOS" }] });
+  expect(existsSync(join(dir, "shots.json"))).toBe(false);
+});
+
+test("an agent is told which machine it is on, so it knows what it can perform", async () => {
+  const { performTask } = await import("../src/perform.ts");
+  const { platformName } = await import("../src/checked.ts");
+  const { p, n } = project();
+  const text = performTask(p, n, tasksOf(n)[0]!, "http://x.test/", "http://x.test/", [], "");
+  expect(text).toContain(`## This machine\n${platformName()} (${process.arch}).`);
+  expect(platformName("win32")).toBe("Windows");
+  expect(platformName("darwin")).toBe("macOS");
+  expect(platformName("aix")).toBe("aix");
+});

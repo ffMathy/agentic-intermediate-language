@@ -238,3 +238,23 @@ test("a node whose screens were not judged against its look is not recorded as c
   expect(checked.Rules?.key).toBe(keys.get("Rules")!);
   expect(checked.Button).toBeUndefined();
 });
+
+test("scenarios left for elsewhere add up across platforms: a platform not yet tried performs the node again", async () => {
+  const { mergeChecked } = await import("../src/checked.ts");
+  const keys = new Map([["Paste", "k1"], ["Tray", "k1"]]);
+  // Linux performed Paste but left "keeps formats" for Windows.
+  const linux = mergeChecked(undefined, { key: "k1", tests: ["plain text"], elsewhere: [{ test: "keeps formats", needs: "Windows" }] }, "linux");
+  expect(linux).toEqual({ key: "k1", tests: ["plain text"], elsewhere: [{ test: "keeps formats", needs: "Windows" }], on: ["linux"] });
+  const lock = { version: 1, nodes: {}, glue: {}, checked: { Paste: linux, Tray: { key: "k1" } } } as unknown as Parameters<typeof changedSinceChecked>[1];
+  expect(changedSinceChecked(keys, lock, "linux")).toEqual([]);
+  expect(changedSinceChecked(keys, lock, "win32")).toEqual(["Paste"]);
+  // Windows performed it: nothing is owed, and Linux's results stand beside Windows'.
+  const both = mergeChecked(linux, { key: "k1", tests: ["keeps formats", "plain text"] }, "win32");
+  expect(both).toEqual({ key: "k1", tests: ["keeps formats", "plain text"] });
+  // Windows couldn't either: it is still owed, and both have tried.
+  expect(mergeChecked(linux, { key: "k1", tests: ["plain text"], elsewhere: [{ test: "keeps formats", needs: "Windows, in a Remote Desktop session" }] }, "win32"))
+    .toEqual({ key: "k1", tests: ["plain text"], elsewhere: [{ test: "keeps formats", needs: "Windows, in a Remote Desktop session" }], on: ["linux", "win32"] });
+  // The spec changed since: what held before is not carried.
+  expect(mergeChecked(both, { key: "k2", tests: ["plain text"], elsewhere: [{ test: "keeps formats", needs: "Windows" }] }, "linux"))
+    .toEqual({ key: "k2", tests: ["plain text"], elsewhere: [{ test: "keeps formats", needs: "Windows" }], on: ["linux"] });
+});

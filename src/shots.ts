@@ -162,18 +162,31 @@ export function readShotsIndex(dir: string): { node: string; shots: Omit<Shot, "
  */
 export function saveScreens(p: Project, n: AilNode, perf: Performance): Shot[] {
   const dir = nodeShotsDir(p, n);
+  // A scenario this machine couldn't perform keeps the proof another machine committed for it, if there is one.
+  const away = new Set(perf.runs.filter((r) => r.elsewhere).map((r) => r.title));
+  const kept = away.size ? (readShotsIndex(dir)?.shots ?? []).filter((s) => away.has(s.test) && s.dir && existsSync(s.dir)) : [];
   // Written to a scratch folder first, so a node's old screens stay whole until its new ones are all there.
   const tmp = mkdtempSync(join(tmpdir(), "ail-screens-"));
   try {
-    const taken = writeScreens(n, perf, tmp, slugOf);
+    const taken = writeScreens(n, perf, join(tmp, "taken"), slugOf);
+    const keep = join(tmp, "kept");
+    for (const s of kept) cpSync(s.dir!, join(keep, relative(dir, s.dir!)), { recursive: true });
     clearShots(dir);
-    if (!taken.length) return [];
+    if (!taken.length && !kept.length) return [];
     mkdirSync(dir, { recursive: true });
-    const at = (f: string) => join(dir, relative(tmp, f));
+    const from = (root: string) => (f: string) => join(dir, relative(root, f));
+    const at = from(join(tmp, "taken"));
     const shots: Shot[] = taken.map((s) => {
       cpSync(s.dir, at(s.dir), { recursive: true });
       return { node: s.node, test: s.test, dir: at(s.dir), file: at(s.file), doc: at(s.doc), ok: s.ok, why: s.why, ...(s.data ? { data: s.data } : {}), ...(s.steps ? { steps: s.steps.map((t) => ({ ...t, file: at(t.file) })) } : {}) };
     });
+    for (const s of kept) {
+      cpSync(join(keep, relative(dir, s.dir!)), s.dir!, { recursive: true });
+      shots.push({ ...s, node: n.name });
+    }
+    // In the node's order of scenarios, as its folders are numbered.
+    const order = perf.runs.map((r) => r.title);
+    shots.sort((a, b) => order.indexOf(a.test) - order.indexOf(b.test));
     writeFileSync(join(dir, "shots.json"), JSON.stringify({ node: n.name, shots: shots.map((s) => indexEntry(dir, s)) }, null, 2) + "\n");
     return shots;
   } finally {

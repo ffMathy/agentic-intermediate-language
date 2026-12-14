@@ -21,11 +21,22 @@ import type { Lock } from "./lock.ts";
 import type { AilNode } from "./parse.ts";
 import { agentVerified, dependencies, type Project } from "./project.ts";
 
+/** A platform (\`process.platform\`) as people name it: the one this runs on unless given. */
+export const platformName = (platform: string = process.platform) =>
+  ({ win32: "Windows", darwin: "macOS", linux: "Linux", freebsd: "FreeBSD" } as Record<string, string>)[platform] ?? platform;
+
 /** What a node's last passing checks were: the key they passed at, and the tests that passed. */
 export interface CheckedEntry {
   key: string;
   /** The tests that passed, by name: its examples' and derived check's, or the scenarios an agent performed. */
   tests?: string[];
+  /**
+   * The scenarios no machine it was performed on could perform, and what each needs (perform.ts): still owed. It is
+   * performed again on a platform not in `on`, and a scenario that holds anywhere at this key counts as passed.
+   */
+  elsewhere?: { test: string; needs: string }[];
+  /** The platforms (`process.platform`) an agent performed it on at this key, once some scenario was left elsewhere. */
+  on?: string[];
 }
 
 const hashOf = (parts: (string | Buffer)[]) => {
@@ -83,7 +94,25 @@ export function checkKeys(p: Project): Map<string, string> | null {
   return keys;
 }
 
-/** The nodes whose checks must run: those whose key differs from the one their checks last passed at. */
-export function changedSinceChecked(keys: Map<string, string>, lock: Lock): string[] {
-  return [...keys].filter(([node, key]) => lock.checked?.[node]?.key !== key).map(([node]) => node);
+/**
+ * The nodes whose checks must run: those whose key differs from the one their checks last passed at, and those with
+ * scenarios still owed that this platform has not tried yet: another machine may be able to perform them.
+ */
+export function changedSinceChecked(keys: Map<string, string>, lock: Lock, platform: string = process.platform): string[] {
+  return [...keys].filter(([node, key]) => {
+    const e = lock.checked?.[node];
+    return e?.key !== key || (!!e.elsewhere?.length && !(e.on ?? []).includes(platform));
+  }).map(([node]) => node);
+}
+
+/**
+ * A node's new entry, from what its checks proved on this platform and its entry before: at the same key, what held
+ * on another platform still counts, and a scenario owed before is no longer owed once one platform performed it.
+ */
+export function mergeChecked(before: CheckedEntry | undefined, now: CheckedEntry, platform: string = process.platform): CheckedEntry {
+  const same = before?.key === now.key;
+  const tests = [...new Set([...(now.tests ?? []), ...(same ? before!.tests ?? [] : [])])];
+  const owed = (now.elsewhere ?? []).filter((e) => !tests.includes(e.test));
+  const on = owed.length ? [...new Set([...(same ? before!.on ?? [] : []), platform])].sort() : [];
+  return { key: now.key, ...(tests.length ? { tests } : {}), ...(owed.length ? { elsewhere: owed, on } : {}) };
 }

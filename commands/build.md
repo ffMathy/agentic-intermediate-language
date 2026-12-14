@@ -32,6 +32,10 @@ every check that had to run ran and passed. Checks that could not run are a
 failed build, never a warning to weigh against how long the checks take or what
 they need (a model, a display, a device). Never report such a build as passing,
 and never propose skipping them; never run checks nothing changed for either.
+The exception is a scenario the agent found this machine can't perform at all
+(`· elsewhere` in the output: it needs another platform, a system feature,
+hardware or a service): it doesn't fail the build, but say which scenarios
+are owed and what each needs, and that a build on such a machine performs them.
 
 When `ail.config.json` has no `run.app`, the build has a model work out how to
 start the app from the project, and saves what starts it. If the result says

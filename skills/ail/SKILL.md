@@ -131,6 +131,17 @@ passing, and never offer to skip checks because they are slow or need setup.
 Never run checks that nothing changed for, in CI or anywhere: a CI job of its
 own that runs every check, or a test task that runs them all, is wrong.
 
+**A scenario performed elsewhere.** The agent is told which machine it is on.
+A scenario this machine can't perform at all (it needs another platform, a
+system feature, hardware or a service the machine lacks) the agent leaves for
+elsewhere, saying what it needs; the node's other scenarios still run, and the
+build doesn't fail on it. The lock records it as owed, with the platforms that
+tried; the build output and the pull request's checks list it (⏭️) with what
+it needs. A build on a platform not yet tried performs the node again, and
+what held on any platform at the same spec counts as held, its screens kept.
+Tell the user which scenarios are owed and what each needs. Never leave a
+scenario for elsewhere because it is slow or hard to set up here.
+
 **A STOP question.** The compiler refused to guess. Answer the question in the
 spec (an example, a tie-break, or a `free` entry), then rebuild. Never answer
 it in code.

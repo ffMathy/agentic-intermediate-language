@@ -74,6 +74,10 @@ description links them at the pushed commit and GitHub shows them.
 8. Read the description back and check that every `<img>` tag of the checks
    is there, and that every scenario of the checks is listed (each `README.md`
    link opens: it is linked at the commit that holds it).
+9. Scenarios the checks list as not performed (⏭️, with what each needs: a
+   platform, a system feature, hardware) are owed, not failed: no machine that
+   built them could perform them. Say so when you report the pull request,
+   and that a build on such a machine performs and commits them.
 
 Copy both sections whole: every line, the map's graph and links, and every
 `<img>` tag, each scenario's steps and test data included. Never shorten, summarize, redraw or rewrite them, and never

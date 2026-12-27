@@ -9,13 +9,17 @@
 // the windows open, and points at what it acts on (desktop.ts). The screen before each action is a
 // step, and the screen the agent decides on is the final one: both are saved,
 // so the proof shows how the agent got the app there, not only where it ended.
+// Time is ail's to move, where the app has a clock (clock.ts): it sets the time
+// a Given states before the agent starts, and lets the time a When states pass
+// when the agent asks, so no agent waits in real time.
 import { partPages } from "./parts.ts";
 import { createHash } from "node:crypto";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { afterCaptions, lastAction, shownWidth } from "./captions.ts";
 import { basename, join } from "node:path";
 import { specText, type AilNode } from "./parse.ts";
-import { ancestors, type Project } from "./project.ts";
+import { ancestors, type Project, type RunSpec } from "./project.ts";
+import { clockStep, fillClock, formatDuration, parseDuration, passVars, runClock, setVars } from "./clock.ts";
 import type { Provider } from "./providers/index.ts";
 import { loadPrompt } from "./verify.ts";
 import { desktopSurface } from "./desktop.ts";
@@ -26,7 +30,9 @@ export interface Task { title: string; text: string; /** The platforms (`process
 
 /** One action of the agent, as it answers. */
 export interface Action {
-  do: "click" | "fill" | "type" | "press" | "select" | "hover" | "scroll" | "drag" | "goto" | "wait" | "resize" | "done" | "stop" | "elsewhere";
+  do: "click" | "fill" | "type" | "press" | "select" | "hover" | "scroll" | "drag" | "goto" | "wait" | "pass" | "resize" | "done" | "stop" | "elsewhere";
+  /** With pass: how long to let pass on the app's clock, as "1 h" or "5 min" (or `ms`). */
+  duration?: string;
   role?: string; name?: string; text?: string; nth?: number;
   /** On a desktop: the point acted on, in pixels of the screenshot from its top left; a drag's end; the mouse button; a double click; how far to scroll (+ down). */
   x?: number; y?: number; toX?: number; toY?: number; button?: "left" | "right" | "middle"; double?: boolean; dy?: number;
@@ -123,6 +129,7 @@ export function describe(a: Action): string {
     case "hover": return `hover over${on}`;
     case "scroll": return a.dy !== undefined ? `scroll ${a.dy < 0 ? "up" : "down"}${on}` : `scroll to${on}`;
     case "goto": return `go to ${a.path ?? "/"}`;
+    case "pass": { const ms = passOf(a); return ms ? `let ${formatDuration(ms)} pass` : "let time pass"; }
     case "wait": return waitOf(a.ms) < (a.ms ?? 1000)
       ? `wait ${secs(waitOf(a.ms))}, not the ${secs(a.ms!)} asked for: a wait is at most ${secs(MAX_WAIT)}, so a longer one takes several`
       : `wait ${secs(waitOf(a.ms))}`;
@@ -135,6 +142,10 @@ const secs = (ms: number) => `${Math.round(ms / 100) / 10} s`;
 
 /** The longest one wait action lasts. */
 export const MAX_WAIT = 15000;
+/** How long a pass action lets pass, in ms: its `duration`, else its `ms`. */
+export const passOf = (a: Action): number | null =>
+  a.duration ? parseDuration(a.duration) : typeof a.ms === "number" && a.ms > 0 ? Math.round(a.ms) : null;
+
 /** How long a wait action of `ms` lasts. */
 export const waitOf = (ms?: number) => Math.min(Math.max(ms ?? 1000, 0), MAX_WAIT);
 
@@ -236,7 +247,7 @@ export async function browserSurface(browser: Browser, url: string, start: strin
 }
 
 /** The text that tells the agent what to prove, where, and what it did so far. */
-export function performTask(p: Project, n: AilNode, task: Task, url: string, at: string, history: string[], aria: string, page?: string, desktop?: Surface["desktop"]): string {
+export function performTask(p: Project, n: AilNode, task: Task, url: string, at: string, history: string[], aria: string, page?: string, desktop?: Surface["desktop"], run?: RunSpec): string {
   const chain = ancestors(p, n.name).map((a) => a.name);
   const users = p.ordered.filter((u) => u.uses.includes(n.name) || u.children.includes(n.name)).map((u) => u.name);
   return [
@@ -263,6 +274,13 @@ export function performTask(p: Project, n: AilNode, task: Task, url: string, at:
       `## The app`,
       `It runs at ${url}. The page now open is ${at}.`,
     ]),
+    ...(run?.notes?.trim() ? ["", "## How this app is worked", "What its harness gives you beyond its screens, as the project says:", run.notes.trim()] : []),
+    "",
+    "## Time",
+    ...(run?.clock?.pass || run?.clock?.set ? [
+      ...(run.clock.set ? ["ail sets this app's clock for a step like \"Given the time is 02:46\": done before you started, as what you did so far says. Never set it through the app yourself."] : []),
+      ...(run.clock.pass ? ["ail lets time pass on this app's clock at once, with every alarm and job it would run on the way. Where the scenario says time passes (\"When 1 h passes\", \"an hour later\", \"after 20 minutes\"), answer `{\"do\": \"pass\", \"duration\": \"1 h\"}` at that point. Never wait in real time for it."] : []),
+    ] : [`This app's clock is not ail's to move: it runs in real time, and a wait lasts at most ${secs(MAX_WAIT)} (a few in a row wait a little longer). A scenario that needs minutes or hours to pass can't be performed here: answer \`stop\` and say so.`]),
     "",
     "## This machine",
     `${platformName()} (${process.arch}). A scenario that needs another platform, or a system feature, hardware or service this machine lacks, is answered with \`elsewhere\`.`,
@@ -287,7 +305,11 @@ export function performTask(p: Project, n: AilNode, task: Task, url: string, at:
 const sig = (png: Buffer) => createHash("sha256").update(png).digest("hex");
 
 /** Where to perform: a browser and the app's URL, or a desktop app's display (its app already started there). */
-export interface PerformWhere { browser?: Browser; url?: string; display?: string; actions?: number }
+export interface PerformWhere {
+  browser?: Browser; url?: string; display?: string; actions?: number;
+  /** The run spec the app was started with, its env, and its name in the config: its notes and clock. */
+  run?: { name: string; spec: RunSpec; env: Record<string, string> };
+}
 
 /**
  * Perform one task: in a fresh browser context from the app's start page, or on the desktop app's display as the app
@@ -305,21 +327,42 @@ export async function performScenario(p: Project, n: AilNode, task: Task, opts: 
   const steps: PerformedStep[] = [];
   const typed: string[] = [];
   const trace: Action[] = [];
+  // A scenario whose clock ail moved is never replayed: a replay can't move it.
+  let clocked = false;
   const run = (r: Omit<ScenarioRun, "title" | "text">) => {
     const data = [...new Set([...typed, ...(r.data ?? [])])];
-    return { ...r, title: task.title, text: task.text, ...(data.length ? { data } : {}), ...(trace.length && !surface.desktop ? { trace } : {}) };
+    return { ...r, title: task.title, text: task.text, ...(data.length ? { data } : {}), ...(trace.length && !surface.desktop && !clocked ? { trace } : {}) };
+  };
+  const spec = opts.run?.spec;
+  const clockCmd = (which: "set" | "pass", vars: Record<string, string | number>) => {
+    const r = runClock(p, spec!, opts.run!.env, fillClock(spec!.clock![which]!, vars));
+    clocked = true;
+    return r;
   };
   const system = loadPrompt("perform-scenario") + (surface.desktop ? `\n\n${loadPrompt("perform-desktop")}` : "");
   let last: string | null = null, unread = 0;
   let watched: PerformedStep[] = [];
   try {
+    // The times its Given sets, set by ail before the agent starts.
+    if (spec?.clock?.set) {
+      for (const line of task.text.split("\n").slice(1)) {
+        if (/^\s*When\b/i.test(line)) break;
+        const step = clockStep(line);
+        if (!step || !("set" in step)) continue;
+        const vars = setVars(step.set);
+        const r = clockCmd("set", vars);
+        if (!r.ok) return run({ ok: false, why: `setting the app's clock to ${vars.time} failed (run.${opts.run!.name}.clock.set): ${r.output}`, final: null, steps });
+        history.push(`ail set the app's clock to ${vars.time}, for "${step.text}" → done`);
+        opts.log?.(`  ${n.name} · ${task.title}: the clock set to ${vars.time}`);
+      }
+    }
     const max = actionsOf(opts.actions);
     for (let turn = 0; turn < max; turn++) {
       await surface.settle();
       const png = await surface.shot();
       const reply = await opts.provider.complete({
         system,
-        prompt: performTask(p, n, task, url, surface.where(), history, await surface.read(), opts.page && start, surface.desktop),
+        prompt: performTask(p, n, task, url, surface.where(), history, await surface.read(), opts.page && start, surface.desktop, spec),
         images: [
           ...watched.map((w, k) => ({ label: `Watched screen ${k + 1}: ${w.action}`, mediaType: "image/png" as const, data: w.png.toString("base64") })),
           { label: "The screen now", mediaType: "image/png", data: png.toString("base64") },
@@ -355,8 +398,15 @@ export async function performScenario(p: Project, n: AilNode, task: Task, opts: 
       if (s !== last) { steps.push({ action: label, png }); last = s; }
       else if (steps.length) steps.at(-1)!.action = label;
       let result: string;
-      try { result = await surface.act(a); }
-      catch (e) { result = `failed: ${(e as Error).message.split("\n")[0]}`; }
+      if (a.do === "pass") {
+        const ms = passOf(a);
+        if (!spec?.clock?.pass) result = `failed: this app's clock is not ail's to move (no run.${opts.run?.name ?? "app"}.clock.pass)`;
+        else if (!ms) result = `failed: give how long, as "duration": "1 h" or "5 min"`;
+        else { const r = clockCmd("pass", passVars(ms)); result = r.ok ? "done" : `failed: ${r.output.split("\n")[0]}`; }
+      } else {
+        try { result = await surface.act(a); }
+        catch (e) { result = `failed: ${(e as Error).message.split("\n")[0]}`; }
+      }
       // What worked is what a replay does again; what failed changed nothing.
       if (!result.startsWith("failed")) { const { note: _n, why: _w, ...done } = a; trace.push(done); }
       if (a.watch && a.watch > 0 && !result.startsWith("failed")) {

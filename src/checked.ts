@@ -8,7 +8,10 @@
 // a change to how it works runs its checks, not those of every node above it.
 // A node an agent verifies is the exception: the agent performs its scenarios
 // in the whole running app, so its key also holds the keys of the nodes it
-// uses, directly or not. The project's documentation reaches nothing. When a node's checks
+// uses, directly or not. The project's documentation reaches nothing, and nor does the harness
+// that starts and drives the app for agents (harness.ts): the config's `run` and the files its
+// `harness` globs name. Its smoke check proves it; without one, a change to it reaches the nodes
+// an agent performs in it, and only those. When a node's checks
 // pass, the build records its key in the lock, with the names of the tests that
 // passed; a later build runs that node's checks again only once its key differs.
 // The lock is committed, so a clone, a teammate and CI agree on what is checked.
@@ -20,6 +23,7 @@ import { checkSpecHash, specHash, specHashV2 } from "./hash.ts";
 import { lockPath, readLock, writeLock, type Lock } from "./lock.ts";
 import type { AilNode } from "./parse.ts";
 import { agentVerified, dependencies, type Project } from "./project.ts";
+import { BUILD_APPS, configForNodes, harnessKeys, harnessOf, smoked } from "./harness.ts";
 
 /** A platform (\`process.platform\`) as people name it: the one this runs on unless given. */
 export const platformName = (platform: string = process.platform) =>
@@ -60,16 +64,26 @@ const contents = (p: Project, rel: string): Buffer | string => {
 
 /**
  * Every node's key, or null when there is no way to know what changed (not a git repository): then every check runs,
- * and none is recorded.
+ * and none is recorded. `beforeHarness` keys them as an ail before the harness did (harness files and the config's
+ * `run` reaching every node), to recognise what it recorded.
  */
-export function checkKeys(p: Project, spec: (p: Project, n: AilNode) => string = specHash): Map<string, string> | null {
+export function checkKeys(p: Project, spec: (p: Project, n: AilNode) => string = specHash, beforeHarness = false): Map<string, string> | null {
   const files = projectFiles(p);
   if (!files) return null;
   const owned = nodeFiles(p);
   const ignored = reachesNoNode(p);
+  const harness = harnessOf(p);
   const shared: (string | Buffer)[] = ["ail-checked-v2"];
-  for (const f of files) if (!owned.has(f) && !ignored(f)) shared.push(f, contents(p, f));
+  for (const f of files) {
+    if (owned.has(f) || ignored(f)) continue;
+    if (beforeHarness) { shared.push(f, contents(p, f)); continue; }
+    if (harness(f).length) continue;
+    shared.push(f, f === "ail.config.json" ? configForNodes(p) : contents(p, f));
+  }
   const everything = hashOf(shared);
+  // A harness with no smoke check is checked only by the agents that perform in it: it reaches their nodes' keys.
+  const unsmoked = beforeHarness ? [] : [...(harnessKeys(p, files) ?? [])]
+    .filter(([name]) => (BUILD_APPS as readonly string[]).includes(name) && !smoked(p.config.run?.[name])).map(([name, k]) => `harness:${name}=${k}`);
   const own = new Map<string, string[]>();
   for (const [f, nodes] of owned) if (!ignored(f)) for (const node of nodes) (own.get(node) ?? own.set(node, []).get(node)!).push(f);
 
@@ -84,7 +98,7 @@ export function checkKeys(p: Project, spec: (p: Project, n: AilNode) => string =
     if (visiting.has(name)) return "cycle";
     visiting.add(name);
     const mine = (own.get(name) ?? []).sort().flatMap((f) => [f, contents(p, f)]);
-    const deps = agentVerified(n) ? [...dependencies(p, name)].sort().map((u) => `${u}=${keyOf(u)}`) : [];
+    const deps = agentVerified(n) ? [...[...dependencies(p, name)].sort().map((u) => `${u}=${keyOf(u)}`), ...unsmoked] : [];
     const key = hashOf([everything, checkSpecHash(p, n, spec), ...mine, ...deps]);
     visiting.delete(name);
     keys.set(name, key);
@@ -118,6 +132,19 @@ export function mergeChecked(before: CheckedEntry | undefined, now: CheckedEntry
 }
 
 /**
+ * Each node's key as earlier ails computed it, computed only when asked for: the reasons and level counting as
+ * behaviour, and the harness reaching every node.
+ */
+export function earlierKeys(p: Project): () => Map<string, string>[] {
+  let maps: Map<string, string>[] | undefined;
+  return () => maps ??= [checkKeys(p, specHashV2), checkKeys(p, specHash, true), checkKeys(p, specHashV2, true)].filter((m): m is Map<string, string> => !!m);
+}
+
+/** Whether `recorded` is `node`'s key as an earlier ail computed it. */
+const earlierKey = (earlier: () => Map<string, string>[], node: string, recorded: string | undefined) =>
+  recorded !== undefined && earlier().some((m) => m.get(node) === recorded);
+
+/**
  * Bring the keys an earlier ail recorded for checks that passed up to date: a node whose recorded key is its key as an
  * earlier ail computed it (the reasons and level counted as behaviour then) passed for what it is now. Upgrading ail
  * runs no check again. Returns the nodes brought up to date.
@@ -128,9 +155,8 @@ export function upgradeChecked(p: Project, keys: Map<string, string>): string[] 
   if (!checked) return [];
   const stale = [...keys].filter(([node, key]) => checked[node] && checked[node]!.key !== key);
   if (!stale.length) return [];
-  const earlier = checkKeys(p, specHashV2);
-  if (!earlier) return [];
-  const upgraded = stale.filter(([node]) => checked[node]!.key === earlier.get(node));
+  const earlier = earlierKeys(p);
+  const upgraded = stale.filter(([node]) => earlierKey(earlier, node, checked[node]!.key));
   for (const [node, key] of upgraded) checked[node]!.key = key;
   if (upgraded.length) writeLock(p, lock);
   return upgraded.map(([node]) => node);
@@ -147,14 +173,13 @@ export interface Owed { node: string; why: "never checked" | "changed since its 
 export function owedChecks(p: Project, keys: Map<string, string> | null = checkKeys(p)): Owed[] | null {
   if (!keys) return null;
   const checked = readLock(p).checked ?? {};
-  let earlier: Map<string, string> | null | undefined;
+  const earlier = earlierKeys(p);
   const owed: Owed[] = [];
   for (const [node, key] of keys) {
     const e = checked[node];
     if (!e) { owed.push({ node, why: "never checked" }); continue; }
     if (e.key === key) continue;
-    earlier ??= checkKeys(p, specHashV2);
-    if (e.key !== earlier?.get(node)) owed.push({ node, why: "changed since its checks passed" });
+    if (!earlierKey(earlier, node, e.key)) owed.push({ node, why: "changed since its checks passed" });
   }
   return owed;
 }
@@ -175,13 +200,12 @@ export function recheckedSince(p: Project, ref: string, keys: Map<string, string
   let base: Lock["checked"] = {};
   if (shown.exitCode === 0) { try { base = (JSON.parse(shown.stdout.toString()) as Lock).checked ?? {}; } catch { base = {}; } }
   const now = readLock(p).checked ?? {};
-  let earlier: Map<string, string> | null | undefined;
+  const earlier = earlierKeys(p);
   const out: string[] = [];
   for (const [node, key] of keys) {
     const e = now[node];
     if (!e) continue;
-    earlier ??= checkKeys(p, specHashV2);
-    const current = (k: string | undefined) => k !== undefined && (k === key || k === earlier?.get(node));
+    const current = (k: string | undefined) => k !== undefined && (k === key || earlierKey(earlier, node, k));
     if (!current(e.key)) continue;
     if (!current(base?.[node]?.key)) out.push(node);
   }

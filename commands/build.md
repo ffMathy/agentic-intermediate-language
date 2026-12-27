@@ -50,7 +50,15 @@ data every scenario needs, created through the app's own API, never directly
 in its database, as `/ail:adopt` describes, and, for a web app, the URL the
 agent opens it at (`ready`, or `url`); an app with no URL is a desktop app,
 performed on an X display (`display`, or one ail starts). Data for a single scenario comes from its Given, and the
-agent creates it through the app. If it can't run locally yet, make it possible. Then
+agent creates it through the app. What the harness around the app gives an
+agent beyond its screens (a panel that sets data up, a clock) goes in `notes`,
+which every agent reads; `clock` (`set` and `pass` commands) lets ail set the
+time and let time pass for a scenario's `Given the time is …` and `When 1 h
+passes`; `harness` names the files that start and drive the app, and `smoke`
+a command that checks them without a model, run before any agent starts. A
+`✗ harness` line means that check failed: fix the harness before anything
+else. A `! harness` line means the harness changed since its check passed:
+`ail build` runs it, with no model. If it can't run locally yet, make it possible. Then
 build again. For an adopted app that ail
 hasn't rebuilt yet, `run.app` is the same as `run.legacy` (`ail_adopt` records
 it). Parts (nodes that take props) are performed in the app, or on the parts

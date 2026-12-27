@@ -23,6 +23,8 @@ export interface Lock {
   version: 1; nodes: Record<string, LockEntry>; glue: Record<string, string>;
   /** Each node's last passing checks (checked.ts): its checks run again only once what they test changed. */
   checked?: Record<string, CheckedEntry>;
+  /** Each harness's key when its smoke check last passed (harness.ts): it runs again only once the harness changed. */
+  harness?: Record<string, string>;
 }
 
 export const lockPath = (p: Project) => join(p.root, p.config.lockFile ?? "ail.lock.json");
@@ -39,6 +41,7 @@ export function writeLock(p: Project, lock: Lock) {
     nodes: Object.fromEntries(Object.entries(lock.nodes).sort(([a], [b]) => a.localeCompare(b))),
     glue: Object.fromEntries(Object.entries(lock.glue).sort(([a], [b]) => a.localeCompare(b))),
     ...(lock.checked && Object.keys(lock.checked).length ? { checked: Object.fromEntries(Object.entries(lock.checked).sort(([a], [b]) => a.localeCompare(b))) } : {}),
+    ...(lock.harness && Object.keys(lock.harness).length ? { harness: Object.fromEntries(Object.entries(lock.harness).sort(([a], [b]) => a.localeCompare(b))) } : {}),
   };
   writeFileSync(lockPath(p), JSON.stringify(sorted, null, 2) + "\n");
 }

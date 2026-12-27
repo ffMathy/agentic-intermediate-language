@@ -3,7 +3,15 @@ import { posix } from "node:path";
 import { specFilesIn, specModuleProjects } from "./compile.ts";
 import { itemsOf, levelLabel, LEVELS, NODE_SECTIONS, sectionLines, stripComment, type AilNode, type Level } from "./parse.ts";
 import { isPart } from "./parts.ts";
-import { ancestors, dependencies, descendants, isCompilable, isExisting, kebab, modulePath, PATH_PLACEHOLDERS, SHOTS, type Project } from "./project.ts";
+import { agentVerified, ancestors, dependencies, descendants, isCompilable, isExisting, kebab, modulePath, PATH_PLACEHOLDERS, SHOTS, type Project } from "./project.ts";
+import { clockStep, formatDuration } from "./clock.ts";
+import { MAX_WAIT } from "./perform.ts";
+
+/**
+ * A decision that states a rule with numbers: a length of time, an amount, a share, a threshold. Such a rule has
+ * cases at its edges that a screen's scenarios rarely all show.
+ */
+const NUMBER_RULE = /\b\d+(?:\.\d+)?\s*(?:ms|s|secs?|seconds?|min|mins|minutes?|h|hrs?|hours?|days?|weeks?|months?|%|ml|kg|g|entries|items|times|steps?)\b|\b(?:under|over|at least|at most|more than|fewer than|less than|within|rounded (?:up |down )?to)\s+\d/i;
 
 export type Severity = "error" | "warning";
 export interface Diagnostic { severity: Severity; code: string; message: string; node?: string; file: string; line: number }
@@ -256,6 +264,27 @@ export function lint(p: Project): Diagnostic[] {
       }
     }
 
+    // --- what an agent checks -------------------------------------------------
+    if (agentVerified(n)) {
+      const runs = Object.entries(p.config.run ?? {});
+      const clockOf = (which: "set" | "pass") => runs.some(([, r]) => r.clock?.[which]?.trim());
+      for (const sc of n.scenarios) for (const [i, line] of sc.steps.entries()) {
+        const step = clockStep(line);
+        if (!step) continue;
+        if ("set" in step && !clockOf("set"))
+          push("warning", "no-clock", n, `"${line}" sets the time, but no run spec in ail.config.json has a clock.set: an agent can't set it through the app, so the scenario starts at whatever time it is. Give the app a clock (run.app.clock.set) that ail sets before the agent starts`, sc.line + i + 1);
+        // A moment an agent can wait out is no matter; longer, and it can't perform the scenario at all.
+        if ("pass" in step && step.pass > MAX_WAIT && !clockOf("pass"))
+          push("warning", "no-clock", n, `"${line}" lets ${formatDuration(step.pass)} pass, but no run spec in ail.config.json has a clock.pass: an agent waits at most ${MAX_WAIT / 1000} s at a time, so it can't perform this. Give the app a clock (run.app.clock.pass), or state the rule behind it as an \`fn\` node with examples, which checks every case in seconds`, sc.line + i + 1);
+      }
+      // A rule with numbers, decided where only an agent checks it: its edges are checked by whatever cases the
+      // scenarios happen to show, slowly. As an fn node with examples, every case is checked, in seconds.
+      const usesRule = n.uses.some((u) => { const k = p.nodes.get(u)?.kind; return k === "fn" || k === "data"; });
+      const numbered = n.decisions.find((dec) => NUMBER_RULE.test(dec.what.replace(/"[^"]*"/g, "")));
+      if (numbered && !usesRule)
+        push("warning", "rule-in-agent-check", n, `"${numbered.what.length > 80 ? numbered.what.slice(0, 79) + "…" : numbered.what}" states a rule with numbers, and only an agent checks ${n.name}, through the cases its scenarios show. State the rule as an \`fn\` node with examples (every edge checked in seconds, with no app), and have ${n.name} use it`, numbered.line);
+    }
+
     // --- executable checks ------------------------------------------------
     for (const e of n.examples) if (!e.expected) push("error", "example-syntax", n, `example "${e.expr}" needs "=> expected"`, e.line);
     for (const dec of n.decisions) if (!dec.because) push("warning", "decision-without-because", n, `decision "${dec.what}" has no \`because\``, dec.line);
@@ -270,6 +299,11 @@ export function lint(p: Project): Diagnostic[] {
       push("warning", "no-entry-path", n, `${n.name} has an entry but the target has no path.system, so no entry module will be built`);
     if (n.kind === "system" && n.entry && !p.nodes.has(n.entry)) push("error", "unknown-node", n, `entry "${n.entry}" is not defined`);
   }
+
+  // --- the harness -----------------------------------------------------------
+  for (const [name, r] of Object.entries(p.config.run ?? {}))
+    if (r.harness?.length && !r.smoke?.trim())
+      push("warning", "harness-without-smoke", null, `run.${name} names a harness but no smoke check: a change to it owes the checks of every node an agent performs in ${name}. Give it a \`smoke\` command that drives the harness without a model, and a change to the harness owes only that`, 1, "ail.config.json");
 
   // --- cycles in uses --------------------------------------------------------
   const state = new Map<string, number>();

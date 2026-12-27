@@ -20,7 +20,8 @@ import { changedSinceChecked, checkKeys, formatOwedChecks, mergeChecked, owedChe
 import { foreignChecks, unverified, type AgentVerdicts } from "./verify.ts";
 import { buildHead, lastReportPath, writeReport, type BuildReport } from "./report.ts";
 import { affectedNodes, formatAffected } from "./affected.ts";
-import { verifyByAgent } from "./agent.ts";
+import { smokeOnly, verifyByAgent } from "./agent.ts";
+import { BUILD_APPS, formatOwedHarness, owedHarness } from "./harness.ts";
 import { mapLimit } from "./compile.ts";
 
 export interface BuildOptions {
@@ -170,9 +171,15 @@ export async function build(p: Project, o: BuildOptions = {}): Promise<BuildResu
     for (const g of writeGlue(p)) log(`glue: wrote ${g}`);
   }
 
+  // A harness changed with no node to perform in it: its smoke check runs alone, with no model. One that started for
+  // agents above was checked before they did.
+  const harnessFailed = new Map<string, string>();
+  const smokeOwed = owedHarness(p).filter((h) => (BUILD_APPS as readonly string[]).includes(h.app)).map((h) => h.app);
+  if (smokeOwed.length && !agentError) for (const [app, why] of await smokeOnly(p, smokeOwed, log)) harnessFailed.set(app, why);
+
   const keys = checkKeys(p);
   const report = runCheck(p, names, { scope, agent: verdicts });
-  let ok = report.ok && out.every((x) => x.status === "fresh" || x.status === "compiled");
+  let ok = report.ok && out.every((x) => x.status === "fresh" || x.status === "compiled") && !harnessFailed.size;
   const icon = { fresh: "✓", compiled: "✓", stopped: "?", failed: "✗", skipped: "…" };
   // A `why` changed above nodes it did not rebuild: said once, since their code still does what the spec says.
   const intent = intentChanged(p).filter((n) => !out.some((x) => x.node === n && x.status === "compiled"));
@@ -182,6 +189,7 @@ export async function build(p: Project, o: BuildOptions = {}): Promise<BuildResu
     [affected && formatAffected(affected), formatChanged(scope.length, shown.length, !!o.force || !keysBefore), formatCheck(report)].filter(Boolean).join("\n"),
   ];
   if (agentError) sections.push(`✗ app      no agent could perform the scenarios: ${agentError}`);
+  for (const [app, why] of harnessFailed) sections.push(`✗ harness  run.${app}: ${why}`);
   if (unjudged.size) sections.push(`! look     not compared with their look (--no-look), so not recorded as passed: ${[...unjudged].join(", ")}`);
   if (o.samples && o.samples > 0) {
     const reports = [];
@@ -203,6 +211,8 @@ export async function build(p: Project, o: BuildOptions = {}): Promise<BuildResu
   }
   const owed = formatOwed(p);
   if (owed) sections.push(owed);
+  const harnessOwed = formatOwedHarness(owedHarness(p).filter((h) => !harnessFailed.has(h.app)));
+  if (harnessOwed) sections.push(harnessOwed);
   const text = sections.filter(Boolean).join("\n\n");
   // Saved for `ail show checks`, which puts them in a pull request's description.
   const saved: BuildReport = { ok, check: report, text, affected, carried, ...head };

@@ -42,6 +42,35 @@ export interface RunSpec {
   seed?: string;
   /** Seconds the seed may take (default 120). */
   seedTimeout?: number;
+  /**
+   * What an agent should know to work this app beyond its screens: the controls its harness adds (a panel that sets
+   * data up, a button that lets time pass), how to set up what a Given often needs, what never to do. Each agent that
+   * performs a scenario in it reads this.
+   */
+  notes?: string;
+  /**
+   * How ail sets the app's clock, for a scenario's clock steps (`Given the time is 02:46`, `When 1 h passes`): ail
+   * carries them out with these shell commands, from `cwd`, so that no agent waits in real time. `set` is run before the
+   * agent starts, with `{date}` (YYYY-MM-DD), `{clock}` (HH:MM, 24-hour) and `{time}` ("{date} {clock}") filled in;
+   * `pass` lets time pass, with `{ms}`, `{seconds}` and `{minutes}` (whole, rounded up) filled in.
+   */
+  clock?: { set?: string; pass?: string };
+  /**
+   * Globs of the files that start and drive the app for agents, and no node owns: its launch scripts, the test
+   * doubles it runs on, the window it is shown in. Together with this run spec they are the harness. A change to them
+   * reaches no node's checks: the `smoke` check runs again instead, or, without one, the checks of the nodes an agent
+   * performs in it.
+   */
+  harness?: string[];
+  /**
+   * Shell command, from `cwd`, run once the app is ready and before any agent performs in it, with the app's env (and
+   * DISPLAY for a desktop app): it drives the harness without a model and exits 0 when the harness works. It runs
+   * whenever the app is started for agents, and on its own when only the harness changed. A failure stops the run
+   * before any agent starts.
+   */
+  smoke?: string;
+  /** Seconds the smoke check may take (default 600). */
+  smokeTimeout?: number;
 }
 
 export interface Config {

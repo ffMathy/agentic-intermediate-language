@@ -186,7 +186,19 @@ slug>`, set up as the Given says. The compiler writes each part's stage
 (`path.stage`) and the parts site's entry (`path.parts`) like any code; write
 the part's scenarios about its props, never about a page that happens to use
 it.
-Rules, reducers and other nodes with no look keep derived checks. A screen
+Rules, reducers and other nodes with no look keep derived checks. Put every
+rule a person states with numbers (a threshold, a rounding, a limit, how long
+something lasts) in an `fn` node with examples, even when a screen shows it,
+and have the screen's node `use` it: its edges are then checked in seconds,
+where an agent would only see the cases its scenarios happen to show, slowly
+(lint: `rule-in-agent-check`). Move time in a scenario with ail's own steps,
+`Given the time is 02:46` and `When 1 h passes`, which ail carries out with
+the app's `run.app.clock` commands; never have an agent wait for time to pass.
+Build the harness first: give `run.app` a `smoke` command that drives the
+app without a model, and `harness` globs naming the scripts and test doubles
+it uses, so a fix to the harness owes that check alone, not every node's. Put
+what an agent needs to know about the harness (how to set data up, the
+clock) in `run.app.notes`, which every agent reads. A screen
 that is wrong while every check passes means the `look` is missing something. On pull requests, you put the screenshots in
 the description yourself (the `pull-request` skill).
 

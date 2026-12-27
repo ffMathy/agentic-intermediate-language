@@ -10,7 +10,10 @@
 // the page) can reach anything, so it affects every node. Code written by hand
 // belongs to the nodes whose `sources` name it, the spec module to the nodes
 // whose code imports it, and a project's documentation (its README, licence,
-// changelog) reaches no node.
+// changelog) reaches no node. Nor does the harness that starts and drives the app
+// for agents (harness.ts): the config's `run` and the files its `harness` globs
+// name. Its smoke check runs again instead, or, for a harness without one, the
+// checks of the nodes an agent performs in it.
 import { basename, dirname, posix, relative } from "node:path";
 import { behaviourOf, contractOf } from "./hash.ts";
 import { checkInputs } from "./inputs.ts";
@@ -24,6 +27,7 @@ import { derivedCheckFile } from "./verify.ts";
 import { replayOf } from "./replay-path.ts";
 import { ownFiles } from "./parts.ts";
 import { existsSync, readFileSync } from "node:fs";
+import { BUILD_APPS, harnessOf, smoked, stableJson } from "./harness.ts";
 
 export interface Affected {
   since: string;
@@ -31,6 +35,24 @@ export interface Affected {
   nodes: string[];
   /** Why the change reaches everything, when it does: the files no one node owns. */
   everything?: string[];
+  /** The run specs (`run.<name>`) whose harness changed: their smoke check runs again. */
+  harness?: string[];
+}
+
+/**
+ * What changed in ail.config.json since `ref`: whether anything outside `run` did (which reaches every node), and
+ * which run specs did.
+ */
+function configChange(p: Project, ref: string): { outside: boolean; apps: string[] } {
+  const shown = Bun.spawnSync(["git", "show", `${ref}:./ail.config.json`], { cwd: p.root, stdout: "pipe", stderr: "pipe" });
+  const now = (() => { try { return JSON.parse(readFileSync(`${p.root}/ail.config.json`, "utf8")); } catch { return null; } })();
+  let before: Record<string, unknown> | null = null;
+  if (shown.exitCode === 0) { try { before = JSON.parse(shown.stdout.toString()); } catch { before = null; } }
+  if (!before || !now) return { outside: true, apps: [] };
+  const { run: runBefore = {}, ...restBefore } = before as { run?: Record<string, unknown> };
+  const { run: runNow = {}, ...restNow } = now as { run?: Record<string, unknown> };
+  const apps = [...new Set([...Object.keys(runBefore), ...Object.keys(runNow)])].filter((k) => stableJson(runBefore[k]) !== stableJson(runNow[k]));
+  return { outside: stableJson(restBefore) !== stableJson(restNow), apps };
 }
 
 /** Files of the project that differ from `ref`, committed or not (untracked ones included), relative to its root. */
@@ -131,24 +153,43 @@ export function affectedNodes(p: Project, since: string): Affected {
   for (const n of p.ordered) if (!direct.has(n.name) && before.has(n.name) && checkInputs(p, n, shared) !== checkInputs(p, n)) direct.add(n.name);
   const ignored = reachesNoNode(p);
   const owners = nodeFiles(p);
+  const harnessFile = harnessOf(p);
   const everything: string[] = [];
+  const harness = new Set<string>();
   for (const f of changedFiles(p, since)) {
     if (ignored(f)) continue;
     const ns = owners.get(f);
-    if (ns) for (const n of ns) direct.add(n); else everything.push(f);
+    if (ns) { for (const n of ns) direct.add(n); continue; }
+    const of = harnessFile(f);
+    if (of.length) { for (const h of of) harness.add(h); continue; }
+    if (f === "ail.config.json") {
+      const c = configChange(p, since);
+      for (const h of c.apps) harness.add(h);
+      if (!c.outside) continue;
+    }
+    everything.push(f);
   }
-  if (everything.length) return { since, nodes: p.ordered.map((n) => n.name), everything };
+  const changedHarness = harness.size ? { harness: [...harness].sort() } : {};
+  if (everything.length) return { since, nodes: p.ordered.map((n) => n.name), everything, ...changedHarness };
+  // A harness with no smoke check is checked by the agents that perform in it.
+  if ([...harness].some((h) => (BUILD_APPS as readonly string[]).includes(h) && !smoked(p.config.run?.[h])))
+    for (const n of p.ordered) if (agentVerified(n)) direct.add(n.name);
   const all = new Set(direct);
   // A changed contract reaches the nodes that use it; nothing above them, since their own contracts stand.
   const contracts = changed.filter((name) => contractOf(before.get(name)!) !== contractOf(p.nodes.get(name)!));
   for (const n of p.ordered) if (n.uses.some((u) => contracts.includes(u))) all.add(n.name);
   // An agent performs a node's scenarios in the whole app: anything it uses, directly or not, reaches it.
   for (const n of p.ordered) if (agentVerified(n) && [...dependencies(p, n.name)].some((d) => all.has(d))) all.add(n.name);
-  return { since, nodes: p.ordered.filter((n) => all.has(n.name)).map((n) => n.name) };
+  return { since, nodes: p.ordered.filter((n) => all.has(n.name)).map((n) => n.name), ...changedHarness };
 }
 
 /** One line on what a build's checks cover. */
 export function formatAffected(a: Affected): string {
+  const harness = a.harness?.length ? `\n· harness  ${a.harness.map((h) => `run.${h}`).join(", ")} changed since ${a.since}: no node's checks, but its smoke check (or, without one, the nodes an agent performs in it)` : "";
+  return formatReach(a) + harness;
+}
+
+function formatReach(a: Affected): string {
   if (a.everything) return `· checks  everything: since ${a.since}, ${a.everything.slice(0, 3).join(", ")}${a.everything.length > 3 ? ` and ${a.everything.length - 3} more` : ""} changed, which no one node owns`;
   if (!a.nodes.length) return `· checks  none needed: nothing changed since ${a.since} reaches a node`;
   return `· checks  only what changed since ${a.since} reaches: ${a.nodes.length} node(s)`;

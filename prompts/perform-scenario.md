@@ -44,6 +44,7 @@ visible `text`. `note` is a short reminder to yourself, shown next turn.
     {"do": "scroll", "role": "heading", "name": "One spec, four readers"}
     {"do": "goto", "path": "/settings"}
     {"do": "wait", "ms": 1000}
+    {"do": "pass", "duration": "1 h"}
     {"do": "resize", "width": 375, "height": 740}
     {"do": "click", "role": "button", "name": "Watch", "watch": 3000, "every": 500}
     {"do": "done", "pass": true, "why": "The status says \"X wins!\" and the top row is highlighted.", "data": ["a game where X took the top row while O took the middle left and the centre"]}
@@ -53,6 +54,12 @@ visible `text`. `note` is a short reminder to yourself, shown next turn.
 
 `resize` sets the window's size, for a Given about a screen size (a phone is
 375 wide); the screens after it are that size.
+
+`pass` lets time pass on the app's clock at once, where ail moves it ("Time"
+says whether it does): use it where the scenario says time passes, never a
+`wait`. A Given that sets the time ("Given the time is 02:46") is done before
+you start, by ail. "How this app is worked", when it is there, says what the
+app's harness gives you beyond its screens: use it to set the Given up.
 
 `watch` (with any action) keeps looking for that many milliseconds after it, a
 screen every `every` milliseconds, and shows you those screens next turn: use

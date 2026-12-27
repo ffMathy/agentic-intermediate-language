@@ -44,7 +44,8 @@ const HELP = `ail — write the spec, let agents build the code.
                         --app NAME    another entry of run
                         --model M     the model the agent runs on
   ail owed              Without a model: the nodes whose checks haven't passed for what
-                        they are now, and whether every node is built from its spec.
+                        they are now, whether every node is built from its spec, and
+                        each harness changed since its smoke check passed.
                         Exits 1 when any is owed: for CI, which runs no check itself but
                         fails when one is owed (say, after a merge brought in a change).
   ail show [what]       The tree (default), a <Node>, changes [--since <ref>], map, or checks [--links].
@@ -141,9 +142,12 @@ async function main(argv: string[]): Promise<number> {
       const unbuilt = plan(p).filter((e) => e.status !== "fresh");
       const owed = owedChecks(p);
       if (!owed) { console.error("ail owed: not a git repository, so what changed can't be known"); return 1; }
+      const { owedHarness, formatOwedHarness } = await import("./harness.ts");
+      const harness = owedHarness(p);
       const lines = [
         ...(unbuilt.length ? [`! build    ${unbuilt.length} node(s) not built from the current spec; \`ail build\` builds them`, ...unbuilt.map((e) => `    ${e.node}: ${e.reason || e.status}`)] : []),
         ...(owed.length ? [formatOwedChecks(owed)] : []),
+        ...(harness.length ? [formatOwedHarness(harness)] : []),
       ];
       console.log(lines.length ? lines.join("\n") : `✓ every node is built from its spec, and its checks passed for what it is now`);
       const { formatOwed } = await import("./build.ts");

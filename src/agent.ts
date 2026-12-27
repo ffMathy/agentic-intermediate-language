@@ -18,6 +18,7 @@ import { saveScreens, slugOf } from "./shots.ts";
 import type { AgentVerdicts, Check } from "./verify.ts";
 import { mapLimit } from "./compile.ts";
 import { appUrl, launchApp, type Launched } from "./launch.ts";
+import { harnessKeys, recordHarness, runSmoke, smoked } from "./harness.ts";
 
 export { appUrl };
 
@@ -28,8 +29,43 @@ export interface AgentRun {
   stops: Map<string, string>;
   /** What the agent found wrong with each node that failed, as feedback for a rebuild. */
   failures: Map<string, string>;
-  /** Why nothing could be performed (the app could not be started, no browser), if so. */
+  /** Why nothing could be performed (the app could not be started, its smoke check failed, no browser), if so. */
   error?: string;
+}
+
+/**
+ * Start the app, run its smoke check and record it when it passes. Throws when the app doesn't start or the check
+ * fails, having stopped it: no agent should start in a harness that doesn't work.
+ */
+async function startChecked(p: Project, name: string, opts: { provider?: Provider; log: (s: string) => void; what: string }): Promise<Launched> {
+  const app = await launchApp(p, name, opts);
+  if (!smoked(app.spec)) return app;
+  const r = runSmoke(p, app.spec, app.env, opts.log);
+  if (!r.ok) { app.stop(); throw new Error(`the smoke check of ${opts.what}'s harness (run.${name}.smoke) failed, so no agent performed in it:\n${r.output}`); }
+  opts.log(`${opts.what}: its harness works (smoke check passed)`);
+  return app;
+}
+
+/** Record the harness of each app whose smoke check passed, once it has stopped (writing the lock is a change to the project). */
+function recordSmoked(p: Project, names: string[]) {
+  const keys = harnessKeys(p);
+  for (const name of names) { const k = keys?.get(name); if (k && smoked(p.config.run?.[name])) recordHarness(p, name, k); }
+}
+
+/**
+ * Run the smoke check of each named app's harness on its own: start it, check it, stop it. For a build in which only
+ * the harness changed: no model and no agent are needed. Returns each failure.
+ */
+export async function smokeOnly(p: Project, names: string[], log: (s: string) => void = () => {}): Promise<Map<string, string>> {
+  const failed = new Map<string, string>();
+  const passed: string[] = [];
+  for (const name of names) {
+    const what = name === "parts" ? "the parts site" : name === "legacy" ? "the existing app" : "the app";
+    try { const app = await startChecked(p, name, { log, what }); app.stop(); passed.push(name); }
+    catch (e) { failed.set(name, (e as Error).message); }
+  }
+  recordSmoked(p, passed);
+  return failed;
 }
 
 /**
@@ -74,7 +110,7 @@ export async function verifyByAgent(p: Project, nodes: AilNode[], opts: {
   const sites: { name: string; what: string; nodes: AilNode[]; app: Launched }[] = [];
   const stopAll = () => { for (const s of sites) s.app.stop(); };
   for (const g of groups) {
-    try { sites.push({ ...g, app: await launchApp(p, g.name, { provider: opts.provider, log, what: g.what }) }); }
+    try { sites.push({ ...g, app: await startChecked(p, g.name, { provider: opts.provider, log, what: g.what }) }); }
     catch (e) {
       const problem = (e as Error).message;
       if (groups.length === 1) { stopAll(); return { ...run, error: problem }; }
@@ -105,7 +141,7 @@ export async function verifyByAgent(p: Project, nodes: AilNode[], opts: {
       try { replayed = await replayNode(p, n, site.app.url!, opts.provider, log); }
       catch (e) { log(`${n.name}: its replay could not run (${(e as Error).message}); an agent performs its scenarios`); }
     }
-    try { perf = await performNode(p, n, { provider: opts.provider, ...(site.app.url ? { browser: browser!, url: site.app.url } : { display: site.app.display }), actions: site.app.spec.actions, parts, log, replayed }); }
+    try { perf = await performNode(p, n, { provider: opts.provider, ...(site.app.url ? { browser: browser!, url: site.app.url } : { display: site.app.display }), actions: site.app.spec.actions, run: { name: site.name, spec: site.app.spec, env: site.app.env }, parts, log, replayed }); }
     catch (e) { run.verdicts.set(n.name, { kind: "tests", ok: false, severity: "error", detail: `the agent could not perform its scenarios: ${(e as Error).message}` }); return; }
     // Steps an agent took that passed write the replay again, so the next build replays them.
     if (replays && !perf.stop && perf.runs.some((r) => r.ok && r.trace?.length && !r.replayed)) {
@@ -136,5 +172,6 @@ export async function verifyByAgent(p: Project, nodes: AilNode[], opts: {
     rmSync(stage, { recursive: true, force: true });
   }
   for (const perf of done) saveScreens(p, p.nodes.get(perf.node)!, perf);
+  recordSmoked(p, sites.map((s) => s.name));
   return run;
 }

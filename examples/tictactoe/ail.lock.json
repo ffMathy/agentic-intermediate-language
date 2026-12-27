@@ -160,17 +160,17 @@
   },
   "checked": {
     "App": {
-      "key": "0b99cea987df617cadcbb525e7498df7ff80d9bfd9345d2c2f08549e8d8734fc",
+      "key": "bc78b9bd5e5e91314bbccb335a3819d7d67847667704f534537bb1a1a95641bc",
       "tests": [
         "switching to the demo",
         "switching back starts a new game"
       ]
     },
     "BoardKit": {
-      "key": "267bea6fd6813b65b74c4e910c84e608d0fca4b9d8a246657ba637e55408fb8f"
+      "key": "79ae0fdc400c215b813c3da7498d4045cbadacfa92335f74186a1dc7c1364f7a"
     },
     "BoardView": {
-      "key": "04becf2eb75f13a9e5a350d8d4f1165fd6f4f0768aad06d795a9cf23a28d29b1",
+      "key": "ad441592536b0ecd548e8992ad698657ddae20bb1bd7e2c2c26d234bb8c97b81",
       "tests": [
         "picking an empty square",
         "a taken square does nothing",
@@ -178,19 +178,19 @@
       ]
     },
     "Button": {
-      "key": "162b442a24884fa9d3b72cafe0b06d30c82b5532003c99afb7740c832cd057de",
+      "key": "f0a2be4ac5e116d72a5101643458baa33562640a8d42e9badefb68e117aa23aa",
       "tests": [
         "pressing"
       ]
     },
     "ChooseOpponent": {
-      "key": "91b9be85e6e5d71be79ef8f75c2256c76b97472c1e4408b39b475757e919ffd2",
+      "key": "07bfe501648705c5ea82cd38802663f275d9f50d985d5ef13e5c642571aa80f8",
       "tests": [
         "switching to the computer"
       ]
     },
     "ComputerPlayer": {
-      "key": "40707dc6d880abf67b8dae35c85bb0eb7c52607d97d937d5d0275f9e0dd26feb",
+      "key": "c33fda5a082b5f4fada905ec92e86bc7e68e44aedf80793a231a3efec3509e6b",
       "tests": [
         "ComputerPlayer example 1: choose(boardFrom(\"XX_/O__/___\")) => 2",
         "ComputerPlayer example 2: choose(boardFrom(\"OO_/XX_/X__\")) => 2",
@@ -200,10 +200,10 @@
       ]
     },
     "Engine": {
-      "key": "5659f89df22cbd74a234aef80f0e9269a35e176aa6f4ff02941777738177dcd6"
+      "key": "78ebb0ae9d8e6734178b0db6b9ffd2784070690b356200d02bf4de5ca210c2f5"
     },
     "GameReducer": {
-      "key": "8466a1e64b6688647e7fee3a0b9898c8914581f9a96c15f8d172510976009228",
+      "key": "d5b354ae9b1618d4b3800adb7eeca5b6ce12e375fd8e65a4b8cdb363ca76b244",
       "tests": [
         "GameReducer example 1: play([4]).board[4] => \"X\"",
         "GameReducer example 2: play([4]).next => \"O\"",
@@ -217,7 +217,7 @@
       ]
     },
     "GameState": {
-      "key": "79c3670a30d9575c7ee35558dd5e8f6f3adcc97efb5db91fc35cbae0f4e205b0",
+      "key": "b0c7af76f8cc267d005a34e9e4bb810883665f2cf8ff28500a61f22568e65e7d",
       "tests": [
         "GameState example 1: initial() => { board: [nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing], next: \"X\", status: { kind: \"playing\" }, opponent: \"friend\" }",
         "GameState example 2: initial(\"computer\").opponent => \"computer\"",
@@ -227,13 +227,13 @@
       ]
     },
     "NewGameButton": {
-      "key": "d47777274d88ea03acc246259fd76576b2ee43fd5aa504bfe52b05438f53ca57",
+      "key": "541132530888a534983ba0d0ab48718301be2ac6a4becffaba8ca20464820920",
       "tests": [
         "pressing it"
       ]
     },
     "PlayAGame": {
-      "key": "7bbee4e6e08480c8faea74c8d793066ea722d3e19364b1f458e3db0f07016e58",
+      "key": "5a0e85debc7e6d0d1f019e03d716a07e6c56641f460013409b5de570bfe22555",
       "tests": [
         "X always starts",
         "taking turns",
@@ -245,7 +245,7 @@
       ]
     },
     "Rules": {
-      "key": "e7327821c535b616d06ab951779932e9fb8aeb63aef67d02b2a4428b96d2dd41",
+      "key": "1c10ccc085581ca06ca3de5a4d408e687e51d9e3f8458821a2e9f8eb92806201",
       "tests": [
         "Rules example 1: evaluate(boardFrom(\"XXX/OO_/___\")) => ({ kind: \"won\", mark: \"X\", line: [0, 1, 2] })",
         "Rules example 2: evaluate(boardFrom(\"O__/_O_/__O\")) => ({ kind: \"won\", mark: \"O\", line: [0, 4, 8] })",
@@ -256,19 +256,19 @@
       ]
     },
     "Segmented": {
-      "key": "673e5f3d9ac0a1ccad7025126dddde20a9bf9e472cbfb8e08ecb9fcde53f6c69",
+      "key": "b04e437c185a472a500e507ae8be97741361fa799598dc95bf9bef4a162c1547",
       "tests": [
         "picking another option"
       ]
     },
     "Stack": {
-      "key": "f20e5702af0ee114c3cfbac870a21e18f0bbcf80517f9a56262538d30f05b9be",
+      "key": "6374aaaf2f98c6e4c1fb6fb06af37da91f21a74081bd30641eb638b91fcbf3b4",
       "tests": [
         "children keep their order"
       ]
     },
     "StatusLine": {
-      "key": "eec19f6ed707a1ef375249ecf51ae2b7a1811974fa13cdc8d850fb21fe59ae19",
+      "key": "5b6b3cc3972550933344a96c1730dba2bfc20deac4464943f3f916e50ae67c31",
       "tests": [
         "whose turn",
         "a win",
@@ -276,19 +276,19 @@
       ]
     },
     "Text": {
-      "key": "02935687dd46bf9126945d0d1a4869b6d564ff8cbfc56fb2818ea1e77bab16ce",
+      "key": "55e0de86c822359e4e08a961b99c791bbf034ba4630c4375802abbd94db312d7",
       "tests": [
         "content is shown"
       ]
     },
     "TicTacToe": {
-      "key": "00f870ca6cb14a122d471c2eed7fba870bbb135c6786d0c9ec4fe9a8875a3421"
+      "key": "ab248535949939315f27638903485582663a79911abe797e30fd16de00007c25"
     },
     "UiKit": {
-      "key": "30fec3e43d52cf9f227281bebfed832e7263dcdbb6242c701b49565b1b8a2ea1"
+      "key": "4ba29375d24dfe53ac1fc6d49c1dcc84dc13f00783eeb3d2728904f5e3f296a1"
     },
     "WatchADemo": {
-      "key": "697f6dfbdf9385d79d7bba1bea62d088e9f5a53d0b07f7967e609f4c30b9d88a",
+      "key": "a4174462a0bc6bd7a80a1bec9ad076422733652d51b7c21878cd830753fa3e64",
       "tests": [
         "the demo starts on its own",
         "the computer plays both sides",

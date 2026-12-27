@@ -8,7 +8,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Project, RunSpec } from "./project.ts";
 import type { Provider } from "./providers/index.ts";
-import { startApp } from "./run.ts";
+import { runEnv, startApp } from "./run.ts";
 import { ensureDisplay, freeDisplay, windowList, desktopMissing } from "./desktop.ts";
 import { loadPrompt } from "./verify.ts";
 
@@ -29,7 +29,11 @@ export const runnable = (spec: RunSpec | undefined): spec is RunSpec => !!spec &
 export const displayOf = (spec: RunSpec): string | undefined => spec.display ?? spec.env?.DISPLAY;
 
 /** A running app, ready for an agent: in a browser at `url`, or on `display`. */
-export interface Launched { spec: RunSpec; url?: string; display?: string; stop: () => void; found?: boolean }
+export interface Launched {
+  spec: RunSpec; url?: string; display?: string; stop: () => void; found?: boolean;
+  /** The env the app was started with (its services', its own, and a desktop app's DISPLAY): what its smoke check and clock commands get. */
+  env: Record<string, string>;
+}
 
 /**
  * Start `spec` and wait until it is ready. With no URL it is a desktop app: it runs on its display (a virtual one ail
@@ -38,7 +42,7 @@ export interface Launched { spec: RunSpec; url?: string; display?: string; stop:
  */
 export async function launch(p: Project, spec: RunSpec, log: (s: string) => void = () => {}, what = "the app"): Promise<Launched> {
   const url = appUrl(spec);
-  if (url) return { spec, url, stop: (await startApp(p, spec, log, what)).stop };
+  if (url) return { spec, url, env: { ...runEnv(spec), AIL_APP_URL: url }, stop: (await startApp(p, spec, log, what)).stop };
   const missing = desktopMissing();
   if (missing) throw new Error(`${what} has no URL, so it is a desktop app: ${missing}`);
   const display = displayOf(spec) ?? freeDisplay();
@@ -48,7 +52,7 @@ export async function launch(p: Project, spec: RunSpec, log: (s: string) => void
       env: { DISPLAY: display, AIL_DISPLAY: display },
       ready: () => windowList(display) !== "(no window is open)",
     });
-    return { spec, display, stop: () => { app.stop(); x.stop(); } };
+    return { spec, display, env: { ...runEnv(spec), DISPLAY: display, AIL_DISPLAY: display }, stop: () => { app.stop(); x.stop(); } };
   } catch (e) {
     x.stop();
     throw e;

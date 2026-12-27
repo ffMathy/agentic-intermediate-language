@@ -336,6 +336,41 @@ into the platform (`svg`, `hash`, `tablist`) and say what it does in words.
   action. A scenario whose replay breaks, or whose Then doesn't show on its
   screens, is performed by an agent again, and its new steps write the
   replay again. Its README says which did it.
+- **Time** is ail's to move where the app has a clock. Two scenario steps are
+  ail's, not the agent's: `Given the time is 02:46` (also `2:46 AM`, or with a
+  date, `2026-11-20 02:46`) sets the app's clock before the agent starts, and
+  `When 1 h passes` (also `And 5 min pass`, `When an hour passes`; any
+  duration in the notation, or in words) lets that much time pass at once,
+  with every alarm and job the app would run on the way. ail carries them out
+  with the shell commands of the app's `run.<app>.clock` in `ail.config.json`:
+  `set`, given `{date}`, `{clock}` and `{time}`, and `pass`, given `{ms}`,
+  `{seconds}` and `{minutes}`. So no agent waits in real time, and a scenario
+  starts at the same time of day on every run. An app with no clock has
+  neither: its agent waits in real time, at most 15 s at a time, and lint
+  warns about a scenario that moves time without one `[no-clock]`. A scenario
+  whose clock ail moved is never replayed, since a replay can't move it.
+- **A rule with numbers** (a threshold, a rounding, a limit, a length of
+  time) is an `fn` node with examples, even when a screen shows it: every
+  edge is then checked in seconds, with no app. The node that shows it `uses`
+  it, and its scenarios show one case. Lint warns about a node only an agent
+  checks whose decisions state such a rule and which uses no `fn` or `data`
+  node `[rule-in-agent-check]`.
+- **The harness** is what starts and drives the app for agents: its
+  `run.<app>` spec in `ail.config.json` and the files its `harness` globs name
+  (launch scripts, the test doubles the app runs on, the window it shows in).
+  A change to it changes what no node does, so it reaches no node's checks.
+  Its own check is the run spec's `smoke` command, which drives the harness
+  without a model and exits 0 when it works: `ail build` runs it once the app
+  is ready and before any agent starts (a failure stops the agents before they
+  spend anything), and on its own, with no model, when only the harness
+  changed. The lock records the harness's key once its smoke check passed;
+  `ail owed` lists a harness changed since. A harness with no smoke check is
+  checked only by the agents that perform in it: a change to it owes the
+  checks of the nodes an agent performs there, and lint warns
+  `[harness-without-smoke]`. The rest of `ail.config.json` still reaches
+  every node. A run spec's `notes` tell every agent that performs in the app
+  what its harness gives it beyond the screens: a panel that sets data up,
+  the clock, what never to do.
 - A part, a node the agent verifies whose `binds` lists `props` (a button,
   a layout, a code block), is performed in the app, where its users show it,
   or, when the target has one, on the **parts site**, which can set its
